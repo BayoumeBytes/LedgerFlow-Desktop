@@ -459,8 +459,8 @@
     <string name="s_f4f70727dc_ar">الإعدادات</string>
     <string name="s_498f79c4c5">Show</string>
     <string name="s_498f79c4c5_ar">إظهار</string>
-    <string name="s_a909073b3f">Sign in to demo</string>
-    <string name="s_a909073b3f_ar">الدخول إلى التجربة</string>
+    <string name="s_a909073b3f">Sign in</string>
+    <string name="s_a909073b3f_ar">تسجيل الدخول</string>
     <string name="s_86079dcdbe">Simulate update from another device</string>
     <string name="s_86079dcdbe_ar">محاكاة تحديث من جهاز آخر</string>
     <string name="s_76ac7d8c2b">Simulates a local payment or stock replenishment. No connection is opened and no other device is contacted.</string>

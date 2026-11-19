@@ -18,8 +18,13 @@ import kotlinx.coroutines.launch
 import org.example.ktckmp.app.*
 import org.example.ktckmp.core.demo.*
 import org.example.ktckmp.core.model.*
+import org.example.ktckmp.core.network.ApiConfig
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.auth.AuthApi
+import org.example.ktckmp.features.auth.AuthState
+import org.example.ktckmp.features.auth.AuthViewModel
 import org.example.ktckmp.features.auth.Login
+import org.example.ktckmp.features.auth.authHttpClient
 import org.example.ktckmp.features.dashboard.Dashboard
 import org.example.ktckmp.features.invoices.*
 import org.example.ktckmp.features.records.*
@@ -48,21 +53,33 @@ fun App() {
     val vm: LedgerViewModel = viewModel { LedgerViewModel() }
     val state by vm.state.collectAsStateWithLifecycle()
     val store = vm.store
-    var loggedIn by rememberSaveable { mutableStateOf(false) }
+    val authViewModel: AuthViewModel = viewModel {
+        AuthViewModel(AuthApi(authHttpClient, ApiConfig.BASE_URL))
+    }
+    val authState by authViewModel.state.collectAsStateWithLifecycle();
+    var demoMode by rememberSaveable { mutableStateOf(false) }
     LedgerTheme(state.theme) {
         CompositionLocalProvider(
             LocalArabic provides state.arabic,
             LocalLayoutDirection provides
-                if (state.arabic) LayoutDirection.Rtl else LayoutDirection.Ltr,
+                    if (state.arabic) LayoutDirection.Rtl else LayoutDirection.Ltr,
         ) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                if (!loggedIn)
+                if (demoMode || authState is AuthState.SignedIn) {
+                    LedgerWorkspace(state = state, store = store, logout = {
+                        demoMode = false
+                        authViewModel.signOut()
+                    })
+                } else {
                     Login(
-                        { loggedIn = true },
-                        state.arabic,
-                        { store.preferences(arabic = !state.arabic) },
+                        onSignIn = authViewModel::signIn,
+                        onEnterDemo = { demoMode = true },
+                        busy = authState is AuthState.SigningIn,
+                        error = (authState as? AuthState.Error)?.message,
+                        arabic = state.arabic,
+                        language = { store.preferences(arabic = !state.arabic) },
                     )
-                else LedgerWorkspace(state, store, { loggedIn = false })
+                }
             }
         }
     }
@@ -80,10 +97,12 @@ fun LedgerWorkspace(state: DemoState, store: DemoStore, logout: () -> Unit) {
     fun notify(message: String) {
         scope.launch { snack.showSnackbar(message) }
     }
+
     val allowed =
         Pages.filter {
             state.role != DemoRole.Salesperson || it !in listOf("Expenses", "Reports", "Settings")
         }
+
     fun navigate(target: String) {
         nav.navigate(target) {
             launchSingleTop = true
@@ -230,6 +249,7 @@ fun LedgerWorkspace(state: DemoState, store: DemoStore, logout: () -> Unit) {
                                                 { navigate(it) },
                                                 { detail = it },
                                             )
+
                                         "Settings" ->
                                             SettingsScreen(
                                                 state,
@@ -237,6 +257,7 @@ fun LedgerWorkspace(state: DemoState, store: DemoStore, logout: () -> Unit) {
                                                 logout,
                                                 { notify(store.simulateUpdate()) },
                                             )
+
                                         "More" ->
                                             Column(
                                                 Modifier.verticalScroll(rememberScrollState())
@@ -245,12 +266,12 @@ fun LedgerWorkspace(state: DemoState, store: DemoStore, logout: () -> Unit) {
                                                 allowed
                                                     .filter {
                                                         it !in
-                                                            listOf(
-                                                                "Dashboard",
-                                                                "Invoices",
-                                                                "Customers",
-                                                                "Inventory",
-                                                            )
+                                                                listOf(
+                                                                    "Dashboard",
+                                                                    "Invoices",
+                                                                    "Customers",
+                                                                    "Inventory",
+                                                                )
                                                     }
                                                     .forEach { p ->
                                                         ListItem(
@@ -262,6 +283,7 @@ fun LedgerWorkspace(state: DemoState, store: DemoStore, logout: () -> Unit) {
                                                     }
                                                 TextButton(logout) { Text(L("Log out")) }
                                             }
+
                                         else ->
                                             RecordsScreen(
                                                 route,
