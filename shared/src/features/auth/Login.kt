@@ -19,7 +19,6 @@ import org.example.ktckmp.core.ui.*
 @Composable
 fun Login(
     onSignIn: (String, String) -> Unit,
-    onEnterDemo: () -> Unit,
     busy: Boolean,
     error: String?,
     arabic: Boolean,

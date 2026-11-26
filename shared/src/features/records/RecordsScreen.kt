@@ -22,7 +22,7 @@ fun RecordsScreen(page: String, s: DemoState, edit: (Editor) -> Unit, detail: (E
     var paymentFilter by rememberSaveable { mutableStateOf(0) }
     var customerFilter by rememberSaveable { mutableStateOf(0) }
     var from by rememberSaveable { mutableStateOf("2026-01-01") }
-    var to by rememberSaveable { mutableStateOf(DemoDate.today) }
+    var to by rememberSaveable { mutableStateOf(DemoDate.Today) }
     val kind =
         when (page) {
             "Customers" -> "Customer"
@@ -50,6 +50,7 @@ fun RecordsScreen(page: String, s: DemoState, edit: (Editor) -> Unit, detail: (E
             "Invoices" -> listOf("All lifecycles", "Draft", "Posted", "Void")
             "Payments",
             "Expenses" -> listOf("All methods", "Cash", "Bank transfer", "Card")
+
             else -> emptyList()
         }
     val dates = page in listOf("Payments", "Expenses", "Statements", "Reports")
@@ -112,10 +113,10 @@ fun RecordsScreen(page: String, s: DemoState, edit: (Editor) -> Unit, detail: (E
                     item {
                         val count =
                             listOf(
-                                    paymentFilter != 0,
-                                    customerFilter != 0,
-                                    from != "2026-01-01" || to != DemoDate.today,
-                                )
+                                paymentFilter != 0,
+                                customerFilter != 0,
+                                from != "2026-01-01" || to != DemoDate.Today,
+                            )
                                 .count { it }
                         OutlinedButton(onClick = { showInvoiceFilters = true }) {
                             Text(L("Filter") + if (count > 0) " ($count)" else "")
@@ -174,11 +175,12 @@ fun RecordsScreen(page: String, s: DemoState, edit: (Editor) -> Unit, detail: (E
                                 { detail(Editor("Customer", records[it].id)) },
                             )
                         }
+
                         "Products" -> {
                             val records =
                                 s.products.filter {
                                     q in (it.name + it.sku).lowercase() &&
-                                        (filter == 0 || it.category == options[filter])
+                                            (filter == 0 || it.category == options[filter])
                                 }
                             CountLabel(records.size, "Products")
                             DataTable(
@@ -202,15 +204,16 @@ fun RecordsScreen(page: String, s: DemoState, edit: (Editor) -> Unit, detail: (E
                                 setOf(4),
                             )
                         }
+
                         "Inventory" -> {
                             val records =
                                 s.products.filter {
                                     q in (it.name + it.sku).lowercase() &&
-                                        when (filter) {
-                                            1 -> it.stock <= it.threshold && it.active
-                                            2 -> !it.active
-                                            else -> true
-                                        }
+                                            when (filter) {
+                                                1 -> it.stock <= it.threshold && it.active
+                                                2 -> !it.active
+                                                else -> true
+                                            }
                                 }
                             CountLabel(records.size, "Products")
                             DataTable(
@@ -230,29 +233,30 @@ fun RecordsScreen(page: String, s: DemoState, edit: (Editor) -> Unit, detail: (E
                                 setOf(4),
                             )
                         }
+
                         "Invoices" -> {
                             val records =
                                 s.invoices
                                     .filter {
                                         q in
-                                            (it.number + s.customer(it.customerId).name)
-                                                .lowercase() &&
-                                            (filter == 0 ||
-                                                if (filter == 4) s.overdue(it)
-                                                else it.lifecycle.name == options[filter]) &&
-                                            (paymentFilter == 0 ||
-                                                it.lifecycle == Lifecycle.Posted &&
-                                                    s.paymentStatus(it) ==
+                                                (it.number + s.customer(it.customerId).name)
+                                                    .lowercase() &&
+                                                (filter == 0 ||
+                                                        if (filter == 4) s.overdue(it)
+                                                        else it.lifecycle.name == options[filter]) &&
+                                                (paymentFilter == 0 ||
+                                                        it.lifecycle == Lifecycle.Posted &&
+                                                        s.paymentStatus(it) ==
                                                         listOf(
                                                             "All payment statuses",
                                                             "Unpaid",
                                                             "Partially paid",
                                                             "Paid",
                                                         )[paymentFilter]) &&
-                                            (customerFilter == 0 ||
-                                                it.customerId ==
-                                                    s.customers[customerFilter - 1].id) &&
-                                            it.issued in from..to
+                                                (customerFilter == 0 ||
+                                                        it.customerId ==
+                                                        s.customers[customerFilter - 1].id) &&
+                                                it.issued in from..to
                                     }
                                     .sortedByDescending { it.id }
                             CountLabel(records.size, "Invoices")
@@ -282,17 +286,18 @@ fun RecordsScreen(page: String, s: DemoState, edit: (Editor) -> Unit, detail: (E
                                 setOf(4, 5, 6),
                             )
                         }
+
                         "Payments" -> {
                             val records =
                                 s.payments
                                     .filter {
                                         q in
-                                            (it.number +
-                                                    it.reference +
-                                                    s.customer(it.customerId).name)
-                                                .lowercase() &&
-                                            (filter == 0 || it.method == options[filter]) &&
-                                            it.date in from..to
+                                                (it.number +
+                                                        it.reference +
+                                                        s.customer(it.customerId).name)
+                                                    .lowercase() &&
+                                                (filter == 0 || it.method == options[filter]) &&
+                                                it.date in from..to
                                     }
                                     .sortedByDescending { it.id }
                             CountLabel(records.size, "Payments")
@@ -311,13 +316,14 @@ fun RecordsScreen(page: String, s: DemoState, edit: (Editor) -> Unit, detail: (E
                             )
                             InfoRow("Payments received", money(records.sumOf { it.amount }), true)
                         }
+
                         "Expenses" -> {
                             val records =
                                 s.expenses
                                     .filter {
                                         q in (it.category + it.notes + it.reference).lowercase() &&
-                                            (filter == 0 || it.method == options[filter]) &&
-                                            it.date in from..to
+                                                (filter == 0 || it.method == options[filter]) &&
+                                                it.date in from..to
                                     }
                                     .sortedByDescending { it.date }
                             CountLabel(records.size, "Expenses")
@@ -447,9 +453,9 @@ private fun Reports(s: DemoState, from: String, to: String) {
     val invoices = s.invoices.filter { it.lifecycle != Lifecycle.Draft && it.issued in from..to }
     val sales =
         invoices.sumOf { it.total } -
-            s.invoices
-                .filter { it.lifecycle == Lifecycle.Void && it.voidDate in from..to }
-                .sumOf { it.total }
+                s.invoices
+                    .filter { it.lifecycle == Lifecycle.Void && it.voidDate in from..to }
+                    .sumOf { it.total }
     val collected = s.payments.filter { it.date in from..to }
     val expenses = s.expenses.filter { it.date in from..to }
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {

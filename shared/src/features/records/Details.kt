@@ -12,6 +12,9 @@ import org.example.ktckmp.app.LedgerTheme
 import org.example.ktckmp.core.demo.DemoStore
 import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.invoices.ApiInvoiceStatus
+import org.example.ktckmp.features.invoices.InvoiceDto
+
 
 @Composable
 fun DetailDialog(
@@ -28,14 +31,16 @@ fun DetailDialog(
         when {
             invoice == null -> null
             invoice.lifecycle == Lifecycle.Draft -> ({
-                    Action("Edit draft", { edit(Editor("Invoice", invoice.id)) })
-                })
+                Action("Edit draft", { edit(Editor("Invoice", invoice.id)) })
+            })
+
             s.remaining(invoice) > 0 -> ({
-                    Action(
-                        "Record payment",
-                        { edit(Editor("Payment", invoice.id, invoice.customerId)) },
-                    )
-                })
+                Action(
+                    "Record payment",
+                    { edit(Editor("Payment", invoice.id, invoice.customerId)) },
+                )
+            })
+
             else -> null
         }
     FormDialog(
@@ -95,6 +100,7 @@ fun DetailDialog(
                             {},
                         )
                     }
+
             "Product" ->
                 s.products
                     .firstOrNull { it.id == editor.id }
@@ -133,6 +139,7 @@ fun DetailDialog(
                             {},
                         )
                     }
+
             "Invoice" -> invoice?.let { InvoiceDetail(it, s, store, notify) }
             "Payment" ->
                 s.payments
@@ -181,6 +188,22 @@ fun DetailDialog(
                         )
                     }
         }
+    }
+}
+
+@Composable
+fun DetailDialog(
+    invoice: InvoiceDto,
+    close: () -> Unit,
+    onRecordPayment: () -> Unit,
+    onVoidInstance: () -> Unit
+) {
+    FormDialog("Invoice", close) {
+        InvoiceDetail(
+            invoice = invoice,
+            onRecordPayment = onRecordPayment,
+            onVoidInvoice = onVoidInstance
+        )
     }
 }
 
@@ -314,6 +337,175 @@ private fun ColumnScope.InvoiceDetail(
             )
         else if (!confirming)
             TextButton({ confirming = true }) {
+                Text(L("Void invoice"), color = MaterialTheme.colorScheme.error)
+            }
+        else
+            Panel {
+                SectionLabel("Confirm void")
+                Text(
+                    L("This reverses the invoice balance and restores stock locally."),
+                    fontSize = 11.sp,
+                    color = Muted,
+                )
+                Field("Void reason", reason, { reason = it })
+                ErrorText(error)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Action(
+                        "Confirm void",
+                        {
+                            error = store.voidInvoice(invoice.id, reason)
+                            if (error == null) {
+                                confirming = false
+                                notify("Invoice voided.")
+                            }
+                        },
+                    )
+                    TextButton({ confirming = false }) { Text(L("Cancel")) }
+                }
+            }
+    }
+    if (invoice.lifecycle == Lifecycle.Void) InfoRow("Void reason", invoice.voidReason)
+}
+
+
+@Composable
+private fun ColumnScope.InvoiceDetail(
+    invoice: InvoiceDto,
+    onRecordPayment: () -> Unit,
+    onVoidInvoice: () -> Unit
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Badge(invoice.status.name)
+        if (invoice.status == ApiInvoiceStatus.Issued) Badge(invoice.paymentStatus)
+        if (invoice.isOverdue) Badge("Overdue")
+    }
+    LedgerTheme(ThemeChoice.Light) {
+        Panel(Modifier.fillMaxWidth()) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        invoice.company.companyname,
+                        style = RecordTextStyle,
+                        fontSize = 23.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Teal,
+                    )
+                    Text(
+                        invoice.company.address,
+                        style = RecordTextStyle,
+                        fontSize = 10.sp,
+                        color = Muted,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                    Text(
+                        invoice.company.phonenumber,
+                        style = LtrRecordTextStyle,
+                        fontSize = 10.sp,
+                        color = Muted,
+                    )
+                }
+                Column {
+                    Text(L("INVOICE"), fontSize = 11.sp, color = Muted, letterSpacing = 2.sp)
+                    Text(
+                        invoice.invoiceNumber,
+                        style = LtrRecordTextStyle,
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = 8.dp),
+                    )
+                }
+            }
+            HorizontalDivider(
+                Modifier.padding(vertical = 24.dp),
+                color = MaterialTheme.colorScheme.outlineVariant,
+            )
+            Text(L("BILL TO"), fontSize = 9.sp, color = Muted, letterSpacing = 1.sp)
+            Text(
+                invoice.client.fullName,
+                style = RecordTextStyle,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            Text(
+                "Client address here",
+                style = RecordTextStyle,
+                fontSize = 11.sp,
+                color = Muted,
+            )
+            Spacer(Modifier.height(12.dp))
+            InfoRow("Issue date", invoice.issued)
+            InfoRow("Due date", invoice.dueDate)
+            Spacer(Modifier.height(18.dp))
+            DataTable(
+                listOf("Description", "Quantity", "Unit price", "Amount"),
+                listOf(
+                    listOf(
+                        invoice.description,
+                        invoice.quantity.toString(),
+                        invoice.unitPrice.toString(),
+                        money(invoice.lineTotal.usd),
+                    )
+                ),
+                null,
+            )
+            Spacer(Modifier.height(16.dp))
+            InfoRow("Subtotal", money(invoice.subTotal))
+            InfoRow("Discount", money(invoice.discountAmount.usd) + " (${invoice.discountPercent}%)")
+            InfoRow("Tax", money(invoice.taxAmount.usd) + " (${invoice.taxPercent}%)")
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            InfoRow("Invoice total", money(invoice.invoiceTotal.usd), true)
+            InfoRow("Payments received", money(invoice.amountPaid.usd))
+            InfoRow(
+                "Remaining invoice balance",
+                money(invoice.lineTotal.usd),
+                true
+            )
+            Spacer(Modifier.height(20.dp))
+            Text(L("Payment terms") + ": " + invoice.description, fontSize = 11.sp, color = Muted)
+            if (invoice.description.isNotBlank())
+                Text(
+                    invoice.description,
+                    fontSize = 11.sp,
+                    color = Muted,
+                    modifier = Modifier.padding(top = 10.dp),
+                )
+            invoice.company.invoiceFooter?.let {
+                Text(
+                    it,
+                    fontSize = 11.sp,
+                    color = Teal,
+                    modifier = Modifier.padding(top = 22.dp),
+                )
+            }
+        }
+    }
+    Panel {
+        InfoRow(
+            "Previous customer balance",
+            money(invoice.previousBalanceAtIssue.usd),
+        )
+        InfoRow("Invoice total", money(invoice.invoiceTotal.usd))
+        InfoRow("Payment received", money(invoice.amountPaid.usd))
+        InfoRow("Remaining invoice balance", money(invoice.lineTotal.usd))
+        HorizontalDivider()
+        InfoRow(
+            "Current balance · الرصيد الحالي",
+            money((invoice.previousBalanceAtIssue.usd.toLong() - invoice.lineTotal.usd.toLong()).toString()),
+            true
+        )
+    }
+    if (invoice.status == ApiInvoiceStatus.Issued) {
+        var confirming by remember { mutableStateOf(false) }
+        var reason by remember { mutableStateOf("") }
+        var error by remember { mutableStateOf<String?>(null) }
+        if (invoice.amountPaid.usd.toLong() > 0 && invoice.amountPaid.lbp.toLong() > 0)
+            Text(
+                L("invoices with payments cannot be voided."),
+                color = Muted,
+                fontSize = 11.sp,
+            )
+        else if (!confirming)
+            TextButton({ confirming = s with payments cannot true }) {
                 Text(L("Void invoice"), color = MaterialTheme.colorScheme.error)
             }
         else

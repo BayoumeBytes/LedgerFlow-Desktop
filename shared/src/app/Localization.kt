@@ -371,7 +371,7 @@ private val arabicResources = mapOf(
     "Date · YYYY-MM-DD" to Res.string.s_8e515e0b26_ar,
     "Debit" to Res.string.s_009534719f_ar,
     "Demo date: 18 November 2026 · All amounts in USD" to Res.string.s_d400fa43be_ar,
-    "Demo limitation: invoices with payments cannot be voided." to Res.string.s_0f52634324_ar,
+    "invoices with payments cannot be voided." to Res.string.s_0f52634324_ar,
     "Demo sync" to Res.string.s_1de027c125_ar,
     "Demo user" to Res.string.s_9bf411b617_ar,
     "Demo users & roles" to Res.string.s_908f64336d_ar,
@@ -574,8 +574,10 @@ private val arabicResources = mapOf(
     "Your latest activity, at a glance." to Res.string.s_8f85ae0903_ar,
     "demo@ledgerdesk.app  /  demo1234" to Res.string.s_df88d47235_ar,
     "⌄" to Res.string.s_21b1868dde_ar,
- )
-@Composable fun L(text: String): String {
-    val resource = (if(LocalArabic.current) arabicResources else englishResources)[text]
-    return if(resource == null) text else stringResource(resource)
+)
+
+@Composable
+fun L(text: String): String {
+    val resource = (if (LocalArabic.current) arabicResources else englishResources)[text]
+    return if (resource == null) text else stringResource(resource)
 }
