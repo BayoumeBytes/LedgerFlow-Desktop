@@ -1,0 +1,23 @@
+package org.example.ktckmp.features.customers.presentation.detail
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.font.FontWeight
+import org.example.ktckmp.core.ui.*
+
+/** Shared profile layout; unavailable server balances are unknown rather than zero. */
+@Composable
+internal fun CustomerProfile(
+    name: String, email: String, phone: String, address: String,
+    openingBalance: String = "—", currentBalance: String = "—",
+) {
+    Text(name, style = MaterialTheme.typography.headlineSmall.merge(RecordTextStyle), fontWeight = FontWeight.SemiBold)
+    InfoRow("Email", email)
+    InfoRow("Phone", phone)
+    InfoRow("Address", address)
+    Panel {
+        InfoRow("Opening balance", openingBalance)
+        InfoRow("Current balance · الرصيد الحالي", currentBalance, true)
+    }
+}

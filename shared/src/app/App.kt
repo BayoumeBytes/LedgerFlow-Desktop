@@ -33,6 +33,9 @@ import org.example.ktckmp.features.products.presentation.stock.StockAttentionVie
 import org.example.ktckmp.features.reports.data.ReportsRepository
 import org.example.ktckmp.features.dashboard.presentation.DashboardMetricsViewModel
 
+import org.example.ktckmp.features.customers.data.CustomerRepository
+import org.example.ktckmp.features.customers.presentation.list.CustomerListViewModel
+
 @Composable
 @DevelopmentEntryPoint
 fun App() {
@@ -50,6 +53,10 @@ fun App() {
         InvoiceBrowserViewModel(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val invoiceBrowserState by invoiceBrowserVm.state.collectAsStateWithLifecycle()
+    val customerVm: CustomerListViewModel = viewModel {
+        CustomerListViewModel(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
+    val customerState by customerVm.state.collectAsStateWithLifecycle()
     val stockVm: StockAttentionViewModel = viewModel {
         StockAttentionViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
@@ -72,6 +79,7 @@ fun App() {
             stockVm.clear()
             metricsVm.clear()
             invoiceBrowserVm.clear()
+            customerVm.clear()
         }
     }
     LedgerTheme(state.theme) {
@@ -98,6 +106,8 @@ fun App() {
                             invoiceVm = invoiceVm,
                             invoiceBrowserState = invoiceBrowserState,
                             invoiceBrowserVm = invoiceBrowserVm,
+                            customerState = customerState,
+                            customerVm = customerVm,
                             stockState = stockState,
                             retryStock = stockVm::loadStockAttention,
                             metricsState = metricsState,

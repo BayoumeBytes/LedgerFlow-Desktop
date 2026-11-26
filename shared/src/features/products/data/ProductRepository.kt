@@ -9,13 +9,14 @@ import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 import org.example.ktckmp.features.products.data.dto.ProductPageDto
 
 class ProductRepository(private val client: HttpClient, private val baseUrl: String) {
-    suspend fun getProducts(page: Int = 1, pageSize: Int = 100): ProductPageDto {
+    suspend fun getProducts(page: Int = 1, pageSize: Int = 100, search: String = ""): ProductPageDto {
         require(page in 1..100_000)
         require(pageSize in 1..100)
         val response = client.get("${baseUrl.trimEnd('/')}/products") {
             parameter("page", page)
             parameter("pageSize", pageSize)
             parameter("includeArchived", false)
+            if (search.isNotBlank()) parameter("search", search.trim())
         }
         response.requireApiSuccess("Could not load products: HTTP ${response.status.value}")
         return response.body<ProductPageDto>()

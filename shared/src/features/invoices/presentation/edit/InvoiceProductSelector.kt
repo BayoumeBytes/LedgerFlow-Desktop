@@ -1,0 +1,87 @@
+package org.example.ktckmp.features.invoices.presentation.edit
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import org.example.ktckmp.app.L
+import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun InvoiceProductSelector(
+    enabled: Boolean = true,
+    state: InvoiceProductPickerState,
+    onOpen: () -> Unit,
+    onSearch: (String) -> Unit,
+    onSelect: (ProductListItemDto) -> Unit,
+    onLoadMore: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = {
+            expanded = it && enabled
+            if (it && enabled) onOpen()
+        },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        OutlinedTextField(
+            value = state.input,
+            enabled = enabled,
+            onValueChange = {
+                onSearch(it.take(255))
+                expanded = true
+            },
+            label = { Text(L("Add product")) },
+            placeholder = { Text(L("Search products")) },
+            singleLine = true,
+            textStyle = RecordTextStyle,
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
+            modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
+        )
+        ExposedDropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.heightIn(max = 340.dp),
+        ) {
+            state.products.forEach { product ->
+                key(product.id) {
+                    DropdownMenuItem(
+                        text = {
+                            Column {
+                                Text(product.name, style = RecordTextStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                val contact = listOfNotNull(product.sku, product.unitPrice + " " + product.currency).filter { it.isNotBlank() }.joinToString(" · ")
+                                if (contact.isNotEmpty()) Text(contact, style = LtrRecordTextStyle, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        },
+                        onClick = {
+                            onSelect(product)
+                            expanded = false
+                        },
+                    )
+                }
+            }
+            when {
+                state.loading -> DropdownMenuItem(
+                    text = { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) },
+                    onClick = {}, enabled = false,
+                )
+                state.error != null -> {
+                    DropdownMenuItem(text = { Text(L(state.error), color = MaterialTheme.colorScheme.error) }, onClick = {}, enabled = false)
+                    DropdownMenuItem(text = { Text(L("Retry")) }, onClick = onRetry)
+                }
+                state.products.isEmpty() -> DropdownMenuItem(
+                    text = { Text(L("No products found.")) }, onClick = {}, enabled = false,
+                )
+                state.pagination?.hasNextPage == true -> DropdownMenuItem(
+                    text = { Text(L("Load more products")) }, onClick = onLoadMore,
+                )
+            }
+        }
+    }
+}

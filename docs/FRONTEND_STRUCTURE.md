@@ -26,7 +26,14 @@ All paths below are relative to the repository root.
 | Shared API error shape and HTTP error handling | `shared/src/core/network/ApiProblemDto.kt` and `ApiHttpException.kt` |
 | Cookie rules and persistence interface | `shared/src/core/network/PersistentCookiesStorage.kt` and `SessionStore.kt` |
 | Invoice list UI, search and local filters | `shared/src/features/invoices/presentation/list/InvoicesScreen.kt` and `InvoiceFilters.kt` |
+| Customers list UI and pagination | `shared/src/features/customers/presentation/list/CustomersScreen.kt`, `CustomerListState.kt`, and `CustomerListViewModel.kt` |
+| Customer response and requests | `shared/src/features/customers/data/dto/CustomerDto.kt`, `CustomerPageDto.kt`, and `data/CustomerRepository.kt` |
+| Shared customer detail layout and server preview | `shared/src/features/customers/presentation/detail/CustomerProfile.kt` and `ServerCustomerDetailDialog.kt` |
+| Create invoice form and submission state | `shared/src/features/invoices/presentation/edit/CreateInvoiceRoute.kt`, `CreateInvoiceState.kt`, and `CreateInvoicePresenter.kt` |
+| Invoice customer/product searchable dropdowns | `shared/src/features/invoices/presentation/edit/InvoiceCustomerSelector.kt`, `InvoiceProductSelector.kt`, and their picker/state files |
+| Create invoice JSON and mutation endpoints | `shared/src/features/invoices/data/dto/CreateInvoiceRequest.kt` and `InvoiceRepository.kt` |
 | Invoices tab pagination, loading and filters | `shared/src/features/invoices/presentation/list/InvoiceBrowserViewModel.kt`, `InvoiceBrowserState.kt`, and `data/InvoiceListQuery.kt` |
+| Invoice detail loading and response mapping | `shared/src/features/invoices/presentation/detail/InvoiceDetailPresenter.kt`, `InvoiceDetailState.kt`, and `InvoiceDetailMapping.kt` |
 | Shared invoice document layout and missing-field placeholders | `shared/src/features/invoices/presentation/detail/InvoiceDocument.kt` and `ServerInvoiceDetailDialog.kt` |
 | Dashboard recent invoice state | `shared/src/features/invoices/presentation/list/InvoiceListViewModel.kt` and `InvoiceListState.kt` |
 | Invoice requests and response decoding | `shared/src/features/invoices/data/InvoiceRepository.kt` |
@@ -43,9 +50,13 @@ All paths below are relative to the repository root.
 
 ## Data flow
 
-The Invoices tab requests server pages of 10 through `InvoiceBrowserViewModel`; dashboard recent invoices retain their independent five-row state. Lifecycle, payment, overdue, invoice-number, customer-name, and issue-date filters go to the server and reset to page 1. Search is debounced. Empty date filters include all dates. The tab and dashboard share the API invoice preview; `InvoiceDocument` provides the same layout for demo invoices. The list response supplies number, customer, dates, total, and remaining amount; absent line items, tax, contact details, payment amounts, and customer balances display dashes. Previewing a server invoice does not fetch a detail endpoint or mutate demo records. The New invoice action still opens the local demo editor.
+New invoices use `CreateInvoiceRoute` with form-scoped presentation state and the shared cookie client. Customer/product pickers request 25 records per page; their final menu action appends the next page. Search is debounced, cancels previous requests, and sends `search` with page 1. This follows the supplied deployed search contract (older adjacent server source may reject that parameter). Quantities and per-item discount/tax percentages stay decimal strings. Catalogue price is shown as reference; the request leaves pricing/totals to the server and prevents mixing product currencies. Save draft posts the supplied body to `/invoices`; Post invoice then posts `{ version }` to `/invoices/{id}/issue`. Each operation has an idempotency key. Lost responses retain the same payload/key for retry, and a failed issue reuses the created draft. Fields and modal dismissal are disabled during submission; an ambiguous response keeps fields locked for retry. Successful mutations refresh invoice lists/report totals and posted stock alerts. Request DTOs contain UUIDs and never enter the integer-ID demo store.
 
-Dashboard metrics load `/reports` with UTC year-to-date dates by default; the period selector also supports this month and the last seven days. Sales, collections, and expenses display server decimal strings separately for each currency. The operational report has no outstanding-balance field, so that card displays an unavailable explanation. It is not calculated from period sales or payments. The sales chart and quick actions remain demo behavior.
+Customers loads `/customers?page=1&pageSize=20` using the existing shared cookie client. Its ViewModel retains page/search state and clears it on logout. The endpoint only accepts pagination, so name/email/phone search is explicitly scoped to the current page. Profile details reuse the demo profile layout; nullable address line and city are combined, and absent fields, balances, and activity show dashes. Server customer actions remain disabled with an explanation; Add customer still opens the local demo editor.
+
+The Invoices tab requests server pages of 10 through `InvoiceBrowserViewModel`; dashboard recent invoices retain their independent five-row state. Lifecycle, payment, overdue, invoice-number, customer-name, and issue-date filters go to the server and reset to page 1. Search is debounced. Empty date filters include all dates. The tab and dashboard share the API invoice preview. Clicking a row fetches `/invoices/{id}` through a dialog-scoped presenter with loading, retry, and cancellation. `InvoiceDetailDto` has typed company/customer snapshots, dates, items, corrections, notes, and totals from the supplied response. `InvoiceDetailMapping` fills the shared `InvoiceDocument` layout from the detail response, preserving exact server totals. Item amount uses the supplied `amount`, then `subtotal`, then `total` as fallbacks. Customer account balances and payment terms remain dashes because the supplied response omits them. Previewing never mutates demo records. New invoice now opens the server creation flow; editing existing local demo drafts retains the demo editor.
+
+Dashboard metrics load `/reports` with UTC year-to-date dates by default; the period selector also supports this month and the last seven days. Sales, collections, and expenses display server decimal strings separately for each currency. The operational report has no outstanding-balance field, so that card displays an unavailable explanation. It is not calculated from period sales or payments. The sales chart and some quick actions remain demo behavior; New invoice creates server records.
 
 `app/App.kt` constructs the existing ViewModels with repositories through constructor injection. Remote repositories receive `ApiClient.httpClient`. The shared client keeps the existing JSON settings and the same `PersistentCookiesStorage` and platform `SessionStore` implementations. Feature DTOs describe JSON contracts. Repositories decode them. Presentation ViewModels expose StateFlow. Screens collect state and emit callbacks.
 
@@ -65,7 +76,7 @@ The checked-in frontend and v1 reference differ. Existing request routes and leg
 | `POST /auth/login` decodes `{ message }` | Login returns `{ user, activeCompany }` | Keep `LoginResponse`; verify against deployed server before migrating. The existing email/password request is allowed by v1. |
 | `GET /user/me` decodes `FullName`, `username`, nullable `company` | `GET /auth/session` returns Session; `GET /users/me` returns UserProfile | Keep current user response and field casing, flagged for verification. |
 | `GET /invoices?page=1&pageSize=5&sort=-issueDate` | Returns `{ data, pagination }` | `InvoicePageDto` decodes the envelope. `InvoiceListItemDto` matches the supplied v1 response sample. Pagination metadata stays in `InvoiceListState`. |
-| Empty detail-request stub | `GET /invoices/{invoiceId}` returns Invoice | Detail DTO and repository read method now use the separate v1 contract. This method is not invoked by the current list-row preview and has not been runtime verified. |
+| Empty detail-request stub | `GET /invoices/{invoiceId}` returns Invoice | Detail DTO and repository read method now use the separate v1 contract. This method is now invoked when a list or dashboard invoice is opened. The DTO and document mapper follow the supplied expanded response; runtime verification has not been performed. |
 | Ad hoc HTTP exceptions | `application/problem+json` | Centralized `ApiProblemDto` and an error decoder, with fallback for legacy errors and the existing UI messages. |
 
 The v1 detail schema specifies decimal strings for all money, percentages, and quantities. DTOs retain these strings and server-provided totals. Optional properties have nullable defaults. Snapshot fields whose shape is unspecified in OpenAPI remain `JsonObject` rather than invented typed properties. Invoice list money uses the decimal strings and per-record currency returned by the server. Rendering selects the record's currency without combining currencies or inventing an exchange rate. Shared demo money remains integer cents.
@@ -151,13 +162,23 @@ shared/src/
 │   │           ├── LoginScreen.kt
 │   │           └── LoginViewModel.kt
 │   ├── customers/
+│   │   ├── data/
+│   │   │   ├── dto/
+│   │   │   │   ├── CustomerDto.kt
+│   │   │   │   └── CustomerPageDto.kt
+│   │   │   └── CustomerRepository.kt
 │   │   └── presentation/
 │   │       ├── detail/
-│   │       │   └── CustomerDetail.kt
+│   │       │   ├── CustomerDetail.kt
+│   │       │   ├── CustomerProfile.kt
+│   │       │   └── ServerCustomerDetailDialog.kt
 │   │       ├── edit/
 │   │       │   └── CustomerForm.kt
-│   │       └── list/
-│   │           └── CustomersScreen.kt
+│   │       ├── list/
+│   │       │   ├── CustomerListState.kt
+│   │       │   ├── CustomerListViewModel.kt
+│   │       │   └── CustomersScreen.kt
+│   │       └── CustomerDisplayValues.kt
 │   ├── dashboard/
 │   │   └── presentation/
 │   │       ├── DashboardMetricsSection.kt
@@ -179,6 +200,7 @@ shared/src/
 │   ├── invoices/
 │   │   ├── data/
 │   │   │   ├── dto/
+│   │   │   │   ├── CreateInvoiceRequest.kt
 │   │   │   │   ├── InvoiceDetailDto.kt
 │   │   │   │   ├── InvoiceListItemDto.kt
 │   │   │   │   └── InvoicePageDto.kt
@@ -187,10 +209,23 @@ shared/src/
 │   │   └── presentation/
 │   │       ├── detail/
 │   │       │   ├── DemoInvoiceDetail.kt
+│   │       │   ├── InvoiceDetailMapping.kt
+│   │       │   ├── InvoiceDetailPresenter.kt
+│   │       │   ├── InvoiceDetailState.kt
 │   │       │   ├── InvoiceDocument.kt
 │   │       │   └── ServerInvoiceDetailDialog.kt
 │   │       ├── edit/
+│   │       │   ├── CreateInvoicePresenter.kt
+│   │       │   ├── CreateInvoiceRoute.kt
+│   │       │   ├── CreateInvoiceState.kt
+│   │       │   ├── InvoiceCustomerPicker.kt
+│   │       │   ├── InvoiceCustomerPickerState.kt
+│   │       │   ├── InvoiceCustomerSelector.kt
 │   │       │   ├── InvoiceForm.kt
+│   │       │   ├── InvoiceProductPicker.kt
+│   │       │   ├── InvoiceProductPickerState.kt
+│   │       │   ├── InvoiceProductSelector.kt
+│   │       │   ├── InvoiceTotalsPreview.kt
 │   │       │   └── LineDraft.kt
 │   │       ├── list/
 │   │       │   ├── InvoiceBrowserState.kt

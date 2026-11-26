@@ -4,6 +4,11 @@ import org.example.ktckmp.core.network.requireApiSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import org.example.ktckmp.features.invoices.data.dto.*
+import io.ktor.client.request.post
+import io.ktor.client.request.header
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.http.HttpStatusCode
@@ -40,7 +45,26 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
         return response.body<InvoicePageDto>()
     }
 
-    // v1 detail contract is separate from the legacy list row.
+    suspend fun createInvoice(request: CreateInvoiceRequest, idempotencyKey: String): InvoiceMutationReceipt {
+        val response = client.post("${baseUrl.trimEnd('/')}/invoices") {
+            contentType(ContentType.Application.Json)
+            header("Idempotency-Key", idempotencyKey)
+            setBody(request)
+        }
+        response.requireApiSuccess("Could not create invoice: HTTP ${response.status.value}")
+        return response.body<InvoiceMutationReceipt>()
+    }
+
+    suspend fun issueInvoice(invoice: InvoiceMutationReceipt, idempotencyKey: String) {
+        val response = client.post("${baseUrl.trimEnd('/')}/invoices/${invoice.id}/issue") {
+            contentType(ContentType.Application.Json)
+            header("Idempotency-Key", idempotencyKey)
+            setBody(IssueInvoiceRequest(invoice.version))
+        }
+        response.requireApiSuccess("Could not post invoice: HTTP ${response.status.value}")
+    }
+
+    // Detail fields are decoded independently from the paginated list contract.
     suspend fun getInvoiceById(id: String): InvoiceDetailDto {
         val response = client.get("${baseUrl.trimEnd('/')}/invoices/$id")
         response.requireApiSuccess("Could not load invoice: HTTP ${response.status.value}")

@@ -14,14 +14,16 @@ import org.example.ktckmp.features.products.presentation.edit.ProductForm
 import org.example.ktckmp.features.expenses.presentation.edit.ExpenseForm
 import org.example.ktckmp.features.inventory.presentation.adjustment.AdjustmentForm
 import org.example.ktckmp.features.invoices.presentation.edit.InvoiceForm
+import org.example.ktckmp.features.invoices.presentation.edit.CreateInvoiceRoute
 import org.example.ktckmp.features.payments.presentation.record.PaymentForm
 
 @Composable
-fun EditorDialog(editor: Editor, s: DemoState, store: DemoStore, close: () -> Unit, notify: (String) -> Unit) {
+fun EditorDialog(editor: Editor, s: DemoState, store: DemoStore, close: () -> Unit, notify: (String) -> Unit, onInvoiceSaved: (Boolean) -> Unit = {}) {
+    var invoiceBusy by remember { mutableStateOf(false) }
     FormDialog(
         when (editor.kind) {
             "Invoice" -> if (editor.id == 0) "Create invoice" else "Edit draft"; "Customer" -> if (editor.id == 0) "Add customer" else "Edit customer"; "Product" -> if (editor.id == 0) "Add product" else "Edit product"; "Expense" -> if (editor.id == 0) "Add expense" else "Edit expense"; "Payment" -> "Record payment"; else -> "Adjust stock"
-        }, close
+        }, close, dismissEnabled = !invoiceBusy
     ) {
         when (editor.kind) {
             "Customer" -> CustomerForm(s.customers.firstOrNull { it.id == editor.id },
@@ -36,7 +38,10 @@ fun EditorDialog(editor: Editor, s: DemoState, store: DemoStore, close: () -> Un
                 { store.saveExpense(it); close(); notify("Expense saved.") })
 
             "Adjustment" -> AdjustmentForm(editor.id, s, store, { close(); notify("Stock adjusted.") })
-            "Invoice" -> InvoiceForm(editor, s, store, { close(); notify("Invoice saved.") })
+            "Invoice" -> if (editor.id == 0) CreateInvoiceRoute(
+                onSaved = { posted -> close(); notify(if (posted) "Invoice posted." else "Invoice saved."); onInvoiceSaved(posted) },
+                onBusy = { invoiceBusy = it },
+            ) else InvoiceForm(editor, s, store, { close(); notify("Invoice saved.") })
             "Payment" -> PaymentForm(editor, s, store, { close(); notify("Payment recorded.") })
         }
     }

@@ -29,7 +29,7 @@ fun InvoicesScreen(
     RecordListLayout(
         page = "Invoices", subtitle = "From the first draft to the final payment.", filters = filters,
         action = "New invoice", onAction = { edit(Editor("Invoice")) },
-        footerLabel = "Invoice list uses server data. New invoice uses demo data.",
+        footerLabel = "Invoices are loaded and created on the server.",
         filterBar = { InvoiceFilters(state.query, updateQuery) },
     ) {
         Text(L("Search by invoice number"), color = Muted)

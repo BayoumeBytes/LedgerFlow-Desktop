@@ -344,9 +344,10 @@ fun FormDialog(
     title: String,
     close: () -> Unit,
     footer: (@Composable () -> Unit)? = null,
+    dismissEnabled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog({ if (dismissEnabled) close() }, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
             Modifier.widthIn(max = 720.dp)
                 .fillMaxWidth()
@@ -364,7 +365,7 @@ fun FormDialog(
                         style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(close) { Text(L("Close")) }
+                    TextButton(close, enabled = dismissEnabled) { Text(L("Close")) }
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Column(

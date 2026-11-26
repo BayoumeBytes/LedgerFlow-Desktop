@@ -3,12 +3,7 @@ package org.example.ktckmp.features.invoices.data.dto
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
 
-/**
- * GET /api/v1/invoices/{invoiceId}, LedgerFlow v1 OpenAPI.
- * Monetary strings are major units in [currency]; never convert them to floating point.
- * Opaque snapshots stay JSON objects because the available OpenAPI does not specify their fields.
- * The current preview still displays the loaded list summary, not this endpoint.
- */
+/** GET /invoices/{id}. Money and quantities retain the server's exact decimal strings. */
 @Serializable
 data class InvoiceDetailDto(
     val id: String,
@@ -21,11 +16,18 @@ data class InvoiceDetailDto(
     val paymentStatus: String? = null,
     val exchangeRate: JsonObject? = null,
     val dates: InvoiceDatesDto? = null,
-    val customer: JsonObject? = null,
-    val company: JsonObject? = null,
-    val customerAccount: JsonObject? = null,
+    val customer: InvoiceCustomerDto? = null,
+    val company: InvoiceCompanyDto? = null,
+    val customerAccount: InvoiceCustomerAccountDto? = null,
     val convertedTotals: JsonObject? = null,
-    val corrections: JsonObject? = null,
+    val corrections: InvoiceCorrectionsDto? = null,
+    val description: String? = null,
+    val notes: String? = null,
+    val financialSnapshot: JsonObject? = null,
+    val snapshotSource: String? = null,
+    val isOverdue: Boolean = false,
+    val createdAt: String? = null,
+    val updatedAt: String? = null,
 )
 
 @Serializable
@@ -39,6 +41,8 @@ data class InvoiceDatesDto(
 data class InvoiceDetailLineDto(
     val id: String? = null,
     val productId: String? = null,
+    val position: Int? = null,
+    val amount: String? = null,
     val description: String? = null,
     val unit: String? = null,
     val quantity: String? = null,
@@ -62,4 +66,38 @@ data class InvoiceTotalsDto(
     val netTotal: String? = null,
     val paid: String? = null,
     val amountDue: String? = null,
+)
+
+@Serializable
+data class InvoiceCustomerDto(
+    val id: String? = null,
+    val name: String? = null,
+    val phone: String? = null,
+    val email: String? = null,
+    val address: String? = null,
+)
+
+@Serializable
+data class InvoiceCompanyDto(
+    val name: String? = null,
+    val email: String? = null,
+    val phone: String? = null,
+    val address: String? = null,
+    val logoUrl: String? = null,
+    val invoiceFooter: String? = null,
+)
+
+@Serializable
+data class InvoiceCorrectionsDto(
+    val creditNoteCount: Int = 0,
+    val hasReturns: Boolean = false,
+)
+
+/** Account amounts use accountingCurrency, which may differ from the invoice currency. */
+@Serializable
+data class InvoiceCustomerAccountDto(
+    val accountingCurrency: String? = null,
+    val previousBalanceAtIssue: String? = null,
+    val balanceAfterIssue: String? = null,
+    val currentBalance: String? = null,
 )

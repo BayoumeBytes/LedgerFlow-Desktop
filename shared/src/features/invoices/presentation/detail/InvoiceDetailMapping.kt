@@ -1,0 +1,52 @@
+package org.example.ktckmp.features.invoices.presentation.detail
+
+import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
+import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
+import org.example.ktckmp.features.invoices.data.dto.InvoiceDetailDto
+
+/** Only map known values. Never infer customer account balances from a single invoice. */
+internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {
+    fun String?.value() = this?.takeIf { it.isNotBlank() } ?: "—"
+    fun String?.money() = this?.takeIf { it.isNotBlank() }?.display(currency) ?: "—"
+    return InvoiceDocumentState(
+        companyName = company?.name.value(),
+        companyAddress = company?.address.value(),
+        companyEmail = company?.email.value(),
+        companyPhone = company?.phone.value(),
+        footer = company?.invoiceFooter.value(),
+        number = invoiceNumber.value(),
+        customerName = customer?.name.value(),
+        customerAddress = customer?.address.value(),
+        customerPhone = customer?.phone.value(),
+        description = description?.takeIf { it.isNotBlank() },
+        issueDate = dates?.issueDate.value(),
+        dueDate = dates?.dueDate.value(),
+        lines = items.sortedBy { it.position ?: Int.MAX_VALUE }.map {
+            listOf(it.description.value(), it.quantity.value(), it.unitPrice.money(), (it.amount ?: it.subtotal ?: it.total).money())
+        }.ifEmpty { listOf(listOf("—", "—", "—", "—")) },
+        subtotal = totals.subtotal.money(), discount = totals.discount.money(),
+        tax = totals.tax.money(), total = totals.total.money(),
+        paid = totals.paid.money(), remaining = totals.amountDue.money(),
+        notes = notes.value(),
+        previousBalance = previousCustomerBalance(
+            customerAccount?.previousBalanceAtIssue, customerAccount?.accountingCurrency,
+        ),
+    )
+}
+
+/** Map only known fields; totals are never converted to demo cents or recomputed. */
+internal fun InvoiceListItemDto.toDocumentState(companyName: String = "—") = InvoiceDocumentState(
+    companyName = companyName,
+    number = invoiceNumber ?: "—",
+    customerName = customerName,
+    issueDate = issueDate ?: "—",
+    dueDate = dueDate,
+    total = total.display(currency),
+    remaining = amountDue.display(currency),
+)
+
+private fun previousCustomerBalance(amount: String?, currency: String?): String {
+    val value = amount?.trim()?.takeIf { it.isNotEmpty() } ?: return "0"
+    if (value.matches(Regex("[-+]?0+(\\.0+)?"))) return "0"
+    return currency?.takeIf { it.isNotBlank() }?.let { value.display(it) } ?: value
+}

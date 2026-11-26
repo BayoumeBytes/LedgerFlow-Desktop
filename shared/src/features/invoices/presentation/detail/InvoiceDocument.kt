@@ -20,6 +20,8 @@ internal data class InvoiceDocumentState(
     val number: String = "—",
     val customerName: String = "—",
     val customerAddress: String = "—",
+    val customerPhone: String? = null,
+    val description: String? = null,
     val issueDate: String = "—",
     val dueDate: String = "—",
     val lines: List<List<String>> = listOf(listOf("—", "—", "—", "—")),
@@ -97,9 +99,11 @@ internal fun InvoiceDocument(document: InvoiceDocumentState) {
                 fontSize = 11.sp,
                 color = Muted,
             )
+            document.customerPhone?.let { Text(it, style = LtrRecordTextStyle, fontSize = 11.sp, color = Muted) }
             Spacer(Modifier.height(12.dp))
             InfoRow("Issue date", document.issueDate)
             InfoRow("Due date", document.dueDate)
+            document.description?.let { Text(it, style = RecordTextStyle, fontSize = 12.sp, color = Muted) }
             Spacer(Modifier.height(18.dp))
             DataTable(
                 listOf("Description", "Quantity", "Unit price", "Amount"),
@@ -114,21 +118,27 @@ internal fun InvoiceDocument(document: InvoiceDocumentState) {
             InfoRow("Invoice total", document.total, true)
             InfoRow("Payments received", document.paid)
             InfoRow("Remaining invoice balance", document.remaining, true)
-            Spacer(Modifier.height(20.dp))
-            Text(L("Payment terms") + ": " + document.terms, fontSize = 11.sp, color = Muted)
-            if (document.notes.isNotBlank())
-                Text(
-                    document.notes,
-                    fontSize = 11.sp,
-                    color = Muted,
-                    modifier = Modifier.padding(top = 10.dp),
-                )
-            Text(
-                document.footer,
-                fontSize = 11.sp,
-                color = Teal,
-                modifier = Modifier.padding(top = 22.dp),
+            HorizontalDivider(
+                Modifier.padding(vertical = 20.dp),
+                color = MaterialTheme.colorScheme.outlineVariant,
             )
+            Text(L("Notes"), fontSize = 11.sp, color = Muted, fontWeight = FontWeight.SemiBold)
+            Text(
+                document.notes.ifBlank { "—" },
+                style = RecordTextStyle,
+                fontSize = 11.sp,
+                color = Muted,
+                modifier = Modifier.padding(top = 10.dp),
+            )
+            if (document.footer.isNotBlank() && document.footer != "—") {
+                Text(
+                    document.footer,
+                    style = RecordTextStyle,
+                    fontSize = 11.sp,
+                    color = Teal,
+                    modifier = Modifier.padding(top = 22.dp),
+                )
+            }
         }
     }
 }

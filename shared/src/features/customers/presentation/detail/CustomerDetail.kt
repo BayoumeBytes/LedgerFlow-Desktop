@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import org.example.ktckmp.app.navigation.Editor
 import org.example.ktckmp.core.model.*
@@ -15,18 +14,10 @@ internal fun ColumnScope.CustomerDetail(editor: Editor, s: DemoState, edit: (Edi
     s.customers
         .firstOrNull { it.id == editor.id }
         ?.let { c ->
-            Text(
-                c.name,
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.SemiBold,
+            CustomerProfile(
+                name = c.name, email = c.email, phone = c.phone, address = c.address,
+                openingBalance = money(c.opening), currentBalance = money(s.balance(c.id)),
             )
-            InfoRow("Email", c.email)
-            InfoRow("Phone", c.phone)
-            InfoRow("Address", c.address)
-            Panel {
-                InfoRow("Opening balance", money(c.opening))
-                InfoRow("Current balance · الرصيد الحالي", money(s.balance(c.id)), true)
-            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Action("Edit customer", { edit(Editor("Customer", c.id)) }, false)
                 Action("View statement", { statement(c.id) }, false)

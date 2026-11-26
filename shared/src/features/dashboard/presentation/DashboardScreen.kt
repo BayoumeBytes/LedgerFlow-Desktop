@@ -183,7 +183,7 @@ fun Dashboard(
         }
         item {
             Text(
-                L("Sales chart and quick actions use demo data."),
+                L("Sales chart and some quick actions use demo data."),
                 fontSize = 10.sp,
                 color = Muted,
             )

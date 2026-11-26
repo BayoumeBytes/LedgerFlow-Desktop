@@ -32,6 +32,12 @@ import org.example.ktckmp.features.dashboard.presentation.DashboardMetricsState
 import org.example.ktckmp.features.products.presentation.stock.StockAttentionState
 import org.example.ktckmp.features.products.presentation.detail.ServerProductDetailDialog
 
+import org.example.ktckmp.features.customers.data.dto.CustomerDto
+import org.example.ktckmp.features.customers.presentation.list.CustomerListState
+import org.example.ktckmp.features.customers.presentation.list.CustomerListViewModel
+import org.example.ktckmp.features.customers.presentation.list.CustomersScreen
+import org.example.ktckmp.features.customers.presentation.detail.ServerCustomerDetailDialog
+
 @Composable
 fun LedgerWorkspace(
     state: DemoState,
@@ -41,6 +47,8 @@ fun LedgerWorkspace(
     invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel,
     invoiceBrowserState: InvoiceBrowserState,
     invoiceBrowserVm: InvoiceBrowserViewModel,
+    customerState: CustomerListState,
+    customerVm: CustomerListViewModel,
     stockState: StockAttentionState,
     retryStock: () -> Unit,
     metricsState: DashboardMetricsState,
@@ -56,6 +64,7 @@ fun LedgerWorkspace(
     var selectedApiInvoice by remember {
         mutableStateOf<InvoiceListItemDto?>(null)
     }
+    var selectedApiCustomer by remember { mutableStateOf<CustomerDto?>(null) }
     var selectedApiProduct by remember { mutableStateOf<ProductListItemDto?>(null) }
 
     val snack = remember { SnackbarHostState() }
@@ -245,6 +254,19 @@ fun LedgerWorkspace(
                                             )
                                         }
 
+                                        "Customers" -> {
+                                            LaunchedEffect(Unit) { customerVm.ensureLoaded() }
+                                            CustomersScreen(
+                                                state = customerState,
+                                                edit = { editor = it },
+                                                detail = { selectedApiCustomer = it },
+                                                setSearch = customerVm::setSearch,
+                                                previousPage = customerVm::previousPage,
+                                                nextPage = customerVm::nextPage,
+                                                retry = customerVm::retry,
+                                            )
+                                        }
+
                                         "Settings" ->
                                             SettingsScreen(
                                                 state,
@@ -313,16 +335,23 @@ fun LedgerWorkspace(
             }
             selectedApiInvoice?.let { invoice ->
                 ServerInvoiceDetailDialog(
-                    invoice = invoice,
+                    invoiceId = invoice.id,
                     close = { selectedApiInvoice = null },
-                    companyName = session.activeCompany?.companyName ?: "—",
                 )
+            }
+            selectedApiCustomer?.let { customer ->
+                ServerCustomerDetailDialog(customer, close = { selectedApiCustomer = null })
             }
             selectedApiProduct?.let { product ->
                 ServerProductDetailDialog(product, close = { selectedApiProduct = null })
             }
             editor?.let { value ->
-                key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }) }
+                key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, onInvoiceSaved = { posted ->
+                    invoiceBrowserVm.retry()
+                    invoiceVm.loadInvoices()
+                    retryMetrics()
+                    if (posted) retryStock()
+                }) }
             }
         }
     }

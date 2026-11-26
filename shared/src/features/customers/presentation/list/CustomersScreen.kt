@@ -3,33 +3,63 @@ package org.example.ktckmp.features.customers.presentation.list
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.*
-import androidx.compose.ui.unit.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import org.example.ktckmp.app.L
 import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.customers.data.dto.CustomerDto
+import org.example.ktckmp.features.customers.presentation.customerValue
+import org.example.ktckmp.features.customers.presentation.displayAddress
 
 @Composable
-fun CustomersScreen(s: DemoState, edit: (Editor) -> Unit, detail: (Editor) -> Unit) {
-    val filters = rememberRecordListState()
-    val options = emptyList<String>()
+fun CustomersScreen(
+    state: CustomerListState,
+    edit: (Editor) -> Unit,
+    detail: (CustomerDto) -> Unit,
+    setSearch: (String) -> Unit,
+    previousPage: () -> Unit,
+    nextPage: () -> Unit,
+    retry: () -> Unit,
+) {
+    val filters = remember { RecordListState().apply { search = state.search } }
+    LaunchedEffect(filters.search) { setSearch(filters.search) }
     RecordListLayout(
         page = "Customers", subtitle = "Good relationships start with a clear picture.", filters = filters,
         action = "Add customer", onAction = { edit(Editor("Customer")) },
-        options = options,
+        footerLabel = "Customer list uses server data. Add customer uses demo data.",
     ) {
-        val q = filters.search.trim().lowercase()
-        val records =
-            s.customers.filter {
-                q in (it.name + it.email + it.phone).lowercase()
+        Text(L("Search this page by name, email or phone"), color = Muted)
+        when {
+            state.loading -> CircularProgressIndicator()
+            state.error != null -> {
+                ErrorText(state.error)
+                TextButton(retry) { Text(L("Retry")) }
             }
-        CountLabel(records.size, "Customers")
-        DataTable(
-            listOf("Customer", "Contact", "Location", "Current balance"),
-            records.map {
-                listOf(it.name, it.email, it.address, money(s.balance(it.id)))
-            },
-            { detail(Editor("Customer", records[it].id)) },
-        )
+            else -> {
+                Text("${state.pagination?.total ?: 0} " + L("Customers"), color = Muted)
+                val records = state.visibleCustomers
+                DataTable(
+                    listOf("Customer", "Contact", "Location", "Current balance"),
+                    records.map { listOf(it.name.customerValue(), it.email.customerValue(), it.displayAddress(), "—") },
+                    { detail(records[it]) },
+                )
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(previousPage, enabled = !state.loading && state.error == null && state.requestedPage > 1) {
+                Text(L("Previous"))
+            }
+            Text(
+                L("Page") + " ${state.requestedPage} " + L("of") + " ${state.pagination?.totalPages?.coerceAtLeast(1) ?: "—"}",
+                style = LtrRecordTextStyle,
+            )
+            TextButton(nextPage, enabled = !state.loading && state.error == null && state.pagination?.hasNextPage == true && state.requestedPage < 100_000) {
+                Text(L("Next"))
+            }
+        }
     }
 }
