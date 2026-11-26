@@ -1,0 +1,291 @@
+package org.example.ktckmp.app.navigation
+
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.*
+import androidx.navigation.compose.*
+import kotlinx.coroutines.launch
+import org.example.ktckmp.features.invoices.presentation.list.InvoiceListState
+import org.example.ktckmp.features.invoices.presentation.list.InvoiceListViewModel
+import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
+import org.example.ktckmp.features.invoices.presentation.detail.ServerInvoiceDetailDialog
+import org.example.ktckmp.features.dashboard.presentation.Dashboard
+import org.example.ktckmp.features.settings.presentation.SettingsScreen
+import org.example.ktckmp.features.statements.presentation.statementCustomer
+import org.example.ktckmp.app.*
+import org.example.ktckmp.core.demo.*
+import org.example.ktckmp.core.model.*
+import org.example.ktckmp.features.auth.data.dto.CurrentUser
+import org.example.ktckmp.core.ui.*
+
+@Composable
+fun LedgerWorkspace(
+    state: DemoState,
+    store: DemoStore,
+    user: CurrentUser,
+    logout: () -> Unit,
+    invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel
+) {
+    val nav = rememberNavController()
+    val backStack by nav.currentBackStackEntryAsState()
+    val page = backStack?.destination?.route ?: "Dashboard"
+
+    var editor by remember { mutableStateOf<Editor?>(null) }
+    var detail by remember { mutableStateOf<Editor?>(null) }
+    var selectedApiInvoice by remember {
+        mutableStateOf<InvoiceListItemDto?>(null)
+    }
+
+    val snack = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    fun notify(message: String) {
+        scope.launch { snack.showSnackbar(message) }
+    }
+
+    val allowed =
+        Pages.filter {
+            state.role != DemoRole.Salesperson || it !in listOf("Expenses", "Reports", "Settings")
+        }
+
+    fun navigate(target: String) {
+        nav.navigate(target) {
+            launchSingleTop = true
+            restoreState = true
+            popUpTo("Dashboard") { saveState = true }
+        }
+    }
+    BoxWithConstraints(
+        Modifier.fillMaxSize()
+            .safeDrawingPadding()
+
+    ) {
+        val compact = maxWidth < 850.dp
+        CompositionLocalProvider(LocalCompact provides compact) {
+            Row(Modifier.fillMaxSize()) {
+                if (!compact) Sidebar(state, page, allowed, ::navigate, user)
+                Scaffold(
+                    containerColor = MaterialTheme.colorScheme.background,
+                    snackbarHost = { SnackbarHost(snack) },
+                    topBar = {
+                        Column {
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .background(MaterialTheme.colorScheme.surface)
+                                    .padding(
+                                        horizontal = if (compact) 18.dp else 32.dp,
+                                        vertical = 14.dp,
+                                    ),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    user.company?.companyName ?: "need to create company",
+                                    style =
+                                        MaterialTheme.typography.titleSmall.merge(RecordTextStyle),
+                                    fontWeight = FontWeight.Medium,
+                                    maxLines = 1,
+                                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Surface(
+                                    color = Teal.copy(alpha = .08f),
+                                    shape = RoundedCornerShape(20.dp),
+                                ) {
+                                    Text(
+                                        L("Demo sync"),
+                                        Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                                Spacer(Modifier.width(14.dp))
+                                var menu by remember { mutableStateOf(false) }
+                                Box {
+                                    TextButton({ menu = true }) {
+                                        Surface(color = Color(0xFFEDF0E7), shape = CircleShape) {
+                                            Text(
+                                                "NK",
+                                                Modifier.padding(9.dp),
+                                                color = Color(0xFF53604D),
+                                                fontSize = 11.sp,
+                                            )
+                                        }
+                                        if (!compact) {
+                                            Spacer(Modifier.width(9.dp))
+                                            Text(
+                                                user.fullName,
+                                                style = RecordTextStyle,
+                                                fontSize = 12.sp,
+                                            )
+                                        }
+                                    }
+                                    DropdownMenu(menu, { menu = false }) {
+                                        DemoRole.entries.forEach { role ->
+                                            DropdownMenuItem(
+                                                text = { Text(L(role.name)) },
+                                                onClick = {
+                                                    menu = false
+                                                    store.preferences(role = role)
+                                                },
+                                            )
+                                        }
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(L("Simulate update from another device"))
+                                            },
+                                            onClick = {
+                                                menu = false
+                                                notify(store.simulateUpdate())
+                                            },
+                                        )
+                                        DropdownMenuItem(
+                                            text = { Text(L("Settings")) },
+                                            onClick = {
+                                                menu = false
+                                                navigate("Settings")
+                                            },
+                                        )
+                                        DropdownMenuItem(
+                                            text = { Text(L("Log out")) },
+                                            onClick = logout,
+                                        )
+                                    }
+                                }
+                            }
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        }
+                    },
+                    bottomBar = {
+                        if (compact)
+                            NavigationBar(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                tonalElevation = 0.dp,
+                            ) {
+                                listOf("Dashboard", "Invoices", "Customers", "Inventory", "More")
+                                    .forEach { target ->
+                                        NavigationBarItem(
+                                            selected = page == target,
+                                            onClick = { navigate(target) },
+                                            icon = { Glyph(target, Modifier.size(20.dp)) },
+                                            label = { Text(L(target), fontSize = 9.sp) },
+                                        )
+                                    }
+                            }
+                    },
+                ) { padding ->
+                    NavHost(
+                        navController = nav,
+                        startDestination = "Dashboard",
+                        modifier = Modifier
+                            .padding(padding)
+                            .fillMaxSize(),
+                    ) {
+                        (Pages + "More").forEach { route ->
+                            composable(route) {
+                                if (route !in allowed && route != "More") {
+                                    Column(Modifier.padding(24.dp)) {
+                                        Text(
+                                            L("This page is hidden for the salesperson demo role.")
+                                        )
+                                        TextButton({ navigate("Dashboard") }) {
+                                            Text(L("Dashboard"))
+                                        }
+                                    }
+                                } else {
+                                    when (route) {
+                                        "Dashboard" ->
+                                            Dashboard(
+                                                state,
+                                                { editor = it },
+                                                { navigate(it) },
+                                                { detail = it },
+                                                invoiceState = invoiceState,
+                                                retryInvoices = invoiceVm::loadInvoices,
+                                                onInvoiceClick = { selectedApiInvoice = it }
+                                            )
+
+                                        "Settings" ->
+                                            SettingsScreen(
+                                                state,
+                                                store,
+                                                logout,
+                                            ) { notify(store.simulateUpdate()) }
+
+                                        "More" ->
+                                            Column(
+                                                Modifier
+                                                    .verticalScroll(rememberScrollState())
+                                                    .padding(20.dp)
+                                            ) {
+                                                allowed
+                                                    .filter {
+                                                        it !in
+                                                                listOf(
+                                                                    "Dashboard",
+                                                                    "Invoices",
+                                                                    "Customers",
+                                                                    "Inventory",
+                                                                )
+                                                    }
+                                                    .forEach { p ->
+                                                        ListItem(
+                                                            headlineContent = { Text(L(p)) },
+                                                            leadingContent = { Glyph(p) },
+                                                            modifier =
+                                                                Modifier.clickable { navigate(p) },
+                                                        )
+                                                    }
+                                                TextButton(logout) { Text(L("Log out")) }
+                                            }
+
+                                        else ->
+                                            RecordDestination(
+                                                route,
+                                                state,
+                                                { editor = it },
+                                                { detail = it },
+                                            )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            detail?.let { value ->
+                DetailDialog(
+                    value,
+                    state,
+                    { detail = null },
+                    {
+                        detail = null
+                        editor = it
+                    },
+                    {
+                        detail = null
+                        navigate("Statements")
+                        statementCustomer.value = it
+                    },
+                    store,
+                    { notify(it) },
+                )
+            }
+            selectedApiInvoice?.let { invoice ->
+                ServerInvoiceDetailDialog(
+                    invoice = invoice,
+                    close = { selectedApiInvoice = null },
+                )
+            }
+            editor?.let { value ->
+                key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }) }
+            }
+        }
+    }
+}

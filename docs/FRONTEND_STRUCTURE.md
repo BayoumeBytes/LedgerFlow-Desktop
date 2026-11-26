@@ -1,0 +1,208 @@
+# Frontend source map
+
+This project uses Kotlin Toolchain YAML. The modules are `shared`, `androidApp`, `iosApp`, and `desktopApp`. The common Kotlin source root is `shared/src`, with the package `org.example.ktckmp`. This is the role that `commonMain/kotlin` serves in a conventional Gradle project. No Gradle migration or dependency upgrades were performed.
+
+## Where do I edit this?
+
+All paths below are relative to the repository root.
+
+| Change | File |
+| --- | --- |
+| Login UI, input fields, visibility toggle | `shared/src/features/auth/presentation/login/LoginScreen.kt` |
+| Login loading, error, session restoration, logout state | `shared/src/features/auth/presentation/login/LoginViewModel.kt` and `AuthState.kt` |
+| Login request JSON fields | `shared/src/features/auth/data/dto/LoginRequest.kt` |
+| Login response JSON fields | `shared/src/features/auth/data/dto/LoginResponse.kt` |
+| Current-user and company response fields | `shared/src/features/auth/data/dto/CurrentUser.kt` and `CompanyInfo.kt` |
+| Auth URLs, request submission and response decoding | `shared/src/features/auth/data/AuthRepository.kt` |
+| API base URL | `shared/src/core/network/ApiConfig.kt` |
+| Shared HTTP plugins and singleton cookie-enabled client | `shared/src/core/network/HttpClientFactory.kt` |
+| Shared API error shape and HTTP error handling | `shared/src/core/network/ApiProblemDto.kt` and `ApiHttpException.kt` |
+| Cookie rules and persistence interface | `shared/src/core/network/PersistentCookiesStorage.kt` and `SessionStore.kt` |
+| Invoice list UI, search and local filters | `shared/src/features/invoices/presentation/list/InvoicesScreen.kt` and `InvoiceFilters.kt` |
+| Remote invoice list state | `shared/src/features/invoices/presentation/list/InvoiceListViewModel.kt` and `InvoiceListState.kt` |
+| Invoice requests and response decoding | `shared/src/features/invoices/data/InvoiceRepository.kt` |
+| Deployed legacy invoice list JSON | `shared/src/features/invoices/data/dto/InvoiceListItemDto.kt` |
+| v1 invoice detail JSON | `shared/src/features/invoices/data/dto/InvoiceDetailDto.kt` |
+| Current server-row preview | `shared/src/features/invoices/presentation/detail/ServerInvoiceDetailDialog.kt` |
+| Local demo invoice document and posting form | `shared/src/features/invoices/presentation/detail/DemoInvoiceDetail.kt` and `presentation/edit/InvoiceForm.kt` |
+| Navigation, available destinations, dialogs and sidebar | `shared/src/app/navigation/` |
+| ViewModel/repository construction | `shared/src/app/App.kt` |
+| Other feature screens and forms | `shared/src/features/<feature>/presentation/` |
+| Shared reusable UI, responsive table and list controls | `shared/src/core/ui/` |
+| Theme and localization | `shared/src/app/Theme.kt`, `Localization.kt`, and `shared/composeResources/` |
+| Shared in-memory demo records and behavior | `shared/src/core/demo/DemoStore.kt` and `core/model/Models.kt` |
+
+## Data flow
+
+`app/App.kt` constructs the existing ViewModels with repositories through constructor injection. Both remote repositories receive `ApiClient.httpClient`. The shared client keeps the existing JSON settings and the same `PersistentCookiesStorage` and platform `SessionStore` implementations. Feature DTOs describe JSON contracts. Repositories decode them. Presentation ViewModels expose StateFlow. Screens collect state and emit callbacks.
+
+The remaining customers, products, inventory, payments, statements, expenses, reports, and settings flows still operate on the shared in-memory demo store. Their presentation code now lives under the owning feature. API repositories and DTOs have only been created for the integrations that exist. Filters use a shared saveable `RecordListState`, instantiated independently by each record screen. Form state remains beside each feature's form composable.
+
+## API contract verification
+
+The available references were read from the adjacent server project without starting or connecting to it:
+
+- `../Invoice_Maker_and_INV_Management/server/docs/api-reference.md`
+- `../Invoice_Maker_and_INV_Management/server/docs/openapi.json`, LedgerFlow API 1.0.0
+
+The checked-in frontend and v1 reference differ. Existing request routes and legacy DTOs were retained to avoid silently changing the deployed integration.
+
+| Existing integration | v1 reference | Treatment |
+| --- | --- | --- |
+| `POST /auth/login` decodes `{ message }` | Login returns `{ user, activeCompany }` | Keep `LoginResponse`; verify against deployed server before migrating. The existing email/password request is allowed by v1. |
+| `GET /user/me` decodes `FullName`, `username`, nullable `company` | `GET /auth/session` returns Session; `GET /users/me` returns UserProfile | Keep current user response and field casing, flagged for verification. |
+| `GET /invoice?page=1&limit=5` decodes a bare array | `GET /invoices?page=1&pageSize=5` returns `{ data, pagination }` | Keep the existing request and `InvoiceListItemDto`. Do not change to the v1 envelope until the list integration is migrated together. The v1 list-item schema is an unspecified object. |
+| Empty detail-request stub | `GET /invoices/{invoiceId}` returns Invoice | Detail DTO and repository read method now use the separate v1 contract. This method is not invoked by the current list-row preview and has not been runtime verified. |
+| Ad hoc HTTP exceptions | `application/problem+json` | Centralized `ApiProblemDto` and an error decoder, with fallback for legacy errors and the existing UI messages. |
+
+The v1 detail schema specifies decimal strings for all money, percentages, and quantities. DTOs retain these strings and server-provided totals. Optional properties have nullable defaults. Snapshot fields whose shape is unspecified in OpenAPI remain `JsonObject` rather than invented typed properties. Legacy invoice money remains its existing USD/LBP string object. Rendering selects the record's currency without combining currencies or inventing an exchange rate. Shared demo money remains integer cents.
+
+A message-only login response is deliberately not renamed to `SessionDto`: it is a different API contract. Session response migration should update the repository, DTO and consumers together.
+
+## Move summary
+
+- Root `App.kt` moved to `app/App.kt`; workspace, sidebar, destinations and dialog routing moved to `app/navigation`.
+- `AuthApi` renamed to `AuthRepository`; `AuthViewModel` renamed to `LoginViewModel`; login UI moved to `presentation/login`. Auth request/response DTOs and auth state were extracted into separate files.
+- HTTP-client construction moved out of `ApiConfig` into `HttpClientFactory.kt`.
+- `InvoiceApi` renamed to `InvoiceRepository`; `InvoiceViewModel` and `InvoiceUiState` renamed to `InvoiceListViewModel` and `InvoiceListState`; `InvoiceDto` renamed to `InvoiceListItemDto`.
+- `records/RecordsScreen.kt`, `Editors.kt`, and `Details.kt` split into the owning features. Shared list layout and saved filter state remain reusable UI machinery.
+- Payment form moved out of the invoice feature. Settings and dashboard moved under their presentation folders.
+- The demo store's ViewModel moved to `app/presentation/LedgerViewModel.kt`.
+- Android, iOS and desktop entry points import the relocated `app.App`. Platform cookie-storage code stays in its existing platform source sets.
+
+## Existing source inconsistencies handled
+
+The supplied baseline contained a malformed, unused server invoice document overload with invalid tokens and unresolved demo-store calls. `LedgerWorkspace` also called an undeclared `ServerInvoiceDetailDialog`. The new invoice-owned dialog uses the existing compact preview fields from Dashboard and the already-loaded legacy row. It does not add unsupported payment or void requests. The intended full v1 document is a separate integration step.
+
+The demo formatter declared a String parameter while performing Long arithmetic. Its original Long-cent signature was restored. Remote amounts use exact string display in the invoice presentation layer. An unreachable duplicate session-failure branch was removed while retaining the first branch's behavior.
+
+## Validation
+
+Per the requested constraint, no Kotlin build, compilation, application launch, Compose MCP session, or executable Kotlin tests were run.
+
+Static validation parsed 79 Kotlin files across common and platform sources/tests, checked local package imports, compared ten moved composable bodies with the original source, checked that existing common test files are unchanged, and confirmed that both remote repositories are injected with the single shared client. Existing common/platform tests remain in their original test source sets.
+
+Desktop JVM, Android and iOS compilation, test execution, rendered appearance, and navigation interactions remain unverified. Windows packaging was not attempted. Dependency and module YAML files were retained.
+
+## Common source tree
+
+```text
+shared/src/
+├── app/
+│   ├── navigation/
+│   │   ├── Destinations.kt
+│   │   ├── DetailDialog.kt
+│   │   ├── EditorDialog.kt
+│   │   ├── LedgerWorkspace.kt
+│   │   ├── RecordDestination.kt
+│   │   └── Sidebar.kt
+│   ├── presentation/
+│   │   └── LedgerViewModel.kt
+│   ├── App.kt
+│   ├── Localization.kt
+│   └── Theme.kt
+├── core/
+│   ├── demo/
+│   │   └── DemoStore.kt
+│   ├── model/
+│   │   └── Models.kt
+│   ├── network/
+│   │   ├── ApiConfig.kt
+│   │   ├── ApiHttpException.kt
+│   │   ├── ApiProblemDto.kt
+│   │   ├── HttpClientFactory.kt
+│   │   ├── PersistentCookiesStorage.kt
+│   │   └── SessionStore.kt
+│   └── ui/
+│       ├── Components.kt
+│       ├── RecordCountLabel.kt
+│       ├── RecordListLayout.kt
+│       └── RecordListState.kt
+├── features/
+│   ├── auth/
+│   │   ├── data/
+│   │   │   ├── dto/
+│   │   │   │   ├── CompanyInfo.kt
+│   │   │   │   ├── CurrentUser.kt
+│   │   │   │   ├── LoginRequest.kt
+│   │   │   │   └── LoginResponse.kt
+│   │   │   ├── AuthExceptions.kt
+│   │   │   └── AuthRepository.kt
+│   │   └── presentation/
+│   │       └── login/
+│   │           ├── AuthState.kt
+│   │           ├── LoginScreen.kt
+│   │           └── LoginViewModel.kt
+│   ├── customers/
+│   │   └── presentation/
+│   │       ├── detail/
+│   │       │   └── CustomerDetail.kt
+│   │       ├── edit/
+│   │       │   └── CustomerForm.kt
+│   │       └── list/
+│   │           └── CustomersScreen.kt
+│   ├── dashboard/
+│   │   └── presentation/
+│   │       └── DashboardScreen.kt
+│   ├── expenses/
+│   │   └── presentation/
+│   │       ├── edit/
+│   │       │   └── ExpenseForm.kt
+│   │       └── list/
+│   │           └── ExpensesScreen.kt
+│   ├── inventory/
+│   │   └── presentation/
+│   │       ├── adjustment/
+│   │       │   └── StockAdjustmentForm.kt
+│   │       └── list/
+│   │           └── InventoryScreen.kt
+│   ├── invoices/
+│   │   ├── data/
+│   │   │   ├── dto/
+│   │   │   │   ├── InvoiceDetailDto.kt
+│   │   │   │   └── InvoiceListItemDto.kt
+│   │   │   └── InvoiceRepository.kt
+│   │   └── presentation/
+│   │       ├── detail/
+│   │       │   ├── DemoInvoiceDetail.kt
+│   │       │   └── ServerInvoiceDetailDialog.kt
+│   │       ├── edit/
+│   │       │   ├── InvoiceForm.kt
+│   │       │   └── LineDraft.kt
+│   │       ├── list/
+│   │       │   ├── InvoiceFilters.kt
+│   │       │   ├── InvoiceListState.kt
+│   │       │   ├── InvoiceListViewModel.kt
+│   │       │   └── InvoicesScreen.kt
+│   │       └── InvoiceMoneyFormatting.kt
+│   ├── payments/
+│   │   └── presentation/
+│   │       ├── detail/
+│   │       │   └── PaymentDetail.kt
+│   │       ├── list/
+│   │       │   └── PaymentsScreen.kt
+│   │       └── record/
+│   │           └── PaymentForm.kt
+│   ├── products/
+│   │   └── presentation/
+│   │       ├── detail/
+│   │       │   └── ProductDetail.kt
+│   │       ├── edit/
+│   │       │   └── ProductForm.kt
+│   │       └── list/
+│   │           └── ProductsScreen.kt
+│   ├── reports/
+│   │   └── presentation/
+│   │       ├── ReportsContent.kt
+│   │       └── ReportsScreen.kt
+│   ├── settings/
+│   │   └── presentation/
+│   │       └── SettingsScreen.kt
+│   └── statements/
+│       └── presentation/
+│           ├── StatementContent.kt
+│           └── StatementsScreen.kt
+└── Platform.kt
+```
+
+Platform-specific session implementations remain in `shared/src@android`, `shared/src@ios`, and `shared/src@jvm`. Entry points remain in `androidApp/src`, `iosApp/src`, and `desktopApp/src`.

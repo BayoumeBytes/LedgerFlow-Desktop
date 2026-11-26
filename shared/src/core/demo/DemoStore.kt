@@ -1,14 +1,8 @@
 package org.example.ktckmp.core.demo
 
-import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.example.ktckmp.core.model.*
-
-class LedgerViewModel : ViewModel() {
-    val store = DemoStore()
-    val state = store.state
-}
 
 class DemoStore {
     private val mutable = MutableStateFlow(seed())

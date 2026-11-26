@@ -1,5 +1,6 @@
 package org.example.ktckmp
 
+import org.example.ktckmp.app.App
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.rememberWindowState
 import androidx.compose.ui.window.Window

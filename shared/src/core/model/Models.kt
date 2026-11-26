@@ -1,7 +1,7 @@
 package org.example.ktckmp.core.model
 
 // Money is always USD cents. Percentage calculations round half up to the nearest cent.
-fun money(cents: String): String {
+fun money(cents: Long): String {
     val n = kotlin.math.abs(cents)
     val whole = (n / 100).toString().reversed().chunked(3).joinToString(",").reversed()
     return (if (cents < 0) "−" else "") + "$" + whole + "." + (n % 100).toString().padStart(2, '0')
