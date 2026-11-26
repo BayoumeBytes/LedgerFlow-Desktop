@@ -10,7 +10,6 @@ import org.example.ktckmp.app.L
 import org.example.ktckmp.core.demo.DemoStore
 import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.app.LedgerTheme
 
 @Composable
 internal fun ColumnScope.DemoInvoiceDetail(
@@ -24,112 +23,26 @@ internal fun ColumnScope.DemoInvoiceDetail(
         if (invoice.lifecycle == Lifecycle.Posted) Badge(s.paymentStatus(invoice))
         if (s.overdue(invoice)) Badge("Overdue")
     }
-    LedgerTheme(ThemeChoice.Light) {
-        Panel(Modifier.fillMaxWidth()) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        s.company.name,
-                        style = RecordTextStyle,
-                        fontSize = 23.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Teal,
-                    )
-                    Text(
-                        s.company.address,
-                        style = RecordTextStyle,
-                        fontSize = 10.sp,
-                        color = Muted,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
-                    Text(
-                        s.company.email,
-                        style = LtrRecordTextStyle,
-                        fontSize = 10.sp,
-                        color = Muted,
-                    )
-                    Text(
-                        s.company.phone,
-                        style = LtrRecordTextStyle,
-                        fontSize = 10.sp,
-                        color = Muted,
-                    )
-                }
-                Column {
-                    Text(L("INVOICE"), fontSize = 11.sp, color = Muted, letterSpacing = 2.sp)
-                    Text(
-                        invoice.number,
-                        style = LtrRecordTextStyle,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
-                }
-            }
-            HorizontalDivider(
-                Modifier.padding(vertical = 24.dp),
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
-            Text(L("BILL TO"), fontSize = 9.sp, color = Muted, letterSpacing = 1.sp)
-            Text(
-                s.customer(invoice.customerId).name,
-                style = RecordTextStyle,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-            Text(
-                s.customer(invoice.customerId).address,
-                style = RecordTextStyle,
-                fontSize = 11.sp,
-                color = Muted,
-            )
-            Spacer(Modifier.height(12.dp))
-            InfoRow("Issue date", invoice.issued)
-            InfoRow("Due date", invoice.due)
-            Spacer(Modifier.height(18.dp))
-            DataTable(
-                listOf("Description", "Quantity", "Unit price", "Amount"),
-                invoice.lines.map {
-                    listOf(it.description, it.quantity.toString(), money(it.price), money(it.total))
-                },
-                null,
-            )
-            Spacer(Modifier.height(16.dp))
-            InfoRow("Subtotal", money(invoice.subtotal))
-            InfoRow("Discount", money(invoice.discountAmount) + " (${invoice.discount}%)")
-            InfoRow("Tax", money(invoice.taxAmount) + " (${invoice.tax}%)")
-            HorizontalDivider(Modifier.padding(vertical = 8.dp))
-            InfoRow("Invoice total", money(invoice.total), true)
-            InfoRow("Payments received", money(s.paid(invoice.id)))
-            InfoRow("Remaining invoice balance", money(s.remaining(invoice)), true)
-            Spacer(Modifier.height(20.dp))
-            Text(L("Payment terms") + ": " + invoice.terms, fontSize = 11.sp, color = Muted)
-            if (invoice.notes.isNotBlank())
-                Text(
-                    invoice.notes,
-                    fontSize = 11.sp,
-                    color = Muted,
-                    modifier = Modifier.padding(top = 10.dp),
-                )
-            Text(
-                s.company.footer,
-                fontSize = 11.sp,
-                color = Teal,
-                modifier = Modifier.padding(top = 22.dp),
-            )
-        }
-    }
-    Panel {
-        InfoRow(
-            "Previous customer balance",
-            money(s.balance(invoice.customerId) - s.remaining(invoice)),
-        )
-        InfoRow("Invoice total", money(invoice.total))
-        InfoRow("Payment received", money(s.paid(invoice.id)))
-        InfoRow("Remaining invoice balance", money(s.remaining(invoice)))
-        HorizontalDivider()
-        InfoRow("Current balance · الرصيد الحالي", money(s.balance(invoice.customerId)), true)
-    }
+    val document = InvoiceDocumentState(
+        companyName = s.company.name, companyAddress = s.company.address,
+        companyEmail = s.company.email, companyPhone = s.company.phone,
+        number = invoice.number, customerName = s.customer(invoice.customerId).name,
+        customerAddress = s.customer(invoice.customerId).address,
+        issueDate = invoice.issued, dueDate = invoice.due,
+        lines = invoice.lines.map {
+            listOf(it.description, it.quantity.toString(), money(it.price), money(it.total))
+        },
+        subtotal = money(invoice.subtotal),
+        discount = money(invoice.discountAmount) + " (${invoice.discount}%)",
+        tax = money(invoice.taxAmount) + " (${invoice.tax}%)",
+        total = money(invoice.total), paid = money(s.paid(invoice.id)),
+        remaining = money(s.remaining(invoice)), terms = invoice.terms,
+        notes = invoice.notes, footer = s.company.footer,
+        previousBalance = money(s.balance(invoice.customerId) - s.remaining(invoice)),
+        currentBalance = money(s.balance(invoice.customerId)),
+    )
+    InvoiceDocument(document)
+    InvoiceBalanceSummary(document)
     if (invoice.lifecycle == Lifecycle.Posted && s.role != DemoRole.Salesperson) {
         var confirming by remember { mutableStateOf(false) }
         var reason by remember { mutableStateOf("") }

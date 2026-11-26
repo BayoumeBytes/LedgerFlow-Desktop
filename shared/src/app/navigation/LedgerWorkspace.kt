@@ -12,6 +12,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.navigation.compose.*
 import kotlinx.coroutines.launch
+import org.example.ktckmp.features.invoices.presentation.list.InvoiceBrowserState
+import org.example.ktckmp.features.invoices.presentation.list.InvoiceBrowserViewModel
+import org.example.ktckmp.features.invoices.presentation.list.InvoicesScreen
 import org.example.ktckmp.features.invoices.presentation.list.InvoiceListState
 import org.example.ktckmp.features.invoices.presentation.list.InvoiceListViewModel
 import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
@@ -25,6 +28,7 @@ import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.auth.data.dto.LoginResponse
 import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.example.ktckmp.features.dashboard.presentation.DashboardMetricsState
 import org.example.ktckmp.features.products.presentation.stock.StockAttentionState
 import org.example.ktckmp.features.products.presentation.detail.ServerProductDetailDialog
 
@@ -35,8 +39,13 @@ fun LedgerWorkspace(
     session: LoginResponse,
     logout: () -> Unit,
     invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel,
+    invoiceBrowserState: InvoiceBrowserState,
+    invoiceBrowserVm: InvoiceBrowserViewModel,
     stockState: StockAttentionState,
     retryStock: () -> Unit,
+    metricsState: DashboardMetricsState,
+    selectPeriod: (Int) -> Unit,
+    retryMetrics: () -> Unit,
 ) {
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
@@ -215,10 +224,26 @@ fun LedgerWorkspace(
                                                 invoiceState = invoiceState,
                                                 retryInvoices = invoiceVm::loadInvoices,
                                                 onInvoiceClick = { selectedApiInvoice = it },
+                                                metricsState = metricsState,
+                                                selectPeriod = selectPeriod,
+                                                retryMetrics = retryMetrics,
                                                 stockState = stockState,
                                                 retryStock = retryStock,
                                                 onProductClick = { selectedApiProduct = it },
                                             )
+
+                                        "Invoices" -> {
+                                            LaunchedEffect(Unit) { invoiceBrowserVm.ensureLoaded() }
+                                            InvoicesScreen(
+                                                state = invoiceBrowserState,
+                                                edit = { editor = it },
+                                                detail = { selectedApiInvoice = it },
+                                                updateQuery = invoiceBrowserVm::setQuery,
+                                                previousPage = invoiceBrowserVm::previousPage,
+                                                nextPage = invoiceBrowserVm::nextPage,
+                                                retry = invoiceBrowserVm::retry,
+                                            )
+                                        }
 
                                         "Settings" ->
                                             SettingsScreen(
@@ -290,6 +315,7 @@ fun LedgerWorkspace(
                 ServerInvoiceDetailDialog(
                     invoice = invoice,
                     close = { selectedApiInvoice = null },
+                    companyName = session.activeCompany?.companyName ?: "—",
                 )
             }
             selectedApiProduct?.let { product ->

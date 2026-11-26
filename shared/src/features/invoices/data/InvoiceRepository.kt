@@ -14,6 +14,7 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
         page: Int = 1,
         pageSize: Int = 25,
         sort: String = "-issueDate",
+        query: InvoiceListQuery = InvoiceListQuery(),
     ): InvoicePageDto {
         require(page in 1..100_000)
         require(pageSize in 1..100)
@@ -22,6 +23,12 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
             parameter("page", page)
             parameter("pageSize", pageSize)
             parameter("sort", sort)
+            mapOf(
+                "invoiceNumber" to query.invoiceNumber, "status" to query.status,
+                "paymentStatus" to query.paymentStatus, "customerName" to query.customerName,
+                "issueFrom" to query.issueFrom, "issueTo" to query.issueTo,
+            ).forEach { (key, value) -> if (value.isNotBlank()) parameter(key, value.trim()) }
+            if (query.overdue) parameter("overdue", true)
         }
 
         if (response.status == HttpStatusCode.Unauthorized) {

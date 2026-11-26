@@ -20,6 +20,7 @@ import org.example.ktckmp.core.network.ApiConfig
 import org.example.ktckmp.core.network.ApiClient
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.invoices.data.InvoiceRepository
+import org.example.ktckmp.features.invoices.presentation.list.InvoiceBrowserViewModel
 import org.example.ktckmp.features.invoices.presentation.list.InvoiceListViewModel
 import org.jetbrains.compose.reload.DevelopmentEntryPoint
 import org.example.ktckmp.features.auth.data.AuthRepository
@@ -28,6 +29,9 @@ import org.example.ktckmp.features.auth.presentation.login.LoginViewModel
 import org.example.ktckmp.features.auth.presentation.login.LoginScreen
 import org.example.ktckmp.features.products.data.ProductRepository
 import org.example.ktckmp.features.products.presentation.stock.StockAttentionViewModel
+
+import org.example.ktckmp.features.reports.data.ReportsRepository
+import org.example.ktckmp.features.dashboard.presentation.DashboardMetricsViewModel
 
 @Composable
 @DevelopmentEntryPoint
@@ -42,9 +46,18 @@ fun App() {
     val invoiceVm: InvoiceListViewModel = viewModel {
         InvoiceListViewModel(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
+    val invoiceBrowserVm: InvoiceBrowserViewModel = viewModel {
+        InvoiceBrowserViewModel(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
+    val invoiceBrowserState by invoiceBrowserVm.state.collectAsStateWithLifecycle()
     val stockVm: StockAttentionViewModel = viewModel {
         StockAttentionViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
+
+    val metricsVm: DashboardMetricsViewModel = viewModel {
+        DashboardMetricsViewModel(ReportsRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
+    val metricsState by metricsVm.state.collectAsStateWithLifecycle()
 
     val authState by authViewModel.state.collectAsStateWithLifecycle()
     val invoiceState by invoiceVm.state.collectAsStateWithLifecycle()
@@ -54,8 +67,11 @@ fun App() {
         if (authState is AuthState.SignedIn) {
             invoiceVm.loadInvoices()
             stockVm.loadStockAttention()
+            metricsVm.load()
         } else {
             stockVm.clear()
+            metricsVm.clear()
+            invoiceBrowserVm.clear()
         }
     }
     LedgerTheme(state.theme) {
@@ -80,8 +96,13 @@ fun App() {
                             logout = authViewModel::signOut,
                             invoiceState = invoiceState,
                             invoiceVm = invoiceVm,
+                            invoiceBrowserState = invoiceBrowserState,
+                            invoiceBrowserVm = invoiceBrowserVm,
                             stockState = stockState,
                             retryStock = stockVm::loadStockAttention,
+                            metricsState = metricsState,
+                            selectPeriod = metricsVm::selectPeriod,
+                            retryMetrics = metricsVm::load,
                         )
                     }
 

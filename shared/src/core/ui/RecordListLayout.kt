@@ -20,6 +20,7 @@ fun RecordListLayout(
     options: List<String> = emptyList(),
     dates: Boolean = false,
     panelContent: Boolean = true,
+    footerLabel: String = "Local demo · USD only · changes reset on restart",
     filterBar: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -78,7 +79,7 @@ fun RecordListLayout(
 
         item {
             Text(
-                L("Local demo · USD only · changes reset on restart"),
+                L(footerLabel),
                 fontSize = 10.sp,
                 color = Muted,
             )

@@ -6,7 +6,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -35,9 +34,12 @@ fun Dashboard(
     stockState: StockAttentionState,
     retryStock: () -> Unit,
     onProductClick: (ProductListItemDto) -> Unit,
+    metricsState: DashboardMetricsState,
+    selectPeriod: (Int) -> Unit,
+    retryMetrics: () -> Unit,
 ) {
 
-    var period by rememberSaveable { mutableStateOf(0) }
+    val period = metricsState.period.ordinal
     val start =
         when (period) {
             0 -> DemoDate.monthStart
@@ -47,7 +49,6 @@ fun Dashboard(
     val invoices =
         s.invoices.filter { it.issued in start..DemoDate.Today && it.lifecycle == Lifecycle.Posted }
     val payments = s.payments.filter { it.date in start..DemoDate.Today }
-    val expenses = s.expenses.filter { it.date in start..DemoDate.Today }
     val compact = LocalCompact.current
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -63,7 +64,7 @@ fun Dashboard(
                             "Period",
                             listOf("This month", "Last 7 days", "This year")[period],
                             listOf("This month", "Last 7 days", "This year"),
-                            { period = it },
+                            selectPeriod,
                             Modifier.weight(1f),
                         )
                         Action("New invoice", { edit(Editor("Invoice")) })
@@ -76,7 +77,7 @@ fun Dashboard(
                             "Period",
                             listOf("This month", "Last 7 days", "This year")[period],
                             listOf("This month", "Last 7 days", "This year"),
-                            { period = it },
+                            selectPeriod,
                             Modifier.width(150.dp),
                         )
                         Action("New invoice", { edit(Editor("Invoice")) })
@@ -84,39 +85,7 @@ fun Dashboard(
                 }
         }
         item {
-            val metrics =
-                listOf(
-                    Triple(
-                        "Invoiced sales",
-                        money(invoices.sumOf { it.total }),
-                        "Posted invoices in period",
-                    ),
-                    Triple(
-                        "Payments received",
-                        money(payments.sumOf { it.amount }),
-                        "Cash collected in period",
-                    ),
-                    Triple(
-                        "Outstanding balances",
-                        money(s.customers.sumOf { s.balance(it.id) }),
-                        "All customer balances · today",
-                    ),
-                    Triple("Expenses", money(expenses.sumOf { it.amount }), "Recorded in period"),
-                )
-            if (compact)
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    metrics.chunked(2).forEach { pair ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            pair.forEach {
-                                Metric(it.first, it.second, it.third, Modifier.weight(1f))
-                            }
-                        }
-                    }
-                }
-            else
-                Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    metrics.forEach { Metric(it.first, it.second, it.third, Modifier.weight(1f)) }
-                }
+            DashboardMetricsSection(metricsState, retryMetrics)
         }
         item {
             if (compact)
@@ -214,40 +183,13 @@ fun Dashboard(
         }
         item {
             Text(
-                L("Demo date: 18 November 2026 · All amounts in USD"),
+                L("Sales chart and quick actions use demo data."),
                 fontSize = 10.sp,
                 color = Muted,
             )
         }
     }
 
-}
-
-@Composable
-private fun Metric(title: String, value: String, note: String, modifier: Modifier) {
-    Panel(modifier) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(L(title), fontSize = 11.sp, color = Muted, modifier = Modifier.weight(1f))
-            Glyph(
-                when (title) {
-                    "Invoiced sales" -> "Reports"
-                    "Payments received" -> "Payments"
-                    "Expenses" -> "Expenses"
-                    else -> "Customers"
-                },
-                Modifier.size(17.dp),
-                Teal,
-            )
-        }
-        Text(
-            value,
-            style = LtrRecordTextStyle,
-            fontSize = if (LocalCompact.current) 21.sp else 25.sp,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(top = 16.dp, bottom = 12.dp),
-        )
-        Text(L(note), fontSize = 11.sp, color = Muted)
-    }
 }
 
 @Composable

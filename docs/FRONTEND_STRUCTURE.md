@@ -14,6 +14,9 @@ All paths below are relative to the repository root.
 | Login response JSON fields | `shared/src/features/auth/data/dto/LoginResponse.kt` |
 | Current-user and company response fields | `shared/src/features/auth/data/dto/CurrentUser.kt` and `CompanyInfo.kt` |
 | Auth URLs, request submission and response decoding | `shared/src/features/auth/data/AuthRepository.kt` |
+| Dashboard metric UI | `shared/src/features/dashboard/presentation/DashboardMetricsSection.kt` |
+| Dashboard report state and date ranges | `shared/src/features/dashboard/presentation/DashboardMetricsViewModel.kt` and `DashboardMetricsState.kt` |
+| Reports request and response | `shared/src/features/reports/data/ReportsRepository.kt` and `data/dto/ReportsDto.kt` |
 | Stock attention request and pagination | `shared/src/features/products/data/ProductRepository.kt` |
 | Product list response fields | `shared/src/features/products/data/dto/ProductListItemDto.kt` and `ProductPageDto.kt` |
 | Dashboard stock loading, error and UI | `shared/src/features/products/presentation/stock/` |
@@ -23,7 +26,9 @@ All paths below are relative to the repository root.
 | Shared API error shape and HTTP error handling | `shared/src/core/network/ApiProblemDto.kt` and `ApiHttpException.kt` |
 | Cookie rules and persistence interface | `shared/src/core/network/PersistentCookiesStorage.kt` and `SessionStore.kt` |
 | Invoice list UI, search and local filters | `shared/src/features/invoices/presentation/list/InvoicesScreen.kt` and `InvoiceFilters.kt` |
-| Remote invoice list state | `shared/src/features/invoices/presentation/list/InvoiceListViewModel.kt` and `InvoiceListState.kt` |
+| Invoices tab pagination, loading and filters | `shared/src/features/invoices/presentation/list/InvoiceBrowserViewModel.kt`, `InvoiceBrowserState.kt`, and `data/InvoiceListQuery.kt` |
+| Shared invoice document layout and missing-field placeholders | `shared/src/features/invoices/presentation/detail/InvoiceDocument.kt` and `ServerInvoiceDetailDialog.kt` |
+| Dashboard recent invoice state | `shared/src/features/invoices/presentation/list/InvoiceListViewModel.kt` and `InvoiceListState.kt` |
 | Invoice requests and response decoding | `shared/src/features/invoices/data/InvoiceRepository.kt` |
 | Paginated invoice list JSON | `shared/src/features/invoices/data/dto/InvoiceListItemDto.kt` |
 | v1 invoice detail JSON | `shared/src/features/invoices/data/dto/InvoiceDetailDto.kt` |
@@ -37,6 +42,10 @@ All paths below are relative to the repository root.
 | Shared in-memory demo records and behavior | `shared/src/core/demo/DemoStore.kt` and `core/model/Models.kt` |
 
 ## Data flow
+
+The Invoices tab requests server pages of 10 through `InvoiceBrowserViewModel`; dashboard recent invoices retain their independent five-row state. Lifecycle, payment, overdue, invoice-number, customer-name, and issue-date filters go to the server and reset to page 1. Search is debounced. Empty date filters include all dates. The tab and dashboard share the API invoice preview; `InvoiceDocument` provides the same layout for demo invoices. The list response supplies number, customer, dates, total, and remaining amount; absent line items, tax, contact details, payment amounts, and customer balances display dashes. Previewing a server invoice does not fetch a detail endpoint or mutate demo records. The New invoice action still opens the local demo editor.
+
+Dashboard metrics load `/reports` with UTC year-to-date dates by default; the period selector also supports this month and the last seven days. Sales, collections, and expenses display server decimal strings separately for each currency. The operational report has no outstanding-balance field, so that card displays an unavailable explanation. It is not calculated from period sales or payments. The sales chart and quick actions remain demo behavior.
 
 `app/App.kt` constructs the existing ViewModels with repositories through constructor injection. Remote repositories receive `ApiClient.httpClient`. The shared client keeps the existing JSON settings and the same `PersistentCookiesStorage` and platform `SessionStore` implementations. Feature DTOs describe JSON contracts. Repositories decode them. Presentation ViewModels expose StateFlow. Screens collect state and emit callbacks.
 
@@ -151,6 +160,9 @@ shared/src/
 │   │           └── CustomersScreen.kt
 │   ├── dashboard/
 │   │   └── presentation/
+│   │       ├── DashboardMetricsSection.kt
+│   │       ├── DashboardMetricsState.kt
+│   │       ├── DashboardMetricsViewModel.kt
 │   │       └── DashboardScreen.kt
 │   ├── expenses/
 │   │   └── presentation/
@@ -170,19 +182,24 @@ shared/src/
 │   │   │   │   ├── InvoiceDetailDto.kt
 │   │   │   │   ├── InvoiceListItemDto.kt
 │   │   │   │   └── InvoicePageDto.kt
+│   │   │   ├── InvoiceListQuery.kt
 │   │   │   └── InvoiceRepository.kt
 │   │   └── presentation/
 │   │       ├── detail/
 │   │       │   ├── DemoInvoiceDetail.kt
+│   │       │   ├── InvoiceDocument.kt
 │   │       │   └── ServerInvoiceDetailDialog.kt
 │   │       ├── edit/
 │   │       │   ├── InvoiceForm.kt
 │   │       │   └── LineDraft.kt
-│   │       └── list/
-│   │           ├── InvoiceFilters.kt
-│   │           ├── InvoiceListState.kt
-│   │           ├── InvoiceListViewModel.kt
-│   │           └── InvoicesScreen.kt
+│   │       ├── list/
+│   │       │   ├── InvoiceBrowserState.kt
+│   │       │   ├── InvoiceBrowserViewModel.kt
+│   │       │   ├── InvoiceFilters.kt
+│   │       │   ├── InvoiceListState.kt
+│   │       │   ├── InvoiceListViewModel.kt
+│   │       │   └── InvoicesScreen.kt
+│   │       └── InvoiceLabels.kt
 │   ├── payments/
 │   │   └── presentation/
 │   │       ├── detail/
@@ -210,6 +227,10 @@ shared/src/
 │   │           ├── StockAttentionState.kt
 │   │           └── StockAttentionViewModel.kt
 │   ├── reports/
+│   │   ├── data/
+│   │   │   ├── dto/
+│   │   │   │   └── ReportsDto.kt
+│   │   │   └── ReportsRepository.kt
 │   │   └── presentation/
 │   │       ├── ReportsContent.kt
 │   │       └── ReportsScreen.kt

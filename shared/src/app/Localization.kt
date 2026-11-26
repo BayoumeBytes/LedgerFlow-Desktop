@@ -6,6 +6,17 @@ import org.example.ktckmp.resources.*
 
 val LocalArabic = staticCompositionLocalOf { false }
 private val englishResources = mapOf(
+    "Search by invoice number" to Res.string.invoice_search_number,
+    "Invoice list uses server data. New invoice uses demo data." to Res.string.invoice_server_list_notice,
+    "Could not load invoices." to Res.string.invoice_list_error,
+    "Previous" to Res.string.invoice_page_previous,
+    "Next" to Res.string.invoice_page_next,
+    "Page" to Res.string.invoice_page_label,
+    "of" to Res.string.invoice_page_of,
+    "Credited" to Res.string.invoice_credited,
+    "Sales chart and quick actions use demo data." to Res.string.dashboard_demo_scope,
+    "Could not load reports." to Res.string.reports_load_error,
+    "Not included in this report" to Res.string.reports_no_balance,
     "Could not load products." to Res.string.stock_load_error,
     "No low-stock products." to Res.string.stock_empty,
     "Retry" to Res.string.stock_retry,
@@ -294,6 +305,17 @@ private val englishResources = mapOf(
     "⌄" to Res.string.s_21b1868dde,
 )
 private val arabicResources = mapOf(
+    "Search by invoice number" to Res.string.invoice_search_number_ar,
+    "Invoice list uses server data. New invoice uses demo data." to Res.string.invoice_server_list_notice_ar,
+    "Could not load invoices." to Res.string.invoice_list_error_ar,
+    "Previous" to Res.string.invoice_page_previous_ar,
+    "Next" to Res.string.invoice_page_next_ar,
+    "Page" to Res.string.invoice_page_label_ar,
+    "of" to Res.string.invoice_page_of_ar,
+    "Credited" to Res.string.invoice_credited_ar,
+    "Sales chart and quick actions use demo data." to Res.string.dashboard_demo_scope_ar,
+    "Could not load reports." to Res.string.reports_load_error_ar,
+    "Not included in this report" to Res.string.reports_no_balance_ar,
     "Could not load products." to Res.string.stock_load_error_ar,
     "No low-stock products." to Res.string.stock_empty_ar,
     "Retry" to Res.string.stock_retry_ar,

@@ -588,4 +588,26 @@
     <string name="stock_empty_ar">لا توجد منتجات منخفضة المخزون.</string>
     <string name="stock_load_error">Could not load products.</string>
     <string name="stock_load_error_ar">تعذّر تحميل المنتجات.</string>
+    <string name="reports_load_error">Could not load reports.</string>
+    <string name="reports_load_error_ar">تعذّر تحميل التقارير.</string>
+    <string name="reports_no_balance">Not included in this report</string>
+    <string name="reports_no_balance_ar">غير متوفر في هذا التقرير</string>
+    <string name="dashboard_demo_scope">Sales chart and quick actions use demo data.</string>
+    <string name="dashboard_demo_scope_ar">يستخدم مخطط المبيعات والإجراءات السريعة بيانات تجريبية.</string>
+    <string name="invoice_search_number">Search by invoice number</string>
+    <string name="invoice_search_number_ar">البحث برقم الفاتورة</string>
+    <string name="invoice_server_list_notice">Invoice list uses server data. New invoice uses demo data.</string>
+    <string name="invoice_server_list_notice_ar">تستخدم قائمة الفواتير بيانات الخادم. إنشاء فاتورة جديدة يستخدم بيانات تجريبية.</string>
+    <string name="invoice_list_error">Could not load invoices.</string>
+    <string name="invoice_list_error_ar">تعذّر تحميل الفواتير.</string>
+    <string name="invoice_page_previous">Previous</string>
+    <string name="invoice_page_previous_ar">السابق</string>
+    <string name="invoice_page_next">Next</string>
+    <string name="invoice_page_next_ar">التالي</string>
+    <string name="invoice_page_label">Page</string>
+    <string name="invoice_page_label_ar">الصفحة</string>
+    <string name="invoice_page_of">of</string>
+    <string name="invoice_page_of_ar">من</string>
+    <string name="invoice_credited">Credited</string>
+    <string name="invoice_credited_ar">مغطاة بإشعار دائن</string>
 </resources>

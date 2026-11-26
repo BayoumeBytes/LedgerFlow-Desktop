@@ -1,0 +1,85 @@
+package org.example.ktckmp.features.dashboard.presentation
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.example.ktckmp.app.L
+import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
+
+private data class DashboardMetric(val title: String, val amounts: Map<String, String>?, val note: String)
+
+@Composable
+fun DashboardMetricsSection(state: DashboardMetricsState, retry: () -> Unit) {
+    val report = state.report
+    val metrics = listOf(
+        DashboardMetric("Invoiced sales", report?.sales?.invoicedSales, "Posted invoices in period"),
+        DashboardMetric("Payments received", report?.collections?.totalReceived, "Cash collected in period"),
+        // The operational /reports response does not contain a receivables balance.
+        DashboardMetric("Outstanding balances", null, "Not included in this report"),
+        DashboardMetric("Expenses", report?.expenses?.totalExpenses, "Recorded in period"),
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (LocalCompact.current) {
+            metrics.chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    pair.forEach { Metric(it, Modifier.weight(1f)) }
+                }
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                metrics.forEach { Metric(it, Modifier.weight(1f)) }
+            }
+        }
+        when {
+            state.loading -> LinearProgressIndicator(Modifier.fillMaxWidth())
+            state.error != null -> Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(L(state.error), color = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
+                TextButton(retry) { Text(L("Retry")) }
+            }
+            report != null -> Text(
+                "${report.period.from} – ${report.period.to} · ${report.period.timeZone}",
+                style = LtrRecordTextStyle, color = Muted, fontSize = 12.sp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Metric(metric: DashboardMetric, modifier: Modifier) {
+    Panel(modifier) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(L(metric.title), fontSize = 11.sp, color = Muted, modifier = Modifier.weight(1f))
+            Glyph(
+                when (metric.title) {
+                    "Invoiced sales" -> "Reports"
+                    "Payments received" -> "Payments"
+                    "Expenses" -> "Expenses"
+                    else -> "Customers"
+                }, Modifier.size(17.dp), Teal,
+            )
+        }
+        val amounts = metric.amounts?.entries?.sortedWith(
+            compareBy<Map.Entry<String, String>> { if (it.key == "USD") 0 else 1 }.thenBy { it.key },
+        ).orEmpty()
+        Column(Modifier.padding(top = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (amounts.isEmpty()) Text(
+                "—", style = LtrRecordTextStyle, fontSize = 25.sp, fontWeight = FontWeight.SemiBold,
+            )
+            amounts.forEachIndexed { index, (currency, amount) ->
+                Text(
+                    amount.display(currency), style = LtrRecordTextStyle,
+                    fontSize = if (index == 0) { if (LocalCompact.current) 21.sp else 25.sp } else 13.sp,
+                    fontWeight = if (index == 0) FontWeight.SemiBold else FontWeight.Normal,
+                    color = if (index == 0) MaterialTheme.colorScheme.onSurface else Muted,
+                )
+            }
+        }
+        Text(L(metric.note), fontSize = 11.sp, color = Muted)
+    }
+}

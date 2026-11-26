@@ -3,72 +3,75 @@ package org.example.ktckmp.features.invoices.presentation.list
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.*
-import androidx.compose.ui.unit.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import org.example.ktckmp.app.L
 import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
+import org.example.ktckmp.features.invoices.data.InvoiceListQuery
+import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
+import org.example.ktckmp.features.invoices.presentation.invoiceLifecycleLabel
+import org.example.ktckmp.features.invoices.presentation.invoicePaymentLabel
 
 @Composable
-fun InvoicesScreen(s: DemoState, edit: (Editor) -> Unit, detail: (Editor) -> Unit) {
-    val filters = rememberRecordListState()
-    val options = listOf("All lifecycles", "Draft", "Posted", "Void")
+fun InvoicesScreen(
+    state: InvoiceBrowserState,
+    edit: (Editor) -> Unit,
+    detail: (InvoiceListItemDto) -> Unit,
+    updateQuery: (InvoiceListQuery) -> Unit,
+    previousPage: () -> Unit,
+    nextPage: () -> Unit,
+    retry: () -> Unit,
+) {
+    val filters = remember { RecordListState().apply { search = state.query.invoiceNumber } }
+    LaunchedEffect(filters.search) { updateQuery(state.query.copy(invoiceNumber = filters.search)) }
     RecordListLayout(
         page = "Invoices", subtitle = "From the first draft to the final payment.", filters = filters,
         action = "New invoice", onAction = { edit(Editor("Invoice")) },
-        options = options,
-        filterBar = { InvoiceFilters(s, filters) },
+        footerLabel = "Invoice list uses server data. New invoice uses demo data.",
+        filterBar = { InvoiceFilters(state.query, updateQuery) },
     ) {
-        val q = filters.search.trim().lowercase()
-        val records =
-            s.invoices
-                .filter {
-                    q in
-                            (it.number + s.customer(it.customerId).name)
-                                .lowercase() &&
-                            (filters.filter == 0 ||
-                                    if (filters.filter == 4) s.overdue(it)
-                                    else it.lifecycle.name == options[filters.filter]) &&
-                            (filters.paymentFilter == 0 ||
-                                    it.lifecycle == Lifecycle.Posted &&
-                                    s.paymentStatus(it) ==
-                                    listOf(
-                                        "All payment statuses",
-                                        "Unpaid",
-                                        "Partially paid",
-                                        "Paid",
-                                    )[filters.paymentFilter]) &&
-                            (filters.customerFilter == 0 ||
-                                    it.customerId ==
-                                    s.customers[filters.customerFilter - 1].id) &&
-                            it.issued in filters.from..filters.to
-                }
-                .sortedByDescending { it.id }
-        CountLabel(records.size, "Invoices")
-        DataTable(
-            listOf(
-                "Invoice",
-                "Customer",
-                "Issue / due date",
-                "Total",
-                "Lifecycle",
-                "Payment status",
-                "Status",
-            ),
-            records.map {
-                listOf(
-                    it.number,
-                    s.customer(it.customerId).name,
-                    it.issued + "\n" + it.due,
-                    money(it.total),
-                    it.lifecycle.name,
-                    if (it.lifecycle == Lifecycle.Posted) s.paymentStatus(it)
-                    else "—",
-                    if (s.overdue(it)) "Overdue" else "—",
+        Text(L("Search by invoice number"), color = Muted)
+        val result = state.result
+        when {
+            result.loading -> CircularProgressIndicator()
+            result.error != null -> {
+                ErrorText(result.error)
+                TextButton(retry) { Text(L("Retry")) }
+            }
+            else -> {
+                Text("${result.pagination?.total ?: 0} " + L("Invoices"), color = Muted)
+                DataTable(
+                    listOf("Invoice", "Customer", "Issue / due date", "Total", "Lifecycle", "Payment status", "Status"),
+                    result.invoices.map {
+                        listOf(
+                            it.invoiceNumber ?: "—", it.customerName,
+                            (it.issueDate ?: "—") + "\n" + it.dueDate,
+                            it.total.display(it.currency), invoiceLifecycleLabel(it.status),
+                            if (it.status == "ISSUED") invoicePaymentLabel(it.paymentStatus) else "—",
+                            if (it.isOverdue) "Overdue" else "—",
+                        )
+                    },
+                    { detail(result.invoices[it]) }, setOf(4, 5, 6),
                 )
-            },
-            { detail(Editor("Invoice", records[it].id)) },
-            setOf(4, 5, 6),
-        )
+            }
+        }
+        val pagination = result.pagination
+        Row(
+            Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TextButton(previousPage, enabled = !result.loading && result.error == null && state.requestedPage > 1) {
+                Text(L("Previous"))
+            }
+            Text(
+                L("Page") + " ${state.requestedPage} " + L("of") + " ${pagination?.totalPages?.coerceAtLeast(1) ?: "—"}",
+                style = LtrRecordTextStyle,
+            )
+            TextButton(nextPage, enabled = !result.loading && result.error == null && pagination?.hasNextPage == true && state.requestedPage < 100_000) {
+                Text(L("Next"))
+            }
+        }
     }
 }

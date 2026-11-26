@@ -11,7 +11,6 @@ import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.customers.presentation.list.CustomersScreen
 import org.example.ktckmp.features.products.presentation.list.ProductsScreen
 import org.example.ktckmp.features.inventory.presentation.list.InventoryScreen
-import org.example.ktckmp.features.invoices.presentation.list.InvoicesScreen
 import org.example.ktckmp.features.payments.presentation.list.PaymentsScreen
 import org.example.ktckmp.features.expenses.presentation.list.ExpensesScreen
 import org.example.ktckmp.features.statements.presentation.StatementsScreen
@@ -23,7 +22,6 @@ fun RecordDestination(page: String, state: DemoState, edit: (Editor) -> Unit, de
         "Customers" -> CustomersScreen(state, edit, detail)
         "Products" -> ProductsScreen(state, edit, detail)
         "Inventory" -> InventoryScreen(state, edit, detail)
-        "Invoices" -> InvoicesScreen(state, edit, detail)
         "Payments" -> PaymentsScreen(state, edit, detail)
         "Expenses" -> ExpensesScreen(state, edit, detail)
         "Statements" -> StatementsScreen(state)
