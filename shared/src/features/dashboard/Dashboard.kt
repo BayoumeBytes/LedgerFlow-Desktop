@@ -16,6 +16,8 @@ import org.example.ktckmp.Editor
 import org.example.ktckmp.app.L
 import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.invoices.InvoiceDto
+import org.example.ktckmp.features.invoices.InvoiceUiState
 
 @Composable
 fun Dashboard(
@@ -23,7 +25,14 @@ fun Dashboard(
     edit: (Editor) -> Unit,
     navigate: (String) -> Unit,
     detail: (Editor) -> Unit,
+    invoiceState: InvoiceUiState,
+    retryInvoices: () -> Unit,
+    onInvoiceClick: (InvoiceDto?) -> Unit
 ) {
+
+    var selectedInvoice by remember { mutableStateOf<InvoiceDto?>(null) }
+
+
     var period by rememberSaveable { mutableStateOf(0) }
     val start =
         when (period) {
@@ -32,9 +41,9 @@ fun Dashboard(
             else -> "2026-01-01"
         }
     val invoices =
-        s.invoices.filter { it.issued in start..DemoDate.today && it.lifecycle == Lifecycle.Posted }
-    val payments = s.payments.filter { it.date in start..DemoDate.today }
-    val expenses = s.expenses.filter { it.date in start..DemoDate.today }
+        s.invoices.filter { it.issued in start..DemoDate.Today && it.lifecycle == Lifecycle.Posted }
+    val payments = s.payments.filter { it.date in start..DemoDate.Today }
+    val expenses = s.expenses.filter { it.date in start..DemoDate.Today }
     val compact = LocalCompact.current
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -138,22 +147,67 @@ fun Dashboard(
                         Glyph("Arrow", Modifier.size(15.dp))
                     }
                 }
-                val recent = s.invoices.sortedByDescending { it.issued }.take(5)
-                DataTable(
-                    listOf("Invoice", "Customer", "Issue date", "Amount", "Status"),
-                    recent.map {
-                        listOf(
-                            it.number,
-                            s.customer(it.customerId).name,
-                            it.issued,
-                            money(it.total),
-                            if (it.lifecycle != Lifecycle.Posted) it.lifecycle.name
-                            else s.paymentStatus(it),
+                /*val recent = s.invoices.sortedByDescending { it.issued }.take(5)*/
+                when {
+                    invoiceState.loading -> CircularProgressIndicator()
+
+                    invoiceState.error != null -> {
+                        Text(invoiceState.error)
+                        TextButton(onClick = retryInvoices) {
+                            Text("Retry")
+                        }
+                    }
+
+                    invoiceState.invoices.isEmpty() -> {
+                        Text("No invoices yet.")
+                    }
+
+                    else -> {
+                        val recent = invoiceState.invoices
+                            .take(5)
+
+                        DataTable(
+                            listOf(
+                                "Invoice", "Customer", "Issue date",
+                                "Amount", "Status",
+                            ),
+                            recent.map { invoice ->
+                                val paymentStatusLabel = when (invoice.paymentStatus) {
+                                    "UNPAID" -> L("Unpaid")
+                                    "PARTIALLY_PAID" -> L("Partially paid")
+                                    "PAID" -> L("Paid")
+                                    else -> L("Unknown")
+                                }
+                                listOf(
+                                    invoice.invoiceNumber,
+                                    invoice.client.fullName,
+                                    invoice.issued,
+                                    money(invoice.lineTotal),
+                                    paymentStatusLabel
+                                )
+                            },
+                            { index ->
+                                onInvoiceClick(recent[index])
+                            },
+                            setOf(4),
                         )
-                    },
-                    { detail(Editor("Invoice", recent[it].id)) },
-                    setOf(4),
-                )
+                    }
+                }
+//                DataTable(
+//                    listOf("Invoice", "Customer", "Issue date", "Amount", "Status"),
+//                    recent.map {
+//                        listOf(
+//                            it.number,
+//                            s.customer(it.customerId).name,
+//                            it.issued,
+//                            money(it.total),
+//                            if (it.lifecycle != Lifecycle.Posted) it.lifecycle.name
+//                            else s.paymentStatus(it),
+//                        )
+//                    },
+//                    { detail(Editor("Invoice", recent[it].id)) },
+//                    setOf(4),
+//                )
             }
         }
         item {
@@ -184,6 +238,28 @@ fun Dashboard(
                 fontSize = 10.sp,
                 color = Muted,
             )
+        }
+    }
+
+    selectedInvoice?.let { invoice ->
+        FormDialog(
+            title = "Invoice",
+            close = { selectedInvoice = null },
+        ) {
+            val paymentStatusLabel = when (invoice.paymentStatus) {
+                "UNPAID" -> L("Unpaid")
+                "PARTIALLY_PAID" -> L("Partially paid")
+                "PAID" -> L("Paid")
+                else -> L("Unknown")
+            }
+            InfoRow("Invoice", invoice.invoiceNumber)
+            InfoRow("Customer", invoice.client.fullName)
+            InfoRow("Phone", invoice.client.phone)
+            InfoRow("Issue date", invoice.issued)
+            InfoRow("Description", invoice.description)
+            InfoRow("Quantity", invoice.quantity.toString())
+            InfoRow("Amount", money(invoice.lineTotal))
+            InfoRow("Payment status", L(paymentStatusLabel))
         }
     }
 }
@@ -226,16 +302,18 @@ private fun QuickActions(edit: (Editor) -> Unit) {
             modifier = Modifier.padding(bottom = 17.dp),
         )
         listOf(
-                "Create invoice" to "Invoice",
-                "Record payment" to "Payment",
-                "Add customer" to "Customer",
-            )
+            "Create invoice" to "Invoice",
+            "Record payment" to "Payment",
+            "Add customer" to "Customer",
+        )
             .forEach { (label, kind) ->
                 Surface(
                     onClick = { edit(Editor(kind)) },
                     shape = RoundedCornerShape(7.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 10.dp),
                 ) {
                     Row(
                         Modifier.padding(13.dp),
@@ -243,8 +321,11 @@ private fun QuickActions(edit: (Editor) -> Unit) {
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Glyph(
-                            if (kind == "Payment") "Payments"
-                            else if (kind == "Customer") "Customers" else "Invoices",
+                            when (kind) {
+                                "Payment" -> "Payments"
+                                "Customer" -> "Customers"
+                                else -> "Invoices"
+                            },
                             Modifier.size(17.dp),
                             Teal,
                         )
@@ -286,6 +367,7 @@ private fun SalesChart(invoices: List<Invoice>, payments: List<Payment>, period:
                 2 -> (date.substring(5, 7).toInt() - 1) / 2
                 else -> ((date.takeLast(2).toInt() - 1) / 5).coerceAtMost(5)
             }
+
         val sales =
             (0 until count).map { b ->
                 invoices.filter { bucket(it.issued) == b }.sumOf { it.total }
@@ -297,11 +379,15 @@ private fun SalesChart(invoices: List<Invoice>, payments: List<Payment>, period:
         val max = (sales + cash).maxOrNull()?.coerceAtLeast(10000) ?: 10000
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Row(
-                Modifier.fillMaxWidth().padding(top = 18.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Column(
-                    Modifier.width(54.dp).height(150.dp),
+                    Modifier
+                        .width(54.dp)
+                        .height(150.dp),
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
                     listOf(max, max * 2 / 3, max / 3, 0L).forEach {
@@ -313,7 +399,11 @@ private fun SalesChart(invoices: List<Invoice>, payments: List<Payment>, period:
                         )
                     }
                 }
-                Canvas(Modifier.weight(1f).height(150.dp)) {
+                Canvas(
+                    Modifier
+                        .weight(1f)
+                        .height(150.dp)
+                ) {
                     for (i in 0..3) {
                         val y = size.height * i / 3
                         drawLine(
@@ -350,23 +440,29 @@ private fun SalesChart(invoices: List<Invoice>, payments: List<Payment>, period:
                 }
             }
             Row(
-                Modifier.fillMaxWidth().padding(start = 66.dp, top = 10.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 66.dp, top = 10.dp),
                 horizontalArrangement = Arrangement.SpaceAround,
             ) {
                 (when (period) {
-                        1 -> (12..18).map { it.toString() }
-                        2 ->
-                            listOf("Jan–Feb", "Mar–Apr", "May–Jun", "Jul–Aug", "Sep–Oct", "Nov–Dec")
-                        else -> listOf("01–05", "06–10", "11–15", "16–20", "21–25", "26–30")
-                    })
+                    1 -> (12..18).map { it.toString() }
+                    2 ->
+                        listOf("Jan–Feb", "Mar–Apr", "May–Jun", "Jul–Aug", "Sep–Oct", "Nov–Dec")
+
+                    else -> listOf("01–05", "06–10", "11–15", "16–20", "21–25", "26–30")
+                })
                     .forEach { Text(it, fontSize = 8.sp, color = Muted) }
             }
         }
         Row(Modifier.padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            listOf("Invoiced sales" to salesColor, "Payments received" to cashColor).forEach {
-                (label, color) ->
+            listOf("Invoiced sales" to salesColor, "Payments received" to cashColor).forEach { (label, color) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(7.dp).background(color, RoundedCornerShape(2.dp)))
+                    Box(
+                        Modifier
+                            .size(7.dp)
+                            .background(color, RoundedCornerShape(2.dp))
+                    )
                     Text(
                         L(label),
                         fontSize = 9.sp,

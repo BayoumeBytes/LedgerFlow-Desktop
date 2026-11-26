@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Kotlin Toolchain: Check JVM build",
+    "command": "./kotlin",
+    "args": [
+      "build",
+      "--platform",
+      "jvm"
+    ],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "hide": "never"
+  }
+]

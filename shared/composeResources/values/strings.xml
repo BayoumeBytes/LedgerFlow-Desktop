@@ -45,8 +45,12 @@
     <string name="s_0f8cd3ac0c_ar">كل حالات الدفع</string>
     <string name="s_40dec54641">All products</string>
     <string name="s_40dec54641_ar">كل المنتجات</string>
-    <string name="s_9fcc1a394b">All records live in memory and reset when the application restarts. Authentication, permissions and sync are demonstrations only.</string>
-    <string name="s_9fcc1a394b_ar">كل السجلات في الذاكرة وتُمسح عند إعادة التشغيل. الدخول والصلاحيات والمزامنة تجريبية فقط.</string>
+    <string name="s_9fcc1a394b">All records live in memory and reset when the application restarts. Authentication,
+        permissions and sync are demonstrations only.
+    </string>
+    <string name="s_9fcc1a394b_ar">كل السجلات في الذاكرة وتُمسح عند إعادة التشغيل. الدخول والصلاحيات والمزامنة تجريبية
+        فقط.
+    </string>
     <string name="s_0599224201">Already received</string>
     <string name="s_0599224201_ar">المحصّل سابقاً</string>
     <string name="s_b2f4069085">Amount</string>
@@ -121,8 +125,12 @@
     <string name="s_52f66c486d_ar">الرصيد الحالي</string>
     <string name="s_e00de2ad67">Current balance · الرصيد الحالي</string>
     <string name="s_e00de2ad67_ar">الرصيد الحالي</string>
-    <string name="s_7eded3227b">Current snapshot, including archived stock. Simplified catalogue cost; no FIFO, tax accounting or profit calculation.</string>
-    <string name="s_7eded3227b_ar">لقطة حالية تشمل المخزون المؤرشف. تكلفة كتالوج مبسطة دون محاسبة ضريبية أو حساب أرباح.</string>
+    <string name="s_7eded3227b">Current snapshot, including archived stock. Simplified catalogue cost; no FIFO, tax
+        accounting or profit calculation.
+    </string>
+    <string name="s_7eded3227b_ar">لقطة حالية تشمل المخزون المؤرشف. تكلفة كتالوج مبسطة دون محاسبة ضريبية أو حساب
+        أرباح.
+    </string>
     <string name="s_26836ce9ed">Current stock</string>
     <string name="s_26836ce9ed_ar">المخزون الحالي</string>
     <string name="s_6e1606ac69">Current stock at catalogue cost</string>
@@ -156,7 +164,7 @@
     <string name="s_d400fa43be">Demo date: 18 November 2026 · All amounts in USD</string>
     <string name="s_d400fa43be_ar">التاريخ التجريبي: ١٨ نوفمبر ٢٠٢٦ · المبالغ بالدولار</string>
     <string name="s_0f52634324">Demo limitation: invoices with payments cannot be voided.</string>
-    <string name="s_0f52634324_ar">قيد تجريبي: لا يمكن إلغاء فاتورة لها دفعات مسجّلة.</string>
+    <string name="s_0f52634324_ar">لا يمكن إلغاء فاتورة لها دفعات مسجّلة.</string>
     <string name="s_1de027c125">Demo sync</string>
     <string name="s_1de027c125_ar">مزامنة تجريبية</string>
     <string name="s_9bf411b617">Demo user</string>
@@ -431,8 +439,12 @@
     <string name="s_08512c0c5d_ar">تقرير المبيعات</string>
     <string name="s_5eb407a8eb">Salesperson</string>
     <string name="s_5eb407a8eb_ar">مندوب المبيعات</string>
-    <string name="s_0bcf4f00d1">Salesperson hides expenses, reports and settings, and cannot void invoices. Real permissions require backend enforcement.</string>
-    <string name="s_0bcf4f00d1_ar">تُخفى المصروفات والتقارير والإعدادات عن مندوب المبيعات ولا يمكنه إلغاء الفواتير. الصلاحيات الحقيقية تحتاج إلى تطبيق على الخادم.</string>
+    <string name="s_0bcf4f00d1">Salesperson hides expenses, reports and settings, and cannot void invoices. Real
+        permissions require backend enforcement.
+    </string>
+    <string name="s_0bcf4f00d1_ar">تُخفى المصروفات والتقارير والإعدادات عن مندوب المبيعات ولا يمكنه إلغاء الفواتير.
+        الصلاحيات الحقيقية تحتاج إلى تطبيق على الخادم.
+    </string>
     <string name="s_ce1325e856">Save company</string>
     <string name="s_ce1325e856_ar">حفظ الشركة</string>
     <string name="s_cb6e350b66">Save customer</string>
@@ -463,7 +475,9 @@
     <string name="s_a909073b3f_ar">تسجيل الدخول</string>
     <string name="s_86079dcdbe">Simulate update from another device</string>
     <string name="s_86079dcdbe_ar">محاكاة تحديث من جهاز آخر</string>
-    <string name="s_76ac7d8c2b">Simulates a local payment or stock replenishment. No connection is opened and no other device is contacted.</string>
+    <string name="s_76ac7d8c2b">Simulates a local payment or stock replenishment. No connection is opened and no other
+        device is contacted.
+    </string>
     <string name="s_76ac7d8c2b_ar">يحاكي دفعة محلية أو تزويد مخزون دون فتح اتصال أو التواصل مع جهاز آخر.</string>
     <string name="s_5187c223ff">Statements</string>
     <string name="s_5187c223ff_ar">كشوف الحساب</string>
@@ -471,7 +485,9 @@
     <string name="s_ec53a8c4f0_ar">الحالة</string>
     <string name="s_7d71485846">Stock adjusted.</string>
     <string name="s_7d71485846_ar">تمت تسوية المخزون.</string>
-    <string name="s_1821546145">Stock is changed through adjustments. Historical invoice prices and descriptions remain unchanged.</string>
+    <string name="s_1821546145">Stock is changed through adjustments. Historical invoice prices and descriptions remain
+        unchanged.
+    </string>
     <string name="s_1821546145_ar">يتغيّر المخزون بالتسويات. تبقى أسعار وأوصاف الفواتير السابقة كما هي.</string>
     <string name="s_41254dab4d">Stock movement history</string>
     <string name="s_41254dab4d_ar">حركة المخزون</string>
@@ -521,7 +537,8 @@
     <string name="s_a1fa277792_ar">النوع</string>
     <string name="s_3518f8944d">USD</string>
     <string name="s_3518f8944d_ar">USD</string>
-    <string name="s_f24c24ac70">USD only. Discount is applied before tax; percentages round half up to one cent.</string>
+    <string name="s_f24c24ac70">USD only. Discount is applied before tax; percentages round half up to one cent.
+    </string>
     <string name="s_f24c24ac70_ar">بالدولار فقط. يُطبّق الخصم قبل الضريبة وتُقرّب النسب إلى أقرب سنت.</string>
     <string name="s_19c562a36a">Unit</string>
     <string name="s_19c562a36a_ar">الوحدة</string>
@@ -557,8 +574,8 @@
     <string name="s_19845e4cb7_ar">كتالوجك منظّم بعناية.</string>
     <string name="s_8f85ae0903">Your latest activity, at a glance.</string>
     <string name="s_8f85ae0903_ar">آخر نشاطاتك بنظرة سريعة.</string>
-    <string name="s_df88d47235">demo@ledgerdesk.app  /  demo1234</string>
-    <string name="s_df88d47235_ar">demo@ledgerdesk.app  /  demo1234</string>
+    <string name="s_df88d47235">demo@ledgerdesk.app / demo1234</string>
+    <string name="s_df88d47235_ar">demo@ledgerdesk.app / demo1234</string>
     <string name="s_21b1868dde">⌄</string>
     <string name="s_21b1868dde_ar">⌄</string>
     <string name="apply_filters">Apply filters</string>
