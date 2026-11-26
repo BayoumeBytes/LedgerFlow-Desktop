@@ -24,6 +24,9 @@ import org.example.ktckmp.core.demo.*
 import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.auth.data.dto.LoginResponse
+import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.example.ktckmp.features.products.presentation.stock.StockAttentionState
+import org.example.ktckmp.features.products.presentation.detail.ServerProductDetailDialog
 
 @Composable
 fun LedgerWorkspace(
@@ -31,7 +34,9 @@ fun LedgerWorkspace(
     store: DemoStore,
     session: LoginResponse,
     logout: () -> Unit,
-    invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel
+    invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel,
+    stockState: StockAttentionState,
+    retryStock: () -> Unit,
 ) {
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
@@ -42,6 +47,7 @@ fun LedgerWorkspace(
     var selectedApiInvoice by remember {
         mutableStateOf<InvoiceListItemDto?>(null)
     }
+    var selectedApiProduct by remember { mutableStateOf<ProductListItemDto?>(null) }
 
     val snack = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -208,7 +214,10 @@ fun LedgerWorkspace(
                                                 { detail = it },
                                                 invoiceState = invoiceState,
                                                 retryInvoices = invoiceVm::loadInvoices,
-                                                onInvoiceClick = { selectedApiInvoice = it }
+                                                onInvoiceClick = { selectedApiInvoice = it },
+                                                stockState = stockState,
+                                                retryStock = retryStock,
+                                                onProductClick = { selectedApiProduct = it },
                                             )
 
                                         "Settings" ->
@@ -282,6 +291,9 @@ fun LedgerWorkspace(
                     invoice = invoice,
                     close = { selectedApiInvoice = null },
                 )
+            }
+            selectedApiProduct?.let { product ->
+                ServerProductDetailDialog(product, close = { selectedApiProduct = null })
             }
             editor?.let { value ->
                 key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }) }

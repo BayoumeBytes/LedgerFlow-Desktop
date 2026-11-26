@@ -14,6 +14,10 @@ All paths below are relative to the repository root.
 | Login response JSON fields | `shared/src/features/auth/data/dto/LoginResponse.kt` |
 | Current-user and company response fields | `shared/src/features/auth/data/dto/CurrentUser.kt` and `CompanyInfo.kt` |
 | Auth URLs, request submission and response decoding | `shared/src/features/auth/data/AuthRepository.kt` |
+| Stock attention request and pagination | `shared/src/features/products/data/ProductRepository.kt` |
+| Product list response fields | `shared/src/features/products/data/dto/ProductListItemDto.kt` and `ProductPageDto.kt` |
+| Dashboard stock loading, error and UI | `shared/src/features/products/presentation/stock/` |
+| Shared pagination metadata | `shared/src/core/network/PaginationDto.kt` |
 | API base URL | `shared/src/core/network/ApiConfig.kt` |
 | Shared HTTP plugins and singleton cookie-enabled client | `shared/src/core/network/HttpClientFactory.kt` |
 | Shared API error shape and HTTP error handling | `shared/src/core/network/ApiProblemDto.kt` and `ApiHttpException.kt` |
@@ -34,9 +38,9 @@ All paths below are relative to the repository root.
 
 ## Data flow
 
-`app/App.kt` constructs the existing ViewModels with repositories through constructor injection. Both remote repositories receive `ApiClient.httpClient`. The shared client keeps the existing JSON settings and the same `PersistentCookiesStorage` and platform `SessionStore` implementations. Feature DTOs describe JSON contracts. Repositories decode them. Presentation ViewModels expose StateFlow. Screens collect state and emit callbacks.
+`app/App.kt` constructs the existing ViewModels with repositories through constructor injection. Remote repositories receive `ApiClient.httpClient`. The shared client keeps the existing JSON settings and the same `PersistentCookiesStorage` and platform `SessionStore` implementations. Feature DTOs describe JSON contracts. Repositories decode them. Presentation ViewModels expose StateFlow. Screens collect state and emit callbacks.
 
-The remaining customers, products, inventory, payments, statements, expenses, reports, and settings flows still operate on the shared in-memory demo store. Their presentation code now lives under the owning feature. API repositories and DTOs have only been created for the integrations that exist. Filters use a shared saveable `RecordListState`, instantiated independently by each record screen. Form state remains beside each feature's form composable.
+Dashboard stock attention loads `/products` through `ProductRepository` and `StockAttentionViewModel`. Because the endpoint has no low-stock query filter, it scans all pages and retains active, stock-tracked products with the server-provided `isLowStock` flag. Selecting a row opens a read-only server summary. The main products and inventory screens, along with customers, payments, statements, expenses, reports, and settings, still operate on the shared in-memory demo store. Their presentation code now lives under the owning feature. API repositories and DTOs have only been created for the integrations that exist. Filters use a shared saveable `RecordListState`, instantiated independently by each record screen. Form state remains beside each feature's form composable.
 
 ## API contract verification
 
@@ -111,9 +115,11 @@ shared/src/
 │   │   ├── ApiHttpException.kt
 │   │   ├── ApiProblemDto.kt
 │   │   ├── HttpClientFactory.kt
+│   │   ├── PaginationDto.kt
 │   │   ├── PersistentCookiesStorage.kt
 │   │   └── SessionStore.kt
 │   └── ui/
+│       ├── ApiMoneyFormatting.kt
 │       ├── Components.kt
 │       ├── RecordCountLabel.kt
 │       ├── RecordListLayout.kt
@@ -122,10 +128,12 @@ shared/src/
 │   ├── auth/
 │   │   ├── data/
 │   │   │   ├── dto/
+│   │   │   │   ├── ActiveCompanyDto.kt
 │   │   │   │   ├── CompanyInfo.kt
 │   │   │   │   ├── CurrentUser.kt
 │   │   │   │   ├── LoginRequest.kt
-│   │   │   │   └── LoginResponse.kt
+│   │   │   │   ├── LoginResponse.kt
+│   │   │   │   └── User.kt
 │   │   │   ├── AuthExceptions.kt
 │   │   │   └── AuthRepository.kt
 │   │   └── presentation/
@@ -160,7 +168,8 @@ shared/src/
 │   │   ├── data/
 │   │   │   ├── dto/
 │   │   │   │   ├── InvoiceDetailDto.kt
-│   │   │   │   └── InvoiceListItemDto.kt
+│   │   │   │   ├── InvoiceListItemDto.kt
+│   │   │   │   └── InvoicePageDto.kt
 │   │   │   └── InvoiceRepository.kt
 │   │   └── presentation/
 │   │       ├── detail/
@@ -169,12 +178,11 @@ shared/src/
 │   │       ├── edit/
 │   │       │   ├── InvoiceForm.kt
 │   │       │   └── LineDraft.kt
-│   │       ├── list/
-│   │       │   ├── InvoiceFilters.kt
-│   │       │   ├── InvoiceListState.kt
-│   │       │   ├── InvoiceListViewModel.kt
-│   │       │   └── InvoicesScreen.kt
-│   │       └── InvoiceMoneyFormatting.kt
+│   │       └── list/
+│   │           ├── InvoiceFilters.kt
+│   │           ├── InvoiceListState.kt
+│   │           ├── InvoiceListViewModel.kt
+│   │           └── InvoicesScreen.kt
 │   ├── payments/
 │   │   └── presentation/
 │   │       ├── detail/
@@ -184,13 +192,23 @@ shared/src/
 │   │       └── record/
 │   │           └── PaymentForm.kt
 │   ├── products/
+│   │   ├── data/
+│   │   │   ├── dto/
+│   │   │   │   ├── ProductListItemDto.kt
+│   │   │   │   └── ProductPageDto.kt
+│   │   │   └── ProductRepository.kt
 │   │   └── presentation/
 │   │       ├── detail/
-│   │       │   └── ProductDetail.kt
+│   │       │   ├── ProductDetail.kt
+│   │       │   └── ServerProductDetailDialog.kt
 │   │       ├── edit/
 │   │       │   └── ProductForm.kt
-│   │       └── list/
-│   │           └── ProductsScreen.kt
+│   │       ├── list/
+│   │       │   └── ProductsScreen.kt
+│   │       └── stock/
+│   │           ├── StockAttentionSection.kt
+│   │           ├── StockAttentionState.kt
+│   │           └── StockAttentionViewModel.kt
 │   ├── reports/
 │   │   └── presentation/
 │   │       ├── ReportsContent.kt

@@ -6,6 +6,9 @@ import org.example.ktckmp.resources.*
 
 val LocalArabic = staticCompositionLocalOf { false }
 private val englishResources = mapOf(
+    "Could not load products." to Res.string.stock_load_error,
+    "No low-stock products." to Res.string.stock_empty,
+    "Retry" to Res.string.stock_retry,
     "November 2026" to Res.string.november_2026,
     "Apply filters" to Res.string.apply_filters,
     "A clear record of every collection." to Res.string.s_ee34cc5283,
@@ -291,6 +294,9 @@ private val englishResources = mapOf(
     "⌄" to Res.string.s_21b1868dde,
 )
 private val arabicResources = mapOf(
+    "Could not load products." to Res.string.stock_load_error_ar,
+    "No low-stock products." to Res.string.stock_empty_ar,
+    "Retry" to Res.string.stock_retry_ar,
     "November 2026" to Res.string.november_2026_ar,
     "Apply filters" to Res.string.apply_filters_ar,
     "A clear record of every collection." to Res.string.s_ee34cc5283_ar,

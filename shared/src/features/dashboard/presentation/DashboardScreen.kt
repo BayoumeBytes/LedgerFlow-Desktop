@@ -18,7 +18,10 @@ import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
 import org.example.ktckmp.features.invoices.presentation.list.InvoiceListState
-import org.example.ktckmp.features.invoices.presentation.InvoiceMoneyFormatting.display
+import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
+import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.example.ktckmp.features.products.presentation.stock.StockAttentionState
+import org.example.ktckmp.features.products.presentation.stock.StockAttentionSection
 
 @Composable
 fun Dashboard(
@@ -28,8 +31,10 @@ fun Dashboard(
     detail: (Editor) -> Unit,
     invoiceState: InvoiceListState,
     retryInvoices: () -> Unit,
-    
-    onInvoiceClick: (InvoiceListItemDto?) -> Unit
+    onInvoiceClick: (InvoiceListItemDto?) -> Unit,
+    stockState: StockAttentionState,
+    retryStock: () -> Unit,
+    onProductClick: (ProductListItemDto) -> Unit,
 ) {
 
     var period by rememberSaveable { mutableStateOf(0) }
@@ -200,26 +205,12 @@ fun Dashboard(
             }
         }
         item {
-            Panel(Modifier.fillMaxWidth()) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        L("Stock needs attention"),
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp,
-                        modifier = Modifier.weight(1f),
-                    )
-                    TextButton({ navigate("Inventory") }) {
-                        Text(L("View inventory"), fontSize = 11.sp)
-                    }
-                }
-                val low = s.products.filter { it.stock <= it.threshold && it.active }
-                DataTable(
-                    listOf("Product", "SKU", "Available", "Status"),
-                    low.map { listOf(it.name, it.sku, "${it.stock} ${it.unit}", "Low stock") },
-                    { detail(Editor("Product", low[it].id)) },
-                    setOf(3),
-                )
-            }
+            StockAttentionSection(
+                state = stockState,
+                retry = retryStock,
+                viewInventory = { navigate("Inventory") },
+                onProductClick = onProductClick,
+            )
         }
         item {
             Text(

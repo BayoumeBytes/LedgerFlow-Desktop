@@ -26,6 +26,8 @@ import org.example.ktckmp.features.auth.data.AuthRepository
 import org.example.ktckmp.features.auth.presentation.login.AuthState
 import org.example.ktckmp.features.auth.presentation.login.LoginViewModel
 import org.example.ktckmp.features.auth.presentation.login.LoginScreen
+import org.example.ktckmp.features.products.data.ProductRepository
+import org.example.ktckmp.features.products.presentation.stock.StockAttentionViewModel
 
 @Composable
 @DevelopmentEntryPoint
@@ -40,13 +42,20 @@ fun App() {
     val invoiceVm: InvoiceListViewModel = viewModel {
         InvoiceListViewModel(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
+    val stockVm: StockAttentionViewModel = viewModel {
+        StockAttentionViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
 
     val authState by authViewModel.state.collectAsStateWithLifecycle()
     val invoiceState by invoiceVm.state.collectAsStateWithLifecycle()
+    val stockState by stockVm.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(authState) {
         if (authState is AuthState.SignedIn) {
             invoiceVm.loadInvoices()
+            stockVm.loadStockAttention()
+        } else {
+            stockVm.clear()
         }
     }
     LedgerTheme(state.theme) {
@@ -71,6 +80,8 @@ fun App() {
                             logout = authViewModel::signOut,
                             invoiceState = invoiceState,
                             invoiceVm = invoiceVm,
+                            stockState = stockState,
+                            retryStock = stockVm::loadStockAttention,
                         )
                     }
 

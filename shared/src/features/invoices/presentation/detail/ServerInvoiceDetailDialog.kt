@@ -9,7 +9,7 @@ import org.example.ktckmp.app.L
 import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.features.invoices.presentation.InvoiceMoneyFormatting.display
+import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
 
 /** Summary of the loaded list row. Full items require the separate detail endpoint. */
 @Composable

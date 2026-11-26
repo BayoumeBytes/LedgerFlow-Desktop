@@ -582,4 +582,10 @@
     <string name="apply_filters_ar">تطبيق عوامل التصفية</string>
     <string name="november_2026">November 2026</string>
     <string name="november_2026_ar">نوفمبر ٢٠٢٦</string>
+    <string name="stock_retry">Retry</string>
+    <string name="stock_retry_ar">إعادة المحاولة</string>
+    <string name="stock_empty">No low-stock products.</string>
+    <string name="stock_empty_ar">لا توجد منتجات منخفضة المخزون.</string>
+    <string name="stock_load_error">Could not load products.</string>
+    <string name="stock_load_error_ar">تعذّر تحميل المنتجات.</string>
 </resources>
