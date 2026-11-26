@@ -33,6 +33,7 @@ dependencies@ios:
 settings:
   kotlin:
     serialization: enabled
+    compileIncrementally: true
   compose:
     enabled: true
     resources:

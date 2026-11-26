@@ -28,6 +28,7 @@ fun Dashboard(
     detail: (Editor) -> Unit,
     invoiceState: InvoiceListState,
     retryInvoices: () -> Unit,
+    
     onInvoiceClick: (InvoiceListItemDto?) -> Unit
 ) {
 
@@ -145,7 +146,6 @@ fun Dashboard(
                         Glyph("Arrow", Modifier.size(15.dp))
                     }
                 }
-                /*val recent = s.invoices.sortedByDescending { it.issued }.take(5)*/
                 when {
                     invoiceState.loading -> CircularProgressIndicator()
 
@@ -176,12 +176,17 @@ fun Dashboard(
                                     "PAID" -> L("Paid")
                                     else -> L("Unknown")
                                 }
+                                val statusLabel = when (invoice.status) {
+                                    "DRAFT" -> L("Draft")
+                                    "VOIDED", "VOID" -> L("Void")
+                                    else -> paymentStatusLabel
+                                }
                                 listOf(
-                                    invoice.invoiceNumber,
-                                    invoice.client.fullName,
-                                    invoice.issued,
-                                    invoice.lineTotal.display(invoice.currency),
-                                    paymentStatusLabel
+                                    invoice.invoiceNumber ?: "—",
+                                    invoice.customerName,
+                                    invoice.issueDate ?: "—",
+                                    invoice.total.display(invoice.currency),
+                                    statusLabel
                                 )
                             },
                             { index ->
@@ -191,21 +196,7 @@ fun Dashboard(
                         )
                     }
                 }
-//                DataTable(
-//                    listOf("Invoice", "Customer", "Issue date", "Amount", "Status"),
-//                    recent.map {
-//                        listOf(
-//                            it.number,
-//                            s.customer(it.customerId).name,
-//                            it.issued,
-//                            money(it.total),
-//                            if (it.lifecycle != Lifecycle.Posted) it.lifecycle.name
-//                            else s.paymentStatus(it),
-//                        )
-//                    },
-//                    { detail(Editor("Invoice", recent[it].id)) },
-//                    setOf(4),
-//                )
+
             }
         }
         item {

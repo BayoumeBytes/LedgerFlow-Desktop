@@ -23,7 +23,11 @@ class InvoiceListViewModel(private val api: InvoiceRepository) : ViewModel() {
 
         viewModelScope.launch {
             try {
-                _state.value = InvoiceListState(invoices = api.getInvoices())
+                val page = api.getInvoices(page = 1, pageSize = 5, sort = "-issueDate")
+                _state.value = InvoiceListState(
+                    invoices = page.data,
+                    pagination = page.pagination,
+                )
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

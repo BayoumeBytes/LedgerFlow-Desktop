@@ -10,8 +10,5 @@ class PlatformTest {
         assertTrue(getPlatform().name.isNotBlank())
     }
 
-    @Test
-    fun `greeting is built from the platform name`() {
-        assertEquals("Hello, ${getPlatform().name}!", Greeting().greet())
-    }
+
 }

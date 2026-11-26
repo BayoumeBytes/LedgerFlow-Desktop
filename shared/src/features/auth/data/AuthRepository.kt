@@ -32,18 +32,18 @@ class AuthRepository(private val client: HttpClient, private val baseUrl: String
         }
     }
 
-    suspend fun me(): CurrentUser? {
-        val response = client.get("${baseUrl.trimEnd('/')}/user/me")
-        println("GET /auth/me returned HTTP ${response.status.value}")
+    suspend fun me(): LoginResponse? {
+        val response = client.get("${baseUrl.trimEnd('/')}/auth/session")
+        println("GET ${response.call.request.url} returned HTTP ${response.status.value}")
 
         if (response.status == HttpStatusCode.Unauthorized) {
             clearSession()
             return null
         }
 
-        response.requireApiSuccess("User lookup failed: HTTP ${response.status.value}")
+        response.requireApiSuccess("Session lookup failed: HTTP ${response.status.value}")
 
-        return response.body<CurrentUser>()
+        return response.body<LoginResponse>()
 
     }
 

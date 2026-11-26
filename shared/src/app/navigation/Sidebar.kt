@@ -15,8 +15,8 @@ import androidx.navigation.compose.*
 import org.example.ktckmp.app.*
 import org.example.ktckmp.core.demo.*
 import org.example.ktckmp.core.model.*
-import org.example.ktckmp.features.auth.data.dto.CurrentUser
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.auth.data.dto.LoginResponse
 
 @Composable
 internal fun Sidebar(
@@ -24,7 +24,7 @@ internal fun Sidebar(
     page: String,
     pages: List<String>,
     navigate: (String) -> Unit,
-    user: CurrentUser
+    session: LoginResponse
 ) {
     Column(
         Modifier
@@ -62,7 +62,7 @@ internal fun Sidebar(
         ) {
             Column(Modifier.padding(12.dp)) {
                 Text(
-                    user.company?.companyName ?: "need to create company",
+                    session.activeCompany?.companyName ?: "need to create company",
                     style = RecordTextStyle,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,

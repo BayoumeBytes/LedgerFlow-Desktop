@@ -12,7 +12,7 @@ import org.example.ktckmp.core.ui.*
 @Composable
 fun CustomersScreen(s: DemoState, edit: (Editor) -> Unit, detail: (Editor) -> Unit) {
     val filters = rememberRecordListState()
-    val options = emptyList()
+    val options = emptyList<String>()
     RecordListLayout(
         page = "Customers", subtitle = "Good relationships start with a clear picture.", filters = filters,
         action = "Add customer", onAction = { edit(Editor("Customer")) },

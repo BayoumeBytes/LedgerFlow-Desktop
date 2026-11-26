@@ -22,14 +22,14 @@ import org.example.ktckmp.features.statements.presentation.statementCustomer
 import org.example.ktckmp.app.*
 import org.example.ktckmp.core.demo.*
 import org.example.ktckmp.core.model.*
-import org.example.ktckmp.features.auth.data.dto.CurrentUser
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.auth.data.dto.LoginResponse
 
 @Composable
 fun LedgerWorkspace(
     state: DemoState,
     store: DemoStore,
-    user: CurrentUser,
+    session: LoginResponse,
     logout: () -> Unit,
     invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel
 ) {
@@ -69,7 +69,7 @@ fun LedgerWorkspace(
         val compact = maxWidth < 850.dp
         CompositionLocalProvider(LocalCompact provides compact) {
             Row(Modifier.fillMaxSize()) {
-                if (!compact) Sidebar(state, page, allowed, ::navigate, user)
+                if (!compact) Sidebar(state, page, allowed, ::navigate, session)
                 Scaffold(
                     containerColor = MaterialTheme.colorScheme.background,
                     snackbarHost = { SnackbarHost(snack) },
@@ -86,7 +86,7 @@ fun LedgerWorkspace(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    user.company?.companyName ?: "need to create company",
+                                    session.activeCompany?.companyName ?: "need to create company",
                                     style =
                                         MaterialTheme.typography.titleSmall.merge(RecordTextStyle),
                                     fontWeight = FontWeight.Medium,
@@ -120,7 +120,7 @@ fun LedgerWorkspace(
                                         if (!compact) {
                                             Spacer(Modifier.width(9.dp))
                                             Text(
-                                                user.fullName,
+                                                session.user.fullName,
                                                 style = RecordTextStyle,
                                                 fontSize = 12.sp,
                                             )

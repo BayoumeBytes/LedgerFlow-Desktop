@@ -21,7 +21,7 @@ All paths below are relative to the repository root.
 | Invoice list UI, search and local filters | `shared/src/features/invoices/presentation/list/InvoicesScreen.kt` and `InvoiceFilters.kt` |
 | Remote invoice list state | `shared/src/features/invoices/presentation/list/InvoiceListViewModel.kt` and `InvoiceListState.kt` |
 | Invoice requests and response decoding | `shared/src/features/invoices/data/InvoiceRepository.kt` |
-| Deployed legacy invoice list JSON | `shared/src/features/invoices/data/dto/InvoiceListItemDto.kt` |
+| Paginated invoice list JSON | `shared/src/features/invoices/data/dto/InvoiceListItemDto.kt` |
 | v1 invoice detail JSON | `shared/src/features/invoices/data/dto/InvoiceDetailDto.kt` |
 | Current server-row preview | `shared/src/features/invoices/presentation/detail/ServerInvoiceDetailDialog.kt` |
 | Local demo invoice document and posting form | `shared/src/features/invoices/presentation/detail/DemoInvoiceDetail.kt` and `presentation/edit/InvoiceForm.kt` |
@@ -51,11 +51,11 @@ The checked-in frontend and v1 reference differ. Existing request routes and leg
 | --- | --- | --- |
 | `POST /auth/login` decodes `{ message }` | Login returns `{ user, activeCompany }` | Keep `LoginResponse`; verify against deployed server before migrating. The existing email/password request is allowed by v1. |
 | `GET /user/me` decodes `FullName`, `username`, nullable `company` | `GET /auth/session` returns Session; `GET /users/me` returns UserProfile | Keep current user response and field casing, flagged for verification. |
-| `GET /invoice?page=1&limit=5` decodes a bare array | `GET /invoices?page=1&pageSize=5` returns `{ data, pagination }` | Keep the existing request and `InvoiceListItemDto`. Do not change to the v1 envelope until the list integration is migrated together. The v1 list-item schema is an unspecified object. |
+| `GET /invoices?page=1&pageSize=5&sort=-issueDate` | Returns `{ data, pagination }` | `InvoicePageDto` decodes the envelope. `InvoiceListItemDto` matches the supplied v1 response sample. Pagination metadata stays in `InvoiceListState`. |
 | Empty detail-request stub | `GET /invoices/{invoiceId}` returns Invoice | Detail DTO and repository read method now use the separate v1 contract. This method is not invoked by the current list-row preview and has not been runtime verified. |
 | Ad hoc HTTP exceptions | `application/problem+json` | Centralized `ApiProblemDto` and an error decoder, with fallback for legacy errors and the existing UI messages. |
 
-The v1 detail schema specifies decimal strings for all money, percentages, and quantities. DTOs retain these strings and server-provided totals. Optional properties have nullable defaults. Snapshot fields whose shape is unspecified in OpenAPI remain `JsonObject` rather than invented typed properties. Legacy invoice money remains its existing USD/LBP string object. Rendering selects the record's currency without combining currencies or inventing an exchange rate. Shared demo money remains integer cents.
+The v1 detail schema specifies decimal strings for all money, percentages, and quantities. DTOs retain these strings and server-provided totals. Optional properties have nullable defaults. Snapshot fields whose shape is unspecified in OpenAPI remain `JsonObject` rather than invented typed properties. Invoice list money uses the decimal strings and per-record currency returned by the server. Rendering selects the record's currency without combining currencies or inventing an exchange rate. Shared demo money remains integer cents.
 
 A message-only login response is deliberately not renamed to `SessionDto`: it is a different API contract. Session response migration should update the repository, DTO and consumers together.
 
@@ -72,7 +72,7 @@ A message-only login response is deliberately not renamed to `SessionDto`: it is
 
 ## Existing source inconsistencies handled
 
-The supplied baseline contained a malformed, unused server invoice document overload with invalid tokens and unresolved demo-store calls. `LedgerWorkspace` also called an undeclared `ServerInvoiceDetailDialog`. The new invoice-owned dialog uses the existing compact preview fields from Dashboard and the already-loaded legacy row. It does not add unsupported payment or void requests. The intended full v1 document is a separate integration step.
+The supplied baseline contained a malformed, unused server invoice document overload with invalid tokens and unresolved demo-store calls. `LedgerWorkspace` also called an undeclared `ServerInvoiceDetailDialog`. The new invoice-owned dialog uses the existing compact preview fields from Dashboard and the already-loaded list summary. It does not add unsupported payment or void requests. The intended full v1 document is a separate integration step.
 
 The demo formatter declared a String parameter while performing Long arithmetic. Its original Long-cent signature was restored. Remote amounts use exact string display in the invoice presentation layer. An unreachable duplicate session-failure branch was removed while retaining the first branch's behavior.
 

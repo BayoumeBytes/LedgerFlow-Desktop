@@ -1,0 +1,13 @@
+package org.example.ktckmp.features.auth.data.dto
+
+import kotlinx.serialization.Serializable
+@Serializable
+data class User(
+    val id: String,
+    val fullName: String,
+    val username: String,
+    val email: String,
+    val phoneNumber: String,
+    val createdAt: String,
+    val updatedAt: String,
+)

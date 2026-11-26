@@ -7,7 +7,7 @@ import kotlinx.serialization.json.JsonObject
  * GET /api/v1/invoices/{invoiceId}, LedgerFlow v1 OpenAPI.
  * Monetary strings are major units in [currency]; never convert them to floating point.
  * Opaque snapshots stay JSON objects because the available OpenAPI does not specify their fields.
- * The current preview still displays the loaded legacy list row, not this endpoint.
+ * The current preview still displays the loaded list summary, not this endpoint.
  */
 @Serializable
 data class InvoiceDetailDto(

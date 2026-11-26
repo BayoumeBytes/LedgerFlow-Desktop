@@ -5,9 +5,23 @@
 {
   "file_scan_exclusions": [
     "**/.idea/**",
-    "**/.codex/**",
     "**/build/logs/**",
     "**/build/ic-cache/**",
     "...",
   ],
+  "languages": {
+    "Kotlin": {
+      "language_servers": ["kotlin-toolchain-lsp"],
+      "enable_language_server": true,
+      "show_completions_on_input": true,
+    },
+  },
+  "lsp": {
+    "kotlin-toolchain-lsp": {
+      "settings": {
+        "launcher": "/home/byomi/.cargo/bin/kmp-lsp",
+        "preferredTarget": "jvm",
+      },
+    },
+  },
 }

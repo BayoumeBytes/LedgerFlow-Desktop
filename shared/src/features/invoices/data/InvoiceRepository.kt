@@ -10,11 +10,18 @@ import io.ktor.http.HttpStatusCode
 
 class InvoiceRepository(private val client: HttpClient, private val baseUrl: String) {
 
-    suspend fun getInvoices(): List<InvoiceListItemDto> {
+    suspend fun getInvoices(
+        page: Int = 1,
+        pageSize: Int = 25,
+        sort: String = "-issueDate",
+    ): InvoicePageDto {
+        require(page in 1..100_000)
+        require(pageSize in 1..100)
 
-        val response = client.get("${baseUrl.trimEnd('/')}/invoice") {
-            parameter("page", 1)
-            parameter("limit", 5)
+        val response = client.get("${baseUrl.trimEnd('/')}/invoices") {
+            parameter("page", page)
+            parameter("pageSize", pageSize)
+            parameter("sort", sort)
         }
 
         if (response.status == HttpStatusCode.Unauthorized) {
@@ -23,7 +30,7 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
 
         response.requireApiSuccess("Could not load invoices: HTTP ${response.status.value}")
 
-        return response.body<List<InvoiceListItemDto>>()
+        return response.body<InvoicePageDto>()
     }
 
     // v1 detail contract is separate from the legacy list row.

@@ -26,9 +26,9 @@ class LoginViewModel(private val authApi: AuthRepository) : ViewModel() {
 
         viewModelScope.launch {
             try {
-                val user = authApi.me()
-                _state.value = if (user !=null) {
-                    AuthState.SignedIn(user)
+                val session = authApi.me()
+                _state.value = if (session != null) {
+                    AuthState.SignedIn(session)
                 } else {
                     AuthState.SignedOut
                 }
@@ -55,12 +55,11 @@ class LoginViewModel(private val authApi: AuthRepository) : ViewModel() {
             return
         }
 
+        _state.value = AuthState.SigningIn
         viewModelScope.launch {
             try {
-                  authApi.login(email,password)
-
-                  val user = authApi.me() ?:throw InvalidCredentialsException()
-                  _state.value = AuthState.SignedIn(user)
+                val session = authApi.login(email.trim(), password)
+                _state.value = AuthState.SignedIn(session)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: InvalidCredentialsException) {
@@ -101,4 +100,3 @@ class LoginViewModel(private val authApi: AuthRepository) : ViewModel() {
         }
     }
 }
-

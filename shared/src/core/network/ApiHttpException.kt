@@ -6,6 +6,8 @@ import io.ktor.http.isSuccess
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.Json
 
+private val problemJson = Json { ignoreUnknownKeys = true }
+
 open class ApiHttpException(
     val statusCode: Int,
     message: String,
@@ -16,7 +18,7 @@ open class ApiHttpException(
 internal suspend fun HttpResponse.requireApiSuccess(message: String) {
     if (status.isSuccess()) return
     val problem = try {
-        Json { ignoreUnknownKeys = true }.decodeFromString<ApiProblemDto>(bodyAsText())
+        problemJson.decodeFromString<ApiProblemDto>(bodyAsText())
     } catch (e: CancellationException) {
         throw e
     } catch (_: Exception) {

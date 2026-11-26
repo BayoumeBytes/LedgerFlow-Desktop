@@ -67,7 +67,7 @@ fun App() {
                         LedgerWorkspace(
                             state = state,
                             store = store,
-                            user = current.user,
+                            session = current.session,
                             logout = authViewModel::signOut,
                             invoiceState = invoiceState,
                             invoiceVm = invoiceVm,
