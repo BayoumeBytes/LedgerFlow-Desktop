@@ -35,7 +35,9 @@ All paths below are relative to the repository root.
 | Inventory list, local SKU/name filters and paging | `shared/src/features/inventory/presentation/list/InventoryScreen.kt`, `InventoryListState.kt`, and `InventoryViewModel.kt` |
 | Inventory request bodies, balances and movements | `shared/src/features/inventory/data/InventoryRepository.kt` and `data/dto/InventoryDtos.kt` |
 | Server stock adjustment form and validation | `shared/src/features/inventory/presentation/adjustment/StockAdjustmentRoute.kt`, `StockAdjustmentPresenter.kt`, and `StockAdjustmentState.kt` |
-| Product details/history and catalog PATCH form | `shared/src/features/products/presentation/detail/` and `presentation/edit/ProductEditorDialog.kt`, `ProductEditorPresenter.kt`, `ProductEditorState.kt` |
+| Products tab, category filtering and local pagination | `shared/src/features/products/presentation/list/ProductsScreen.kt`, `ProductsListState.kt`, and `ProductsViewModel.kt` |
+| Product POST/PATCH request fields | `shared/src/features/products/data/dto/ProductCatalogRequest.kt` |
+| Product details/history and shared create/edit form | `shared/src/features/products/presentation/detail/` and `presentation/edit/ProductEditorDialog.kt`, `ProductEditorPresenter.kt`, `ProductEditorState.kt` |
 | Shared searchable product selector | `shared/src/features/products/presentation/selection/` |
 | Remote statement request, entries and pagination | `shared/src/features/statements/data/StatementRepository.kt`, `data/dto/CustomerStatementDto.kt`, and `presentation/remote/` |
 | Customer detail request state | `shared/src/features/customers/presentation/detail/CustomerDetailPresenter.kt` and `CustomerDetailState.kt` |
@@ -61,7 +63,7 @@ All paths below are relative to the repository root.
 
 ## Data flow
 
-Inventory fetches every `/products` page with `includeArchived=true` and uses 25-row local pages. Search covers name and SKU across the entire loaded catalog; All, Low stock and Archived filters do not issue unsupported search parameters. Detail dialogs fetch `/products/{id}`, `/inventory/products/{id}`, and paginated `/inventory/products/{id}/movements`. Catalog edits PATCH `/products/{id}` with decimal-string prices; stock is excluded. Adjustment uses the shared product selector (active, stock-tracked products only), `/inventory/reasons`, and a fresh stock read. POST `/inventory/adjustments` sends a signed whole-number change, supported reason, optional notes, expectedQuantity, and an Idempotency-Key. Local validation mirrors basic server input constraints. Ambiguous responses lock the same payload/key for retry; rejected requests preserve input. Saves refresh inventory, detail history, stock attention and valuation reports. The separate legacy Products tab remains a demo; the server product detail/edit flows are reached from Inventory and dashboard stock alerts.
+Inventory fetches every `/products` page with `includeArchived=true` and uses 25-row local pages. Search covers name and SKU across the entire loaded catalog; All, Low stock and Archived filters do not issue unsupported search parameters. Detail dialogs fetch `/products/{id}`, `/inventory/products/{id}`, and paginated `/inventory/products/{id}/movements`. Catalog edits PATCH `/products/{id}` with decimal-string prices; stock is excluded. Adjustment uses the shared product selector (active, stock-tracked products only), `/inventory/reasons`, and a fresh stock read. POST `/inventory/adjustments` sends a signed whole-number change, supported reason, optional notes, expectedQuantity, and an Idempotency-Key. Local validation mirrors basic server input constraints. Ambiguous responses lock the same payload/key for retry; rejected requests preserve input. Saves refresh inventory, detail history, stock attention and valuation reports. Products now uses the same server catalog and product detail/edit flows as Inventory and dashboard stock alerts. Add product POSTs `/products` through the shared editor; existing records PATCH `/products/{id}`. `ProductCatalogRequest` is shared because both forms send the same editable catalog fields. Required inputs are name and unit price; the new form defaults currency to USD and unit to piece. SKU is omitted when blank, while blank cost/category/threshold are nullable. Prices remain exact decimal strings. Product creation returns to page 1 and refreshes Products, Inventory, dashboard stock alerts, and reports. Local category/name/SKU filters apply across all loaded catalog pages, including archived products.
 
 Remote customer statements require from/to dates and default to the current UTC month through today. The statement uses exact server-provided opening/closing balances, debit/credit totals, and running balances; no client accounting is performed. Requests carry the returned cutoff across pages of 25 to keep a stable snapshot. DataTable adapts to the existing mobile card presentation. Loading/errors and retries are supported, and requests are cancelled on dialog dismissal. No statement request is made before View statement is opened.
 
@@ -75,7 +77,7 @@ Dashboard metrics load `/reports` with UTC year-to-date dates by default; the pe
 
 `app/App.kt` constructs the existing ViewModels with repositories through constructor injection. Remote repositories receive `ApiClient.httpClient`. The shared client keeps the existing JSON settings and the same `PersistentCookiesStorage` and platform `SessionStore` implementations. Feature DTOs describe JSON contracts. Repositories decode them. Presentation ViewModels expose StateFlow. Screens collect state and emit callbacks.
 
-Dashboard stock attention loads `/products` through `ProductRepository` and `StockAttentionViewModel`. Because the endpoint has no low-stock query filter, it scans all pages and retains active, stock-tracked products with the server-provided `isLowStock` flag. Selecting a row opens a read-only server summary. The main products and inventory screens, along with customers, payments, statements, expenses, reports, and settings, still operate on the shared in-memory demo store. Their presentation code now lives under the owning feature. API repositories and DTOs have only been created for the integrations that exist. Filters use a shared saveable `RecordListState`, instantiated independently by each record screen. Form state remains beside each feature's form composable.
+Dashboard stock attention loads `/products` through `ProductRepository` and `StockAttentionViewModel`. Because the endpoint has no low-stock query filter, it scans all pages and retains active, stock-tracked products with the server-provided `isLowStock` flag. Selecting a row opens the server product detail dialog with edit and adjustment actions. Products, Inventory, and Customers use their API flows described above. Remaining unconnected screens continue using the shared in-memory demo store. Their presentation code now lives under the owning feature. API repositories and DTOs have only been created for the integrations that exist. Filters use a shared saveable `RecordListState`, instantiated independently by each record screen. Form state remains beside each feature's form composable.
 
 ## API contract verification
 
@@ -281,9 +283,9 @@ shared/src/
 │   ├── products/
 │   │   ├── data/
 │   │   │   ├── dto/
+│   │   │   │   ├── ProductCatalogRequest.kt
 │   │   │   │   ├── ProductListItemDto.kt
-│   │   │   │   ├── ProductPageDto.kt
-│   │   │   │   └── UpdateProductRequest.kt
+│   │   │   │   └── ProductPageDto.kt
 │   │   │   └── ProductRepository.kt
 │   │   └── presentation/
 │   │       ├── detail/
@@ -297,7 +299,9 @@ shared/src/
 │   │       │   ├── ProductEditorState.kt
 │   │       │   └── ProductForm.kt
 │   │       ├── list/
-│   │       │   └── ProductsScreen.kt
+│   │       │   ├── ProductsListState.kt
+│   │       │   ├── ProductsScreen.kt
+│   │       │   └── ProductsViewModel.kt
 │   │       ├── selection/
 │   │       │   ├── ProductPicker.kt
 │   │       │   ├── ProductPickerState.kt

@@ -1,10 +1,11 @@
 package org.example.ktckmp.features.products.data
 
+import io.ktor.client.request.post
 import io.ktor.client.request.patch
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
-import org.example.ktckmp.features.products.data.dto.UpdateProductRequest
+import org.example.ktckmp.features.products.data.dto.ProductCatalogRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -47,7 +48,16 @@ class ProductRepository(private val client: HttpClient, private val baseUrl: Str
         return response.body<ProductListItemDto>()
     }
 
-    suspend fun updateProduct(id: String, request: UpdateProductRequest): ProductListItemDto {
+    suspend fun createProduct(request: ProductCatalogRequest): ProductListItemDto {
+        val response = client.post("${baseUrl.trimEnd('/')}/products") {
+            contentType(ContentType.Application.Json)
+            setBody(request)
+        }
+        response.requireApiSuccess("Could not create product: HTTP ${response.status.value}")
+        return response.body<ProductListItemDto>()
+    }
+
+    suspend fun updateProduct(id: String, request: ProductCatalogRequest): ProductListItemDto {
         val response = client.patch("${baseUrl.trimEnd('/')}/products/$id") {
             contentType(ContentType.Application.Json)
             setBody(request)

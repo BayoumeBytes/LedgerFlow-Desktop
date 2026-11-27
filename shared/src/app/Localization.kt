@@ -6,6 +6,8 @@ import org.example.ktckmp.resources.*
 
 val LocalArabic = staticCompositionLocalOf { false }
 private val englishResources = mapOf(
+    "Products are loaded and saved on the server. Search matches name and SKU locally." to Res.string.products_server_notice,
+    "Could not save product." to Res.string.product_save_error,
     "Inventory uses server data. Search matches product name and SKU locally." to Res.string.inventory_server_notice,
     "Stock not tracked" to Res.string.inventory_not_tracked,
     "Could not load inventory." to Res.string.inventory_load_error,
@@ -392,6 +394,8 @@ private val englishResources = mapOf(
     "⌄" to Res.string.s_21b1868dde,
 )
 private val arabicResources = mapOf(
+    "Products are loaded and saved on the server. Search matches name and SKU locally." to Res.string.products_server_notice_ar,
+    "Could not save product." to Res.string.product_save_error_ar,
     "Inventory uses server data. Search matches product name and SKU locally." to Res.string.inventory_server_notice_ar,
     "Stock not tracked" to Res.string.inventory_not_tracked_ar,
     "Could not load inventory." to Res.string.inventory_load_error_ar,

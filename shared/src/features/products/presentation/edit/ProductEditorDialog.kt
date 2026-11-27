@@ -15,11 +15,11 @@ import org.example.ktckmp.features.products.data.ProductRepository
 import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 
 @Composable
-fun ProductEditorDialog(product: ProductListItemDto, close: () -> Unit, onSaved: (ProductListItemDto) -> Unit) {
+fun ProductEditorDialog(product: ProductListItemDto? = null, close: () -> Unit, onSaved: (ProductListItemDto) -> Unit) {
     val scope = rememberCoroutineScope()
-    val presenter = remember(product.id, scope) { ProductEditorPresenter(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), product, scope) }
+    val presenter = remember(product?.id, scope) { ProductEditorPresenter(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), product, scope) }
     val state by presenter.state.collectAsStateWithLifecycle()
-    FormDialog("Edit product", close, dismissEnabled = !state.saving) {
+    FormDialog(if (product == null) "Add product" else "Edit product", close, dismissEnabled = !state.saving) {
         ProductInput("Product name", state.name, { presenter.update(state.copy(name = it)) }, !state.saving)
         ProductInput("SKU", state.sku, { presenter.update(state.copy(sku = it)) }, !state.saving)
         ProductInput("Category", state.category, { presenter.update(state.copy(category = it)) }, !state.saving)

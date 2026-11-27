@@ -2,9 +2,9 @@ package org.example.ktckmp.features.products.data.dto
 
 import kotlinx.serialization.Serializable
 
-/** Catalog-only update; stock is changed exclusively through inventory adjustments. */
+/** Catalog fields shared by POST and PATCH /products. Stock is adjusted separately. */
 @Serializable
-data class UpdateProductRequest(
+data class ProductCatalogRequest(
     val name: String,
     val unitPrice: String,
     val currency: String,

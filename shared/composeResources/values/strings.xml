@@ -784,4 +784,8 @@
     <string name="reason_returned_ar">مرتجع</string>
     <string name="reason_sold">Sold</string>
     <string name="reason_sold_ar">مباع</string>
+    <string name="products_server_notice">Products are loaded and saved on the server. Search matches name and SKU locally.</string>
+    <string name="products_server_notice_ar">يتم تحميل المنتجات وحفظها على الخادم. يبحث الاسم ورمز SKU محلياً.</string>
+    <string name="product_save_error">Could not save product.</string>
+    <string name="product_save_error_ar">تعذّر حفظ المنتج.</string>
 </resources>

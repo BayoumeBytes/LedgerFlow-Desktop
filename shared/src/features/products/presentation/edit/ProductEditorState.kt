@@ -1,7 +1,7 @@
 package org.example.ktckmp.features.products.presentation.edit
 
 import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.products.data.dto.UpdateProductRequest
+import org.example.ktckmp.features.products.data.dto.ProductCatalogRequest
 
 data class ProductEditorState(
     val name: String, val sku: String, val category: String, val unit: String,
@@ -16,7 +16,7 @@ data class ProductEditorState(
         threshold.isNotBlank() && (threshold.toLongOrNull() == null || threshold.toLong() !in 0..9_007_199_254_740_991L) -> "Enter a non-negative whole threshold or leave it blank."
         else -> null
     }
-    fun toRequest() = UpdateProductRequest(
+    fun toRequest() = ProductCatalogRequest(
         name.trim(), price.trim(), currency, unit.trim(), active,
         category.trim().takeIf { it.isNotEmpty() }, cost.trim().takeIf { it.isNotEmpty() }, threshold.toLongOrNull(),
         description.trim(), sku.trim().takeIf { it.isNotEmpty() },
@@ -29,3 +29,8 @@ internal fun ProductListItemDto.toEditorState() = ProductEditorState(
 )
 
 private fun validCatalogPrice(value: String) = value.trim().matches(Regex("""[0-9]{1,16}(\.[0-9]{1,2})?"""))
+
+internal fun newProductEditorState() = ProductEditorState(
+    name = "", sku = "", category = "", unit = "piece", price = "", currency = "USD",
+    cost = "", threshold = "", description = "", active = true, hadSku = false,
+)

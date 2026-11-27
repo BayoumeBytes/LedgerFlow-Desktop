@@ -383,4 +383,6 @@
     <string name="reason_stock_count">جرد المخزون</string>
     <string name="reason_returned">مرتجع</string>
     <string name="reason_sold">مباع</string>
+    <string name="products_server_notice">يتم تحميل المنتجات وحفظها على الخادم. يبحث الاسم ورمز SKU محلياً.</string>
+    <string name="product_save_error">تعذّر حفظ المنتج.</string>
 </resources>

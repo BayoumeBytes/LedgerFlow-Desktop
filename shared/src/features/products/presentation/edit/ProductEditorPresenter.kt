@@ -9,8 +9,8 @@ import org.example.ktckmp.core.network.ApiHttpException
 import org.example.ktckmp.features.products.data.ProductRepository
 import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 
-class ProductEditorPresenter(private val repository: ProductRepository, private val original: ProductListItemDto, private val scope: CoroutineScope) {
-    private val mutableState = MutableStateFlow(original.toEditorState())
+class ProductEditorPresenter(private val repository: ProductRepository, private val original: ProductListItemDto?, private val scope: CoroutineScope) {
+    private val mutableState = MutableStateFlow(original?.toEditorState() ?: newProductEditorState())
     val state = mutableState.asStateFlow()
     private var completed = false
     fun update(form: ProductEditorState) { if (!mutableState.value.saving && !completed) mutableState.value = form.copy(error = null) }
@@ -22,11 +22,11 @@ class ProductEditorPresenter(private val repository: ProductRepository, private 
         mutableState.value = form.copy(saving = true, error = null)
         scope.launch {
             try {
-                val updated = repository.updateProduct(original.id, form.toRequest())
+                val updated = if (original == null) repository.createProduct(form.toRequest()) else repository.updateProduct(original.id, form.toRequest())
                 completed = true
                 mutableState.value = mutableState.value.copy(saving = false)
                 onSaved(updated)
-            } catch (e: CancellationException) { throw e } catch (e: Exception) { mutableState.value = mutableState.value.copy(saving = false, error = (e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Could not update product.") }
+            } catch (e: CancellationException) { throw e } catch (e: Exception) { mutableState.value = mutableState.value.copy(saving = false, error = (e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Could not save product.") }
         }
     }
 }
