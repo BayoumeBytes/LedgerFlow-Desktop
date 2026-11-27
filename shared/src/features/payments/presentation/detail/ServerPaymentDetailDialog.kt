@@ -69,11 +69,11 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
                     if (native && paymentUnits(payment.refundedAmount, payment.currency) == 0L)
                         TextButton({ allocationId = null; reverse = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Reverse payment")) }
                     SectionLabel("Refund and reversal history")
+                    val history = state.history
                     when {
                         state.historyLoading -> LinearProgressIndicator(Modifier.fillMaxWidth())
                         state.historyError != null -> { ErrorText(state.historyError); TextButton({ presenter.history(state.historyPage) }) { Text(L("Retry")) } }
-                        state.history != null -> {
-                            val history = state.history
+                        history != null -> {
                             DataTable(listOf("Date", "Type", "Amount", "Reason"), history.data.map { listOf(it.postedAt?.substringBefore('T').detailValue(), paymentCorrectionLabel(it.kind), moneyOrMissing(it.amount, it.currency), it.reason.detailValue()) }, null)
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                 TextButton({ presenter.history(state.historyPage - 1) }, enabled = state.historyPage > 1) { Text(L("Previous")) }
