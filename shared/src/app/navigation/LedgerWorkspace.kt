@@ -38,6 +38,11 @@ import org.example.ktckmp.features.customers.presentation.list.CustomerListViewM
 import org.example.ktckmp.features.customers.presentation.list.CustomersScreen
 import org.example.ktckmp.features.customers.presentation.detail.ServerCustomerDetailDialog
 
+import org.example.ktckmp.features.inventory.presentation.list.InventoryListState
+import org.example.ktckmp.features.inventory.presentation.list.InventoryViewModel
+import org.example.ktckmp.features.inventory.presentation.list.InventoryScreen
+import org.example.ktckmp.features.inventory.presentation.adjustment.StockAdjustmentDialog
+
 @Composable
 fun LedgerWorkspace(
     state: DemoState,
@@ -49,6 +54,8 @@ fun LedgerWorkspace(
     invoiceBrowserVm: InvoiceBrowserViewModel,
     customerState: CustomerListState,
     customerVm: CustomerListViewModel,
+    inventoryState: InventoryListState,
+    inventoryVm: InventoryViewModel,
     stockState: StockAttentionState,
     retryStock: () -> Unit,
     metricsState: DashboardMetricsState,
@@ -65,6 +72,7 @@ fun LedgerWorkspace(
         mutableStateOf<InvoiceListItemDto?>(null)
     }
     var selectedApiCustomer by remember { mutableStateOf<CustomerDto?>(null) }
+    var stockAdjustmentOpen by remember { mutableStateOf(false) }
     var selectedApiProduct by remember { mutableStateOf<ProductListItemDto?>(null) }
 
     val snack = remember { SnackbarHostState() }
@@ -78,7 +86,13 @@ fun LedgerWorkspace(
         invoiceVm.loadInvoices()
         customerVm.retry()
         retryMetrics()
-        if (posted) retryStock()
+        if (posted) { retryStock(); inventoryVm.refresh() }
+    }
+
+    fun inventoryChanged() {
+        inventoryVm.refresh()
+        retryStock()
+        retryMetrics()
     }
 
     val allowed =
@@ -275,6 +289,17 @@ fun LedgerWorkspace(
                                             )
                                         }
 
+                                        "Inventory" -> {
+                                            LaunchedEffect(Unit) { inventoryVm.ensureLoaded() }
+                                            InventoryScreen(
+                                                inventoryState, inventoryVm::search, inventoryVm::filter,
+                                                adjust = { stockAdjustmentOpen = true },
+                                                detail = { selectedApiProduct = it },
+                                                previous = inventoryVm::previousPage, next = inventoryVm::nextPage,
+                                                retry = inventoryVm::refresh,
+                                            )
+                                        }
+
                                         "Settings" ->
                                             SettingsScreen(
                                                 state,
@@ -359,8 +384,12 @@ fun LedgerWorkspace(
                 )
             }
             selectedApiProduct?.let { product ->
-                ServerProductDetailDialog(product, close = { selectedApiProduct = null })
+                ServerProductDetailDialog(product, close = { selectedApiProduct = null }, onChanged = ::inventoryChanged)
             }
+            if (stockAdjustmentOpen) StockAdjustmentDialog(
+                close = { stockAdjustmentOpen = false },
+                onSaved = { stockAdjustmentOpen = false; inventoryChanged(); notify("Stock adjusted.") },
+            )
             editor?.let { value ->
                 key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
                     customerVm.refreshAfterCreate()

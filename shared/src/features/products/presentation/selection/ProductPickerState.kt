@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.example.ktckmp.features.products.presentation.selection
 
 import org.example.ktckmp.core.network.PaginationDto
 import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 
-data class InvoiceProductPickerState(
+data class ProductPickerState(
     val input: String = "",
     val search: String = "",
     val products: List<ProductListItemDto> = emptyList(),

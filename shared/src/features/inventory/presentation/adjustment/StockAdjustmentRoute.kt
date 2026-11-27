@@ -1,0 +1,48 @@
+package org.example.ktckmp.features.inventory.presentation.adjustment
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.example.ktckmp.app.L
+import org.example.ktckmp.core.network.ApiClient
+import org.example.ktckmp.core.network.ApiConfig
+import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.inventory.data.InventoryRepository
+import org.example.ktckmp.features.products.data.ProductRepository
+import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.example.ktckmp.features.products.presentation.selection.ProductSelector
+
+@Composable
+fun StockAdjustmentDialog(initialProduct: ProductListItemDto? = null, close: () -> Unit, onSaved: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val presenter = remember(scope, initialProduct?.id) {
+        StockAdjustmentPresenter(InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL), ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope, initialProduct)
+    }
+    val state by presenter.state.collectAsStateWithLifecycle()
+    val picker by presenter.picker.state.collectAsStateWithLifecycle()
+    LaunchedEffect(presenter) { presenter.start() }
+    FormDialog("Adjust stock", close, dismissEnabled = !state.saving) {
+        ProductSelector(
+            enabled = !state.locked, label = "Product", state = picker,
+            onOpen = presenter.picker::ensureLoaded, onSearch = presenter::searchProduct,
+            onSelect = presenter::selectProduct, onLoadMore = presenter.picker::loadMore, onRetry = presenter.picker::retry,
+        )
+        if (state.stockLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+        InfoRow("Current stock", state.balance?.quantity?.toString() ?: "—")
+        TextButton(presenter::refreshStock, enabled = picker.selected != null && !state.locked && !state.stockLoading) { Text(L("Refresh current stock")) }
+        OutlinedTextField(state.quantity, { presenter.update(state.copy(quantity = it)) }, label = { Text(L("Quantity change · e.g. 10 or -2")) }, modifier = Modifier.fillMaxWidth(), enabled = !state.locked, singleLine = true)
+        when {
+            state.reasonsLoading -> LinearProgressIndicator(Modifier.fillMaxWidth())
+            state.reasons.isEmpty() -> TextButton(presenter::loadReasons, enabled = !state.saving) { Text(L("Retry adjustment reasons")) }
+            state.locked -> InfoRow("Adjustment reason", L(stockReasonLabel(state.reason)))
+            else -> SelectField("Adjustment reason", stockReasonLabel(state.reason), state.reasons.map(::stockReasonLabel), { presenter.update(state.copy(reason = state.reasons[it])) })
+        }
+        OutlinedTextField(state.notes, { presenter.update(state.copy(notes = it)) }, label = { Text(L("Notes")) }, modifier = Modifier.fillMaxWidth(), enabled = !state.locked, minLines = 2)
+        ErrorText(state.error)
+        if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
+        if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
+        Action("Confirm adjustment", { presenter.submit(onSaved) }, enabled = !state.saving && !state.stockLoading && !state.reasonsLoading)
+    }
+}

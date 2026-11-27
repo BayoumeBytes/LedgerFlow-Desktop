@@ -32,11 +32,16 @@ All paths below are relative to the repository root.
 | Create customer JSON fields and opening balance | `shared/src/features/customers/data/dto/CreateCustomerRequest.kt` |
 | Customer response and requests | `shared/src/features/customers/data/dto/CustomerDto.kt`, `CustomerPageDto.kt`, and `data/CustomerRepository.kt` |
 | Customer balance and related activity DTOs | `shared/src/features/customers/data/dto/CustomerBalanceDto.kt`, shared `InvoicePageDto.kt`, and `features/payments/data/dto/PaymentPageDto.kt` |
+| Inventory list, local SKU/name filters and paging | `shared/src/features/inventory/presentation/list/InventoryScreen.kt`, `InventoryListState.kt`, and `InventoryViewModel.kt` |
+| Inventory request bodies, balances and movements | `shared/src/features/inventory/data/InventoryRepository.kt` and `data/dto/InventoryDtos.kt` |
+| Server stock adjustment form and validation | `shared/src/features/inventory/presentation/adjustment/StockAdjustmentRoute.kt`, `StockAdjustmentPresenter.kt`, and `StockAdjustmentState.kt` |
+| Product details/history and catalog PATCH form | `shared/src/features/products/presentation/detail/` and `presentation/edit/ProductEditorDialog.kt`, `ProductEditorPresenter.kt`, `ProductEditorState.kt` |
+| Shared searchable product selector | `shared/src/features/products/presentation/selection/` |
 | Remote statement request, entries and pagination | `shared/src/features/statements/data/StatementRepository.kt`, `data/dto/CustomerStatementDto.kt`, and `presentation/remote/` |
 | Customer detail request state | `shared/src/features/customers/presentation/detail/CustomerDetailPresenter.kt` and `CustomerDetailState.kt` |
 | Shared customer detail layout and server preview | `shared/src/features/customers/presentation/detail/CustomerProfile.kt` and `ServerCustomerDetailDialog.kt` |
 | Create invoice form and submission state | `shared/src/features/invoices/presentation/edit/CreateInvoiceRoute.kt`, `CreateInvoiceState.kt`, and `CreateInvoicePresenter.kt` |
-| Invoice customer/product searchable dropdowns | `shared/src/features/invoices/presentation/edit/InvoiceCustomerSelector.kt`, `InvoiceProductSelector.kt`, and their picker/state files |
+| Invoice customer/product searchable dropdowns | `shared/src/features/invoices/presentation/edit/InvoiceCustomerSelector.kt` and shared product picker files under `features/products/presentation/selection/` |
 | Create invoice JSON and mutation endpoints | `shared/src/features/invoices/data/dto/CreateInvoiceRequest.kt` and `InvoiceRepository.kt` |
 | Invoices tab pagination, loading and filters | `shared/src/features/invoices/presentation/list/InvoiceBrowserViewModel.kt`, `InvoiceBrowserState.kt`, and `data/InvoiceListQuery.kt` |
 | Invoice detail loading and response mapping | `shared/src/features/invoices/presentation/detail/InvoiceDetailPresenter.kt`, `InvoiceDetailState.kt`, and `InvoiceDetailMapping.kt` |
@@ -56,9 +61,11 @@ All paths below are relative to the repository root.
 
 ## Data flow
 
+Inventory fetches every `/products` page with `includeArchived=true` and uses 25-row local pages. Search covers name and SKU across the entire loaded catalog; All, Low stock and Archived filters do not issue unsupported search parameters. Detail dialogs fetch `/products/{id}`, `/inventory/products/{id}`, and paginated `/inventory/products/{id}/movements`. Catalog edits PATCH `/products/{id}` with decimal-string prices; stock is excluded. Adjustment uses the shared product selector (active, stock-tracked products only), `/inventory/reasons`, and a fresh stock read. POST `/inventory/adjustments` sends a signed whole-number change, supported reason, optional notes, expectedQuantity, and an Idempotency-Key. Local validation mirrors basic server input constraints. Ambiguous responses lock the same payload/key for retry; rejected requests preserve input. Saves refresh inventory, detail history, stock attention and valuation reports. The separate legacy Products tab remains a demo; the server product detail/edit flows are reached from Inventory and dashboard stock alerts.
+
 Remote customer statements require from/to dates and default to the current UTC month through today. The statement uses exact server-provided opening/closing balances, debit/credit totals, and running balances; no client accounting is performed. Requests carry the returned cutoff across pages of 25 to keep a stable snapshot. DataTable adapts to the existing mobile card presentation. Loading/errors and retries are supported, and requests are cancelled on dialog dismissal. No statement request is made before View statement is opened.
 
-New invoices use `CreateInvoiceRoute` with form-scoped presentation state and the shared cookie client. Customer/product pickers request 25 records per page; their final menu action appends the next page. Search is debounced, cancels previous requests, and sends `search` with page 1. This follows the supplied deployed search contract (older adjacent server source may reject that parameter). Quantities and per-item discount/tax percentages stay decimal strings. Catalogue price is shown as reference; the request leaves pricing/totals to the server and prevents mixing product currencies. Save draft posts the supplied body to `/invoices`; Post invoice then posts `{ version }` to `/invoices/{id}/issue`. Each operation has an idempotency key. Lost responses retain the same payload/key for retry, and a failed issue reuses the created draft. Fields and modal dismissal are disabled during submission; an ambiguous response keeps fields locked for retry. Successful mutations refresh invoice lists/report totals and posted stock alerts. Request DTOs contain UUIDs and never enter the integer-ID demo store.
+New invoices use `CreateInvoiceRoute` with form-scoped presentation state and the shared cookie client. Customer search is debounced and requests 25 records per server page using `search`. The shared product picker caches all catalog pages and searches name/SKU locally, displaying 25 matches at a time with a final Load more action. Product requests only send page, pageSize and includeArchived, matching the supplied controller contract. Quantities and per-item discount/tax percentages stay decimal strings. Catalogue price is shown as reference; the request leaves pricing/totals to the server and prevents mixing product currencies. Save draft posts the supplied body to `/invoices`; Post invoice then posts `{ version }` to `/invoices/{id}/issue`. Each operation has an idempotency key. Lost responses retain the same payload/key for retry, and a failed issue reuses the created draft. Fields and modal dismissal are disabled during submission; an ambiguous response keeps fields locked for retry. Successful mutations refresh invoice lists/report totals and posted stock alerts. Request DTOs contain UUIDs and never enter the integer-ID demo store.
 
 Customers loads `/customers?page=1&pageSize=20` using the existing shared cookie client. Its Current balance column reads the optional `currentBalance.amount/currency` object directly from each list row, avoiding per-row balance requests. Tax ID and Notes are not shown in the customer detail dialog. Its ViewModel retains page/search state and clears it on logout. The endpoint only accepts pagination, so name/email/phone search is explicitly scoped to the current page. Opening a customer fetches `/customers/{id}` with a dialog-scoped presenter, loading/retry states, and cancellation on dismissal. List rows and detail responses reuse `CustomerDto` because their profile shape is identical. Profile, balance, related invoices, and related payments load independently. Balance uses `summary.importedOpeningNet` and `summary.netBalance` in the returned accounting currency. Activity reads request page 1 with page size 5. Profile details reuse the demo profile layout; address line and city are combined, and missing fields display `—`; balance amounts that are null/missing/zero display `0`. View statement opens the remote statement dialog on demand. Edit customer reuses the loaded profile (no GET on edit), hides opening balance, and sends editable profile fields to `PATCH /customers/{id}`. Explicit null clears optional email/address/city fields. The returned profile updates the open dialog and refreshes the customer list. New invoice opens the same create form as the Invoices tab with the loaded customer preselected; both save/post endpoints remain shared. Success refreshes customer balances/activity, lists, dashboard reports and posted stock alerts. Record payment remains visible and disabled with an explanation. Add customer now sends `POST /customers` using `CreateCustomerRequest`; name/phone are required and blank optional email is omitted; optional opening balance uses exact decimal strings, USD/LBP, and DEBIT (customer owes us) or CREDIT (we owe customer). Empty effective date/reference/notes are omitted so the server can apply defaults. Validation and server failures preserve the form; saving disables duplicate taps and modal dismissal. On success, page 1 of the customer list and reports refresh. Existing local demo profile editing remains separate.
 
@@ -211,11 +218,20 @@ shared/src/
 │   │       └── list/
 │   │           └── ExpensesScreen.kt
 │   ├── inventory/
+│   │   ├── data/
+│   │   │   ├── dto/
+│   │   │   │   └── InventoryDtos.kt
+│   │   │   └── InventoryRepository.kt
 │   │   └── presentation/
 │   │       ├── adjustment/
-│   │       │   └── StockAdjustmentForm.kt
+│   │       │   ├── StockAdjustmentForm.kt
+│   │       │   ├── StockAdjustmentPresenter.kt
+│   │       │   ├── StockAdjustmentRoute.kt
+│   │       │   └── StockAdjustmentState.kt
 │   │       └── list/
-│   │           └── InventoryScreen.kt
+│   │           ├── InventoryListState.kt
+│   │           ├── InventoryScreen.kt
+│   │           └── InventoryViewModel.kt
 │   ├── invoices/
 │   │   ├── data/
 │   │   │   ├── dto/
@@ -241,9 +257,6 @@ shared/src/
 │   │       │   ├── InvoiceCustomerPickerState.kt
 │   │       │   ├── InvoiceCustomerSelector.kt
 │   │       │   ├── InvoiceForm.kt
-│   │       │   ├── InvoiceProductPicker.kt
-│   │       │   ├── InvoiceProductPickerState.kt
-│   │       │   ├── InvoiceProductSelector.kt
 │   │       │   ├── InvoiceTotalsPreview.kt
 │   │       │   └── LineDraft.kt
 │   │       ├── list/
@@ -269,16 +282,26 @@ shared/src/
 │   │   ├── data/
 │   │   │   ├── dto/
 │   │   │   │   ├── ProductListItemDto.kt
-│   │   │   │   └── ProductPageDto.kt
+│   │   │   │   ├── ProductPageDto.kt
+│   │   │   │   └── UpdateProductRequest.kt
 │   │   │   └── ProductRepository.kt
 │   │   └── presentation/
 │   │       ├── detail/
 │   │       │   ├── ProductDetail.kt
+│   │       │   ├── ProductDetailPresenter.kt
+│   │       │   ├── ProductDetailState.kt
 │   │       │   └── ServerProductDetailDialog.kt
 │   │       ├── edit/
+│   │       │   ├── ProductEditorDialog.kt
+│   │       │   ├── ProductEditorPresenter.kt
+│   │       │   ├── ProductEditorState.kt
 │   │       │   └── ProductForm.kt
 │   │       ├── list/
 │   │       │   └── ProductsScreen.kt
+│   │       ├── selection/
+│   │       │   ├── ProductPicker.kt
+│   │       │   ├── ProductPickerState.kt
+│   │       │   └── ProductSelector.kt
 │   │       └── stock/
 │   │           ├── StockAttentionSection.kt
 │   │           ├── StockAttentionState.kt

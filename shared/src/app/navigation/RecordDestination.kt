@@ -9,7 +9,6 @@ import org.example.ktckmp.app.navigation.Editor
 import org.example.ktckmp.core.model.*
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.products.presentation.list.ProductsScreen
-import org.example.ktckmp.features.inventory.presentation.list.InventoryScreen
 import org.example.ktckmp.features.payments.presentation.list.PaymentsScreen
 import org.example.ktckmp.features.expenses.presentation.list.ExpensesScreen
 import org.example.ktckmp.features.statements.presentation.StatementsScreen
@@ -19,7 +18,6 @@ import org.example.ktckmp.features.reports.presentation.ReportsScreen
 fun RecordDestination(page: String, state: DemoState, edit: (Editor) -> Unit, detail: (Editor) -> Unit) {
     when (page) {
         "Products" -> ProductsScreen(state, edit, detail)
-        "Inventory" -> InventoryScreen(state, edit, detail)
         "Payments" -> PaymentsScreen(state, edit, detail)
         "Expenses" -> ExpensesScreen(state, edit, detail)
         "Statements" -> StatementsScreen(state)

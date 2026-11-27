@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.example.ktckmp.features.products.presentation.selection
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -13,9 +13,10 @@ import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun InvoiceProductSelector(
+fun ProductSelector(
     enabled: Boolean = true,
-    state: InvoiceProductPickerState,
+    label: String = "Add product",
+    state: ProductPickerState,
     onOpen: () -> Unit,
     onSearch: (String) -> Unit,
     onSelect: (ProductListItemDto) -> Unit,
@@ -38,7 +39,7 @@ fun InvoiceProductSelector(
                 onSearch(it.take(255))
                 expanded = true
             },
-            label = { Text(L("Add product")) },
+            label = { Text(L(label)) },
             placeholder = { Text(L("Search products")) },
             singleLine = true,
             textStyle = RecordTextStyle,

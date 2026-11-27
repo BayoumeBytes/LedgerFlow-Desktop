@@ -1,5 +1,10 @@
 package org.example.ktckmp.features.products.data
 
+import io.ktor.client.request.patch
+import io.ktor.client.request.setBody
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import org.example.ktckmp.features.products.data.dto.UpdateProductRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -9,33 +14,48 @@ import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 import org.example.ktckmp.features.products.data.dto.ProductPageDto
 
 class ProductRepository(private val client: HttpClient, private val baseUrl: String) {
-    suspend fun getProducts(page: Int = 1, pageSize: Int = 100, search: String = ""): ProductPageDto {
+    suspend fun getProducts(page: Int = 1, pageSize: Int = 100, includeArchived: Boolean = false): ProductPageDto {
         require(page in 1..100_000)
         require(pageSize in 1..100)
         val response = client.get("${baseUrl.trimEnd('/')}/products") {
             parameter("page", page)
             parameter("pageSize", pageSize)
-            parameter("includeArchived", false)
-            if (search.isNotBlank()) parameter("search", search.trim())
+            parameter("includeArchived", includeArchived)
         }
         response.requireApiSuccess("Could not load products: HTTP ${response.status.value}")
         return response.body<ProductPageDto>()
     }
 
-    /** No low-stock server filter exists. Scan pages, retaining only matching summaries. */
-    suspend fun getStockAttention(): List<ProductListItemDto> {
-        val products = mutableListOf<ProductListItemDto>()
+    /** Fetch every catalog page so local name/SKU search never misses later pages. */
+    suspend fun getAllProducts(includeArchived: Boolean = false): List<ProductListItemDto> {
+        val records = mutableListOf<ProductListItemDto>()
         var pageNumber = 1
         while (true) {
-            val page = getProducts(page = pageNumber)
+            val page = getProducts(page = pageNumber, includeArchived = includeArchived)
             check(page.pagination.page == pageNumber) { "Unexpected product pagination." }
-            products += page.data.filter { it.isActive && it.tracksStock && it.isLowStock }
+            records += page.data
             if (!page.pagination.hasNextPage) break
-            check(pageNumber < 100_000 && pageNumber < page.pagination.totalPages) {
-                "Unexpected product pagination."
-            }
+            check(pageNumber < 100_000 && pageNumber < page.pagination.totalPages) { "Unexpected product pagination." }
             pageNumber++
         }
-        return products.distinctBy { it.id }
+        return records.distinctBy { it.id }
     }
+
+    suspend fun getProductById(id: String): ProductListItemDto {
+        val response = client.get("${baseUrl.trimEnd('/')}/products/$id")
+        response.requireApiSuccess("Could not load product: HTTP ${response.status.value}")
+        return response.body<ProductListItemDto>()
+    }
+
+    suspend fun updateProduct(id: String, request: UpdateProductRequest): ProductListItemDto {
+        val response = client.patch("${baseUrl.trimEnd('/')}/products/$id") {
+            contentType(ContentType.Application.Json)
+            setBody(request)
+        }
+        response.requireApiSuccess("Could not update product: HTTP ${response.status.value}")
+        return response.body<ProductListItemDto>()
+    }
+
+    suspend fun getStockAttention(): List<ProductListItemDto> =
+        getAllProducts().filter { it.isActive && it.tracksStock && it.isLowStock }
 }

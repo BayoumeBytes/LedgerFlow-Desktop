@@ -3,47 +3,46 @@ package org.example.ktckmp.features.inventory.presentation.list
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.*
-import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.model.*
+import androidx.compose.ui.Modifier
+import org.example.ktckmp.app.L
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 
 @Composable
-fun InventoryScreen(s: DemoState, edit: (Editor) -> Unit, detail: (Editor) -> Unit) {
-    val filters = rememberRecordListState()
-    val options = listOf("All products", "Low stock", "Archived")
+fun InventoryScreen(
+    state: InventoryListState, search: (String) -> Unit, filter: (Int) -> Unit,
+    adjust: () -> Unit, detail: (ProductListItemDto) -> Unit,
+    previous: () -> Unit, next: () -> Unit, retry: () -> Unit,
+) {
+    val filters = remember { RecordListState().apply { this.search = state.search; this.filter = state.filter } }
+    LaunchedEffect(filters.search) { search(filters.search) }
+    LaunchedEffect(filters.filter) { filter(filters.filter) }
     RecordListLayout(
         page = "Inventory", subtitle = "Know what’s on hand and what needs attention.", filters = filters,
-        action = "Adjust stock", onAction = { edit(Editor("Adjustment")) },
-        options = options,
+        action = "Adjust stock", onAction = adjust,
+        options = listOf("All products", "Low stock", "Archived"),
+        footerLabel = "Inventory uses server data. Search matches product name and SKU locally.",
     ) {
-        val q = filters.search.trim().lowercase()
-        val records =
-            s.products.filter {
-                q in (it.name + it.sku).lowercase() &&
-                        when (filters.filter) {
-                            1 -> it.stock <= it.threshold && it.active
-                            2 -> !it.active
-                            else -> true
-                        }
-            }
-        CountLabel(records.size, "Products")
-        DataTable(
-            listOf("Product", "SKU", "Stock on hand", "Threshold", "Status"),
-            records.map {
-                listOf(
-                    it.name,
-                    it.sku,
-                    "${it.stock} · ${it.unit}",
-                    it.threshold.toString(),
-                    if (!it.active) "Archived"
-                    else if (it.stock <= it.threshold) "Low stock"
-                    else "In stock",
+        when {
+            state.loading -> CircularProgressIndicator()
+            state.error != null -> { ErrorText(state.error); TextButton(retry) { Text(L("Retry")) } }
+            else -> {
+                CountLabel(state.filtered.size, "Products")
+                val rows = state.rows
+                DataTable(
+                    listOf("Product", "SKU", "Stock on hand", "Threshold", "Status"),
+                    rows.map { product -> listOf(
+                        product.name, product.sku.detailValue(), "${product.quantity} · ${product.unit}",
+                        product.lowStockThreshold?.toString() ?: "—",
+                        when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.isLowStock -> "Low stock"; else -> "In stock" },
+                    ) }, { detail(rows[it]) }, setOf(4),
                 )
-            },
-            { detail(Editor("Product", records[it].id)) },
-            setOf(4),
-        )
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    TextButton(previous, enabled = state.page > 1) { Text(L("Previous")) }
+                    Text(L("Page") + " ${state.page} " + L("of") + " ${state.totalPages}")
+                    TextButton(next, enabled = state.page < state.totalPages) { Text(L("Next")) }
+                }
+            }
+        }
     }
 }

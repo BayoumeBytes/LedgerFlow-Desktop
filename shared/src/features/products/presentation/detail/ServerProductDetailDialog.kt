@@ -1,26 +1,99 @@
 package org.example.ktckmp.features.products.presentation.detail
 
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.example.ktckmp.app.L
+import org.example.ktckmp.core.network.ApiClient
+import org.example.ktckmp.core.network.ApiConfig
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
+import org.example.ktckmp.features.products.data.ProductRepository
 import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.example.ktckmp.features.products.presentation.edit.ProductEditorDialog
+import org.example.ktckmp.features.inventory.data.InventoryRepository
+import org.example.ktckmp.features.inventory.presentation.adjustment.StockAdjustmentDialog
+import org.example.ktckmp.features.inventory.presentation.adjustment.stockReasonLabel
 
-/** Read-only server summary. Keep remote UUIDs out of the demo store's editing flows. */
+private enum class ProductDialogMode { Details, Edit, Adjustment }
+
 @Composable
-fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit) {
+fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, onChanged: () -> Unit = {}) {
+    val scope = rememberCoroutineScope()
+    val presenter = remember(product.id, scope) {
+        ProductDetailPresenter(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL), product.id, scope)
+    }
+    val state by presenter.state.collectAsStateWithLifecycle()
+    var mode by remember(product.id) { mutableStateOf(ProductDialogMode.Details) }
+    LaunchedEffect(presenter) { presenter.load() }
+    DisposableEffect(presenter) { onDispose { presenter.cancel() } }
+    val current = state.product
+    when {
+        mode == ProductDialogMode.Edit && current != null -> ProductEditorDialog(current,
+            close = { mode = ProductDialogMode.Details }, onSaved = {
+                presenter.acceptProduct(it); mode = ProductDialogMode.Details; onChanged()
+            })
+        mode == ProductDialogMode.Adjustment && current != null -> StockAdjustmentDialog(current,
+            close = { mode = ProductDialogMode.Details }, onSaved = {
+                mode = ProductDialogMode.Details; presenter.load(); onChanged()
+            })
+        else -> ProductDetails(state, close, presenter::load, presenter::loadMovements,
+            edit = { mode = ProductDialogMode.Edit }, adjust = { mode = ProductDialogMode.Adjustment })
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ProductDetails(
+    state: ProductDetailState, close: () -> Unit, retry: () -> Unit, movements: (Int) -> Unit,
+    edit: () -> Unit, adjust: () -> Unit,
+) {
     FormDialog("Product details", close) {
-        Badge(if (product.isLowStock) "Low stock" else "In stock")
-        Text(product.name, style = RecordTextStyle, fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
-        InfoRow("SKU", product.sku ?: "—")
-        InfoRow("Category", product.category ?: "—")
-        InfoRow("Unit", product.unit)
-        InfoRow("Selling price", product.unitPrice.display(product.currency))
-        InfoRow("Cost", product.costPrice?.display(product.currency) ?: "—")
-        InfoRow("Stock on hand", product.quantity.toString(), true)
-        InfoRow("Low-stock threshold", product.lowStockThreshold?.toString() ?: "—")
-        product.description?.takeIf { it.isNotBlank() }?.let { InfoRow("Description", it) }
+        when {
+            state.loading -> CircularProgressIndicator()
+            state.error != null -> { ErrorText(state.error); TextButton(retry) { Text(L("Retry")) } }
+            state.product != null -> {
+                val product = state.product
+                Badge(when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.isLowStock -> "Low stock"; else -> "In stock" })
+                Text(product.name, style = RecordTextStyle, fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
+                InfoRow("SKU", product.sku.detailValue())
+                InfoRow("Category", product.category.detailValue())
+                InfoRow("Unit", product.unit)
+                InfoRow("Selling price", product.unitPrice.display(product.currency))
+                InfoRow("Cost", product.costPrice?.display(product.currency) ?: "—")
+                InfoRow("Stock on hand", (state.balance?.quantity ?: product.quantity).toString(), true)
+                InfoRow("Low-stock threshold", product.lowStockThreshold?.toString() ?: "—")
+                product.description?.takeIf { it.isNotBlank() }?.let { InfoRow("Description", it) }
+                ErrorText(state.balanceError)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Action("Edit product", edit, false)
+                    Action("Adjust stock", adjust, enabled = product.isActive && product.tracksStock)
+                }
+                SectionLabel("Stock movement history")
+                when {
+                    state.movementsLoading -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                    state.movementsError != null -> { ErrorText(state.movementsError); TextButton({ movements(state.movementPage) }) { Text(L("Retry")) } }
+                    state.movements != null -> {
+                        val history = state.movements
+                        DataTable(
+                            listOf("Date", "Quantity", "Type", "Reference"),
+                            history.data.map {
+                                listOf(it.createdAt?.substringBefore('T').detailValue(), (if (it.quantityChange > 0) "+" else "") + it.quantityChange, stockReasonLabel(it.reason), it.reversalOfId ?: it.id)
+                            }, null,
+                        )
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            TextButton({ movements(state.movementPage - 1) }, enabled = state.movementPage > 1) { Text(L("Previous")) }
+                            Text(L("Page") + " ${state.movementPage} " + L("of") + " ${history.pagination.totalPages.coerceAtLeast(1)}")
+                            TextButton({ movements(state.movementPage + 1) }, enabled = history.pagination.hasNextPage && state.movementPage < 100_000) { Text(L("Next")) }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
