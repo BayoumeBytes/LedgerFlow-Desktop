@@ -28,8 +28,11 @@ All paths below are relative to the repository root.
 | Invoice list UI, search and local filters | `shared/src/features/invoices/presentation/list/InvoicesScreen.kt` and `InvoiceFilters.kt` |
 | Customers list UI and pagination | `shared/src/features/customers/presentation/list/CustomersScreen.kt`, `CustomerListState.kt`, and `CustomerListViewModel.kt` |
 | Add customer UI, validation and submission | `shared/src/features/customers/presentation/edit/CreateCustomerRoute.kt`, `CreateCustomerState.kt`, and `CreateCustomerPresenter.kt` |
+| Edit loaded customer and PATCH fields | `shared/src/features/customers/presentation/edit/EditCustomerRoute.kt`, `EditCustomerPresenter.kt`, and `data/dto/UpdateCustomerRequest.kt` |
 | Create customer JSON fields and opening balance | `shared/src/features/customers/data/dto/CreateCustomerRequest.kt` |
 | Customer response and requests | `shared/src/features/customers/data/dto/CustomerDto.kt`, `CustomerPageDto.kt`, and `data/CustomerRepository.kt` |
+| Customer balance and related activity DTOs | `shared/src/features/customers/data/dto/CustomerBalanceDto.kt`, shared `InvoicePageDto.kt`, and `features/payments/data/dto/PaymentPageDto.kt` |
+| Remote statement request, entries and pagination | `shared/src/features/statements/data/StatementRepository.kt`, `data/dto/CustomerStatementDto.kt`, and `presentation/remote/` |
 | Customer detail request state | `shared/src/features/customers/presentation/detail/CustomerDetailPresenter.kt` and `CustomerDetailState.kt` |
 | Shared customer detail layout and server preview | `shared/src/features/customers/presentation/detail/CustomerProfile.kt` and `ServerCustomerDetailDialog.kt` |
 | Create invoice form and submission state | `shared/src/features/invoices/presentation/edit/CreateInvoiceRoute.kt`, `CreateInvoiceState.kt`, and `CreateInvoicePresenter.kt` |
@@ -53,9 +56,11 @@ All paths below are relative to the repository root.
 
 ## Data flow
 
+Remote customer statements require from/to dates and default to the current UTC month through today. The statement uses exact server-provided opening/closing balances, debit/credit totals, and running balances; no client accounting is performed. Requests carry the returned cutoff across pages of 25 to keep a stable snapshot. DataTable adapts to the existing mobile card presentation. Loading/errors and retries are supported, and requests are cancelled on dialog dismissal. No statement request is made before View statement is opened.
+
 New invoices use `CreateInvoiceRoute` with form-scoped presentation state and the shared cookie client. Customer/product pickers request 25 records per page; their final menu action appends the next page. Search is debounced, cancels previous requests, and sends `search` with page 1. This follows the supplied deployed search contract (older adjacent server source may reject that parameter). Quantities and per-item discount/tax percentages stay decimal strings. Catalogue price is shown as reference; the request leaves pricing/totals to the server and prevents mixing product currencies. Save draft posts the supplied body to `/invoices`; Post invoice then posts `{ version }` to `/invoices/{id}/issue`. Each operation has an idempotency key. Lost responses retain the same payload/key for retry, and a failed issue reuses the created draft. Fields and modal dismissal are disabled during submission; an ambiguous response keeps fields locked for retry. Successful mutations refresh invoice lists/report totals and posted stock alerts. Request DTOs contain UUIDs and never enter the integer-ID demo store.
 
-Customers loads `/customers?page=1&pageSize=20` using the existing shared cookie client. Its ViewModel retains page/search state and clears it on logout. The endpoint only accepts pagination, so name/email/phone search is explicitly scoped to the current page. Opening a customer fetches `/customers/{id}` with a dialog-scoped presenter, loading/retry states, and cancellation on dismissal. List rows and detail responses reuse `CustomerDto` because their profile shape is identical. Profile details reuse the demo profile layout; nullable address line and city are combined, and absent fields, balances, and activity show dashes. Server customer detail actions remain disabled with an explanation. Add customer now sends `POST /customers` using `CreateCustomerRequest`; optional opening balance uses exact decimal strings, USD/LBP, and DEBIT (customer owes us) or CREDIT (we owe customer). Empty effective date/reference/notes are omitted so the server can apply defaults. Validation and server failures preserve the form; saving disables duplicate taps and modal dismissal. On success, page 1 of the customer list and reports refresh. Existing local demo profile editing remains separate.
+Customers loads `/customers?page=1&pageSize=20` using the existing shared cookie client. Its Current balance column reads the optional `currentBalance.amount/currency` object directly from each list row, avoiding per-row balance requests. Tax ID and Notes are not shown in the customer detail dialog. Its ViewModel retains page/search state and clears it on logout. The endpoint only accepts pagination, so name/email/phone search is explicitly scoped to the current page. Opening a customer fetches `/customers/{id}` with a dialog-scoped presenter, loading/retry states, and cancellation on dismissal. List rows and detail responses reuse `CustomerDto` because their profile shape is identical. Profile, balance, related invoices, and related payments load independently. Balance uses `summary.importedOpeningNet` and `summary.netBalance` in the returned accounting currency. Activity reads request page 1 with page size 5. Profile details reuse the demo profile layout; address line and city are combined, and missing fields display `—`; balance amounts that are null/missing/zero display `0`. View statement opens the remote statement dialog on demand. Edit customer reuses the loaded profile (no GET on edit), hides opening balance, and sends editable profile fields to `PATCH /customers/{id}`. Explicit null clears optional email/address/city fields. The returned profile updates the open dialog and refreshes the customer list. New invoice opens the same create form as the Invoices tab with the loaded customer preselected; both save/post endpoints remain shared. Success refreshes customer balances/activity, lists, dashboard reports and posted stock alerts. Record payment remains visible and disabled with an explanation. Add customer now sends `POST /customers` using `CreateCustomerRequest`; name/phone are required and blank optional email is omitted; optional opening balance uses exact decimal strings, USD/LBP, and DEBIT (customer owes us) or CREDIT (we owe customer). Empty effective date/reference/notes are omitted so the server can apply defaults. Validation and server failures preserve the form; saving disables duplicate taps and modal dismissal. On success, page 1 of the customer list and reports refresh. Existing local demo profile editing remains separate.
 
 The Invoices tab requests server pages of 10 through `InvoiceBrowserViewModel`; dashboard recent invoices retain their independent five-row state. Lifecycle, payment, overdue, invoice-number, customer-name, and issue-date filters go to the server and reset to page 1. Search is debounced. Empty date filters include all dates. The tab and dashboard share the API invoice preview. Clicking a row fetches `/invoices/{id}` through a dialog-scoped presenter with loading, retry, and cancellation. `InvoiceDetailDto` has typed company/customer snapshots, dates, items, corrections, notes, and totals from the supplied response. `InvoiceDetailMapping` fills the shared `InvoiceDocument` layout from the detail response, preserving exact server totals. Item amount uses the supplied `amount`, then `subtotal`, then `total` as fallbacks. Account summary values come from `customerAccount` in its `accountingCurrency`: `previousBalanceAtIssue` uses 0 for null/missing/zero; `currentBalance` displays the returned amount and stays a dash if missing. Payment terms remain absent. Previewing never mutates demo records. New invoice now opens the server creation flow; editing existing local demo drafts retains the demo editor.
 
@@ -146,7 +151,8 @@ shared/src/
 │       ├── Components.kt
 │       ├── RecordCountLabel.kt
 │       ├── RecordListLayout.kt
-│       └── RecordListState.kt
+│       ├── RecordListState.kt
+│       └── RecordValueFormatting.kt
 ├── features/
 │   ├── auth/
 │   │   ├── data/
@@ -168,19 +174,25 @@ shared/src/
 │   │   ├── data/
 │   │   │   ├── dto/
 │   │   │   │   ├── CreateCustomerRequest.kt
+│   │   │   │   ├── CustomerBalanceDto.kt
 │   │   │   │   ├── CustomerDto.kt
-│   │   │   │   └── CustomerPageDto.kt
+│   │   │   │   ├── CustomerPageDto.kt
+│   │   │   │   └── UpdateCustomerRequest.kt
 │   │   │   └── CustomerRepository.kt
 │   │   └── presentation/
 │   │       ├── detail/
 │   │       │   ├── CustomerDetail.kt
+│   │       │   ├── CustomerDetailPresenter.kt
+│   │       │   ├── CustomerDetailState.kt
 │   │       │   ├── CustomerProfile.kt
 │   │       │   └── ServerCustomerDetailDialog.kt
 │   │       ├── edit/
 │   │       │   ├── CreateCustomerPresenter.kt
 │   │       │   ├── CreateCustomerRoute.kt
 │   │       │   ├── CreateCustomerState.kt
-│   │       │   └── CustomerForm.kt
+│   │       │   ├── CustomerForm.kt
+│   │       │   ├── EditCustomerPresenter.kt
+│   │       │   └── EditCustomerRoute.kt
 │   │       ├── list/
 │   │       │   ├── CustomerListState.kt
 │   │       │   ├── CustomerListViewModel.kt
@@ -243,6 +255,9 @@ shared/src/
 │   │       │   └── InvoicesScreen.kt
 │   │       └── InvoiceLabels.kt
 │   ├── payments/
+│   │   ├── data/
+│   │   │   └── dto/
+│   │   │       └── PaymentPageDto.kt
 │   │   └── presentation/
 │   │       ├── detail/
 │   │       │   └── PaymentDetail.kt
@@ -280,7 +295,15 @@ shared/src/
 │   │   └── presentation/
 │   │       └── SettingsScreen.kt
 │   └── statements/
+│       ├── data/
+│       │   ├── dto/
+│       │   │   └── CustomerStatementDto.kt
+│       │   └── StatementRepository.kt
 │       └── presentation/
+│           ├── remote/
+│           │   ├── CustomerStatementPresenter.kt
+│           │   ├── CustomerStatementRoute.kt
+│           │   └── CustomerStatementState.kt
 │           ├── StatementContent.kt
 │           └── StatementsScreen.kt
 └── Platform.kt

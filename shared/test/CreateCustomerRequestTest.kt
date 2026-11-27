@@ -49,4 +49,16 @@ class CreateCustomerRequestTest {
         assertNotNull(opening.copy(name = "").validationError())
         assertEquals("200.00", opening.openingAmount)
     }
+
+    @Test
+    fun emailIsOptionalWhileNameAndPhoneRemainRequired() {
+        val optional = form.copy(email = "  ")
+        assertNull(optional.validationError())
+        assertNull(optional.toRequest().email)
+        val json = Json.parseToJsonElement(Json.encodeToString(optional.toRequest())).jsonObject
+        assertFalse("email" in json)
+        assertNotNull(form.copy(phone = " ").validationError())
+        assertNotNull(form.copy(name = "").validationError())
+        assertNotNull(form.copy(email = "invalid-email").validationError())
+    }
 }

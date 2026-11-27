@@ -2,6 +2,8 @@ package org.example.ktckmp.features.customers.data
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.request.patch
+import org.example.ktckmp.features.customers.data.dto.UpdateCustomerRequest
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -12,6 +14,10 @@ import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import org.example.ktckmp.core.network.requireApiSuccess
 import org.example.ktckmp.features.customers.data.dto.CustomerPageDto
+
+import org.example.ktckmp.features.customers.data.dto.CustomerBalanceDto
+import org.example.ktckmp.features.invoices.data.dto.InvoicePageDto
+import org.example.ktckmp.features.payments.data.dto.PaymentPageDto
 
 class CustomerRepository(private val client: HttpClient, private val baseUrl: String) {
     suspend fun getCustomers(
@@ -43,6 +49,39 @@ class CustomerRepository(private val client: HttpClient, private val baseUrl: St
         require(id.isNotBlank())
         val response = client.get("${baseUrl.trimEnd('/')}/customers/$id")
         response.requireApiSuccess("Could not load customer details: HTTP ${response.status.value}")
+        return response.body<CustomerDto>()
+    }
+
+    suspend fun getBalance(id: String): CustomerBalanceDto {
+        val response = client.get("${baseUrl.trimEnd('/')}/customers/$id/balance")
+        response.requireApiSuccess("Could not load customer balance: HTTP ${response.status.value}")
+        return response.body<CustomerBalanceDto>()
+    }
+
+    suspend fun getInvoices(id: String): InvoicePageDto {
+        val response = client.get("${baseUrl.trimEnd('/')}/customers/$id/invoices") {
+            parameter("page", 1)
+            parameter("pageSize", 5)
+        }
+        response.requireApiSuccess("Could not load customer invoices: HTTP ${response.status.value}")
+        return response.body<InvoicePageDto>()
+    }
+
+    suspend fun getPayments(id: String): PaymentPageDto {
+        val response = client.get("${baseUrl.trimEnd('/')}/customers/$id/payments") {
+            parameter("page", 1)
+            parameter("pageSize", 5)
+        }
+        response.requireApiSuccess("Could not load customer payments: HTTP ${response.status.value}")
+        return response.body<PaymentPageDto>()
+    }
+
+    suspend fun updateCustomer(id: String, request: UpdateCustomerRequest): CustomerDto {
+        val response = client.patch("${baseUrl.trimEnd('/')}/customers/$id") {
+            contentType(ContentType.Application.Json)
+            setBody(request)
+        }
+        response.requireApiSuccess("Could not update customer: HTTP ${response.status.value}")
         return response.body<CustomerDto>()
     }
 }

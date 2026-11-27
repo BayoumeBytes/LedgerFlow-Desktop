@@ -340,4 +340,17 @@
     <string name="customer_server_notice_v2">يتم تحميل العملاء وإنشاؤهم على الخادم.</string>
     <string name="customer_city">المدينة</string>
     <string name="customer_detail_load_error">تعذّر تحميل تفاصيل العميل.</string>
+    <string name="email_optional">البريد الإلكتروني (اختياري)</string>
+    <string name="customer_email_optional_validation">أدخل الاسم ورقم الهاتف. البريد الإلكتروني اختياري ويجب أن يكون صالحاً عند إدخاله.</string>
+    <string name="missing_field_marker">— غير متوفر</string>
+    <string name="customer_balance_error">تعذّر تحميل رصيد العميل.</string>
+    <string name="customer_invoices_error">تعذّر تحميل فواتير العميل.</string>
+    <string name="customer_payments_error">تعذّر تحميل دفعات العميل.</string>
+    <string name="customer_statement_error">تعذّر تحميل كشف حساب العميل.</string>
+    <string name="customer_other_actions_unavailable">إجراءات العميل الأخرى غير متصلة بعد.</string>
+    <string name="statement_total_debits">إجمالي المدين</string>
+    <string name="statement_total_credits">إجمالي الدائن</string>
+    <string name="customer_tax_id">الرقم الضريبي</string>
+    <string name="customer_update_error">تعذّر تحديث العميل.</string>
+    <string name="customer_record_payment_unavailable">تسجيل دفعة غير متصل بعد.</string>
 </resources>

@@ -13,17 +13,18 @@ import org.example.ktckmp.core.network.ApiConfig
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
 import org.example.ktckmp.features.customers.data.CustomerRepository
+import org.example.ktckmp.features.customers.data.dto.CustomerDto
 import org.example.ktckmp.features.products.data.ProductRepository
 import org.example.ktckmp.features.invoices.data.InvoiceRepository
 
 @Composable
-fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit) {
+fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, initialCustomer: CustomerDto? = null) {
     val scope = rememberCoroutineScope()
-    val presenter = remember(scope) {
+    val presenter = remember(scope, initialCustomer?.id) {
         CreateInvoicePresenter(
             InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
-            ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope,
+            ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope, initialCustomer,
         )
     }
     val state by presenter.state.collectAsStateWithLifecycle()

@@ -1,0 +1,63 @@
+package org.example.ktckmp.features.statements.presentation.remote
+
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import org.example.ktckmp.features.statements.data.StatementRepository
+import kotlin.time.Clock
+
+class CustomerStatementPresenter(
+    private val repository: StatementRepository,
+    private val customerId: String,
+    private val scope: CoroutineScope,
+) {
+    private val today = Clock.System.now().toString().substringBefore('T')
+    private val mutableState = MutableStateFlow(CustomerStatementState(today.take(7) + "-01", today))
+    val state = mutableState.asStateFlow()
+    private var request: Job? = null
+
+    fun applyRange(from: String, to: String) {
+        if (!validStatementRange(from, to)) {
+            mutableState.value = mutableState.value.copy(error = "Enter a valid date range.")
+            return
+        }
+        load(from, to, 1, null)
+    }
+
+    fun retry() {
+        val current = mutableState.value
+        load(current.from, current.to, current.page, current.cutoff)
+    }
+
+    fun previousPage() {
+        val current = mutableState.value
+        if (!current.loading && current.error == null && current.page > 1)
+            load(current.from, current.to, current.page - 1, current.cutoff)
+    }
+
+    fun nextPage() {
+        val current = mutableState.value
+        if (!current.loading && current.error == null && current.report?.pagination?.hasNextPage == true && current.page < 100_000)
+            load(current.from, current.to, current.page + 1, current.cutoff)
+    }
+
+    private fun load(from: String, to: String, page: Int, cutoff: String?) {
+        request?.cancel()
+        mutableState.value = CustomerStatementState(from, to, page, cutoff)
+        request = scope.launch {
+            try {
+                val report = repository.getStatement(customerId, from, to, page, cutoff)
+                mutableState.value = CustomerStatementState(from, to, page, report.cutoff, loading = false, report = report)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                mutableState.value = mutableState.value.copy(loading = false, error = "Could not load customer statement.")
+            }
+        }
+    }
+
+    fun cancel() { request?.cancel() }
+}

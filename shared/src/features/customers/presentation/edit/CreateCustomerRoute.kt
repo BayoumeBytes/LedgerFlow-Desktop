@@ -22,21 +22,21 @@ fun CreateCustomerRoute(onSaved: () -> Unit, onBusy: (Boolean) -> Unit) {
     val state by presenter.state.collectAsStateWithLifecycle()
     SideEffect { onBusy(state.saving) }
     DisposableEffect(Unit) { onDispose { onBusy(false) } }
-    CreateCustomerForm(state, presenter::update, save = { presenter.save(onSaved) })
+    CustomerEditorForm(state, presenter::update, save = { presenter.save(onSaved) })
 }
 
 @Composable
-private fun CreateCustomerForm(state: CreateCustomerState, update: (CreateCustomerState) -> Unit, save: () -> Unit) {
+internal fun CustomerEditorForm(state: CreateCustomerState, update: (CreateCustomerState) -> Unit, save: () -> Unit, allowOpeningBalance: Boolean = true) {
     CustomerInput("Customer name", state.name, { update(state.copy(name = it)) }, !state.saving)
-    CustomerInput("Email", state.email, { update(state.copy(email = it)) }, !state.saving)
+    CustomerInput("Email (optional)", state.email, { update(state.copy(email = it)) }, !state.saving)
     CustomerInput("Phone", state.phone, { update(state.copy(phone = it)) }, !state.saving)
     CustomerInput("Address", state.addressLine, { update(state.copy(addressLine = it)) }, !state.saving, singleLine = false)
     CustomerInput("City", state.city, { update(state.copy(city = it)) }, !state.saving)
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    if (allowOpeningBalance) Row(verticalAlignment = Alignment.CenterVertically) {
         Checkbox(state.includeOpeningBalance, { update(state.copy(includeOpeningBalance = it)) }, enabled = !state.saving)
         Text(L("Add an opening balance"))
     }
-    if (state.includeOpeningBalance) Panel(Modifier.fillMaxWidth()) {
+    if (allowOpeningBalance && state.includeOpeningBalance) Panel(Modifier.fillMaxWidth()) {
         Text(L("Existing debt or credit from before using this app. This is not an invoice."), color = Muted)
         CustomerInput("Opening balance", state.openingAmount, { update(state.copy(openingAmount = it)) }, !state.saving)
         if (state.saving) {

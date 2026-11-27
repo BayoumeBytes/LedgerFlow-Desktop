@@ -73,6 +73,14 @@ fun LedgerWorkspace(
         scope.launch { snack.showSnackbar(message) }
     }
 
+    fun refreshAfterInvoice(posted: Boolean) {
+        invoiceBrowserVm.retry()
+        invoiceVm.loadInvoices()
+        customerVm.retry()
+        retryMetrics()
+        if (posted) retryStock()
+    }
+
     val allowed =
         Pages.filter {
             state.role != DemoRole.Salesperson || it !in listOf("Expenses", "Reports", "Settings")
@@ -340,18 +348,21 @@ fun LedgerWorkspace(
                 )
             }
             selectedApiCustomer?.let { customer ->
-                ServerCustomerDetailDialog(customerId = customer.id, close = { selectedApiCustomer = null })
+                ServerCustomerDetailDialog(
+                    customerId = customer.id,
+                    close = { selectedApiCustomer = null },
+                    onCustomerUpdated = { customerVm.retry(); notify("Customer saved.") },
+                    onInvoiceSaved = { posted ->
+                        refreshAfterInvoice(posted)
+                        notify(if (posted) "Invoice posted." else "Invoice saved.")
+                    },
+                )
             }
             selectedApiProduct?.let { product ->
                 ServerProductDetailDialog(product, close = { selectedApiProduct = null })
             }
             editor?.let { value ->
-                key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, onInvoiceSaved = { posted ->
-                    invoiceBrowserVm.retry()
-                    invoiceVm.loadInvoices()
-                    retryMetrics()
-                    if (posted) retryStock()
-                }, onCustomerSaved = {
+                key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
                     customerVm.refreshAfterCreate()
                     retryMetrics()
                 }) }

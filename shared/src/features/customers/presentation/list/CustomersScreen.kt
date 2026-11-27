@@ -9,8 +9,8 @@ import org.example.ktckmp.app.L
 import org.example.ktckmp.app.navigation.Editor
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.customerValue
 import org.example.ktckmp.features.customers.presentation.displayAddress
+import org.example.ktckmp.features.customers.presentation.displayCurrentBalance
 
 @Composable
 fun CustomersScreen(
@@ -41,7 +41,7 @@ fun CustomersScreen(
                 val records = state.visibleCustomers
                 DataTable(
                     listOf("Customer", "Contact", "Location", "Current balance"),
-                    records.map { listOf(it.name.customerValue(), it.email.customerValue(), it.displayAddress(), "—") },
+                    records.map { listOf(it.name.detailValue(), it.email.detailValue(), it.displayAddress().takeUnless { address -> address == "—" }.detailValue(), it.displayCurrentBalance()) },
                     { detail(records[it]) },
                 )
             }

@@ -3,6 +3,7 @@ package org.example.ktckmp.features.customers.presentation.detail
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.example.ktckmp.app.L
@@ -11,56 +12,136 @@ import org.example.ktckmp.core.network.ApiConfig
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.customers.data.CustomerRepository
 import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.customerValue
+import org.example.ktckmp.features.customers.presentation.edit.EditCustomerRoute
+import org.example.ktckmp.features.invoices.presentation.edit.CreateInvoiceRoute
 import org.example.ktckmp.features.customers.presentation.displayAddress
+import org.example.ktckmp.features.invoices.presentation.invoiceLifecycleLabel
+import org.example.ktckmp.features.statements.presentation.remote.CustomerStatementRoute
+
+private enum class CustomerDialogMode { Details, Statement, Edit, Invoice }
 
 @Composable
-fun ServerCustomerDetailDialog(customerId: String, close: () -> Unit) {
+fun ServerCustomerDetailDialog(
+    customerId: String,
+    close: () -> Unit,
+    onCustomerUpdated: () -> Unit = {},
+    onInvoiceSaved: (Boolean) -> Unit = {},
+) {
     val scope = rememberCoroutineScope()
     val presenter = remember(customerId, scope) {
         CustomerDetailPresenter(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope)
     }
     val state by presenter.state.collectAsStateWithLifecycle()
+    var mode by remember(customerId) { mutableStateOf(CustomerDialogMode.Details) }
     LaunchedEffect(presenter) { presenter.load(customerId) }
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
-    CustomerDetailDialog(state, retry = { presenter.load(customerId) }, close = close)
+    val customer = state.profile.data
+    when {
+        mode == CustomerDialogMode.Statement -> CustomerStatementRoute(customerId, close = { mode = CustomerDialogMode.Details })
+        mode == CustomerDialogMode.Edit && customer != null -> EditCustomerDialog(
+            customer = customer,
+            close = { mode = CustomerDialogMode.Details },
+            onSaved = { updated ->
+                presenter.acceptUpdatedProfile(updated)
+                mode = CustomerDialogMode.Details
+                onCustomerUpdated()
+            },
+        )
+        mode == CustomerDialogMode.Invoice && customer != null -> CustomerInvoiceDialog(
+            customer = customer,
+            close = { mode = CustomerDialogMode.Details },
+            onSaved = { posted ->
+                mode = CustomerDialogMode.Details
+                presenter.load(customerId)
+                onInvoiceSaved(posted)
+            },
+        )
+        else -> CustomerDetailDialog(
+            state, retry = { presenter.load(customerId) },
+            viewStatement = { mode = CustomerDialogMode.Statement },
+            editCustomer = { mode = CustomerDialogMode.Edit },
+            newInvoice = { mode = CustomerDialogMode.Invoice }, close = close,
+        )
+    }
 }
 
 @Composable
-private fun CustomerDetailDialog(state: CustomerDetailState, retry: () -> Unit, close: () -> Unit) {
+private fun EditCustomerDialog(customer: CustomerDto, close: () -> Unit, onSaved: (CustomerDto) -> Unit) {
+    var busy by remember { mutableStateOf(false) }
+    FormDialog("Edit customer", close, dismissEnabled = !busy) {
+        EditCustomerRoute(customer, onSaved, onBusy = { busy = it })
+    }
+}
+
+@Composable
+private fun CustomerInvoiceDialog(customer: CustomerDto, close: () -> Unit, onSaved: (Boolean) -> Unit) {
+    var busy by remember { mutableStateOf(false) }
+    FormDialog("Create invoice", close, dismissEnabled = !busy) {
+        CreateInvoiceRoute(onSaved, onBusy = { busy = it }, initialCustomer = customer)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CustomerDetailDialog(
+    state: CustomerDetailState, retry: () -> Unit, viewStatement: () -> Unit,
+    editCustomer: () -> Unit, newInvoice: () -> Unit, close: () -> Unit,
+) {
     FormDialog("Customer", close) {
-        when {
-            state.loading -> CircularProgressIndicator()
-            state.error != null -> {
-                ErrorText(state.error)
-                TextButton(retry) { Text(L("Retry")) }
+        DetailSection(state.profile, retry) { customer ->
+            val address = customer.displayAddress().takeUnless { it == "—" }.detailValue()
+            CustomerProfile(
+                name = customer.name.detailValue(), email = customer.email.detailValue(),
+                phone = customer.phone.detailValue(), address = address,
+                showBalances = false,
+            )
+        }
+        Panel(Modifier.fillMaxWidth()) {
+            DetailSection(state.balance, retry) { balance ->
+                InfoRow("Opening balance", balanceOrZero(balance.summary?.importedOpeningNet, balance.accountingCurrency))
+                InfoRow("Current balance · الرصيد الحالي", balanceOrZero(balance.summary?.netBalance, balance.accountingCurrency), true)
             }
-            state.customer != null -> CustomerDetailContent(state.customer)
+        }
+        // Profile actions use the loaded server customer, never the local demo editor IDs.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Action("Edit customer", editCustomer, false, enabled = state.profile.data != null && !state.profile.loading)
+            Action("View statement", viewStatement, false)
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Action("New invoice", newInvoice, enabled = state.profile.data != null && !state.profile.loading)
+            Action("Record payment", {}, false, enabled = false)
+        }
+        Text(L("Record payment is not connected yet."), color = Muted)
+        SectionLabel("Related invoices")
+        DetailSection(state.invoices, retry) { page ->
+            DataTable(
+                listOf("Invoice", "Date", "Total", "Lifecycle"),
+                page.data.map {
+                    listOf(it.invoiceNumber.detailValue(), it.issueDate.detailValue(), moneyOrMissing(it.total, it.currency), invoiceLifecycleLabel(it.status).detailValue())
+                }, null, setOf(3),
+            )
+        }
+        SectionLabel("Related payments")
+        DetailSection(state.payments, retry) { page ->
+            DataTable(
+                listOf("Payment", "Date", "Amount"),
+                page.data.map {
+                    listOf(it.reference?.takeIf { ref -> ref.isNotBlank() } ?: it.id, it.paidAt?.substringBefore('T').detailValue(), moneyOrMissing(it.amount, it.currency))
+                }, null,
+            )
         }
     }
 }
 
 @Composable
-private fun CustomerDetailContent(customer: CustomerDto) {
-        CustomerProfile(
-            name = customer.name.customerValue(), email = customer.email.customerValue(),
-            phone = customer.phone.customerValue(), address = customer.displayAddress(),
-        )
-        // Remote UUIDs must never be passed to the local demo editor's integer IDs.
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Action("Edit customer", {}, false, enabled = false)
-            Action("View statement", {}, false, enabled = false)
+private fun <T> DetailSection(section: CustomerDetailSection<T>, retry: () -> Unit, content: @Composable (T) -> Unit) {
+    when {
+        section.loading -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+        section.error != null -> {
+            ErrorText(section.error)
+            TextButton(retry) { Text(L("Retry")) }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Action("New invoice", {}, enabled = false)
-            Action("Record payment", {}, false, enabled = false)
-        }
-        Text(L("Customer actions are not connected yet."), color = Muted)
-        SectionLabel("Related invoices")
-        DataTable(
-            listOf("Invoice", "Date", "Total", "Lifecycle"),
-            listOf(listOf("—", "—", "—", "—")), null,
-        )
-        SectionLabel("Related payments")
-        DataTable(listOf("Payment", "Date", "Amount"), listOf(listOf("—", "—", "—")), null)
+        section.data != null -> content(section.data)
+        else -> Text(L(MissingFieldValue), color = Muted)
+    }
 }

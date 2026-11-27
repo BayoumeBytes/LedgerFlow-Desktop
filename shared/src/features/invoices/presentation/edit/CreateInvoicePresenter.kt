@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.example.ktckmp.core.network.ApiHttpException
 import org.example.ktckmp.features.customers.data.CustomerRepository
+import org.example.ktckmp.features.customers.data.dto.CustomerDto
 import org.example.ktckmp.features.products.data.ProductRepository
 import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 import org.example.ktckmp.features.invoices.data.InvoiceRepository
@@ -20,8 +21,9 @@ class CreateInvoicePresenter(
     customers: CustomerRepository,
     products: ProductRepository,
     private val scope: CoroutineScope,
+    initialCustomer: CustomerDto? = null,
 ) {
-    val customerPicker = InvoiceCustomerPicker(customers, scope)
+    val customerPicker = InvoiceCustomerPicker(customers, scope).apply { initialCustomer?.let { select(it) } }
     val productPicker = InvoiceProductPicker(products, scope)
     private val mutableState = MutableStateFlow(CreateInvoiceState())
     val state = mutableState.asStateFlow()

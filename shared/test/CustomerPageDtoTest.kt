@@ -9,6 +9,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import org.example.ktckmp.features.customers.presentation.customerValue
 import org.example.ktckmp.features.customers.presentation.displayAddress
+import org.example.ktckmp.features.customers.presentation.displayCurrentBalance
 import org.example.ktckmp.features.customers.presentation.list.CustomerListState
 
 class CustomerPageDtoTest {
@@ -90,5 +91,29 @@ class CustomerPageDtoTest {
         assertEquals("test@gmail.com", detail.email)
         assertNull(detail.addressLine)
         assertNull(detail.notes)
+    }
+
+    @Test
+    fun readsCurrentBalanceDirectlyFromCustomerList() {
+        val page = Json.decodeFromString<CustomerPageDto>("""
+            {"data":[
+              {"id":"customer-1","name":"bayoumi","currentBalance":{"amount":"55.50","currency":"USD"}},
+              {"id":"customer-2","name":"abdallah alaaeddine","currentBalance":{"amount":"505.00","currency":"USD"}}
+            ],"pagination":{"page":1,"pageSize":20,"total":2,"totalPages":1,"hasNextPage":false}}
+        """.trimIndent())
+        assertEquals("$55.50", page.data[0].displayCurrentBalance())
+        assertEquals("$505.00", page.data[1].displayCurrentBalance())
+        assertEquals("55.50", page.data[0].currentBalance?.amount)
+    }
+
+    @Test
+    fun missingOrZeroBalancesDisplayZeroAndOtherValuesKeepCurrency() {
+        val customer = CustomerDto("customer-1")
+        assertEquals("0", customer.displayCurrentBalance())
+        assertEquals("0", customer.copy(currentBalance = CustomerMoneyDto(null, "USD")).displayCurrentBalance())
+        for (amount in listOf("0", "0.00", "-0.000", "+0.00")) {
+            assertEquals("0", customer.copy(currentBalance = CustomerMoneyDto(amount, "USD")).displayCurrentBalance())
+        }
+        assertEquals("3,000,000LBP", customer.copy(currentBalance = CustomerMoneyDto("3000000.00", "LBP")).displayCurrentBalance())
     }
 }

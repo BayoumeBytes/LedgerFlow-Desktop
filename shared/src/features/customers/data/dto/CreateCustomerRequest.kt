@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class CreateCustomerRequest(
     val name: String,
-    val email: String,
+    val email: String? = null,
     val phone: String,
     val addressLine: String? = null,
     val city: String? = null,
