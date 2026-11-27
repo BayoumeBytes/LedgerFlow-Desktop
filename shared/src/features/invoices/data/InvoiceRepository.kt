@@ -64,6 +64,16 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
         response.requireApiSuccess("Could not post invoice: HTTP ${response.status.value}")
     }
 
+    suspend fun voidInvoice(id: String, request: VoidInvoiceRequest, idempotencyKey: String): VoidInvoiceReceipt {
+        val response = client.post("${baseUrl.trimEnd('/')}/invoices/$id/void") {
+            contentType(ContentType.Application.Json)
+            header("Idempotency-Key", idempotencyKey)
+            setBody(request)
+        }
+        response.requireApiSuccess("Could not void invoice: HTTP ${response.status.value}")
+        return response.body<VoidInvoiceReceipt>()
+    }
+
     // Detail fields are decoded independently from the paginated list contract.
     suspend fun getInvoiceById(id: String): InvoiceDetailDto {
         val response = client.get("${baseUrl.trimEnd('/')}/invoices/$id")

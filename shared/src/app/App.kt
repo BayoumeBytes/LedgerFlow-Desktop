@@ -38,6 +38,12 @@ import org.example.ktckmp.features.dashboard.presentation.DashboardMetricsViewMo
 import org.example.ktckmp.features.customers.data.CustomerRepository
 import org.example.ktckmp.features.customers.presentation.list.CustomerListViewModel
 
+import org.example.ktckmp.features.statements.data.StatementRepository
+import org.example.ktckmp.features.statements.presentation.StatementsViewModel
+
+import org.example.ktckmp.features.payments.data.PaymentRepository
+import org.example.ktckmp.features.payments.presentation.list.PaymentsViewModel
+
 @Composable
 @DevelopmentEntryPoint
 fun App() {
@@ -59,6 +65,13 @@ fun App() {
         CustomerListViewModel(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val customerState by customerVm.state.collectAsStateWithLifecycle()
+    val paymentsVm: PaymentsViewModel = viewModel {
+        PaymentsViewModel(PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL), ReportsRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
+    val paymentsState by paymentsVm.state.collectAsStateWithLifecycle()
+    val statementsVm: StatementsViewModel = viewModel {
+        StatementsViewModel(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), StatementRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
     val productsVm: ProductsViewModel = viewModel {
         ProductsViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
@@ -92,6 +105,8 @@ fun App() {
             customerVm.clear()
             inventoryVm.clear()
             productsVm.clear()
+            statementsVm.clear()
+            paymentsVm.clear()
         }
     }
     LedgerTheme(state.theme) {
@@ -124,6 +139,9 @@ fun App() {
                             inventoryVm = inventoryVm,
                             productsState = productsState,
                             productsVm = productsVm,
+                            statementsVm = statementsVm,
+                            paymentsVm = paymentsVm,
+                            paymentsState = paymentsState,
                             stockState = stockState,
                             retryStock = stockVm::loadStockAttention,
                             metricsState = metricsState,

@@ -48,6 +48,15 @@ import org.example.ktckmp.features.products.presentation.list.ProductsViewModel
 import org.example.ktckmp.features.products.presentation.list.ProductsScreen
 import org.example.ktckmp.features.products.presentation.edit.ProductEditorDialog
 
+import org.example.ktckmp.features.statements.presentation.StatementsScreen
+import org.example.ktckmp.features.statements.presentation.StatementsViewModel
+
+import org.example.ktckmp.features.payments.presentation.list.PaymentsScreen
+import org.example.ktckmp.features.payments.presentation.list.PaymentsViewModel
+import org.example.ktckmp.features.payments.presentation.list.PaymentsListState
+import org.example.ktckmp.features.payments.presentation.record.PaymentRecordDialog
+import org.example.ktckmp.features.payments.presentation.detail.ServerPaymentDetailDialog
+
 @Composable
 fun LedgerWorkspace(
     state: DemoState,
@@ -63,6 +72,9 @@ fun LedgerWorkspace(
     inventoryVm: InventoryViewModel,
     productsState: ProductsListState,
     productsVm: ProductsViewModel,
+    statementsVm: StatementsViewModel,
+    paymentsVm: PaymentsViewModel,
+    paymentsState: PaymentsListState,
     stockState: StockAttentionState,
     retryStock: () -> Unit,
     metricsState: DashboardMetricsState,
@@ -79,6 +91,7 @@ fun LedgerWorkspace(
         mutableStateOf<InvoiceListItemDto?>(null)
     }
     var selectedApiCustomer by remember { mutableStateOf<CustomerDto?>(null) }
+    var selectedApiPaymentId by remember { mutableStateOf<String?>(null) }
     var productCreationOpen by remember { mutableStateOf(false) }
     var stockAdjustmentOpen by remember { mutableStateOf(false) }
     var selectedApiProduct by remember { mutableStateOf<ProductListItemDto?>(null) }
@@ -102,6 +115,16 @@ fun LedgerWorkspace(
         inventoryVm.refresh()
         retryStock()
         retryMetrics()
+    }
+
+    fun paymentsChanged() {
+        paymentsVm.refresh()
+        invoiceBrowserVm.retry()
+        invoiceVm.loadInvoices()
+        customerVm.retry()
+        retryMetrics()
+        val statement = statementsVm.statement.state.value
+        if (statement.customerId != null) statementsVm.statement.applyRange(statement.from, statement.to)
     }
 
     val allowed =
@@ -320,6 +343,16 @@ fun LedgerWorkspace(
                                             )
                                         }
 
+                                        "Statements" -> StatementsScreen(statementsVm)
+
+                                        "Payments" -> {
+                                            LaunchedEffect(Unit) { paymentsVm.ensureLoaded() }
+                                            PaymentsScreen(paymentsState, paymentsVm,
+                                                create = { editor = Editor("Payment") },
+                                                detail = { selectedApiPaymentId = it },
+                                            )
+                                        }
+
                                         "Settings" ->
                                             SettingsScreen(
                                                 state,
@@ -390,6 +423,12 @@ fun LedgerWorkspace(
                 ServerInvoiceDetailDialog(
                     invoiceId = invoice.id,
                     close = { selectedApiInvoice = null },
+                    onVoided = {
+                        refreshAfterInvoice(false)
+                        val statement = statementsVm.statement.state.value
+                        if (statement.customerId != null) statementsVm.statement.applyRange(statement.from, statement.to)
+                        notify("Invoice voided.")
+                    },
                 )
             }
             selectedApiCustomer?.let { customer ->
@@ -397,11 +436,15 @@ fun LedgerWorkspace(
                     customerId = customer.id,
                     close = { selectedApiCustomer = null },
                     onCustomerUpdated = { customerVm.retry(); notify("Customer saved.") },
+                    onPaymentSaved = { paymentsChanged(); notify("Payment recorded.") },
                     onInvoiceSaved = { posted ->
                         refreshAfterInvoice(posted)
                         notify(if (posted) "Invoice posted." else "Invoice saved.")
                     },
                 )
+            }
+            selectedApiPaymentId?.let { paymentId ->
+                ServerPaymentDetailDialog(paymentId, close = { selectedApiPaymentId = null }, onChanged = ::paymentsChanged)
             }
             selectedApiProduct?.let { product ->
                 ServerProductDetailDialog(product, close = { selectedApiProduct = null }, onChanged = ::inventoryChanged)
@@ -422,7 +465,10 @@ fun LedgerWorkspace(
                 onSaved = { stockAdjustmentOpen = false; inventoryChanged(); notify("Stock adjusted.") },
             )
             editor?.let { value ->
-                key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
+                if (value.kind == "Payment") PaymentRecordDialog(
+                    close = { editor = null },
+                    onSaved = { receipt -> editor = null; paymentsChanged(); selectedApiPaymentId = receipt.id; notify("Payment recorded.") },
+                ) else key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
                     customerVm.refreshAfterCreate()
                     retryMetrics()
                 }) }

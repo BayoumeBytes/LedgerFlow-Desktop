@@ -1,5 +1,6 @@
 package org.example.ktckmp.features.invoices.presentation.edit
 
+import org.example.ktckmp.features.customers.presentation.selection.CustomerPicker
 import org.example.ktckmp.features.products.presentation.selection.ProductPicker
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -24,7 +25,7 @@ class CreateInvoicePresenter(
     private val scope: CoroutineScope,
     initialCustomer: CustomerDto? = null,
 ) {
-    val customerPicker = InvoiceCustomerPicker(customers, scope).apply { initialCustomer?.let { select(it) } }
+    val customerPicker = CustomerPicker(customers, scope).apply { initialCustomer?.let { select(it) } }
     val productPicker = ProductPicker(products, scope)
     private val mutableState = MutableStateFlow(CreateInvoiceState())
     val state = mutableState.asStateFlow()

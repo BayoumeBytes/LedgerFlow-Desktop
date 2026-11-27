@@ -6,7 +6,7 @@ import org.example.ktckmp.core.ui.MissingFieldValue
 import org.example.ktckmp.core.ui.moneyOrMissing
 import org.example.ktckmp.features.payments.data.dto.PaymentPageDto
 import org.example.ktckmp.features.statements.data.dto.CustomerStatementDto
-import org.example.ktckmp.features.statements.presentation.remote.validStatementRange
+import org.example.ktckmp.core.model.validDateRange
 
 class CustomerFinancialReadsTest {
     private val json = Json { ignoreUnknownKeys = true }
@@ -55,10 +55,10 @@ class CustomerFinancialReadsTest {
         assertEquals("250.00", report.entries.last().balance)
         assertEquals("250.00", report.summary?.closingBalance)
         assertEquals("UTC", report.period?.timezone)
-        assertTrue(validStatementRange("2026-11-01", "2026-11-27"))
-        assertFalse(validStatementRange("", "2026-11-27"))
-        assertFalse(validStatementRange("2026-11-28", "2026-11-27"))
-        assertFalse(validStatementRange("2026-02-30", "2026-11-27"))
+        assertTrue(validDateRange("2026-11-01", "2026-11-27"))
+        assertFalse(validDateRange("", "2026-11-27"))
+        assertFalse(validDateRange("2026-11-28", "2026-11-27"))
+        assertFalse(validDateRange("2026-02-30", "2026-11-27"))
     }
 
     @Test

@@ -28,6 +28,8 @@ data class InvoiceDetailDto(
     val isOverdue: Boolean = false,
     val createdAt: String? = null,
     val updatedAt: String? = null,
+    /** Server must compute this from historical stock deductions, settlements and corrections. */
+    val canVoid: Boolean? = null,
 )
 
 @Serializable

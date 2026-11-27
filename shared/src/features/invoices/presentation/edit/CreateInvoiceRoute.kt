@@ -1,5 +1,6 @@
 package org.example.ktckmp.features.invoices.presentation.edit
 
+import org.example.ktckmp.features.customers.presentation.selection.CustomerSelector
 import org.example.ktckmp.features.products.presentation.selection.ProductSelector
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -37,7 +38,7 @@ fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, in
         state = state, update = presenter::update, updateLine = presenter::updateLine,
         submit = { presenter.submit(it, onSaved) },
         customerSelector = {
-            InvoiceCustomerSelector(
+            CustomerSelector(
                 enabled = !state.locked, state = customers,
                 onOpen = presenter.customerPicker::ensureLoaded,
                 onSearch = presenter.customerPicker::search,

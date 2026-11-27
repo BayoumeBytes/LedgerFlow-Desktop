@@ -1,5 +1,6 @@
 package org.example.ktckmp.features.products.data
 
+import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.patch
 import io.ktor.client.request.setBody
@@ -48,9 +49,10 @@ class ProductRepository(private val client: HttpClient, private val baseUrl: Str
         return response.body<ProductListItemDto>()
     }
 
-    suspend fun createProduct(request: ProductCatalogRequest): ProductListItemDto {
+    suspend fun createProduct(request: ProductCatalogRequest, idempotencyKey: String): ProductListItemDto {
         val response = client.post("${baseUrl.trimEnd('/')}/products") {
             contentType(ContentType.Application.Json)
+            header("Idempotency-Key", idempotencyKey)
             setBody(request)
         }
         response.requireApiSuccess("Could not create product: HTTP ${response.status.value}")

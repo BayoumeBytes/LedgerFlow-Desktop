@@ -7,7 +7,7 @@ data class ProductEditorState(
     val name: String, val sku: String, val category: String, val unit: String,
     val price: String, val currency: String, val cost: String, val threshold: String,
     val description: String, val active: Boolean, val hadSku: Boolean,
-    val saving: Boolean = false, val error: String? = null,
+    val saving: Boolean = false, val locked: Boolean = false, val error: String? = null,
 ) {
     fun validationError(): String? = when {
         name.isBlank() || name.length > 255 || unit.isBlank() || unit.length > 255 || sku.length > 255 || category.length > 100 -> "Check product name, SKU, category and unit."

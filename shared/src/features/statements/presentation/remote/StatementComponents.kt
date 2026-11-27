@@ -1,0 +1,78 @@
+package org.example.ktckmp.features.statements.presentation.remote
+
+import org.example.ktckmp.core.model.validDateRange
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.example.ktckmp.app.L
+import org.example.ktckmp.core.ui.*
+
+@Composable
+internal fun StatementDateFilters(state: CustomerStatementState, applyRange: (String, String) -> Unit) {
+    var from by rememberSaveable(state.from, state.to) { mutableStateOf(state.from) }
+    var to by rememberSaveable(state.from, state.to) { mutableStateOf(state.to) }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Field("From · YYYY-MM-DD", from, { from = it }, Modifier.weight(1f))
+        Field("To · YYYY-MM-DD", to, { to = it }, Modifier.weight(1f))
+    }
+    val valid = validDateRange(from.trim(), to.trim())
+    ErrorText(if (valid) null else "Enter a valid date range.")
+    OutlinedButton({ applyRange(from.trim(), to.trim()) }, enabled = valid && !state.loading) { Text(L("Apply filters")) }
+}
+
+@Composable
+internal fun CustomerStatementContent(
+    state: CustomerStatementState, previousPage: () -> Unit, nextPage: () -> Unit, retry: () -> Unit,
+    customerAddress: String? = null,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        when {
+            state.loading -> CircularProgressIndicator()
+            state.error != null -> {
+                ErrorText(state.error)
+                TextButton(retry) { Text(L("Retry")) }
+            }
+            state.report != null -> {
+                val report = state.report
+                val currency = report.accountingCurrency
+                Text(L(report.customer?.name.detailValue()), style = MaterialTheme.typography.titleLarge.merge(RecordTextStyle))
+                Text(customerAddress.detailValue(), style = RecordTextStyle, fontSize = 12.sp, color = Muted)
+                Text(
+                    "${report.period?.from.detailValue()} – ${report.period?.to.detailValue()} · ${report.period?.timezone.detailValue()}",
+                    style = LtrRecordTextStyle, color = Muted,
+                )
+                InfoRow("Opening balance", balanceOrZero(report.summary?.openingBalance, currency), true)
+                InfoRow("Total debits", moneyOrMissing(report.summary?.totalDebits, currency))
+                InfoRow("Total credits", moneyOrMissing(report.summary?.totalCredits, currency))
+                DataTable(
+                    listOf("Date", "Reference", "Type", "Debit", "Credit", "Running balance"),
+                    report.entries.map { entry ->
+                        listOf(
+                            (entry.date ?: entry.effectiveAt?.substringBefore('T')).detailValue(),
+                            (entry.reference?.takeIf { it.isNotBlank() } ?: entry.sourceId).detailValue(),
+                            when (entry.type) {
+                                "INVOICE" -> "Invoice"
+                                "PAYMENT" -> "Payment"
+                                "OPENING_BALANCE" -> "Opening balance"
+                                "REVERSAL" -> "Reversal"
+                                else -> entry.type.detailValue()
+                            }, moneyOrMissing(entry.debit, currency),
+                            moneyOrMissing(entry.credit, currency), balanceOrZero(entry.balance, currency),
+                        )
+                    }, null,
+                )
+                InfoRow("Closing balance", balanceOrZero(report.summary?.closingBalance, currency), true)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    TextButton(previousPage, enabled = state.page > 1) { Text(L("Previous")) }
+                    Text(L("Page") + " ${state.page} " + L("of") + " ${report.pagination?.totalPages?.coerceAtLeast(1) ?: MissingFieldValue}")
+                    TextButton(nextPage, enabled = report.pagination?.hasNextPage == true && state.page < 100_000) { Text(L("Next")) }
+                }
+            }
+            else -> Text(L("Select a customer to view their statement."), color = Muted)
+        }
+    }
+}

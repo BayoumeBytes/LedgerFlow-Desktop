@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.example.ktckmp.features.customers.presentation.selection
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -11,12 +11,12 @@ import org.example.ktckmp.features.customers.data.CustomerRepository
 import org.example.ktckmp.features.customers.data.dto.CustomerDto
 import org.example.ktckmp.features.customers.presentation.customerValue
 
-/** Lifetime belongs to the invoice form's coroutine scope; cancelled forms discard the selection. */
-class InvoiceCustomerPicker(
+/** Shared searchable, paginated customer selection for forms and statements. */
+class CustomerPicker(
     private val repository: CustomerRepository,
     private val scope: CoroutineScope,
 ) {
-    private val mutableState = MutableStateFlow(InvoiceCustomerPickerState())
+    private val mutableState = MutableStateFlow(CustomerPickerState())
     val state = mutableState.asStateFlow()
     private var request: Job? = null
     private var initialized = false
@@ -28,7 +28,7 @@ class InvoiceCustomerPicker(
     fun search(input: String) {
         if (input == mutableState.value.input && mutableState.value.selected == null) return
         request?.cancel()
-        mutableState.value = InvoiceCustomerPickerState(input = input, search = input.trim())
+        mutableState.value = CustomerPickerState(input = input, search = input.trim())
         load(1, debounce = true)
     }
 
@@ -47,6 +47,13 @@ class InvoiceCustomerPicker(
         if (mutableState.value.loading) return
         val current = mutableState.value
         load(if (current.pagination?.hasNextPage == true) current.pagination.page + 1 else 1)
+    }
+
+    fun clear() {
+        request?.cancel()
+        request = null
+        initialized = false
+        mutableState.value = CustomerPickerState()
     }
 
     private fun load(page: Int, debounce: Boolean = false) {

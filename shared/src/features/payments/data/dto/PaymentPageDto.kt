@@ -13,4 +13,12 @@ data class PaymentListItemDto(
     val paidAt: String? = null,
     val amount: String? = null,
     val currency: String? = null,
+    val customerId: String? = null,
+    val customerName: String? = null,
+    val status: String? = null,
+    val paymentMethod: String? = null,
+    val allocatedAmount: String? = null,
+    val refundedAmount: String? = null,
+    val reversedAmount: String? = null,
+    val unallocatedAmount: String? = null,
 )

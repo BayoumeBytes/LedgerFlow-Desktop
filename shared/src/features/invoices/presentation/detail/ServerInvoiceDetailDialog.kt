@@ -15,7 +15,7 @@ import org.example.ktckmp.features.invoices.presentation.invoicePaymentLabel
 
 /** Fetch the detail contract independently from the list summary. */
 @Composable
-fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit) {
+fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val presenter = remember(invoiceId, scope) {
         InvoiceDetailPresenter(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope)
@@ -23,12 +23,19 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit) {
     val state by presenter.state.collectAsStateWithLifecycle()
     LaunchedEffect(presenter) { presenter.load(invoiceId) }
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
-    InvoiceDetailDialog(state, retry = { presenter.load(invoiceId) }, close = close)
+    InvoiceDetailDialog(
+        state, retry = { presenter.load(invoiceId) }, close = close,
+        beginVoid = presenter::beginVoid, changeReason = presenter::changeReason,
+        cancelVoid = presenter::cancelVoid, confirmVoid = { presenter.confirmVoid(onVoided) },
+    )
 }
 
 @Composable
-private fun InvoiceDetailDialog(state: InvoiceDetailState, retry: () -> Unit, close: () -> Unit) {
-    FormDialog("Invoice", close) {
+private fun InvoiceDetailDialog(
+    state: InvoiceDetailState, retry: () -> Unit, close: () -> Unit,
+    beginVoid: () -> Unit, changeReason: (String) -> Unit, cancelVoid: () -> Unit, confirmVoid: () -> Unit,
+) {
+    FormDialog("Invoice", close, dismissEnabled = !state.voidSubmitting) {
         when {
             state.loading -> CircularProgressIndicator()
             state.error != null -> {
@@ -45,6 +52,7 @@ private fun InvoiceDetailDialog(state: InvoiceDetailState, retry: () -> Unit, cl
                 val document = invoice.toDocumentState()
                 InvoiceDocument(document)
                 InvoiceBalanceSummary(document)
+                InvoiceVoidActions(state, beginVoid, changeReason, cancelVoid, confirmVoid, retry)
             }
         }
     }

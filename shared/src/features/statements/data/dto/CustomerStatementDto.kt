@@ -1,6 +1,7 @@
 package org.example.ktckmp.features.statements.data.dto
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
 import org.example.ktckmp.core.network.PaginationDto
 
 @Serializable
@@ -40,4 +41,13 @@ data class StatementEntryDto(
     val debit: String? = null,
     val credit: String? = null,
     val balance: String? = null,
+    val postedAt: String? = null,
+    val sourceType: String? = null,
+    val description: String? = null,
+    val transaction: StatementTransactionDto? = null,
+    val exchangeRate: JsonObject? = null,
+    val provenance: String? = null,
 )
+
+@Serializable
+data class StatementTransactionDto(val currency: String? = null, val amount: String? = null)

@@ -1,30 +1,34 @@
 package org.example.ktckmp.features.statements.presentation.remote
 
+import org.example.ktckmp.core.model.validDateRange
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.ensureActive
 import org.example.ktckmp.features.statements.data.StatementRepository
 import kotlin.time.Clock
 
 class CustomerStatementPresenter(
     private val repository: StatementRepository,
-    private val customerId: String,
+    private var customerId: String?,
     private val scope: CoroutineScope,
 ) {
     private val today = Clock.System.now().toString().substringBefore('T')
-    private val mutableState = MutableStateFlow(CustomerStatementState(today.take(7) + "-01", today))
+    private val mutableState = MutableStateFlow(CustomerStatementState(today.take(7) + "-01", today, loading = customerId != null, customerId = customerId))
     val state = mutableState.asStateFlow()
     private var request: Job? = null
 
     fun applyRange(from: String, to: String) {
-        if (!validStatementRange(from, to)) {
+        if (!validDateRange(from, to)) {
             mutableState.value = mutableState.value.copy(error = "Enter a valid date range.")
             return
         }
-        load(from, to, 1, null)
+        if (customerId == null) {
+            mutableState.value = mutableState.value.copy(from = from, to = to, error = null)
+        } else load(from, to, 1, null)
     }
 
     fun retry() {
@@ -44,16 +48,32 @@ class CustomerStatementPresenter(
             load(current.from, current.to, current.page + 1, current.cutoff)
     }
 
-    private fun load(from: String, to: String, page: Int, cutoff: String?) {
+    fun selectCustomer(id: String) {
+        customerId = id
+        val current = mutableState.value
+        load(current.from, current.to, 1, null)
+    }
+
+    fun clearCustomer() {
         request?.cancel()
-        mutableState.value = CustomerStatementState(from, to, page, cutoff)
+        customerId = null
+        mutableState.value = mutableState.value.copy(customerId = null, loading = false, report = null, cutoff = null, page = 1, error = null)
+    }
+
+    private fun load(from: String, to: String, page: Int, cutoff: String?) {
+        val targetId = customerId ?: return
+        request?.cancel()
+        mutableState.value = CustomerStatementState(from, to, page, cutoff, customerId = targetId)
         request = scope.launch {
             try {
-                val report = repository.getStatement(customerId, from, to, page, cutoff)
-                mutableState.value = CustomerStatementState(from, to, page, report.cutoff, loading = false, report = report)
+                val report = repository.getStatement(targetId, from, to, page, cutoff)
+                ensureActive()
+                if (customerId != targetId) return@launch
+                mutableState.value = CustomerStatementState(from, to, page, report.cutoff, loading = false, report = report, customerId = targetId)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
+                ensureActive()
                 mutableState.value = mutableState.value.copy(loading = false, error = "Could not load customer statement.")
             }
         }

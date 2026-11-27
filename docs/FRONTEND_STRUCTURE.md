@@ -39,13 +39,21 @@ All paths below are relative to the repository root.
 | Product POST/PATCH request fields | `shared/src/features/products/data/dto/ProductCatalogRequest.kt` |
 | Product details/history and shared create/edit form | `shared/src/features/products/presentation/detail/` and `presentation/edit/ProductEditorDialog.kt`, `ProductEditorPresenter.kt`, `ProductEditorState.kt` |
 | Shared searchable product selector | `shared/src/features/products/presentation/selection/` |
+| Statements tab and searchable customer selection | `shared/src/features/statements/presentation/StatementsScreen.kt`, `StatementsViewModel.kt`, and `features/customers/presentation/selection/` |
+| Shared statement table/date filters | `shared/src/features/statements/presentation/remote/StatementComponents.kt` |
+| Payment list, range filters and pagination | `shared/src/features/payments/presentation/list/PaymentsScreen.kt`, `PaymentsListState.kt`, and `PaymentsViewModel.kt` |
+| Payment request/response contracts and endpoints | `shared/src/features/payments/data/PaymentRepository.kt` and `data/dto/` |
+| Receipt creation and invoice allocations | `shared/src/features/payments/presentation/record/PaymentRecordDialog.kt`, `PaymentRecordPresenter.kt`, and `PaymentRecordState.kt` |
+| Receipt details, correction history and reversals | `shared/src/features/payments/presentation/detail/ServerPaymentDetailDialog.kt`, `PaymentDetailsPresenter.kt`, and `PaymentReversalDialog.kt` |
+| Shared idempotency key generation | `shared/src/core/network/IdempotencyKeys.kt` |
 | Remote statement request, entries and pagination | `shared/src/features/statements/data/StatementRepository.kt`, `data/dto/CustomerStatementDto.kt`, and `presentation/remote/` |
 | Customer detail request state | `shared/src/features/customers/presentation/detail/CustomerDetailPresenter.kt` and `CustomerDetailState.kt` |
 | Shared customer detail layout and server preview | `shared/src/features/customers/presentation/detail/CustomerProfile.kt` and `ServerCustomerDetailDialog.kt` |
 | Create invoice form and submission state | `shared/src/features/invoices/presentation/edit/CreateInvoiceRoute.kt`, `CreateInvoiceState.kt`, and `CreateInvoicePresenter.kt` |
-| Invoice customer/product searchable dropdowns | `shared/src/features/invoices/presentation/edit/InvoiceCustomerSelector.kt` and shared product picker files under `features/products/presentation/selection/` |
+| Invoice customer/product searchable dropdowns | `shared/src/features/customers/presentation/selection/CustomerSelector.kt` and shared product picker files under `features/products/presentation/selection/` |
 | Create invoice JSON and mutation endpoints | `shared/src/features/invoices/data/dto/CreateInvoiceRequest.kt` and `InvoiceRepository.kt` |
 | Invoices tab pagination, loading and filters | `shared/src/features/invoices/presentation/list/InvoiceBrowserViewModel.kt`, `InvoiceBrowserState.kt`, and `data/InvoiceListQuery.kt` |
+| Invoice void action and eligibility | `shared/src/features/invoices/presentation/detail/InvoiceVoidActions.kt`, `InvoiceVoidEligibility.kt`, and `data/dto/VoidInvoiceRequest.kt` |
 | Invoice detail loading and response mapping | `shared/src/features/invoices/presentation/detail/InvoiceDetailPresenter.kt`, `InvoiceDetailState.kt`, and `InvoiceDetailMapping.kt` |
 | Shared invoice document layout and missing-field placeholders | `shared/src/features/invoices/presentation/detail/InvoiceDocument.kt` and `ServerInvoiceDetailDialog.kt` |
 | Dashboard recent invoice state | `shared/src/features/invoices/presentation/list/InvoiceListViewModel.kt` and `InvoiceListState.kt` |
@@ -62,6 +70,14 @@ All paths below are relative to the repository root.
 | Shared in-memory demo records and behavior | `shared/src/core/demo/DemoStore.kt` and `core/model/Models.kt` |
 
 ## Data flow
+
+Payments lists server pages of 25 using `sort=-paidAt`, from/to dates, reference, method and status. The range footer reads gross collections from `/reports`, covering all pages and all methods/references; this is clearly labelled and is not reduced by receipt reversals. USD/LBP amounts stay separately formatted. Record payment uses the shared searchable customer picker, exact decimal input, and optional allocations to one or more eligible same-currency invoices. Empty allocations leave customer credit. Creation sends only customerId/currency/amount/paymentMethod/reference/notes/allocations. Additional allocations include the receipt version. Detail reads the receipt, customer profile/balance, and paginated corrections; reversals have explicit confirmation/reasons and use distinct allocation/receipt bodies. Backend eligibility/version guards remain authoritative. Successful mutations refresh payment/invoice/customer lists, dashboard reports and the selected statement. Customer-detail and dashboard Record payment actions use the same API form.
+
+All business create POSTs now carry caller-owned Idempotency-Key headers, including customer/product creation as well as invoices, inventory adjustments, payments, allocations, and reversals. Ambiguous create responses keep fields locked and preserve the same key/body for retry. Authentication requests are unchanged. Date validation is shared in `core/model/DateRangeValidation.kt`.
+
+Server invoice previews support confirmed voiding through POST `/invoices/{id}/void` with `{ version, reason }` and an Idempotency-Key. The required server `canVoid` eligibility flag is a **proposed addition to the supplied detail contract**: the provided samples do not include historical stock-deduction information. Until the backend returns `canVoid:true`, the UI hides the action. The backend must compute that flag from its historical invoice stock records, native issued status, settlements, and credit notes; current product stock policy is insufficient. The UI additionally checks ISSUED/UNPAID status, zero paid/credited amounts, no corrections/returns, and a valid version. Conflict responses hide the action and offer a detail reload. Ambiguous errors retain the same reason/version/key for retry; no local reversal totals are calculated. Success refreshes authoritative detail, invoice lists, customer balances, reports and the selected statement snapshot. Existing demo-only void logic remains separate.
+
+The Statements tab uses `StatementsViewModel` and the shared customer picker. Customer name search sends `GET /customers?search=...&page=1&pageSize=25` and the menu can load more matches. Selecting a customer loads the existing statement repository with required dates; changing customer/date range clears the cutoff and returns to page 1. Paging reuses the returned cutoff. `CustomerStatementContent` and `StatementDateFilters` are shared with the customer-detail statement dialog. Monetary strings and running balances are rendered exactly as returned, with existing USD/LBP formatting. Optional source/transaction metadata in statement entries is typed without introducing accounting calculations. Selection/report state survives tab navigation and clears on logout. Missing fields use a dash.
 
 Inventory fetches every `/products` page with `includeArchived=true` and uses 25-row local pages. Search covers name and SKU across the entire loaded catalog; All, Low stock and Archived filters do not issue unsupported search parameters. Detail dialogs fetch `/products/{id}`, `/inventory/products/{id}`, and paginated `/inventory/products/{id}/movements`. Catalog edits PATCH `/products/{id}` with decimal-string prices; stock is excluded. Adjustment uses the shared product selector (active, stock-tracked products only), `/inventory/reasons`, and a fresh stock read. POST `/inventory/adjustments` sends a signed whole-number change, supported reason, optional notes, expectedQuantity, and an Idempotency-Key. Local validation mirrors basic server input constraints. Ambiguous responses lock the same payload/key for retry; rejected requests preserve input. Saves refresh inventory, detail history, stock attention and valuation reports. Products now uses the same server catalog and product detail/edit flows as Inventory and dashboard stock alerts. Add product POSTs `/products` through the shared editor; existing records PATCH `/products/{id}`. `ProductCatalogRequest` is shared because both forms send the same editable catalog fields. Required inputs are name and unit price; the new form defaults currency to USD and unit to piece. SKU is omitted when blank, while blank cost/category/threshold are nullable. Prices remain exact decimal strings. Product creation returns to page 1 and refreshes Products, Inventory, dashboard stock alerts, and reports. Local category/name/SKU filters apply across all loaded catalog pages, including archived products.
 
@@ -146,12 +162,14 @@ shared/src/
 │   ├── demo/
 │   │   └── DemoStore.kt
 │   ├── model/
+│   │   ├── DateRangeValidation.kt
 │   │   └── Models.kt
 │   ├── network/
 │   │   ├── ApiConfig.kt
 │   │   ├── ApiHttpException.kt
 │   │   ├── ApiProblemDto.kt
 │   │   ├── HttpClientFactory.kt
+│   │   ├── IdempotencyKeys.kt
 │   │   ├── PaginationDto.kt
 │   │   ├── PersistentCookiesStorage.kt
 │   │   └── SessionStore.kt
@@ -206,6 +224,10 @@ shared/src/
 │   │       │   ├── CustomerListState.kt
 │   │       │   ├── CustomerListViewModel.kt
 │   │       │   └── CustomersScreen.kt
+│   │       ├── selection/
+│   │       │   ├── CustomerPicker.kt
+│   │       │   ├── CustomerPickerState.kt
+│   │       │   └── CustomerSelector.kt
 │   │       └── CustomerDisplayValues.kt
 │   ├── dashboard/
 │   │   └── presentation/
@@ -240,7 +262,8 @@ shared/src/
 │   │   │   │   ├── CreateInvoiceRequest.kt
 │   │   │   │   ├── InvoiceDetailDto.kt
 │   │   │   │   ├── InvoiceListItemDto.kt
-│   │   │   │   └── InvoicePageDto.kt
+│   │   │   │   ├── InvoicePageDto.kt
+│   │   │   │   └── VoidInvoiceRequest.kt
 │   │   │   ├── InvoiceListQuery.kt
 │   │   │   └── InvoiceRepository.kt
 │   │   └── presentation/
@@ -250,14 +273,13 @@ shared/src/
 │   │       │   ├── InvoiceDetailPresenter.kt
 │   │       │   ├── InvoiceDetailState.kt
 │   │       │   ├── InvoiceDocument.kt
+│   │       │   ├── InvoiceVoidActions.kt
+│   │       │   ├── InvoiceVoidEligibility.kt
 │   │       │   └── ServerInvoiceDetailDialog.kt
 │   │       ├── edit/
 │   │       │   ├── CreateInvoicePresenter.kt
 │   │       │   ├── CreateInvoiceRoute.kt
 │   │       │   ├── CreateInvoiceState.kt
-│   │       │   ├── InvoiceCustomerPicker.kt
-│   │       │   ├── InvoiceCustomerPickerState.kt
-│   │       │   ├── InvoiceCustomerSelector.kt
 │   │       │   ├── InvoiceForm.kt
 │   │       │   ├── InvoiceTotalsPreview.kt
 │   │       │   └── LineDraft.kt
@@ -271,15 +293,29 @@ shared/src/
 │   │       └── InvoiceLabels.kt
 │   ├── payments/
 │   │   ├── data/
-│   │   │   └── dto/
-│   │   │       └── PaymentPageDto.kt
+│   │   │   ├── dto/
+│   │   │   │   ├── PaymentDetailDto.kt
+│   │   │   │   ├── PaymentPageDto.kt
+│   │   │   │   └── PaymentRequests.kt
+│   │   │   ├── PaymentListQuery.kt
+│   │   │   └── PaymentRepository.kt
 │   │   └── presentation/
 │   │       ├── detail/
-│   │       │   └── PaymentDetail.kt
+│   │       │   ├── PaymentDetail.kt
+│   │       │   ├── PaymentDetailsPresenter.kt
+│   │       │   ├── PaymentDetailsState.kt
+│   │       │   ├── PaymentReversalDialog.kt
+│   │       │   └── ServerPaymentDetailDialog.kt
 │   │       ├── list/
-│   │       │   └── PaymentsScreen.kt
-│   │       └── record/
-│   │           └── PaymentForm.kt
+│   │       │   ├── PaymentsListState.kt
+│   │       │   ├── PaymentsScreen.kt
+│   │       │   └── PaymentsViewModel.kt
+│   │       ├── record/
+│   │       │   ├── PaymentForm.kt
+│   │       │   ├── PaymentRecordDialog.kt
+│   │       │   ├── PaymentRecordPresenter.kt
+│   │       │   └── PaymentRecordState.kt
+│   │       └── PaymentFormatting.kt
 │   ├── products/
 │   │   ├── data/
 │   │   │   ├── dto/
@@ -330,9 +366,11 @@ shared/src/
 │           ├── remote/
 │           │   ├── CustomerStatementPresenter.kt
 │           │   ├── CustomerStatementRoute.kt
-│           │   └── CustomerStatementState.kt
+│           │   ├── CustomerStatementState.kt
+│           │   └── StatementComponents.kt
 │           ├── StatementContent.kt
-│           └── StatementsScreen.kt
+│           ├── StatementsScreen.kt
+│           └── StatementsViewModel.kt
 └── Platform.kt
 ```
 

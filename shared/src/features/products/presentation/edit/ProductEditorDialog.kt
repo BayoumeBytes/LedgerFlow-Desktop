@@ -20,26 +20,27 @@ fun ProductEditorDialog(product: ProductListItemDto? = null, close: () -> Unit, 
     val presenter = remember(product?.id, scope) { ProductEditorPresenter(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), product, scope) }
     val state by presenter.state.collectAsStateWithLifecycle()
     FormDialog(if (product == null) "Add product" else "Edit product", close, dismissEnabled = !state.saving) {
-        ProductInput("Product name", state.name, { presenter.update(state.copy(name = it)) }, !state.saving)
-        ProductInput("SKU", state.sku, { presenter.update(state.copy(sku = it)) }, !state.saving)
-        ProductInput("Category", state.category, { presenter.update(state.copy(category = it)) }, !state.saving)
-        ProductInput("Unit", state.unit, { presenter.update(state.copy(unit = it)) }, !state.saving)
-        if (state.saving) InfoRow("Currency", state.currency)
+        ProductInput("Product name", state.name, { presenter.update(state.copy(name = it)) }, !state.saving && !state.locked)
+        ProductInput("SKU", state.sku, { presenter.update(state.copy(sku = it)) }, !state.saving && !state.locked)
+        ProductInput("Category", state.category, { presenter.update(state.copy(category = it)) }, !state.saving && !state.locked)
+        ProductInput("Unit", state.unit, { presenter.update(state.copy(unit = it)) }, !state.saving && !state.locked)
+        if (state.saving || state.locked) InfoRow("Currency", state.currency)
         else SelectField("Currency", state.currency, listOf("USD", "LBP"), { presenter.update(state.copy(currency = listOf("USD", "LBP")[it])) })
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            ProductInput("Selling price", state.price, { presenter.update(state.copy(price = it)) }, !state.saving, Modifier.weight(1f))
-            ProductInput("Cost", state.cost, { presenter.update(state.copy(cost = it)) }, !state.saving, Modifier.weight(1f))
+            ProductInput("Selling price", state.price, { presenter.update(state.copy(price = it)) }, !state.saving && !state.locked, Modifier.weight(1f))
+            ProductInput("Cost", state.cost, { presenter.update(state.copy(cost = it)) }, !state.saving && !state.locked, Modifier.weight(1f))
         }
-        ProductInput("Low-stock threshold", state.threshold, { presenter.update(state.copy(threshold = it)) }, !state.saving)
+        ProductInput("Low-stock threshold", state.threshold, { presenter.update(state.copy(threshold = it)) }, !state.saving && !state.locked)
         Text(L("Leave cost or threshold blank to clear it."), color = Muted)
-        ProductInput("Description", state.description, { presenter.update(state.copy(description = it)) }, !state.saving)
+        ProductInput("Description", state.description, { presenter.update(state.copy(description = it)) }, !state.saving && !state.locked)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Switch(state.active, { presenter.update(state.copy(active = it)) }, enabled = !state.saving)
+            Switch(state.active, { presenter.update(state.copy(active = it)) }, enabled = !state.saving && !state.locked)
             Text(L(if (state.active) "Active" else "Archived"), Modifier.padding(start = 12.dp))
         }
         Text(L("Stock is changed through adjustments. Historical invoice prices and descriptions remain unchanged."), color = Muted)
         ErrorText(state.error)
         if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
         Action("Save product", { presenter.save(onSaved) }, enabled = !state.saving)
     }
 }

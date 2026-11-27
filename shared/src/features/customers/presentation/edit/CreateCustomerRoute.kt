@@ -27,19 +27,19 @@ fun CreateCustomerRoute(onSaved: () -> Unit, onBusy: (Boolean) -> Unit) {
 
 @Composable
 internal fun CustomerEditorForm(state: CreateCustomerState, update: (CreateCustomerState) -> Unit, save: () -> Unit, allowOpeningBalance: Boolean = true) {
-    CustomerInput("Customer name", state.name, { update(state.copy(name = it)) }, !state.saving)
-    CustomerInput("Email (optional)", state.email, { update(state.copy(email = it)) }, !state.saving)
-    CustomerInput("Phone", state.phone, { update(state.copy(phone = it)) }, !state.saving)
-    CustomerInput("Address", state.addressLine, { update(state.copy(addressLine = it)) }, !state.saving, singleLine = false)
-    CustomerInput("City", state.city, { update(state.copy(city = it)) }, !state.saving)
+    CustomerInput("Customer name", state.name, { update(state.copy(name = it)) }, !state.saving && !state.locked)
+    CustomerInput("Email (optional)", state.email, { update(state.copy(email = it)) }, !state.saving && !state.locked)
+    CustomerInput("Phone", state.phone, { update(state.copy(phone = it)) }, !state.saving && !state.locked)
+    CustomerInput("Address", state.addressLine, { update(state.copy(addressLine = it)) }, !state.saving && !state.locked, singleLine = false)
+    CustomerInput("City", state.city, { update(state.copy(city = it)) }, !state.saving && !state.locked)
     if (allowOpeningBalance) Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(state.includeOpeningBalance, { update(state.copy(includeOpeningBalance = it)) }, enabled = !state.saving)
+        Checkbox(state.includeOpeningBalance, { update(state.copy(includeOpeningBalance = it)) }, enabled = !state.saving && !state.locked)
         Text(L("Add an opening balance"))
     }
     if (allowOpeningBalance && state.includeOpeningBalance) Panel(Modifier.fillMaxWidth()) {
         Text(L("Existing debt or credit from before using this app. This is not an invoice."), color = Muted)
-        CustomerInput("Opening balance", state.openingAmount, { update(state.copy(openingAmount = it)) }, !state.saving)
-        if (state.saving) {
+        CustomerInput("Opening balance", state.openingAmount, { update(state.copy(openingAmount = it)) }, !state.saving && !state.locked)
+        if (state.saving || state.locked) {
             InfoRow("Currency", state.openingCurrency)
             InfoRow("Balance direction", L(if (state.openingDirection == "DEBIT") "Customer owes us" else "We owe the customer"))
         } else {
@@ -49,13 +49,14 @@ internal fun CustomerEditorForm(state: CreateCustomerState, update: (CreateCusto
                 update(state.copy(openingDirection = if (it == 0) "DEBIT" else "CREDIT"))
             })
         }
-        CustomerInput("Effective date · YYYY-MM-DD (optional)", state.effectiveDate, { update(state.copy(effectiveDate = it)) }, !state.saving)
+        CustomerInput("Effective date · YYYY-MM-DD (optional)", state.effectiveDate, { update(state.copy(effectiveDate = it)) }, !state.saving && !state.locked)
         Text(L("Leave the date blank to use the customer's UTC creation date."), color = Muted)
-        CustomerInput("Reference", state.reference, { update(state.copy(reference = it)) }, !state.saving)
-        CustomerInput("Notes", state.openingNotes, { update(state.copy(openingNotes = it)) }, !state.saving, singleLine = false)
+        CustomerInput("Reference", state.reference, { update(state.copy(reference = it)) }, !state.saving && !state.locked)
+        CustomerInput("Notes", state.openingNotes, { update(state.copy(openingNotes = it)) }, !state.saving && !state.locked, singleLine = false)
     }
     ErrorText(state.error)
     if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
+    if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
     Action("Save customer", save, enabled = !state.saving)
 }
 

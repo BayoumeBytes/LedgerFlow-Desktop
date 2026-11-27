@@ -14,11 +14,12 @@ import org.example.ktckmp.features.customers.data.CustomerRepository
 import org.example.ktckmp.features.customers.data.dto.CustomerDto
 import org.example.ktckmp.features.customers.presentation.edit.EditCustomerRoute
 import org.example.ktckmp.features.invoices.presentation.edit.CreateInvoiceRoute
+import org.example.ktckmp.features.payments.presentation.record.PaymentRecordDialog
 import org.example.ktckmp.features.customers.presentation.displayAddress
 import org.example.ktckmp.features.invoices.presentation.invoiceLifecycleLabel
 import org.example.ktckmp.features.statements.presentation.remote.CustomerStatementRoute
 
-private enum class CustomerDialogMode { Details, Statement, Edit, Invoice }
+private enum class CustomerDialogMode { Details, Statement, Edit, Invoice, Payment }
 
 @Composable
 fun ServerCustomerDetailDialog(
@@ -26,6 +27,7 @@ fun ServerCustomerDetailDialog(
     close: () -> Unit,
     onCustomerUpdated: () -> Unit = {},
     onInvoiceSaved: (Boolean) -> Unit = {},
+    onPaymentSaved: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val presenter = remember(customerId, scope) {
@@ -56,11 +58,16 @@ fun ServerCustomerDetailDialog(
                 onInvoiceSaved(posted)
             },
         )
+        mode == CustomerDialogMode.Payment && customer != null -> PaymentRecordDialog(
+            initialCustomer = customer,
+            close = { mode = CustomerDialogMode.Details },
+            onSaved = { mode = CustomerDialogMode.Details; presenter.load(customerId); onPaymentSaved() },
+        )
         else -> CustomerDetailDialog(
             state, retry = { presenter.load(customerId) },
             viewStatement = { mode = CustomerDialogMode.Statement },
             editCustomer = { mode = CustomerDialogMode.Edit },
-            newInvoice = { mode = CustomerDialogMode.Invoice }, close = close,
+            newInvoice = { mode = CustomerDialogMode.Invoice }, recordPayment = { mode = CustomerDialogMode.Payment }, close = close,
         )
     }
 }
@@ -85,7 +92,7 @@ private fun CustomerInvoiceDialog(customer: CustomerDto, close: () -> Unit, onSa
 @Composable
 private fun CustomerDetailDialog(
     state: CustomerDetailState, retry: () -> Unit, viewStatement: () -> Unit,
-    editCustomer: () -> Unit, newInvoice: () -> Unit, close: () -> Unit,
+    editCustomer: () -> Unit, newInvoice: () -> Unit, recordPayment: () -> Unit, close: () -> Unit,
 ) {
     FormDialog("Customer", close) {
         DetailSection(state.profile, retry) { customer ->
@@ -109,9 +116,8 @@ private fun CustomerDetailDialog(
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Action("New invoice", newInvoice, enabled = state.profile.data != null && !state.profile.loading)
-            Action("Record payment", {}, false, enabled = false)
+            Action("Record payment", recordPayment, false, enabled = state.profile.data != null && !state.profile.loading)
         }
-        Text(L("Record payment is not connected yet."), color = Muted)
         SectionLabel("Related invoices")
         DetailSection(state.invoices, retry) { page ->
             DataTable(

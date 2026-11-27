@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.example.ktckmp.features.customers.presentation.selection
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -13,9 +13,9 @@ import org.example.ktckmp.features.customers.presentation.customerValue
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun InvoiceCustomerSelector(
+fun CustomerSelector(
     enabled: Boolean = true,
-    state: InvoiceCustomerPickerState,
+    state: CustomerPickerState,
     onOpen: () -> Unit,
     onSearch: (String) -> Unit,
     onSelect: (CustomerDto) -> Unit,

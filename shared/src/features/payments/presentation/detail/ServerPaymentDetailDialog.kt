@@ -1,0 +1,90 @@
+package org.example.ktckmp.features.payments.presentation.detail
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.example.ktckmp.app.L
+import org.example.ktckmp.core.network.ApiClient
+import org.example.ktckmp.core.network.ApiConfig
+import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.customers.data.CustomerRepository
+import org.example.ktckmp.features.payments.data.PaymentRepository
+import org.example.ktckmp.features.payments.presentation.paymentMethodLabel
+import org.example.ktckmp.features.payments.presentation.paymentCorrectionLabel
+import org.example.ktckmp.features.payments.presentation.paymentUnits
+import org.example.ktckmp.features.payments.presentation.record.PaymentRecordDialog
+
+@Composable
+fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val presenter = remember(paymentId, scope) { PaymentDetailsPresenter(PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL), CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), paymentId, scope) }
+    val state by presenter.state.collectAsStateWithLifecycle()
+    var allocate by remember(paymentId) { mutableStateOf(false) }
+    var reverse by remember(paymentId) { mutableStateOf(false) }
+    var allocationId by remember(paymentId) { mutableStateOf<String?>(null) }
+    LaunchedEffect(presenter) { presenter.load() }
+    DisposableEffect(presenter) { onDispose { presenter.cancel() } }
+    val payment = state.payment
+    when {
+        allocate && payment != null -> PaymentRecordDialog(
+            close = { allocate = false; presenter.load() }, initialCustomer = state.customer, existing = payment,
+            onSaved = { allocate = false; presenter.load(); onChanged() },
+        )
+        reverse && payment != null -> PaymentReversalDialog(payment, allocationId,
+            close = { reverse = false; presenter.load() }, onSaved = { reverse = false; presenter.load(); onChanged() })
+        else -> FormDialog("Payment", close) {
+            when {
+                state.loading -> CircularProgressIndicator()
+                state.error != null -> { ErrorText(state.error); TextButton(presenter::load) { Text(L("Retry")) } }
+                payment != null -> {
+                    Badge(if (payment.status == "REVERSED") "Reversed" else "Recorded")
+                    Text(payment.reference ?: payment.id, style = MaterialTheme.typography.titleLarge.merge(LtrRecordTextStyle))
+                    InfoRow("Payment received", moneyOrMissing(payment.amount, payment.currency), true)
+                    InfoRow("Customer", state.customer?.name.detailValue())
+                    InfoRow("Date", payment.paidAt?.substringBefore('T').detailValue())
+                    InfoRow("Method", paymentMethodLabel(payment.paymentMethod))
+                    InfoRow("Reference", payment.reference.detailValue())
+                    InfoRow("Notes", payment.notes.detailValue())
+                    Panel(Modifier.fillMaxWidth()) {
+                        InfoRow("Allocated amount", moneyOrMissing(payment.allocatedAmount, payment.currency))
+                        InfoRow("Available credit", moneyOrMissing(payment.unallocatedAmount, payment.currency), true)
+                        InfoRow("Refunded amount", moneyOrMissing(payment.refundedAmount, payment.currency))
+                        InfoRow("Reversed amount", moneyOrMissing(payment.reversedAmount, payment.currency))
+                        InfoRow("Current balance · الرصيد الحالي", state.balance?.let { balanceOrZero(it.summary?.netBalance, it.accountingCurrency) } ?: "—", true)
+                    }
+                    val native = payment.accounting != null && payment.status == "POSTED" && payment.version > 0
+                    if (native && (paymentUnits(payment.unallocatedAmount, payment.currency) ?: 0) > 0)
+                        Action("Allocate payment", { allocate = true }, false)
+                    SectionLabel("Invoice allocations")
+                    if (payment.allocations.isEmpty()) Text(L("No invoice allocations. Funds remain as customer credit."), color = Muted)
+                    payment.allocations.forEach { row -> key(row.id) { Panel(Modifier.fillMaxWidth()) {
+                        InfoRow("Invoice", row.invoiceNumber ?: row.invoiceId)
+                        InfoRow("Payment allocated", moneyOrMissing(row.paymentAmount, payment.currency))
+                        InfoRow("Invoice amount", moneyOrMissing(row.invoiceAmount, row.invoiceCurrency))
+                        if (native && row.id != payment.id) TextButton({ allocationId = row.id; reverse = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Reverse allocation")) }
+                    } } }
+                    if (native && paymentUnits(payment.refundedAmount, payment.currency) == 0L)
+                        TextButton({ allocationId = null; reverse = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Reverse payment")) }
+                    SectionLabel("Refund and reversal history")
+                    when {
+                        state.historyLoading -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                        state.historyError != null -> { ErrorText(state.historyError); TextButton({ presenter.history(state.historyPage) }) { Text(L("Retry")) } }
+                        state.history != null -> {
+                            val history = state.history
+                            DataTable(listOf("Date", "Type", "Amount", "Reason"), history.data.map { listOf(it.postedAt?.substringBefore('T').detailValue(), paymentCorrectionLabel(it.kind), moneyOrMissing(it.amount, it.currency), it.reason.detailValue()) }, null)
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                                TextButton({ presenter.history(state.historyPage - 1) }, enabled = state.historyPage > 1) { Text(L("Previous")) }
+                                Text(L("Page") + " ${state.historyPage} " + L("of") + " ${history.pagination.totalPages.coerceAtLeast(1)}")
+                                TextButton({ presenter.history(state.historyPage + 1) }, enabled = history.pagination.hasNextPage) { Text(L("Next")) }
+                            }
+                        }
+                    }
+                    Text(L("Recording only. No payment processing or bank connection."), color = Muted)
+                }
+            }
+        }
+    }
+}
