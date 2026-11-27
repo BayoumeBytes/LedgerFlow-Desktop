@@ -153,8 +153,30 @@ class InvoiceDetailDtoTest {
         assertEquals("$200.00", invoice.copy(
             customerAccount = InvoiceCustomerAccountDto("USD", "200.00"),
         ).toDocumentState().previousBalance)
-        assertEquals("8960000.00 LBP", invoice.copy(
+        assertEquals("8,960,000LBP", invoice.copy(
             customerAccount = InvoiceCustomerAccountDto("LBP", "8960000.00"),
         ).toDocumentState().previousBalance)
+    }
+
+    @Test
+    fun mapsReturnedCustomerAccountWithoutInferringBalancesFromTheInvoice() {
+        val invoice = Json.decodeFromString<InvoiceDetailDto>(response)
+        val account = Json.decodeFromString<InvoiceCustomerAccountDto>("""
+            {
+              "accountingCurrency":"USD",
+              "previousBalanceAtIssue":null,
+              "balanceAfterIssue":null,
+              "currentBalance":"338.50"
+            }
+        """.trimIndent())
+        val document = invoice.copy(customerAccount = account).toDocumentState()
+        assertEquals("0", document.previousBalance)
+        assertEquals("$338.50", document.currentBalance)
+        assertEquals("338LBP", invoice.copy(customerAccount = account.copy(
+            accountingCurrency = "LBP",
+        )).toDocumentState().currentBalance)
+        assertEquals("—", invoice.copy(customerAccount = account.copy(
+            currentBalance = null,
+        )).toDocumentState().currentBalance)
     }
 }

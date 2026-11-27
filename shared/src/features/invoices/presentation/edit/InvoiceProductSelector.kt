@@ -8,6 +8,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import org.example.ktckmp.app.L
 import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
 import org.example.ktckmp.features.products.data.dto.ProductListItemDto
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -55,7 +56,7 @@ fun InvoiceProductSelector(
                         text = {
                             Column {
                                 Text(product.name, style = RecordTextStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                val contact = listOfNotNull(product.sku, product.unitPrice + " " + product.currency).filter { it.isNotBlank() }.joinToString(" · ")
+                                val contact = listOfNotNull(product.sku, product.unitPrice.display(product.currency)).filter { it.isNotBlank() }.joinToString(" · ")
                                 if (contact.isNotEmpty()) Text(contact, style = LtrRecordTextStyle, color = Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         },

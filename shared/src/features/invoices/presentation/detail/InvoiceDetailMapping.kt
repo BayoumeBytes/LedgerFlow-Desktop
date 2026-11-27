@@ -31,6 +31,7 @@ internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {
         previousBalance = previousCustomerBalance(
             customerAccount?.previousBalanceAtIssue, customerAccount?.accountingCurrency,
         ),
+        currentBalance = accountMoney(customerAccount?.currentBalance, customerAccount?.accountingCurrency) ?: "—",
     )
 }
 
@@ -48,5 +49,10 @@ internal fun InvoiceListItemDto.toDocumentState(companyName: String = "—") = I
 private fun previousCustomerBalance(amount: String?, currency: String?): String {
     val value = amount?.trim()?.takeIf { it.isNotEmpty() } ?: return "0"
     if (value.matches(Regex("[-+]?0+(\\.0+)?"))) return "0"
+    return accountMoney(value, currency) ?: "0"
+}
+
+private fun accountMoney(amount: String?, currency: String?): String? {
+    val value = amount?.trim()?.takeIf { it.isNotEmpty() } ?: return null
     return currency?.takeIf { it.isNotBlank() }?.let { value.display(it) } ?: value
 }
