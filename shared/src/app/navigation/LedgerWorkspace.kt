@@ -340,7 +340,7 @@ fun LedgerWorkspace(
                 )
             }
             selectedApiCustomer?.let { customer ->
-                ServerCustomerDetailDialog(customer, close = { selectedApiCustomer = null })
+                ServerCustomerDetailDialog(customerId = customer.id, close = { selectedApiCustomer = null })
             }
             selectedApiProduct?.let { product ->
                 ServerProductDetailDialog(product, close = { selectedApiProduct = null })
@@ -351,6 +351,9 @@ fun LedgerWorkspace(
                     invoiceVm.loadInvoices()
                     retryMetrics()
                     if (posted) retryStock()
+                }, onCustomerSaved = {
+                    customerVm.refreshAfterCreate()
+                    retryMetrics()
                 }) }
             }
         }

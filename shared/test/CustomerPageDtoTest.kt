@@ -1,6 +1,8 @@
 package org.example.ktckmp.features.customers.data.dto
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -76,5 +78,17 @@ class CustomerPageDtoTest {
         assertTrue(page.data.isEmpty())
         val unknown = CustomerDto("customer-3")
         assertEquals(listOf(unknown), CustomerListState(customers = listOf(unknown)).visibleCustomers)
+    }
+
+    @Test
+    fun listAndDetailEndpointsReuseTheSameProfileContract() {
+        val page = Json.decodeFromString<CustomerPageDto>(response)
+        val detailBody = Json.parseToJsonElement(response).jsonObject.getValue("data").jsonArray.single()
+        val detail = Json.decodeFromString<CustomerDto>(detailBody.toString())
+        assertEquals(page.data.single(), detail)
+        assertEquals("abdallah alaaeddine", detail.name)
+        assertEquals("test@gmail.com", detail.email)
+        assertNull(detail.addressLine)
+        assertNull(detail.notes)
     }
 }

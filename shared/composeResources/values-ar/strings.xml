@@ -323,4 +323,21 @@
     <string name="dashboard_demo_scope_v2">يستخدم مخطط المبيعات وبعض الإجراءات السريعة بيانات تجريبية.</string>
     <string name="invoice_totals_preview">معاينة فقط. يحسب الخادم الإجماليات النهائية.</string>
     <string name="invoice_detail_load_error">تعذّر تحميل تفاصيل الفاتورة.</string>
+    <string name="customer_opening_toggle">إضافة رصيد افتتاحي</string>
+    <string name="customer_opening_explanation">دين أو رصيد دائن سابق لاستخدام التطبيق. هذا الرصيد ليس فاتورة.</string>
+    <string name="customer_balance_direction">اتجاه الرصيد</string>
+    <string name="customer_debit_label">العميل مدين لنا</string>
+    <string name="customer_credit_label">نحن مدينون للعميل</string>
+    <string name="customer_opening_date">تاريخ السريان · YYYY-MM-DD (اختياري)</string>
+    <string name="customer_opening_date_help">اترك التاريخ فارغاً لاستخدام تاريخ إنشاء العميل بالتوقيت العالمي UTC.</string>
+    <string name="customer_profile_validation">أدخل الاسم وبريداً إلكترونياً صالحاً ورقم هاتف، بحد أقصى ٢٥٥ حرفاً لكل حقل.</string>
+    <string name="customer_address_validation">يجب ألا يتجاوز العنوان أو المدينة ٢٥٥ حرفاً.</string>
+    <string name="customer_opening_amount_validation">أدخل مبلغاً افتتاحياً غير سالب بمنزلتين عشريتين كحد أقصى.</string>
+    <string name="customer_opening_direction_validation">اختر عملة واتجاهاً صالحين للرصيد.</string>
+    <string name="customer_opening_date_validation">أدخل تاريخ سريان صالحاً أو اتركه فارغاً.</string>
+    <string name="customer_opening_metadata_validation">يجب ألا يتجاوز المرجع ٢٥٥ حرفاً والملاحظات ٢٠٠٠ حرف.</string>
+    <string name="customer_create_error">تعذّر حفظ العميل.</string>
+    <string name="customer_server_notice_v2">يتم تحميل العملاء وإنشاؤهم على الخادم.</string>
+    <string name="customer_city">المدينة</string>
+    <string name="customer_detail_load_error">تعذّر تحميل تفاصيل العميل.</string>
 </resources>

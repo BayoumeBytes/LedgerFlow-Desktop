@@ -37,6 +37,8 @@ class CustomerListViewModel(private val repository: CustomerRepository) : ViewMo
 
     fun retry() = load(mutableState.value.requestedPage)
 
+    fun refreshAfterCreate() = load(1)
+
     private fun load(page: Int) {
         request?.cancel()
         initialized = true

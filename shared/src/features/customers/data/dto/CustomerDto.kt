@@ -2,7 +2,7 @@ package org.example.ktckmp.features.customers.data.dto
 
 import kotlinx.serialization.Serializable
 
-/** Profile returned by GET /customers; balances and activity are separate API contracts. */
+/** Profile shared by GET /customers and GET /customers/{id}; balances and activity are separate API contracts. */
 @Serializable
 data class CustomerDto(
     val id: String,

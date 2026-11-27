@@ -27,7 +27,7 @@ fun CustomersScreen(
     RecordListLayout(
         page = "Customers", subtitle = "Good relationships start with a clear picture.", filters = filters,
         action = "Add customer", onAction = { edit(Editor("Customer")) },
-        footerLabel = "Customer list uses server data. Add customer uses demo data.",
+        footerLabel = "Customers are loaded and created on the server.",
     ) {
         Text(L("Search this page by name, email or phone"), color = Muted)
         when {

@@ -27,7 +27,10 @@ All paths below are relative to the repository root.
 | Cookie rules and persistence interface | `shared/src/core/network/PersistentCookiesStorage.kt` and `SessionStore.kt` |
 | Invoice list UI, search and local filters | `shared/src/features/invoices/presentation/list/InvoicesScreen.kt` and `InvoiceFilters.kt` |
 | Customers list UI and pagination | `shared/src/features/customers/presentation/list/CustomersScreen.kt`, `CustomerListState.kt`, and `CustomerListViewModel.kt` |
+| Add customer UI, validation and submission | `shared/src/features/customers/presentation/edit/CreateCustomerRoute.kt`, `CreateCustomerState.kt`, and `CreateCustomerPresenter.kt` |
+| Create customer JSON fields and opening balance | `shared/src/features/customers/data/dto/CreateCustomerRequest.kt` |
 | Customer response and requests | `shared/src/features/customers/data/dto/CustomerDto.kt`, `CustomerPageDto.kt`, and `data/CustomerRepository.kt` |
+| Customer detail request state | `shared/src/features/customers/presentation/detail/CustomerDetailPresenter.kt` and `CustomerDetailState.kt` |
 | Shared customer detail layout and server preview | `shared/src/features/customers/presentation/detail/CustomerProfile.kt` and `ServerCustomerDetailDialog.kt` |
 | Create invoice form and submission state | `shared/src/features/invoices/presentation/edit/CreateInvoiceRoute.kt`, `CreateInvoiceState.kt`, and `CreateInvoicePresenter.kt` |
 | Invoice customer/product searchable dropdowns | `shared/src/features/invoices/presentation/edit/InvoiceCustomerSelector.kt`, `InvoiceProductSelector.kt`, and their picker/state files |
@@ -52,7 +55,7 @@ All paths below are relative to the repository root.
 
 New invoices use `CreateInvoiceRoute` with form-scoped presentation state and the shared cookie client. Customer/product pickers request 25 records per page; their final menu action appends the next page. Search is debounced, cancels previous requests, and sends `search` with page 1. This follows the supplied deployed search contract (older adjacent server source may reject that parameter). Quantities and per-item discount/tax percentages stay decimal strings. Catalogue price is shown as reference; the request leaves pricing/totals to the server and prevents mixing product currencies. Save draft posts the supplied body to `/invoices`; Post invoice then posts `{ version }` to `/invoices/{id}/issue`. Each operation has an idempotency key. Lost responses retain the same payload/key for retry, and a failed issue reuses the created draft. Fields and modal dismissal are disabled during submission; an ambiguous response keeps fields locked for retry. Successful mutations refresh invoice lists/report totals and posted stock alerts. Request DTOs contain UUIDs and never enter the integer-ID demo store.
 
-Customers loads `/customers?page=1&pageSize=20` using the existing shared cookie client. Its ViewModel retains page/search state and clears it on logout. The endpoint only accepts pagination, so name/email/phone search is explicitly scoped to the current page. Profile details reuse the demo profile layout; nullable address line and city are combined, and absent fields, balances, and activity show dashes. Server customer actions remain disabled with an explanation; Add customer still opens the local demo editor.
+Customers loads `/customers?page=1&pageSize=20` using the existing shared cookie client. Its ViewModel retains page/search state and clears it on logout. The endpoint only accepts pagination, so name/email/phone search is explicitly scoped to the current page. Opening a customer fetches `/customers/{id}` with a dialog-scoped presenter, loading/retry states, and cancellation on dismissal. List rows and detail responses reuse `CustomerDto` because their profile shape is identical. Profile details reuse the demo profile layout; nullable address line and city are combined, and absent fields, balances, and activity show dashes. Server customer detail actions remain disabled with an explanation. Add customer now sends `POST /customers` using `CreateCustomerRequest`; optional opening balance uses exact decimal strings, USD/LBP, and DEBIT (customer owes us) or CREDIT (we owe customer). Empty effective date/reference/notes are omitted so the server can apply defaults. Validation and server failures preserve the form; saving disables duplicate taps and modal dismissal. On success, page 1 of the customer list and reports refresh. Existing local demo profile editing remains separate.
 
 The Invoices tab requests server pages of 10 through `InvoiceBrowserViewModel`; dashboard recent invoices retain their independent five-row state. Lifecycle, payment, overdue, invoice-number, customer-name, and issue-date filters go to the server and reset to page 1. Search is debounced. Empty date filters include all dates. The tab and dashboard share the API invoice preview. Clicking a row fetches `/invoices/{id}` through a dialog-scoped presenter with loading, retry, and cancellation. `InvoiceDetailDto` has typed company/customer snapshots, dates, items, corrections, notes, and totals from the supplied response. `InvoiceDetailMapping` fills the shared `InvoiceDocument` layout from the detail response, preserving exact server totals. Item amount uses the supplied `amount`, then `subtotal`, then `total` as fallbacks. Account summary values come from `customerAccount` in its `accountingCurrency`: `previousBalanceAtIssue` uses 0 for null/missing/zero; `currentBalance` displays the returned amount and stays a dash if missing. Payment terms remain absent. Previewing never mutates demo records. New invoice now opens the server creation flow; editing existing local demo drafts retains the demo editor.
 
@@ -164,6 +167,7 @@ shared/src/
 │   ├── customers/
 │   │   ├── data/
 │   │   │   ├── dto/
+│   │   │   │   ├── CreateCustomerRequest.kt
 │   │   │   │   ├── CustomerDto.kt
 │   │   │   │   └── CustomerPageDto.kt
 │   │   │   └── CustomerRepository.kt
@@ -173,6 +177,9 @@ shared/src/
 │   │       │   ├── CustomerProfile.kt
 │   │       │   └── ServerCustomerDetailDialog.kt
 │   │       ├── edit/
+│   │       │   ├── CreateCustomerPresenter.kt
+│   │       │   ├── CreateCustomerRoute.kt
+│   │       │   ├── CreateCustomerState.kt
 │   │       │   └── CustomerForm.kt
 │   │       ├── list/
 │   │       │   ├── CustomerListState.kt
