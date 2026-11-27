@@ -208,8 +208,8 @@ fun Badge(text: String) {
             "Paid",
             "Active",
             "In stock" -> if (dark) Color(0xFF87DBB2) else Color(0xFF17613E)
-            "Posted" -> if (dark) Color(0xFFA6C9FF) else Color(0xFF244C94)
-            "Overdue" -> if (dark) Color(0xFFFFAAA6) else Color(0xFF9D272B)
+            "Posted", "ISSUED" -> if (dark) Color(0xFFA6C9FF) else Color(0xFF244C94)
+            "Overdue", "VOIDED", "VOID" -> if (dark) Color(0xFFFFAAA6) else Color(0xFF9D272B)
             "Partially paid",
             "Unpaid",
             "Low stock" -> if (dark) Color(0xFFFFD08A) else Color(0xFF78490C)

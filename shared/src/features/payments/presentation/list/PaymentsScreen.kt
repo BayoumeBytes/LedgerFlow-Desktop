@@ -60,13 +60,13 @@ fun PaymentsScreen(state: PaymentsListState, viewModel: PaymentsViewModel, creat
             }
         }
         HorizontalDivider()
-        SectionLabel("Payments received in date range")
-        Text("${state.query.from} – ${state.query.to} · UTC", style = LtrRecordTextStyle, color = Muted)
+        SectionLabel("Payments received")
         when {
             state.totalsLoading -> LinearProgressIndicator(Modifier.fillMaxWidth())
             state.totalsError != null -> { ErrorText(state.totalsError); TextButton(viewModel::loadTotals) { Text(L("Retry")) } }
-            else -> state.totals?.forEach { (currency, amount) -> InfoRow(currency, amount.display(currency), true) }
+            else -> listOf("USD", "LBP").forEach { currency ->
+                InfoRow(currency, state.totals?.get(currency)?.display(currency) ?: "—", true)
+            }
         }
-        Text(L("Range totals are gross receipts, including reversed receipts. Method and reference filters affect only the list."), color = Muted)
     }
 }

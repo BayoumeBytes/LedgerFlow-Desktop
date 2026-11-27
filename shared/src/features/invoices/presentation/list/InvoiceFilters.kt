@@ -15,7 +15,7 @@ import org.example.ktckmp.features.invoices.data.InvoiceListQuery
 @Composable
 internal fun InvoiceFilters(query: InvoiceListQuery, update: (InvoiceListQuery) -> Unit) {
     var showFilters by remember { mutableStateOf(false) }
-    val tabs = listOf("All lifecycles", "Draft", "Posted", "Void", "Overdue")
+    val tabs = listOf("All lifecycles", "DRAFT", "ISSUED", "VOIDED", "Overdue")
     val statuses = listOf("", "DRAFT", "ISSUED", "VOIDED", "")
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         items(tabs) { label ->

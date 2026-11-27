@@ -11,7 +11,6 @@ import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
 import org.example.ktckmp.features.invoices.data.InvoiceListQuery
 import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.features.invoices.presentation.invoiceLifecycleLabel
 import org.example.ktckmp.features.invoices.presentation.invoicePaymentLabel
 
 @Composable
@@ -48,7 +47,7 @@ fun InvoicesScreen(
                         listOf(
                             it.invoiceNumber ?: "—", it.customerName,
                             (it.issueDate ?: "—") + "\n" + it.dueDate,
-                            it.total.display(it.currency), invoiceLifecycleLabel(it.status),
+                            it.total.display(it.currency), it.status,
                             if (it.status == "ISSUED") invoicePaymentLabel(it.paymentStatus) else "—",
                             if (it.isOverdue) "Overdue" else "—",
                         )

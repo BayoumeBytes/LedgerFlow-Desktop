@@ -144,23 +144,12 @@ fun Dashboard(
                                 "Amount", "Status",
                             ),
                             recent.map { invoice ->
-                                val paymentStatusLabel = when (invoice.paymentStatus) {
-                                    "UNPAID" -> L("Unpaid")
-                                    "PARTIALLY_PAID" -> L("Partially paid")
-                                    "PAID" -> L("Paid")
-                                    else -> L("Unknown")
-                                }
-                                val statusLabel = when (invoice.status) {
-                                    "DRAFT" -> L("Draft")
-                                    "VOIDED", "VOID" -> L("Void")
-                                    else -> paymentStatusLabel
-                                }
                                 listOf(
                                     invoice.invoiceNumber ?: "—",
                                     invoice.customerName,
                                     invoice.issueDate ?: "—",
                                     invoice.total.display(invoice.currency),
-                                    statusLabel
+                                    invoice.status
                                 )
                             },
                             { index ->

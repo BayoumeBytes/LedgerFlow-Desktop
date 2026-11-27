@@ -16,7 +16,6 @@ import org.example.ktckmp.features.customers.presentation.edit.EditCustomerRoute
 import org.example.ktckmp.features.invoices.presentation.edit.CreateInvoiceRoute
 import org.example.ktckmp.features.payments.presentation.record.PaymentRecordDialog
 import org.example.ktckmp.features.customers.presentation.displayAddress
-import org.example.ktckmp.features.invoices.presentation.invoiceLifecycleLabel
 import org.example.ktckmp.features.statements.presentation.remote.CustomerStatementRoute
 
 private enum class CustomerDialogMode { Details, Statement, Edit, Invoice, Payment }
@@ -123,7 +122,7 @@ private fun CustomerDetailDialog(
             DataTable(
                 listOf("Invoice", "Date", "Total", "Lifecycle"),
                 page.data.map {
-                    listOf(it.invoiceNumber.detailValue(), it.issueDate.detailValue(), moneyOrMissing(it.total, it.currency), invoiceLifecycleLabel(it.status).detailValue())
+                    listOf(it.invoiceNumber.detailValue(), it.issueDate.detailValue(), moneyOrMissing(it.total, it.currency), it.status.detailValue())
                 }, null, setOf(3),
             )
         }

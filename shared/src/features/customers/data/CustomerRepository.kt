@@ -4,7 +4,6 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.patch
 import org.example.ktckmp.features.customers.data.dto.UpdateCustomerRequest
-import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -37,10 +36,9 @@ class CustomerRepository(private val client: HttpClient, private val baseUrl: St
         return response.body<CustomerPageDto>()
     }
 
-    suspend fun createCustomer(request: CreateCustomerRequest, idempotencyKey: String): CustomerDto {
+    suspend fun createCustomer(request: CreateCustomerRequest): CustomerDto {
         val response = client.post("${baseUrl.trimEnd('/')}/customers") {
             contentType(ContentType.Application.Json)
-            header("Idempotency-Key", idempotencyKey)
             setBody(request)
         }
         response.requireApiSuccess("Could not create customer: HTTP ${response.status.value}")

@@ -19,7 +19,6 @@ data class CreateCustomerState(
     val reference: String = "",
     val openingNotes: String = "",
     val saving: Boolean = false,
-    val locked: Boolean = false,
     val error: String? = null,
 ) {
     fun toRequest() = CreateCustomerRequest(

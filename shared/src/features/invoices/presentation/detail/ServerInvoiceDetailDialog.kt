@@ -10,7 +10,6 @@ import org.example.ktckmp.core.network.ApiClient
 import org.example.ktckmp.core.network.ApiConfig
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.invoices.data.InvoiceRepository
-import org.example.ktckmp.features.invoices.presentation.invoiceLifecycleLabel
 import org.example.ktckmp.features.invoices.presentation.invoicePaymentLabel
 
 /** Fetch the detail contract independently from the list summary. */
@@ -45,7 +44,7 @@ private fun InvoiceDetailDialog(
             state.invoice != null -> {
                 val invoice = state.invoice
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Badge(invoiceLifecycleLabel(invoice.status ?: "—"))
+                    Badge(invoice.status ?: "—")
                     if (invoice.status == "ISSUED") Badge(invoicePaymentLabel(invoice.paymentStatus ?: "—"))
                     if (invoice.isOverdue) Badge("Overdue")
                 }
