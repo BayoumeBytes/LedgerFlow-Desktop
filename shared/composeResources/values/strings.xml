@@ -998,4 +998,24 @@
     <string name="invoice_credit_history_error_ar">تعذّر تحميل الإشعارات الدائنة لهذه الفاتورة.</string>
     <string name="invoice_credit_history_help">Draft credit notes do not reduce the invoice balance. Select a row for details.</string>
     <string name="invoice_credit_history_help_ar">مسوّدات الإشعارات الدائنة لا تخفّض رصيد الفاتورة. اختر صفًّا لعرض التفاصيل.</string>
+    <string name="return_dbb35876c7">Quantity returned</string>
+    <string name="return_dbb35876c7_ar">الكمية المُرتجعة</string>
+    <string name="return_e80a55ae1d">e.g. 2</string>
+    <string name="return_e80a55ae1d_ar">مثلًا: 2</string>
+    <string name="return_e8e8128bea">Enter how many items came back, not how many are left.</string>
+    <string name="return_e8e8128bea_ar">أدخل عدد القطع التي أُعيدت، وليس العدد المتبقّي.</string>
+    <string name="return_ba262055c5">Enter how many units to credit, not how many are left.</string>
+    <string name="return_ba262055c5_ar">أدخل عدد الوحدات المراد تصحيحها، وليس العدد المتبقّي.</string>
+    <string name="return_d950f0af90">Remaining from original quantity</string>
+    <string name="return_d950f0af90_ar">المتبقّي من الكمية الأصلية</string>
+    <string name="return_a8bd839c50">Quantity preview covers this note only. Earlier credits are checked by the server.</string>
+    <string name="return_a8bd839c50_ar">معاينة الكمية تخصّ هذا الإشعار فقط. يتحقّق الخادم من الإشعارات السابقة.</string>
+    <string name="return_5ae605ea67">Returned sellable items are added back to stock when this credit note is issued.</string>
+    <string name="return_5ae605ea67_ar">تُضاف المنتجات المرتجعة القابلة للبيع إلى المخزون عند إصدار هذا الإشعار الدائن.</string>
+    <string name="return_527be7e4b1">Only Product return changes stock. For goods coming back, choose Product return and explain why in Reason.</string>
+    <string name="return_527be7e4b1_ar">خيار إرجاع منتج وحده يغيّر المخزون. إذا كانت البضاعة ستعود، اختر إرجاع منتج ووضّح السبب في حقل السبب.</string>
+    <string name="return_1cedf091a1">Stock returns require whole units.</string>
+    <string name="return_1cedf091a1_ar">تتطلّب مرتجعات المخزون وحدات كاملة.</string>
+    <string name="return_12906c0132">Edit and save this draft to enable its stock return before issuing.</string>
+    <string name="return_12906c0132_ar">عدّل هذه المسوّدة واحفظها لتفعيل إرجاع المخزون قبل الإصدار.</string>
 </resources>

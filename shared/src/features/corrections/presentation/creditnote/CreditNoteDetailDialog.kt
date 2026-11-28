@@ -52,7 +52,9 @@ fun CreditNoteDetailDialog(id: String, close: () -> Unit, onChanged: () -> Unit)
                 Text(L("Draft totals are calculated by the server when issued."), color = Muted)
                 if (!state.blocked && state.confirmation == null) {
                     Action("Edit credit note", { edit = true }, false)
-                    Action("Issue credit note", { presenter.confirm("issue") })
+                    if (note.reasonCode == "PRODUCT_RETURN" && !note.restock)
+                        Text(L("Edit and save this draft to enable its stock return before issuing."), color = Muted)
+                    else Action("Issue credit note", { presenter.confirm("issue") })
                     TextButton({ presenter.confirm("delete") }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Delete draft")) }
                 } else if (!state.blocked && state.confirmation != null) Panel {
                     Text(L(if (state.confirmation == "delete") "Delete this draft credit note?" else "Issue this credit note? This may also return stock and cannot be undone."))

@@ -6,6 +6,7 @@ import kotlin.test.*
 import org.example.ktckmp.features.corrections.data.dto.*
 import org.example.ktckmp.features.corrections.presentation.components.*
 import org.example.ktckmp.features.corrections.presentation.refund.*
+import org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteEditorState
 import org.example.ktckmp.features.invoices.data.dto.*
 import org.example.ktckmp.features.invoices.presentation.detail.InvoiceDetailState
 import org.example.ktckmp.features.payments.data.dto.PaymentDetailDto
@@ -101,6 +102,22 @@ class CorrectionPresentationTest {
         assertEquals("CN-1", history.data[1].creditNoteNumber)
         assertTrue(history.pagination.hasNextPage)
         assertEquals(2, history.pagination.totalPages)
+    }
+
+
+    @Test
+    fun productReturnsAlwaysRequestRestockingAndQuantityMeansUnitsReturned() {
+        assertTrue(CreditNoteEditorState(reasonCode = "PRODUCT_RETURN").restock)
+        for (reason in creditReasonCodes.filter { it != "PRODUCT_RETURN" }) {
+            assertFalse(CreditNoteEditorState(reasonCode = reason).restock)
+        }
+        assertEquals("3", remainingOriginalQuantity("5", "2"))
+        assertEquals("0", remainingOriginalQuantity("5", "5"))
+        assertEquals("5", remainingOriginalQuantity("5", ""))
+        assertEquals("3.75", remainingOriginalQuantity("5.25", "1.5"))
+        assertNull(remainingOriginalQuantity("5", "6"))
+        assertNull(remainingOriginalQuantity("5", "-2"))
+        assertNull(remainingOriginalQuantity(null, "2"))
     }
 
 }

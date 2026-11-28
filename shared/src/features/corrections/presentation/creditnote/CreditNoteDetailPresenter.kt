@@ -27,8 +27,13 @@ class CreditNoteDetailPresenter(private val repository: CorrectionRepository, pr
     }
     fun confirm(action: String?) {
         val current = state.value
-        if (current.submitting || current.locked || current.blocked || current.note?.status != "DRAFT") return
+        val note = current.note ?: return
+        if (current.submitting || current.locked || current.blocked || note.status != "DRAFT") return
         if (action != null && action !in listOf("issue", "delete")) return
+        if (action == "issue" && note.reasonCode == "PRODUCT_RETURN" && !note.restock) {
+            mutableState.value = current.copy(error = "Edit and save this draft to enable its stock return before issuing.")
+            return
+        }
         key = newIdempotencyKey()
         mutableState.value = current.copy(confirmation = action, error = null)
     }
@@ -37,6 +42,7 @@ class CreditNoteDetailPresenter(private val repository: CorrectionRepository, pr
         val note = current.note ?: return
         val action = current.confirmation ?: return
         if (current.submitting || current.blocked || current.deleted || note.status != "DRAFT") return
+        if (action == "issue" && note.reasonCode == "PRODUCT_RETURN" && !note.restock) return
         mutableState.value = current.copy(submitting = true, locked = true, error = null)
         request = scope.launch {
             try {

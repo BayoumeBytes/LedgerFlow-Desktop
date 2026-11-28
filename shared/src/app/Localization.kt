@@ -6,6 +6,17 @@ import org.example.ktckmp.resources.*
 
 val LocalArabic = staticCompositionLocalOf { false }
 private val englishResources = mapOf(
+    "Quantity returned" to Res.string.return_dbb35876c7,
+    "e.g. 2" to Res.string.return_e80a55ae1d,
+    "Enter how many items came back, not how many are left." to Res.string.return_e8e8128bea,
+    "Enter how many units to credit, not how many are left." to Res.string.return_ba262055c5,
+    "Remaining from original quantity" to Res.string.return_d950f0af90,
+    "Quantity preview covers this note only. Earlier credits are checked by the server." to Res.string.return_a8bd839c50,
+    "Returned sellable items are added back to stock when this credit note is issued." to Res.string.return_5ae605ea67,
+    "Only Product return changes stock. For goods coming back, choose Product return and explain why in Reason." to Res.string.return_527be7e4b1,
+    "Stock returns require whole units." to Res.string.return_1cedf091a1,
+    "Edit and save this draft to enable its stock return before issuing." to Res.string.return_12906c0132,
+
     "Credited amount" to Res.string.invoice_credited_amount,
     "Net invoice total" to Res.string.invoice_net_total,
     "Could not load invoice credit notes." to Res.string.invoice_credit_history_error,
@@ -501,6 +512,17 @@ private val englishResources = mapOf(
     "⌄" to Res.string.s_21b1868dde,
 )
 private val arabicResources = mapOf(
+    "Quantity returned" to Res.string.return_dbb35876c7_ar,
+    "e.g. 2" to Res.string.return_e80a55ae1d_ar,
+    "Enter how many items came back, not how many are left." to Res.string.return_e8e8128bea_ar,
+    "Enter how many units to credit, not how many are left." to Res.string.return_ba262055c5_ar,
+    "Remaining from original quantity" to Res.string.return_d950f0af90_ar,
+    "Quantity preview covers this note only. Earlier credits are checked by the server." to Res.string.return_a8bd839c50_ar,
+    "Returned sellable items are added back to stock when this credit note is issued." to Res.string.return_5ae605ea67_ar,
+    "Only Product return changes stock. For goods coming back, choose Product return and explain why in Reason." to Res.string.return_527be7e4b1_ar,
+    "Stock returns require whole units." to Res.string.return_1cedf091a1_ar,
+    "Edit and save this draft to enable its stock return before issuing." to Res.string.return_12906c0132_ar,
+
     "Credited amount" to Res.string.invoice_credited_amount_ar,
     "Net invoice total" to Res.string.invoice_net_total_ar,
     "Could not load invoice credit notes." to Res.string.invoice_credit_history_error_ar,

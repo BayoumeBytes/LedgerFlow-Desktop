@@ -18,7 +18,7 @@ class CreditNoteEditorPresenter(
 ) {
     private val mutableState = MutableStateFlow(CreditNoteEditorState(
         invoice = initialInvoice, reasonCode = existing?.reasonCode ?: "PRODUCT_RETURN",
-        reason = existing?.reason.orEmpty(), restock = existing?.restock ?: false,
+        reason = existing?.reason.orEmpty(),
         quantities = existing?.items?.associate { it.invoiceItemId to it.quantity }.orEmpty(),
     ))
     val state = mutableState.asStateFlow()
@@ -77,9 +77,8 @@ class CreditNoteEditorPresenter(
     fun reason(value: String) { if (editable) mutableState.value = state.value.copy(reason = value.take(1000), error = null) }
     fun reasonCode(index: Int) {
         if (editable && index in creditReasonCodes.indices) mutableState.value = state.value.copy(
-            reasonCode = creditReasonCodes[index], restock = state.value.restock && index == 0)
+            reasonCode = creditReasonCodes[index])
     }
-    fun restock(value: Boolean) { if (editable) mutableState.value = state.value.copy(restock = value && state.value.reasonCode == "PRODUCT_RETURN") }
     fun quantity(id: String, value: String) {
         if (editable) mutableState.value = state.value.copy(quantities = state.value.quantities + (id to value.take(24)), error = null)
     }
@@ -88,6 +87,12 @@ class CreditNoteEditorPresenter(
         val invoice = current.invoice
         if (current.submitting || current.completed || current.stale) return
         val lines = current.quantities.filterValues { it.isNotBlank() && quantityUnits(it.trim()) != 0L }
+        if (current.restock && lines.values.any { value ->
+            quantityUnits(value.trim())?.let { it % 1_000_000L != 0L } == true
+        }) {
+            mutableState.value = current.copy(error = "Stock returns require whole units.")
+            return
+        }
         val validLines = invoice != null && lines.isNotEmpty() && lines.size <= 100 && lines.all { (id, value) ->
             val qty = quantityUnits(value.trim())
             val original = invoice.items.find { it.id == id }?.quantity?.let(::quantityUnits)

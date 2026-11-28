@@ -27,3 +27,14 @@ internal fun availableCreditUnits(value: String?, currency: String): Long? {
     } else amount
     return org.example.ktckmp.features.payments.presentation.paymentUnits(normalized, currency, enforceReceiptMaximum = false)
 }
+
+/** Display preview only; prior credits and stock eligibility remain authoritative on the server. */
+internal fun remainingOriginalQuantity(original: String?, entered: String): String? {
+    val originalUnits = original?.trim()?.let(::quantityUnits) ?: return null
+    val returnedUnits = quantityUnits(entered.trim().ifBlank { "0" }) ?: return null
+    if (returnedUnits > originalUnits) return null
+    val remaining = originalUnits - returnedUnits
+    val whole = remaining / 1_000_000L
+    val fraction = (remaining % 1_000_000L).toString().padStart(6, '0').trimEnd('0')
+    return if (fraction.isEmpty()) whole.toString() else "$whole.$fraction"
+}

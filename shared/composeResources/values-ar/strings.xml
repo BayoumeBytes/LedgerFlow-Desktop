@@ -490,4 +490,14 @@
     <string name="invoice_net_total">صافي إجمالي الفاتورة</string>
     <string name="invoice_credit_history_error">تعذّر تحميل الإشعارات الدائنة لهذه الفاتورة.</string>
     <string name="invoice_credit_history_help">مسوّدات الإشعارات الدائنة لا تخفّض رصيد الفاتورة. اختر صفًّا لعرض التفاصيل.</string>
+    <string name="return_dbb35876c7">الكمية المُرتجعة</string>
+    <string name="return_e80a55ae1d">مثلًا: 2</string>
+    <string name="return_e8e8128bea">أدخل عدد القطع التي أُعيدت، وليس العدد المتبقّي.</string>
+    <string name="return_ba262055c5">أدخل عدد الوحدات المراد تصحيحها، وليس العدد المتبقّي.</string>
+    <string name="return_d950f0af90">المتبقّي من الكمية الأصلية</string>
+    <string name="return_a8bd839c50">معاينة الكمية تخصّ هذا الإشعار فقط. يتحقّق الخادم من الإشعارات السابقة.</string>
+    <string name="return_5ae605ea67">تُضاف المنتجات المرتجعة القابلة للبيع إلى المخزون عند إصدار هذا الإشعار الدائن.</string>
+    <string name="return_527be7e4b1">خيار إرجاع منتج وحده يغيّر المخزون. إذا كانت البضاعة ستعود، اختر إرجاع منتج ووضّح السبب في حقل السبب.</string>
+    <string name="return_1cedf091a1">تتطلّب مرتجعات المخزون وحدات كاملة.</string>
+    <string name="return_12906c0132">عدّل هذه المسوّدة واحفظها لتفعيل إرجاع المخزون قبل الإصدار.</string>
 </resources>

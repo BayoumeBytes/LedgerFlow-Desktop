@@ -15,9 +15,10 @@ in the local salesperson navigation, like other management screens. The server e
   zero quantities exclude a line. Prices and tax amounts cannot be changed in this correction flow.
   The original invoice item ID is required; a product ID cannot substitute for it.
 - Open the credit note to **Edit**, **Delete draft**, or **Issue credit note**, with confirmation
-  for deletion and issuance. Draft updates, deletes and issue requests carry the displayed version.
+  for deletion and issuance. Draft updates, deletes and issue requests carry the displayed version. Product-return drafts saved previously
+  with restocking disabled must be edited and saved before they can be issued.
   Stale versions require reloading the note. Issued notes are read only.
-- For a sellable **Product return**, select **Restock eligible sellable returned items** before issuing.
+- For a sellable **Product return**, restocking is automatic when the note is issued (`restock: true`).
   The server checks the original stock deduction, remaining quantities, stock eligibility and settlements.
   **Issued stock returns only** sends `hasReturn=true`; returns use credit notes, not a separate ledger.
 - Open **Refunds → Record refund**, select a customer and a receipt with available credit. Receipts
@@ -64,3 +65,23 @@ stock eligibility and totals. Pending keys are in memory, not durable across app
 Focused tests are in `shared/test/CorrectionPresentationTest.kt`. No app, Kotlin build, compilation,
 network requests or tests were executed for this change, per the user's instruction. Static Kotlin
 syntax and resource checks do not substitute for compilation, automated tests or visual verification.
+
+## Return quantities and movement traceability
+
+The product-return form asks for **Quantity returned**, with a preview such as `5 − 2 = 3`.
+The request sends `quantity: "2"`; the server adds two eligible returned units to stock on issuance.
+This preview is relative to the original quantity and this note only; earlier issued credits are
+validated by the backend. Draft creation alone does not move stock. Whole units are required for
+physical returns. Other reasons remain financial corrections under the current API contract; when
+goods come back after cancellation or duplication, select Product return and explain the cause
+in the required reason text.
+
+Backend work still required to display that reason and credit-note ID in movement history:
+`CreditNoteService.returnStock` currently stores reason `RETURNED` with the fixed notes text
+`Verified sellable credit note return`. The movement is already linked through
+`sales_return_item.note_item_id → credit_note_item.note_id → credit_note.id`.
+The backend should preserve that link and expose the credit-note ID/number and entered credit-note
+reason in its inventory movement response (and may persist those values on the movement if desired).
+The frontend already sends the reason on credit-note creation/update. No manual inventory adjustment
+is sent after issuance, because that would add the returned quantity a second time.
+No backend code was modified.

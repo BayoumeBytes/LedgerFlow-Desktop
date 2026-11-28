@@ -33,7 +33,7 @@ fun CreditNoteEditorDialog(
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
     CreditNoteEditorScreen(state, existing != null, initialInvoice == null && existing == null,
         close, presenter::search, presenter::retry, { presenter.loadInvoices(more = true) },
-        presenter::selectInvoice, presenter::reasonCode, presenter::reason, presenter::restock,
+        presenter::selectInvoice, presenter::reasonCode, presenter::reason,
         presenter::quantity, { presenter.save(onSaved) })
 }
 
@@ -42,7 +42,7 @@ private fun CreditNoteEditorScreen(
     state: CreditNoteEditorState, editing: Boolean, selectInvoice: Boolean,
     close: () -> Unit, search: (String) -> Unit, reload: () -> Unit, more: () -> Unit,
     select: (String) -> Unit, reasonCode: (Int) -> Unit, reason: (String) -> Unit,
-    restock: (Boolean) -> Unit, quantity: (String, String) -> Unit, save: () -> Unit,
+    quantity: (String, String) -> Unit, save: () -> Unit,
 ) {
     val editable = !state.submitting && !state.locked && !state.stale
     FormDialog(if (editing) "Edit credit note" else "Create credit note", close,
@@ -59,18 +59,32 @@ private fun CreditNoteEditorScreen(
             if (editable) SelectField("Reason", creditReasonLabels[creditReasonCodes.indexOf(state.reasonCode).coerceAtLeast(0)], creditReasonLabels, reasonCode)
             else InfoRow("Reason", L(creditReasonLabels[creditReasonCodes.indexOf(state.reasonCode).coerceAtLeast(0)]))
             OutlinedTextField(state.reason, reason, enabled = editable, label = { Text(L("Reason")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
-            if (state.reasonCode == "PRODUCT_RETURN") Row {
-                Checkbox(state.restock, restock, enabled = editable)
-                Text(L("Restock eligible sellable returned items"), Modifier.padding(top = 12.dp))
-            }
+            Text(L(if (state.restock)
+                "Returned sellable items are added back to stock when this credit note is issued."
+                else "Only Product return changes stock. For goods coming back, choose Product return and explain why in Reason."), color = Muted)
+            Text(L("Quantity preview covers this note only. Earlier credits are checked by the server."), color = Muted)
             invoice.items.forEach { line ->
                 val id = line.id
                 key(id ?: line.position) { Panel(Modifier.fillMaxWidth()) {
                     Text(line.description.detailValue(), style = MaterialTheme.typography.titleSmall.merge(RecordTextStyle))
                     InfoRow("Original quantity", line.quantity.detailValue())
-                    if (id != null) OutlinedTextField(state.quantities[id].orEmpty(), { quantity(id, it) },
-                        enabled = editable, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), label = { Text(L("Quantity to credit")) }, modifier = Modifier.fillMaxWidth())
-                    else Text(L("Original line ID is missing. This line cannot be credited."), color = MaterialTheme.colorScheme.error)
+                    if (id != null) {
+                        val entered = state.quantities[id].orEmpty()
+                        OutlinedTextField(entered, { quantity(id, it) },
+                            enabled = editable, singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = if (state.restock) KeyboardType.Number else KeyboardType.Decimal),
+                            label = { Text(L(if (state.restock) "Quantity returned" else "Quantity to credit")) },
+                            placeholder = { Text(L("e.g. 2")) },
+                            supportingText = { Text(L(if (state.restock)
+                                "Enter how many items came back, not how many are left."
+                                else "Enter how many units to credit, not how many are left.")) },
+                            modifier = Modifier.fillMaxWidth())
+                        val remaining = remainingOriginalQuantity(line.quantity, entered)
+                        if (remaining != null) {
+                            InfoRow("Remaining from original quantity", remaining)
+                            Text("${line.quantity} − ${entered.trim().ifBlank { "0" }} = $remaining", style = LtrRecordTextStyle, color = Muted)
+                        }
+                    } else Text(L("Original line ID is missing. This line cannot be credited."), color = MaterialTheme.colorScheme.error)
                 } }
             }
         }
