@@ -1,0 +1,66 @@
+package org.example.ktckmp.features.invoices.presentation.edit
+
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.serialization.json.*
+import org.example.ktckmp.app.L
+import org.example.ktckmp.core.network.*
+import org.example.ktckmp.core.offline.LocalInvoiceDraft
+import org.example.ktckmp.core.ui.*
+import org.example.ktckmp.features.invoices.data.InvoiceRepository
+import org.example.ktckmp.features.invoices.data.dto.*
+import org.example.ktckmp.features.offline.presentation.LocalInvoiceDraftDialog
+
+private data class DraftActionState(val busy: Boolean = false, val error: String? = null, val completed: Boolean = false)
+private class ServerDraftPresenter(private val repository: InvoiceRepository, private val invoice: InvoiceDetailDto, private val scope: CoroutineScope) {
+    private val mutable = MutableStateFlow(DraftActionState())
+    val state = mutable.asStateFlow()
+    fun save(body: JsonObject, onSaved: (Boolean) -> Unit) = action(false, onSaved) {
+        val request = Json.decodeFromJsonElement<UpdateInvoiceDraftRequest>(JsonObject(body + ("version" to JsonPrimitive(invoice.version))))
+        repository.updateDraft(invoice.id, request)
+    }
+    fun delete(onSaved: (Boolean) -> Unit) = action(true, onSaved) { repository.deleteDraft(invoice.id, invoice.version) }
+    private fun action(deleted: Boolean, onSaved: (Boolean) -> Unit, block: suspend () -> Unit) {
+        if (state.value.busy || state.value.completed) return
+        mutable.value = DraftActionState(busy = true)
+        scope.launch {
+            try { block(); mutable.value = DraftActionState(completed = true); onSaved(deleted) } catch (e: CancellationException) { throw e } catch (_: Exception) { mutable.value = DraftActionState(error = "Draft update was not confirmed. Close and review Pending operations before trying again.") }
+        }
+    }
+}
+@Composable
+fun ServerInvoiceDraftDialog(invoice: InvoiceDetailDto, deleting: Boolean, close: () -> Unit, onSaved: (Boolean) -> Unit) {
+    val scope = rememberCoroutineScope()
+    val presenter = remember(invoice.id, invoice.version) { ServerDraftPresenter(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL), invoice, scope) }
+    val state by presenter.state.collectAsStateWithLifecycle()
+    when {
+        state.busy -> FormDialog("Server draft", close, dismissEnabled = false) { CircularProgressIndicator() }
+        state.error != null -> FormDialog("Server draft", close) { ErrorText(state.error) }
+        deleting -> FormDialog("Delete draft", close) {
+            Text(L("Delete this server draft? Issued invoices cannot be deleted."))
+            Button({ presenter.delete(onSaved) }) { Text(L("Confirm")) }
+        }
+        else -> {
+            val body = remember(invoice) { buildJsonObject {
+                put("customerId", invoice.customer?.id ?: "")
+                put("currency", invoice.currency)
+                invoice.dates?.issueDate?.let { put("issueDate", it) }
+                invoice.dates?.dueDate?.let { put("dueDate", it) }
+                put("items", JsonArray(invoice.items.map { item -> buildJsonObject {
+                    item.productId?.let { put("productId", it) }
+                    item.description?.let { put("description", it) }; item.unit?.let { put("unit", it) }
+                    item.quantity?.let { put("quantity", it) }; item.unitPrice?.let { put("unitPrice", it) }
+                    if (item.fixedDiscountAmount != null) put("fixedDiscountAmount", item.fixedDiscountAmount)
+                    else item.discountPercent?.let { put("discountPercent", it) }
+                    item.taxPercent?.let { put("taxPercent", it) }
+                } }))
+            } }
+            LocalInvoiceDraftDialog(LocalInvoiceDraft(invoice.id, body, "", "server-draft"), close,
+                save = { presenter.save(it, onSaved) }, serverDraft = true)
+        }
+    }
+}

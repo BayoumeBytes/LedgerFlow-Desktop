@@ -23,6 +23,12 @@ Run each module from the command line:
 - Desktop app: `./kotlin run -m desktopApp`
 - iOS app: `./kotlin run -m iosApp`
 
+### Authentication and offline use
+
+Persistent cookie authentication, scoped caching, local invoice drafts and pending write review are
+implemented in the shared frontend. See [Authentication and offline synchronization](docs/AUTH_AND_OFFLINE_SYNC.md)
+for architecture, platform storage, UI behavior, verification status and current limitations.
+
 ### Testing
 
 Run the project's tests with `./kotlin test`, or `./kotlin test -m <module>` for a single module.

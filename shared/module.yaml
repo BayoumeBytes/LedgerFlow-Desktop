@@ -18,6 +18,9 @@ dependencies:
   - $libs.ktor.serialization.kotlinx.json
   - $kotlin.serialization.json
 
+test-dependencies:
+  - $libs.kotlinx.coroutines.test
+
 dependencies@android:
   - $compose.uiTooling
   - $libs.ktor.client.okhttp

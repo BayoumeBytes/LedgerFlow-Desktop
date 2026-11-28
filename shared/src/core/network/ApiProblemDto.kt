@@ -5,8 +5,8 @@ import kotlinx.serialization.Serializable
 /** LedgerFlow v1 application/problem+json response. */
 @Serializable
 data class ApiProblemDto(
-    val type: String,
-    val title: String,
+    val type: String = "about:blank",
+    val title: String = "Request failed",
     val status: Int,
     val detail: String,
     val code: String,

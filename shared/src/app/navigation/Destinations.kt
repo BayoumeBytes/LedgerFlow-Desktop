@@ -3,6 +3,7 @@ package org.example.ktckmp.app.navigation
 val Pages =
     listOf(
         "Dashboard",
+        "Offline workspace",
         "Invoices",
         "Customers",
         "Products",

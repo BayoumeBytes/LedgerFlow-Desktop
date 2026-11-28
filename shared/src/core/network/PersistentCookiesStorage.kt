@@ -44,6 +44,7 @@ class PersistentCookiesStorage(
     override suspend fun addCookie(requestUrl: Url, cookie: Cookie) = mutex.withLock {
         if (!sameOrigin(requestUrl) || cookie.name.isBlank()) return@withLock
         load()
+        if (cookie.name == "__Host-session" && (!cookie.secure || cookie.path != "/" || cookie.domain != null || requestUrl.protocol.name != "https")) return@withLock
         val domain = cookie.domain?.trimStart('.')?.lowercase() ?: requestUrl.host.lowercase()
         if (domain != backend.host.lowercase() && !backend.host.lowercase().endsWith(".$domain")) {
             return@withLock
@@ -55,14 +56,19 @@ class PersistentCookiesStorage(
             path = path,
             // Preserve the original deadline across process restarts.
             expires = cookie.maxAge?.let { GMTDate(clock() + it.toLong() * 1_000) }
-                ?: cookie.expires,
+                ?: cookie.expires ?: if (cookie.name in setOf("session", "__Host-session")) GMTDate(clock() + 86_400_000L) else null,
             maxAge = null,
         )
+        val deadline = if (cookie.name in setOf("session", "__Host-session"))
+            normalized.copy(expires = GMTDate(minOf(normalized.expires?.timestamp ?: Long.MAX_VALUE, clock() + 86_400_000L))) else normalized
+        val previous = entries.find { it.cookie.name == normalized.name && it.cookie.domain == domain && it.cookie.path == path }
+        val fixed = if (cookie.name in setOf("session", "__Host-session") && previous?.cookie?.expires != null && deadline.expires != null)
+            deadline.copy(expires = GMTDate(minOf(previous.cookie.expires!!.timestamp, deadline.expires!!.timestamp))) else deadline
         val updated = entries.filterNot {
             expired(it.cookie) ||
                     (it.cookie.name == normalized.name && it.cookie.domain == domain && it.cookie.path == path)
         }.toMutableList()
-        if (!expired(normalized)) updated.add(Entry(normalized, cookie.domain.isNullOrBlank()))
+        if (!expired(fixed)) updated.add(Entry(fixed, cookie.domain.isNullOrBlank()))
         persist(updated)
         entries = updated
     }

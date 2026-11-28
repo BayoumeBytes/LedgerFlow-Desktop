@@ -4,6 +4,8 @@ import org.example.ktckmp.core.network.requireApiSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import org.example.ktckmp.features.invoices.data.dto.*
+import io.ktor.client.request.patch
+import io.ktor.client.request.delete
 import io.ktor.client.request.post
 import io.ktor.client.request.header
 import io.ktor.client.request.setBody
@@ -62,6 +64,24 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
             setBody(IssueInvoiceRequest(invoice.version))
         }
         response.requireApiSuccess("Could not post invoice: HTTP ${response.status.value}")
+    }
+
+    suspend fun updateDraft(id: String, request: UpdateInvoiceDraftRequest): InvoiceDetailDto {
+        require(request.version > 0)
+        require(request.customerId != null || request.currency != null || request.issueDate != null || request.dueDate != null || request.items != null)
+        val response = client.patch("${baseUrl.trimEnd('/')}/invoices/$id") {
+            contentType(ContentType.Application.Json); setBody(request)
+        }
+        response.requireApiSuccess("Could not update server draft. Review any version conflict.")
+        // PATCH response envelopes can differ from detail; fetch the authoritative detail after success.
+        val detail = client.get("${baseUrl.trimEnd('/')}/invoices/$id") { attributes.put(org.example.ktckmp.core.offline.AuthoritativeRead, true) }
+        detail.requireApiSuccess("Draft saved but updated details could not load.")
+        return detail.body()
+    }
+    suspend fun deleteDraft(id: String, version: Int) {
+        require(version > 0)
+        val response = client.delete("${baseUrl.trimEnd('/')}/invoices/$id") { parameter("version", version) }
+        response.requireApiSuccess("Could not delete server draft. Review any version conflict.")
     }
 
     suspend fun voidInvoice(id: String, request: VoidInvoiceRequest, idempotencyKey: String): VoidInvoiceReceipt {

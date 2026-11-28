@@ -24,11 +24,11 @@ fun LoginScreen(
     arabic: Boolean,
     language: () -> Unit,
 ) {
-    var email by rememberSaveable { mutableStateOf("") }
+    var identifier by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var visible by remember { mutableStateOf(false) }
     fun submit() {
-        if (!busy) onSignIn(email.trim(), password)
+        if (!busy) onSignIn(identifier.trim(), password)
     }
     Box(
         Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding(),
@@ -61,7 +61,7 @@ fun LoginScreen(
             "Welcome to your workspace",
             "A clear view of your business, all in one place."
         )
-            Field("Email", email, { email = it }); OutlinedTextField(
+            Field("Username or email", identifier, { identifier = it }); OutlinedTextField(
             password,
             { password = it },
             label = { Text(L("Password")) },

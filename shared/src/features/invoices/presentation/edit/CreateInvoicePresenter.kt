@@ -16,6 +16,12 @@ import org.example.ktckmp.features.invoices.data.InvoiceRepository
 import org.example.ktckmp.features.invoices.data.dto.CreateInvoiceRequest
 import org.example.ktckmp.features.invoices.data.dto.InvoiceMutationReceipt
 import kotlin.random.Random
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import org.example.ktckmp.core.offline.OfflineServices
+import org.example.ktckmp.core.offline.LocalInvoiceDraft
+import kotlin.time.Clock
 
 /** Form-scoped presentation state. Never writes server IDs into the demo store. */
 class CreateInvoicePresenter(
@@ -90,6 +96,30 @@ class CreateInvoicePresenter(
                     error = (e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Could not save invoice.",
                 )
             }
+        }
+    }
+
+    fun saveLocally(onSaved: (Boolean) -> Unit) {
+        val current = mutableState.value
+        if (current.locked || current.saving || completed) return
+        val customer = customerPicker.state.value.selected
+        val error = current.validationError(customer != null)
+        val account = OfflineServices.runtime.state.value.scope
+        if (error != null || account == null) {
+            mutableState.value = current.copy(error = error ?: "No active company.")
+            return
+        }
+        val body = CreateInvoiceRequest(customer!!.id, current.currency, current.issueDate.trim(), current.dueDate.trim(), current.notes.trim(), current.lines.map { it.toRequest() })
+        mutableState.value = current.copy(saving = true)
+        scope.launch {
+            try {
+                val json = Json.parseToJsonElement(Json.encodeToString(body)).jsonObject
+                OfflineServices.database.saveDraft(account, LocalInvoiceDraft(createKey, json, Clock.System.now().toString(), createKey))
+                completed = true
+                onSaved(false)
+            } catch (e: CancellationException) { throw e } catch (_: Exception) {
+                mutableState.value = current.copy(error = "Could not save local draft.")
+            } finally { mutableState.value = mutableState.value.copy(saving = false) }
         }
     }
 

@@ -12,6 +12,7 @@ open class ApiHttpException(
     val statusCode: Int,
     message: String,
     val problem: ApiProblemDto? = null,
+    val retryAfterMillis: Long? = null,
 ) : IllegalStateException(message)
 
 /** Keep the existing UI error message while making structured server errors available to callers. */
@@ -24,5 +25,5 @@ internal suspend fun HttpResponse.requireApiSuccess(message: String) {
     } catch (_: Exception) {
         null // The deployed legacy server may return a different error envelope.
     }
-    throw ApiHttpException(status.value, message, problem)
+    throw ApiHttpException(status.value, message, problem, retryAfterMillis(headers["Retry-After"]))
 }

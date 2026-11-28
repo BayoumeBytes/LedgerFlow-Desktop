@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.navigation.compose.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.example.ktckmp.features.invoices.presentation.list.InvoiceBrowserState
 import org.example.ktckmp.features.invoices.presentation.list.InvoiceBrowserViewModel
@@ -81,6 +82,7 @@ fun LedgerWorkspace(
     selectPeriod: (Int) -> Unit,
     retryMetrics: () -> Unit,
 ) {
+    val connection by org.example.ktckmp.core.offline.OfflineServices.runtime.state.collectAsStateWithLifecycle()
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val page = backStack?.destination?.route ?: "Dashboard"
@@ -177,7 +179,7 @@ fun LedgerWorkspace(
                                     shape = RoundedCornerShape(20.dp),
                                 ) {
                                     Text(
-                                        L("Demo sync"),
+                                        L(connection.message),
                                         Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.primary,
@@ -237,6 +239,8 @@ fun LedgerWorkspace(
                                     }
                                 }
                             }
+                            if (session.activeCompany == null) Text(L("No active company. Company synchronization is paused."), Modifier.padding(horizontal = 20.dp))
+                            else if (connection.offline) Text(L("Offline · cached data. Local drafts only; posting requires a verified connection."), Modifier.padding(horizontal = 20.dp))
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     },
@@ -318,6 +322,7 @@ fun LedgerWorkspace(
                                                 previousPage = customerVm::previousPage,
                                                 nextPage = customerVm::nextPage,
                                                 retry = customerVm::retry,
+                                                offline = connection.offline,
                                             )
                                         }
 
@@ -358,6 +363,10 @@ fun LedgerWorkspace(
                                         )
                                         "Refunds" -> org.example.ktckmp.features.corrections.presentation.list.CorrectionsRoute(
                                             refunds = true, onChanged = ::paymentsChanged,
+                                        )
+
+                                        "Offline workspace" -> org.example.ktckmp.features.offline.presentation.OfflineWorkspaceScreen(
+                                            onChanged = { refreshAfterInvoice(false); paymentsChanged() },
                                         )
 
                                         "Settings" ->
@@ -430,6 +439,10 @@ fun LedgerWorkspace(
                 ServerInvoiceDetailDialog(
                     invoiceId = invoice.id,
                     close = { selectedApiInvoice = null },
+                    onDraftChanged = { deleted ->
+                        refreshAfterInvoice(false)
+                        if (deleted) selectedApiInvoice = null
+                    },
                     onIssued = {
                         refreshAfterInvoice(true)
                         val statement = statementsVm.statement.state.value

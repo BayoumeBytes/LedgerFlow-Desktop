@@ -3,4 +3,4 @@ package org.example.ktckmp.features.auth.data.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class LoginRequest(val email: String, val password: String)
+data class LoginRequest(val identifier: String, val password: String)

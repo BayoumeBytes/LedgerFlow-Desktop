@@ -8,11 +8,14 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
 
 class InvoiceListViewModel(private val api: InvoiceRepository) : ViewModel() {
 
     private val _state = MutableStateFlow(InvoiceListState())
     val state = _state.asStateFlow()
+    private var request: Job? = null
+    fun clear() { request?.cancel(); request = null; _state.value = InvoiceListState() }
 
     fun loadInvoices() {
         if (_state.value.loading) return;
@@ -21,7 +24,7 @@ class InvoiceListViewModel(private val api: InvoiceRepository) : ViewModel() {
             error = null
         )
 
-        viewModelScope.launch {
+        request = viewModelScope.launch {
             try {
                 val page = api.getInvoices(page = 1, pageSize = 5, sort = "-issueDate")
                 _state.value = InvoiceListState(

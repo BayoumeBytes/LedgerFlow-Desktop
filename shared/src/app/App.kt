@@ -10,6 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import org.example.ktckmp.core.offline.OfflineServices
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
 import org.example.ktckmp.app.navigation.*
@@ -47,12 +49,16 @@ import org.example.ktckmp.features.payments.presentation.list.PaymentsViewModel
 @Composable
 @DevelopmentEntryPoint
 fun App() {
-    val vm: LedgerViewModel = viewModel { LedgerViewModel() }
-    val state by vm.state.collectAsStateWithLifecycle()
-    val store = vm.store
     val authViewModel: LoginViewModel = viewModel {
         LoginViewModel(AuthRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
+    val authState by authViewModel.state.collectAsStateWithLifecycle()
+    val signedIn = authState as? AuthState.SignedIn
+    val identityKey = signedIn?.let { "${ApiConfig.BASE_URL}:${it.session.user.id}:${it.session.activeCompany?.id}:${it.session.activeCompany?.role}" }
+    // Existing demo-only settings/expenses must not carry one user's local edits into another account.
+    val vm: LedgerViewModel = viewModel(key = "presentation:${identityKey ?: "signed-out"}") { LedgerViewModel() }
+    val state by vm.state.collectAsStateWithLifecycle()
+    val store = vm.store
 
     val invoiceVm: InvoiceListViewModel = viewModel {
         InvoiceListViewModel(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
@@ -89,24 +95,28 @@ fun App() {
     }
     val metricsState by metricsVm.state.collectAsStateWithLifecycle()
 
-    val authState by authViewModel.state.collectAsStateWithLifecycle()
     val invoiceState by invoiceVm.state.collectAsStateWithLifecycle()
     val stockState by stockVm.state.collectAsStateWithLifecycle()
 
-    LaunchedEffect(authState) {
-        if (authState is AuthState.SignedIn) {
-            invoiceVm.loadInvoices()
-            stockVm.loadStockAttention()
-            metricsVm.load()
-        } else {
-            stockVm.clear()
-            metricsVm.clear()
-            invoiceBrowserVm.clear()
-            customerVm.clear()
-            inventoryVm.clear()
-            productsVm.clear()
-            statementsVm.clear()
-            paymentsVm.clear()
+    val connection by OfflineServices.runtime.state.collectAsStateWithLifecycle()
+    var boundIdentity by remember { mutableStateOf<String?>(null) }
+    LifecycleResumeEffect(authViewModel) {
+        authViewModel.resume()
+        onPauseOrDispose { authViewModel.pause() }
+    }
+    LaunchedEffect(identityKey) {
+        // Hide the workspace until every previous-account presentation holder has been cleared.
+        invoiceVm.clear(); stockVm.clear(); metricsVm.clear(); invoiceBrowserVm.clear()
+        customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear()
+        boundIdentity = identityKey
+        if (identityKey != null && signedIn.session.activeCompany != null) {
+            invoiceVm.loadInvoices(); stockVm.loadStockAttention(); metricsVm.load()
+        }
+    }
+    LaunchedEffect(connection.cacheRevision, identityKey, connection.validated) {
+        if (identityKey != null && connection.scope != null && connection.validated && boundIdentity == identityKey) {
+            invoiceVm.loadInvoices(); invoiceBrowserVm.retry(); customerVm.retry()
+            stockVm.loadStockAttention(); metricsVm.load(); inventoryVm.refresh(); productsVm.refresh(); paymentsVm.refresh()
         }
     }
     LedgerTheme(state.theme) {
@@ -124,7 +134,10 @@ fun App() {
                     }
 
                     is AuthState.SignedIn -> {
-                        LedgerWorkspace(
+                        if (boundIdentity != identityKey || current.session.activeCompany != null &&
+                            (connection.scope?.userId != current.session.user.id || connection.scope?.companyId != current.session.activeCompany.id)) {
+                            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                        } else key(identityKey) { LedgerWorkspace(
                             state = state,
                             store = store,
                             session = current.session,
@@ -147,17 +160,7 @@ fun App() {
                             metricsState = metricsState,
                             selectPeriod = metricsVm::selectPeriod,
                             retryMetrics = metricsVm::load,
-                        )
-                    }
-
-                    is AuthState.SessionCheckFailed -> {
-                        LoginScreen(
-                            onSignIn = authViewModel::signIn,
-                            busy = authState is AuthState.SigningIn,
-                            error = (authState as? AuthState.Error)?.message,
-                            arabic = state.arabic,
-                            language = { store.preferences(arabic = !state.arabic) },
-                        )
+                        ) }
                     }
 
                     AuthState.SignedOut,
@@ -168,9 +171,6 @@ fun App() {
                             busy = authState is AuthState.SigningIn,
                             error = when (val current = authState) {
                                 is AuthState.Error -> current.message
-                                AuthState.SessionCheckFailed ->
-                                    "Could not verify your session. Please try signing in."
-
                                 else -> null
                             },
                             arabic = state.arabic,

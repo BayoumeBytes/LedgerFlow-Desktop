@@ -16,7 +16,7 @@ import org.example.ktckmp.features.invoices.presentation.invoicePaymentLabel
 
 /** Fetch the detail contract independently from the list summary. */
 @Composable
-fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}, onIssued: () -> Unit = {}, onCreditChanged: () -> Unit = {}) {
+fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}, onIssued: () -> Unit = {}, onCreditChanged: () -> Unit = {}, onDraftChanged: (Boolean) -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val presenter = remember(invoiceId, scope) {
         InvoiceDetailPresenter(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope)
@@ -31,6 +31,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
     var selectedCreditNote by remember(invoiceId) { mutableStateOf<String?>(null) }
     LaunchedEffect(presenter) { presenter.load(invoiceId) }
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
+    var draftAction by remember(invoiceId) { mutableStateOf<String?>(null) }
     var creditOpen by remember(invoiceId) { mutableStateOf(false) }
     val invoice = state.invoice
     val selectedNoteId = selectedCreditNote
@@ -41,6 +42,15 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         )
         return
     }
+    if (draftAction != null && invoice != null && invoice.status == "DRAFT") {
+        org.example.ktckmp.features.invoices.presentation.edit.ServerInvoiceDraftDialog(invoice, deleting = draftAction == "delete",
+            close = { draftAction = null }, onSaved = { deleted ->
+                draftAction = null
+                if (!deleted) presenter.load(invoiceId)
+                onDraftChanged(deleted)
+            })
+        return
+    }
     if (creditOpen && invoice != null) {
         org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteEditorDialog(
             initialInvoice = invoice, close = { creditOpen = false },
@@ -49,6 +59,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         return
     }
     InvoiceDetailDialog(
+        editDraft = { draftAction = "edit" }, deleteDraft = { draftAction = "delete" },
         beginIssue = presenter::beginIssue, cancelIssue = presenter::cancelIssue,
         confirmIssue = { presenter.confirmIssue { history.load(); onIssued() } }, createCredit = { creditOpen = true },
         creditNotes = historyState, selectCreditNote = { selectedCreditNote = it },
@@ -61,6 +72,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
 
 @Composable
 private fun InvoiceDetailDialog(
+    editDraft: () -> Unit, deleteDraft: () -> Unit,
     beginIssue: () -> Unit, cancelIssue: () -> Unit, confirmIssue: () -> Unit, createCredit: () -> Unit,
     creditNotes: InvoiceCreditNotesState, selectCreditNote: (String) -> Unit,
     retryCreditNotes: () -> Unit, previousCreditNotes: () -> Unit, nextCreditNotes: () -> Unit,
@@ -88,7 +100,11 @@ private fun InvoiceDetailDialog(
                     select = selectCreditNote, retry = retryCreditNotes,
                     previous = previousCreditNotes, next = nextCreditNotes)
                 if (state.canIssue) {
-                    if (!state.issueConfirming) Action("Issue invoice", beginIssue)
+                    if (!state.issueConfirming) {
+                        Action("Edit server draft", editDraft, false)
+                        TextButton(deleteDraft, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Delete draft")) }
+                        Action("Issue invoice", beginIssue)
+                    }
                     else Panel {
                         Text(L("Issuing fixes the invoice and may deduct stock. Continue?"))
                         if (state.issueSubmitting) LinearProgressIndicator()
