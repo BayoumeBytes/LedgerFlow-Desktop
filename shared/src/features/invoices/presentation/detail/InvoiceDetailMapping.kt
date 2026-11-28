@@ -29,7 +29,7 @@ internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {
         }.ifEmpty { listOf(listOf("—", "—", "—", "—")) },
         subtotal = totals.subtotal.money(), discount = totals.discount.money(),
         tax = totals.tax.money(), total = totals.total.money(),
-        credited = if (hasCredit) totals.credited.money() else null,
+        credited = if (hasCredit) invoiceCreditChange(totals.credited, currency) else null,
         netTotal = if (hasCredit) totals.netTotal.money() else null,
         paid = totals.paid.money(), remaining = totals.amountDue.money(),
         notes = notes.value(),

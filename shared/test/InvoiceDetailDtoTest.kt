@@ -188,7 +188,7 @@ class InvoiceDetailDtoTest {
         ))
         val document = credited.toDocumentState()
         assertEquals("$66.60", document.total)
-        assertEquals("$53.28", document.credited)
+        assertEquals("-$53.28", document.credited)
         assertEquals("$13.32", document.netTotal)
         assertEquals("$10.00", document.paid)
         assertEquals("$3.32", document.remaining)
@@ -201,7 +201,7 @@ class InvoiceDetailDtoTest {
         ).toDocumentState()
         assertEquals("—", missing.credited)
         assertEquals("—", missing.netTotal)
-        assertEquals("3,000LBP", credited.copy(currency = "LBP", totals = credited.totals.copy(
+        assertEquals("-3,000LBP", credited.copy(currency = "LBP", totals = credited.totals.copy(
             credited = "3000.00",
         )).toDocumentState().credited)
     }

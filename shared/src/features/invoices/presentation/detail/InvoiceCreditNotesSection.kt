@@ -34,7 +34,7 @@ internal fun InvoiceCreditNotesSection(
                         listOf(
                             note.creditNoteNumber ?: note.id,
                             note.postedAt?.substringBefore('T').detailValue(), note.status,
-                            moneyOrMissing(note.amount, note.currency),
+                            if (note.status == "ISSUED") invoiceCreditChange(note.amount, note.currency) else moneyOrMissing(note.amount, note.currency),
                             listOf(reasonLabel, note.reason.detailValue()).joinToString(" · "),
                             L(if (note.hasReturn) "Yes" else "No"),
                         )
