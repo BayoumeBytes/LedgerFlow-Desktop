@@ -13,6 +13,12 @@ data class InvoiceDetailState(
     val voidLocked: Boolean = false,
     val voidBlocked: Boolean = false,
     val voided: Boolean = false,
+    val issueConfirming: Boolean = false,
+    val issueSubmitting: Boolean = false,
+    val issueLocked: Boolean = false,
+    val issueBlocked: Boolean = false,
+    val issueError: String? = null,
 ) {
+    val canIssue: Boolean get() = invoice?.let { it.status == "DRAFT" && it.version > 0 } == true && !issueBlocked
     val canVoid: Boolean get() = !voidBlocked && !voided && invoice?.isVoidEligible() == true
 }

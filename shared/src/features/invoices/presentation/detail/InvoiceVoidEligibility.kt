@@ -2,10 +2,14 @@ package org.example.ktckmp.features.invoices.presentation.detail
 
 import org.example.ktckmp.features.invoices.data.dto.InvoiceDetailDto
 
-/** Historical stock deductions cannot be inferred from today's product stock policy. */
+/**
+ * canVoid must describe the issued invoice's original posting, never today's product stock policy.
+ * The server flag covers current-flow origin, no stock deduction, no settlements and no issued credit notes.
+ */
 internal fun InvoiceDetailDto.isVoidEligible(): Boolean =
-    canVoid == true && status == "ISSUED" && paymentStatus == "UNPAID" &&
-        version in 1 until Int.MAX_VALUE && totals.paid.isZeroAmount() && totals.credited.isZeroAmount() &&
-        corrections?.creditNoteCount == 0 && corrections?.hasReturns == false
+    status == "ISSUED" && canVoid == true && version in 1 until Int.MAX_VALUE &&
+        totals.paid.isMissingOrZero() && totals.credited.isMissingOrZero() &&
+        (corrections?.let { it.creditNoteCount == 0 && !it.hasReturns } ?: true)
 
-private fun String?.isZeroAmount(): Boolean = this?.trim()?.matches(Regex("""[+-]?0+(?:\.0+)?""")) == true
+private fun String?.isMissingOrZero(): Boolean =
+    isNullOrBlank() || trim().matches(Regex("""[+-]?0+(?:\.0+)?"""))

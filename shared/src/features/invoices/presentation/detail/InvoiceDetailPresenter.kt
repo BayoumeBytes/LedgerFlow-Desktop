@@ -10,9 +10,10 @@ import kotlinx.coroutines.launch
 import org.example.ktckmp.core.network.ApiHttpException
 import org.example.ktckmp.features.invoices.data.InvoiceRepository
 import org.example.ktckmp.features.invoices.data.dto.VoidInvoiceRequest
+import org.example.ktckmp.features.invoices.data.dto.InvoiceMutationReceipt
 import kotlin.random.Random
 
-/** Detail reads and confirmed versioned voiding share a dialog lifetime. */
+/** Detail reads and confirmed versioned issue/void actions share a dialog lifetime. */
 class InvoiceDetailPresenter(private val repository: InvoiceRepository, private val scope: CoroutineScope) {
     private val mutableState = MutableStateFlow(InvoiceDetailState())
     val state = mutableState.asStateFlow()
@@ -20,7 +21,7 @@ class InvoiceDetailPresenter(private val repository: InvoiceRepository, private 
     private var key = newKey()
 
     fun load(id: String) {
-        if (mutableState.value.voidSubmitting) return
+        if (mutableState.value.voidSubmitting || mutableState.value.issueSubmitting) return
         request?.cancel()
         mutableState.value = InvoiceDetailState()
         request = scope.launch {
@@ -89,6 +90,43 @@ class InvoiceDetailPresenter(private val repository: InvoiceRepository, private 
             } catch (e: CancellationException) { throw e } catch (_: Exception) {
                 mutableState.value = InvoiceDetailState(loading = false, voided = true, error = "Invoice voided, but updated details could not load.")
             }
+        }
+    }
+
+    fun beginIssue() {
+        val current = mutableState.value
+        if (!current.canIssue || current.issueSubmitting) return
+        key = newKey()
+        mutableState.value = current.copy(issueConfirming = true, issueError = null)
+    }
+
+    fun cancelIssue() {
+        val current = mutableState.value
+        if (!current.issueSubmitting && !current.issueLocked)
+            mutableState.value = current.copy(issueConfirming = false)
+    }
+
+    fun confirmIssue(onIssued: () -> Unit) {
+        val current = mutableState.value
+        val invoice = current.invoice ?: return
+        if (!current.canIssue || !current.issueConfirming || current.issueSubmitting) return
+        mutableState.value = current.copy(issueSubmitting = true, issueLocked = true, issueError = null)
+        request = scope.launch {
+            try {
+                repository.issueInvoice(InvoiceMutationReceipt(invoice.id, invoice.version, "DRAFT"), key)
+            } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                val rejected = e is ApiHttpException && e.statusCode in 400..499
+                val conflict = e is ApiHttpException && e.statusCode in listOf(404, 409)
+                if (rejected) key = newKey()
+                mutableState.value = mutableState.value.copy(issueSubmitting = false, issueLocked = !rejected,
+                    issueBlocked = conflict, issueConfirming = !conflict,
+                    issueError = (e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Could not issue invoice.")
+                return@launch
+            }
+            mutableState.value = InvoiceDetailState(loading = true)
+            onIssued()
+            request = null
+            load(invoice.id)
         }
     }
 

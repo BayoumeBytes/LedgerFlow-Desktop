@@ -8,6 +8,9 @@ import org.example.ktckmp.features.invoices.data.dto.InvoiceDetailDto
 internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {
     fun String?.value() = this?.takeIf { it.isNotBlank() } ?: "—"
     fun String?.money() = this?.takeIf { it.isNotBlank() }?.display(currency) ?: "—"
+    val hasCredit = (corrections?.creditNoteCount ?: 0) > 0 || totals.credited
+        ?.trim()?.takeIf { it.isNotEmpty() }
+        ?.let { !it.matches(Regex("[+-]?0+(\\.0+)?")) } == true
     return InvoiceDocumentState(
         companyName = company?.name.value(),
         companyAddress = company?.address.value(),
@@ -26,6 +29,8 @@ internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {
         }.ifEmpty { listOf(listOf("—", "—", "—", "—")) },
         subtotal = totals.subtotal.money(), discount = totals.discount.money(),
         tax = totals.tax.money(), total = totals.total.money(),
+        credited = if (hasCredit) totals.credited.money() else null,
+        netTotal = if (hasCredit) totals.netTotal.money() else null,
         paid = totals.paid.money(), remaining = totals.amountDue.money(),
         notes = notes.value(),
         previousBalance = previousCustomerBalance(

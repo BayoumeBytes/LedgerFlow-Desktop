@@ -23,13 +23,21 @@ class InvoiceVoidEligibilityTest {
     fun hidesActionForPaidCorrectedOrUnpostedInvoicesEvenIfFlagIsInconsistent() {
         assertFalse(eligible.copy(status = "DRAFT").isVoidEligible())
         assertFalse(eligible.copy(status = "VOIDED").isVoidEligible())
-        assertFalse(eligible.copy(paymentStatus = "PARTIALLY_PAID").isVoidEligible())
+        assertFalse(eligible.copy(paymentStatus = "PARTIALLY_PAID", totals = eligible.totals.copy(paid = "25.00")).isVoidEligible())
         assertFalse(eligible.copy(totals = eligible.totals.copy(paid = "0.01")).isVoidEligible())
         assertFalse(eligible.copy(totals = eligible.totals.copy(credited = "0.01")).isVoidEligible())
         assertFalse(eligible.copy(corrections = InvoiceCorrectionsDto(creditNoteCount = 1)).isVoidEligible())
         assertFalse(eligible.copy(corrections = InvoiceCorrectionsDto(hasReturns = true)).isVoidEligible())
         assertFalse(eligible.copy(version = 0).isVoidEligible())
         assertFalse(InvoiceDetailState(invoice = eligible, voidBlocked = true).canVoid)
+    }
+
+    @Test
+    fun backendEligibilityDoesNotDependOnOptionalPaymentLabels() {
+        assertTrue(eligible.copy(paymentStatus = null, corrections = null, totals = InvoiceTotalsDto()).isVoidEligible())
+        // A zero-total invoice can be labelled PAID without an active payment settlement.
+        assertTrue(eligible.copy(paymentStatus = "PAID", totals = eligible.totals.copy(total = "0.00")).isVoidEligible())
+        assertFalse(eligible.copy(status = "DRAFT", canVoid = true).isVoidEligible())
     }
 
     @Test

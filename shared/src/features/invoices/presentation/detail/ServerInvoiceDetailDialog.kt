@@ -10,31 +10,64 @@ import org.example.ktckmp.core.network.ApiClient
 import org.example.ktckmp.core.network.ApiConfig
 import org.example.ktckmp.core.ui.*
 import org.example.ktckmp.features.invoices.data.InvoiceRepository
+import org.example.ktckmp.features.corrections.data.CorrectionRepository
+import org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteDetailDialog
 import org.example.ktckmp.features.invoices.presentation.invoicePaymentLabel
 
 /** Fetch the detail contract independently from the list summary. */
 @Composable
-fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}) {
+fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}, onIssued: () -> Unit = {}, onCreditChanged: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val presenter = remember(invoiceId, scope) {
         InvoiceDetailPresenter(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope)
     }
+    val history = remember(invoiceId, scope) {
+        InvoiceCreditNotesPresenter(CorrectionRepository(ApiClient.httpClient, ApiConfig.BASE_URL), invoiceId, scope)
+    }
     val state by presenter.state.collectAsStateWithLifecycle()
+    val historyState by history.state.collectAsStateWithLifecycle()
+    LaunchedEffect(history) { history.load() }
+    DisposableEffect(history) { onDispose { history.cancel() } }
+    var selectedCreditNote by remember(invoiceId) { mutableStateOf<String?>(null) }
     LaunchedEffect(presenter) { presenter.load(invoiceId) }
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
+    var creditOpen by remember(invoiceId) { mutableStateOf(false) }
+    val invoice = state.invoice
+    val selectedNoteId = selectedCreditNote
+    if (selectedNoteId != null) {
+        CreditNoteDetailDialog(
+            id = selectedNoteId, close = { selectedCreditNote = null },
+            onChanged = { presenter.load(invoiceId); history.load(); onCreditChanged() },
+        )
+        return
+    }
+    if (creditOpen && invoice != null) {
+        org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteEditorDialog(
+            initialInvoice = invoice, close = { creditOpen = false },
+            onSaved = { creditOpen = false; presenter.load(invoiceId); history.load(); onCreditChanged() },
+        )
+        return
+    }
     InvoiceDetailDialog(
-        state, retry = { presenter.load(invoiceId) }, close = close,
+        beginIssue = presenter::beginIssue, cancelIssue = presenter::cancelIssue,
+        confirmIssue = { presenter.confirmIssue { history.load(); onIssued() } }, createCredit = { creditOpen = true },
+        creditNotes = historyState, selectCreditNote = { selectedCreditNote = it },
+        retryCreditNotes = history::retry, previousCreditNotes = history::previous, nextCreditNotes = history::next,
+        state = state, retry = { presenter.load(invoiceId) }, close = close,
         beginVoid = presenter::beginVoid, changeReason = presenter::changeReason,
-        cancelVoid = presenter::cancelVoid, confirmVoid = { presenter.confirmVoid(onVoided) },
+        cancelVoid = presenter::cancelVoid, confirmVoid = { presenter.confirmVoid { history.load(); onVoided() } },
     )
 }
 
 @Composable
 private fun InvoiceDetailDialog(
+    beginIssue: () -> Unit, cancelIssue: () -> Unit, confirmIssue: () -> Unit, createCredit: () -> Unit,
+    creditNotes: InvoiceCreditNotesState, selectCreditNote: (String) -> Unit,
+    retryCreditNotes: () -> Unit, previousCreditNotes: () -> Unit, nextCreditNotes: () -> Unit,
     state: InvoiceDetailState, retry: () -> Unit, close: () -> Unit,
     beginVoid: () -> Unit, changeReason: (String) -> Unit, cancelVoid: () -> Unit, confirmVoid: () -> Unit,
 ) {
-    FormDialog("Invoice", close, dismissEnabled = !state.voidSubmitting) {
+    FormDialog("Invoice", close, dismissEnabled = !state.voidSubmitting && !state.issueSubmitting) {
         when {
             state.loading -> CircularProgressIndicator()
             state.error != null -> {
@@ -51,6 +84,24 @@ private fun InvoiceDetailDialog(
                 val document = invoice.toDocumentState()
                 InvoiceDocument(document)
                 InvoiceBalanceSummary(document)
+                InvoiceCreditNotesSection(creditNotes, showEmpty = document.credited != null,
+                    select = selectCreditNote, retry = retryCreditNotes,
+                    previous = previousCreditNotes, next = nextCreditNotes)
+                if (state.canIssue) {
+                    if (!state.issueConfirming) Action("Issue invoice", beginIssue)
+                    else Panel {
+                        Text(L("Issuing fixes the invoice and may deduct stock. Continue?"))
+                        if (state.issueSubmitting) LinearProgressIndicator()
+                        if (state.issueLocked && !state.issueSubmitting)
+                            Text(L("Submission is locked for safe retry. Retry with the same values."))
+                        Button(confirmIssue, enabled = !state.issueSubmitting) { Text(L("Confirm issue")) }
+                        TextButton(cancelIssue, enabled = !state.issueSubmitting && !state.issueLocked) { Text(L("Cancel")) }
+                    }
+                }
+                ErrorText(state.issueError)
+                if (state.issueBlocked) TextButton(retry) { Text(L("Reload invoice details")) }
+                if (invoice.status == "ISSUED" && !state.voidConfirming)
+                    Action("Create credit note", createCredit, false)
                 InvoiceVoidActions(state, beginVoid, changeReason, cancelVoid, confirmVoid, retry)
             }
         }

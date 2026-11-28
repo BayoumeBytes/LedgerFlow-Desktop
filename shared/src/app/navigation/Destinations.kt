@@ -8,6 +8,8 @@ val Pages =
         "Products",
         "Inventory",
         "Payments",
+        "Credit notes",
+        "Refunds",
         "Statements",
         "Expenses",
         "Reports",

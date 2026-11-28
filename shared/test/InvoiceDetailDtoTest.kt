@@ -179,4 +179,31 @@ class InvoiceDetailDtoTest {
             currentBalance = null,
         )).toDocumentState().currentBalance)
     }
+
+    @Test
+    fun creditedInvoicePreservesAllServerTotalsWithoutCountingDraftCredits() {
+        val invoice = Json.decodeFromString<InvoiceDetailDto>(response)
+        val credited = invoice.copy(totals = invoice.totals.copy(
+            total = "66.60", credited = "53.28", netTotal = "13.32", paid = "10.00", amountDue = "3.32",
+        ))
+        val document = credited.toDocumentState()
+        assertEquals("$66.60", document.total)
+        assertEquals("$53.28", document.credited)
+        assertEquals("$13.32", document.netTotal)
+        assertEquals("$10.00", document.paid)
+        assertEquals("$3.32", document.remaining)
+        assertNull(invoice.toDocumentState().credited)
+        assertNull(invoice.toDocumentState().netTotal)
+        assertNull(invoice.copy(totals = invoice.totals.copy(credited = null)).toDocumentState().credited)
+        val missing = invoice.copy(
+            corrections = org.example.ktckmp.features.invoices.data.dto.InvoiceCorrectionsDto(creditNoteCount = 1),
+            totals = invoice.totals.copy(credited = null, netTotal = null),
+        ).toDocumentState()
+        assertEquals("—", missing.credited)
+        assertEquals("—", missing.netTotal)
+        assertEquals("3,000LBP", credited.copy(currency = "LBP", totals = credited.totals.copy(
+            credited = "3000.00",
+        )).toDocumentState().credited)
+    }
+
 }

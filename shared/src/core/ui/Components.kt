@@ -75,6 +75,22 @@ fun Glyph(
                 line(.78f, .62f, .9f, .84f)
             }
 
+            "Credit notes" -> {
+                drawRoundRect(color, androidx.compose.ui.geometry.Offset(w * .18f, h * .08f),
+                    androidx.compose.ui.geometry.Size(w * .64f, h * .84f),
+                    androidx.compose.ui.geometry.CornerRadius(2f), style = stroke)
+                line(.32f, .34f, .68f, .34f)
+                line(.32f, .52f, .68f, .52f)
+                line(.4f, .72f, .6f, .72f)
+            }
+            "Refunds" -> {
+                drawArc(color, 40f, 280f, false,
+                    androidx.compose.ui.geometry.Offset(w * .15f, h * .15f),
+                    androidx.compose.ui.geometry.Size(w * .7f, h * .7f), style = stroke)
+                line(.15f, .1f, .15f, .4f)
+                line(.15f, .4f, .43f, .4f)
+            }
+
             "Reports" -> {
                 line(.15f, .9f, .9f, .9f)
                 line(.25f, .72f, .25f, .48f)

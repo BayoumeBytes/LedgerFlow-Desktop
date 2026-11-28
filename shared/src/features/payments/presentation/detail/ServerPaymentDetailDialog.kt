@@ -22,6 +22,7 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
     val scope = rememberCoroutineScope()
     val presenter = remember(paymentId, scope) { PaymentDetailsPresenter(PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL), CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), paymentId, scope) }
     val state by presenter.state.collectAsStateWithLifecycle()
+    var refund by remember(paymentId) { mutableStateOf(false) }
     var allocate by remember(paymentId) { mutableStateOf(false) }
     var reverse by remember(paymentId) { mutableStateOf(false) }
     var allocationId by remember(paymentId) { mutableStateOf<String?>(null) }
@@ -29,6 +30,10 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
     val payment = state.payment
     when {
+        refund && payment != null -> org.example.ktckmp.features.corrections.presentation.refund.RefundEditorDialog(
+            initialPayment = payment, close = { refund = false; presenter.load() },
+            onSaved = { refund = false; presenter.load(); onChanged() },
+        )
         allocate && payment != null -> PaymentRecordDialog(
             close = { allocate = false; presenter.load() }, initialCustomer = state.customer, existing = payment,
             onSaved = { allocate = false; presenter.load(); onChanged() },
@@ -58,6 +63,8 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
                     val native = payment.accounting != null && payment.status == "POSTED" && payment.version > 0
                     if (native && (paymentUnits(payment.unallocatedAmount, payment.currency) ?: 0) > 0)
                         Action("Allocate payment", { allocate = true }, false)
+                    if (native && (org.example.ktckmp.features.corrections.presentation.components.availableCreditUnits(payment.unallocatedAmount, payment.currency) ?: 0) > 0)
+                        Action("Record refund", { refund = true }, false)
                     SectionLabel("Invoice allocations")
                     if (payment.allocations.isEmpty()) Text(L("No invoice allocations. Funds remain as customer credit."), color = Muted)
                     payment.allocations.forEach { row -> key(row.id) { Panel(Modifier.fillMaxWidth()) {

@@ -36,6 +36,8 @@ internal data class InvoiceDocumentState(
     val footer: String = "—",
     val previousBalance: String = "—",
     val currentBalance: String = "—",
+    val credited: String? = null,
+    val netTotal: String? = null,
 )
 
 @Composable
@@ -116,6 +118,8 @@ internal fun InvoiceDocument(document: InvoiceDocumentState) {
             InfoRow("Tax", document.tax)
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             InfoRow("Invoice total", document.total, true)
+            document.credited?.let { InfoRow("Credited amount", it) }
+            document.netTotal?.let { InfoRow("Net invoice total", it, true) }
             InfoRow("Payments received", document.paid)
             InfoRow("Remaining invoice balance", document.remaining, true)
             HorizontalDivider(
@@ -151,6 +155,8 @@ internal fun InvoiceBalanceSummary(document: InvoiceDocumentState) {
             document.previousBalance,
         )
         InfoRow("Invoice total", document.total)
+        document.credited?.let { InfoRow("Credited amount", it) }
+        document.netTotal?.let { InfoRow("Net invoice total", it) }
         InfoRow("Payment received", document.paid)
         InfoRow("Remaining invoice balance", document.remaining)
         HorizontalDivider()

@@ -129,7 +129,7 @@ fun LedgerWorkspace(
 
     val allowed =
         Pages.filter {
-            state.role != DemoRole.Salesperson || it !in listOf("Expenses", "Reports", "Settings")
+            state.role != DemoRole.Salesperson || it !in listOf("Expenses", "Reports", "Settings", "Credit notes", "Refunds")
         }
 
     fun navigate(target: String) {
@@ -353,6 +353,13 @@ fun LedgerWorkspace(
                                             )
                                         }
 
+                                        "Credit notes" -> org.example.ktckmp.features.corrections.presentation.list.CorrectionsRoute(
+                                            refunds = false, onChanged = { paymentsChanged(); inventoryChanged() },
+                                        )
+                                        "Refunds" -> org.example.ktckmp.features.corrections.presentation.list.CorrectionsRoute(
+                                            refunds = true, onChanged = ::paymentsChanged,
+                                        )
+
                                         "Settings" ->
                                             SettingsScreen(
                                                 state,
@@ -423,6 +430,13 @@ fun LedgerWorkspace(
                 ServerInvoiceDetailDialog(
                     invoiceId = invoice.id,
                     close = { selectedApiInvoice = null },
+                    onIssued = {
+                        refreshAfterInvoice(true)
+                        val statement = statementsVm.statement.state.value
+                        if (statement.customerId != null) statementsVm.statement.applyRange(statement.from, statement.to)
+                        notify("Invoice issued.")
+                    },
+                    onCreditChanged = { paymentsChanged(); inventoryChanged() },
                     onVoided = {
                         refreshAfterInvoice(false)
                         val statement = statementsVm.statement.state.value
