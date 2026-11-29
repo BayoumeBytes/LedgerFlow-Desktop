@@ -162,6 +162,11 @@ class LoginViewModel(
             }
         }
     }
+    /** Re-read the cookie session and membership before opening a newly created workspace. */
+    fun finishRegistration() {
+        mutableState.value = AuthState.CheckingSession
+        checkSession()
+    }
     fun signOut() {
         polling?.cancel(); authJob?.cancel(); runtime.lock()
         mutableState.value = AuthState.SignedOut // Hide all scoped records before attempting the network.

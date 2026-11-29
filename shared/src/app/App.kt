@@ -25,6 +25,8 @@ import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserViewModel
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceListViewModel
 import org.jetbrains.compose.reload.DevelopmentEntryPoint
+import org.bayoumebytes.ledgerflow.features.auth.data.RegistrationRepository
+import org.bayoumebytes.ledgerflow.features.auth.presentation.registration.*
 import org.bayoumebytes.ledgerflow.features.auth.data.AuthRepository
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.AuthState
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginViewModel
@@ -49,9 +51,12 @@ import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsV
 @Composable
 @DevelopmentEntryPoint
 fun App() {
-    val authViewModel: LoginViewModel = viewModel {
-        LoginViewModel(AuthRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
-    }
+    val authRepository = remember { AuthRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
+    val registrationRepository = remember { RegistrationRepository(ApiClient.httpClient, ApiConfig.BASE_URL, authRepository) }
+    val authViewModel: LoginViewModel = viewModel { LoginViewModel(authRepository) }
+    val registrationVm: RegistrationViewModel = viewModel(key = "registration") { RegistrationViewModel(registrationRepository) }
+    val registrationState by registrationVm.state.collectAsStateWithLifecycle()
+    var registrationOpen by remember { mutableStateOf(false) }
     val authState by authViewModel.state.collectAsStateWithLifecycle()
     val signedIn = authState as? AuthState.SignedIn
     val identityKey = signedIn?.let { "${ApiConfig.BASE_URL}:${it.session.user.id}:${it.session.activeCompany?.id}:${it.session.activeCompany?.role}" }
@@ -126,7 +131,18 @@ fun App() {
                     if (state.arabic) LayoutDirection.Rtl else LayoutDirection.Ltr,
         ) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                when (val current = authState) {
+                if (registrationOpen) {
+                    RegistrationScreen(
+                        registrationState, registrationVm,
+                        submit = { registrationVm.submit { registrationOpen = false; authViewModel.finishRegistration() } },
+                        leave = {
+                            val mayHaveSession = registrationState.phase != RegistrationPhase.EDITING
+                            registrationVm.reset(); registrationOpen = false
+                            if (mayHaveSession) authViewModel.signOut()
+                        },
+                        arabic = state.arabic, language = { store.preferences(arabic = !state.arabic) },
+                    )
+                } else when (val current = authState) {
                     AuthState.CheckingSession -> {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             CircularProgressIndicator()
@@ -134,7 +150,18 @@ fun App() {
                     }
 
                     is AuthState.SignedIn -> {
-                        if (boundIdentity != identityKey || current.session.activeCompany != null &&
+                        if (current.session.activeCompany == null) {
+                            val setupVm: RegistrationViewModel = viewModel(key = "company-setup:${current.session.user.id}") { RegistrationViewModel(registrationRepository, current.session.user.id) }
+                            val setupState by setupVm.state.collectAsStateWithLifecycle()
+                            LaunchedEffect(current.session.user.id) { setupVm.existingAccount(current.session.user.id) }
+                            RegistrationScreen(
+                                setupState, setupVm,
+                                submit = { setupVm.submit { authViewModel.finishRegistration() } },
+                                leave = { setupVm.reset(); authViewModel.signOut() },
+                                arabic = state.arabic, language = { store.preferences(arabic = !state.arabic) },
+                                existingAccount = true,
+                            )
+                        } else if (boundIdentity != identityKey ||
                             (connection.scope?.userId != current.session.user.id || connection.scope?.companyId != current.session.activeCompany.id)) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                         } else key(identityKey) { LedgerWorkspace(
@@ -168,6 +195,7 @@ fun App() {
                     is AuthState.Error -> {
                         LoginScreen(
                             onSignIn = authViewModel::signIn,
+                            onRegister = { registrationVm.reset(); registrationOpen = true },
                             busy = authState is AuthState.SigningIn,
                             error = when (val current = authState) {
                                 is AuthState.Error -> current.message

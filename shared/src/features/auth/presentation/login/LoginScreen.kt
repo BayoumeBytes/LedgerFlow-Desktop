@@ -24,6 +24,7 @@ fun LoginScreen(
     error: String?,
     arabic: Boolean,
     language: () -> Unit,
+    onRegister: () -> Unit = {},
 ) {
     var identifier by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -92,6 +93,9 @@ fun LoginScreen(
                 ) else Text(L("Sign in"))
             }
 
+            TextButton(onRegister, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                Text(L("Create an account"))
+            }
         }
     }
 }

@@ -17,6 +17,8 @@ import org.bayoumebytes.ledgerflow.core.network.retryAfterMillis
 import io.ktor.util.date.getTimeMillis
 
 val AuthoritativeRead = AttributeKey<Boolean>("ledger-authoritative-read")
+/** Local-only onboarding request. Uses the same cookie client, before a company scope exists. */
+internal val CompanySetupRequest = AttributeKey<Boolean>("ledger-company-setup")
 /** Local-only authorization to retry an unkeyed write after reading an unchanged server version. */
 val ReviewedOperationId = AttributeKey<String>("ledger-reviewed-operation-id")
 
@@ -32,6 +34,10 @@ class OfflineHttpEngine(
     override suspend fun execute(data: HttpRequestData): HttpResponseData {
         require(data.url.protocol == base.protocol && data.url.host == base.host && data.url.port == base.port) { "Cross-origin API request refused" }
         if (data.url.encodedPath.startsWith(authPath)) return delegate.execute(data)
+        if (data.attributes.getOrNull(CompanySetupRequest) == true) {
+            require(data.url.encodedPath == base.encodedPath.trimEnd('/') + "/companies" && data.method == HttpMethod.Post && data.url.encodedQuery.isEmpty())
+            return delegate.execute(data)
+        }
         val connection = runtime.state.value
         val scope = connection.scope ?: throw SessionChangedException()
         val authoritative = data.attributes.getOrNull(AuthoritativeRead) == true || data.url.encodedPath.contains("/sync/")

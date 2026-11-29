@@ -1,0 +1,126 @@
+package org.bayoumebytes.ledgerflow.features.auth.presentation.registration
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.features.auth.data.*
+import org.bayoumebytes.ledgerflow.features.auth.data.dto.*
+
+data class AccountForm(
+    val firstName: String = "", val lastName: String = "", val email: String = "",
+    val username: String = "", val phoneNumber: String = "",
+    val password: String = "", val confirmation: String = "",
+) {
+    fun validationError(): String? = when {
+        listOf(firstName, lastName, email, username, phoneNumber, password, confirmation).any { it.isBlank() } -> "Complete all account fields."
+        !validEmail(email.trim()) -> "Enter a valid email address."
+        password != confirmation -> "Passwords do not match."
+        else -> null
+    }
+    fun request() = RegisterRequest(firstName.trim(), lastName.trim(), email.trim(), username.trim(), password, phoneNumber.trim())
+    override fun toString() = "AccountForm([redacted])"
+}
+
+internal fun validEmail(value: String) = Regex("[^\\s@]+@[^\\s@]+\\.[^\\s@]+").matches(value)
+
+data class CompanyForm(
+    val name: String = "", val email: String = "", val phone: String = "", val address: String = "",
+    val logo: String = "", val details: String = "", val footer: String = "",
+) {
+    fun validationError(): String? = when {
+        name.isBlank() -> "Enter your company name."
+        email.isNotBlank() && !validEmail(email.trim()) -> "Enter a valid company email address."
+        else -> null
+    }
+    fun request() = CreateCompanyRequest(name.trim(), email.optional(), phone.optional(), address.optional(), logo.optional(), details.optional(), footer.optional())
+    private fun String.optional() = trim().takeIf { it.isNotEmpty() }
+}
+
+enum class RegistrationPhase { EDITING, REGISTERING, SIGNING_IN, COMPANY, CHECK_COMPANY, SIGN_IN_REQUIRED, COMPLETE }
+data class RegistrationState(
+    val account: AccountForm = AccountForm(), val company: CompanyForm = CompanyForm(),
+    val companyStep: Boolean = false, val phase: RegistrationPhase = RegistrationPhase.EDITING,
+    val userId: String? = null, val busy: Boolean = false, val error: String? = null,
+)
+
+class RegistrationViewModel(private val api: RegistrationGateway, existingUserId: String? = null) : ViewModel() {
+    private val mutable = MutableStateFlow(if (existingUserId == null) RegistrationState() else
+        RegistrationState(companyStep = true, userId = existingUserId, phase = RegistrationPhase.COMPANY, busy = true))
+    val state = mutable.asStateFlow()
+    init {
+        if (existingUserId != null) restoreAttempt(existingUserId)
+    }
+    private fun restoreAttempt(userId: String) {
+        viewModelScope.launch {
+            // Recover an uncertain company POST after process restart without collecting the form again.
+            mutable.value = state.value.copy(busy = true)
+            try {
+                if (api.hasCompanyAttempt(userId)) mutable.value = state.value.copy(
+                    phase = RegistrationPhase.CHECK_COMPANY, error = CompanySetupUnconfirmed().message)
+            } catch (e: CancellationException) { throw e } catch (_: Exception) {
+                mutable.value = state.value.copy(phase = RegistrationPhase.CHECK_COMPANY,
+                    error = "Could not complete setup. Check your connection and try again.")
+            } finally { mutable.value = state.value.copy(busy = false) }
+        }
+    }
+    fun account(value: AccountForm) { if (!state.value.busy && state.value.phase == RegistrationPhase.EDITING) mutable.value = state.value.copy(account = value, error = null) }
+    fun company(value: CompanyForm) { if (!state.value.busy && state.value.phase !in setOf(RegistrationPhase.CHECK_COMPANY, RegistrationPhase.SIGN_IN_REQUIRED)) mutable.value = state.value.copy(company = value, error = null) }
+    fun next() {
+        val error = state.value.account.validationError()
+        mutable.value = state.value.copy(companyStep = error == null, error = error)
+    }
+    fun back() { if (!state.value.busy && state.value.phase == RegistrationPhase.EDITING) mutable.value = state.value.copy(companyStep = false, error = null) }
+    fun existingAccount(userId: String) {
+        if (!state.value.busy && (state.value.userId != userId || state.value.phase == RegistrationPhase.COMPLETE)) {
+            mutable.value = RegistrationState(companyStep = true, userId = userId, phase = RegistrationPhase.COMPANY, busy = true)
+            restoreAttempt(userId)
+        }
+    }
+    fun reset() { if (!state.value.busy) mutable.value = RegistrationState() }
+    fun submit(complete: (LoginResponse) -> Unit) {
+        val current = state.value
+        if (current.busy || current.phase in setOf(RegistrationPhase.COMPLETE, RegistrationPhase.SIGN_IN_REQUIRED)) return
+        val error = if (current.phase == RegistrationPhase.EDITING) current.account.validationError() ?: current.company.validationError()
+            else if (current.phase != RegistrationPhase.CHECK_COMPANY) current.company.validationError() else null
+        if (error != null) { mutable.value = current.copy(error = error); return }
+        // Set busy synchronously, before launching: two taps cannot start two registrations.
+        mutable.value = current.copy(busy = true, error = null)
+        viewModelScope.launch {
+            try {
+                if (state.value.phase == RegistrationPhase.EDITING) {
+                    mutable.value = state.value.copy(phase = RegistrationPhase.REGISTERING)
+                    val user = api.register(current.account.request())
+                    mutable.value = state.value.copy(userId = user.id, phase = RegistrationPhase.SIGNING_IN)
+                    val identity = api.signIn(current.account.username.trim(), current.account.password)
+                    check(identity.user.id == user.id)
+                    mutable.value = state.value.copy(account = current.account.copy(password = "", confirmation = ""), phase = RegistrationPhase.COMPANY)
+                }
+                val identity = api.finishCompany(state.value.userId ?: error("Sign in again to finish company setup."), current.company.request())
+                check(identity.activeCompany != null) { "Your account is created. Check company status to finish setup." }
+                mutable.value = state.value.copy(busy = false, phase = RegistrationPhase.COMPLETE, account = AccountForm())
+                complete(identity)
+            } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                val phase = state.value.phase
+                val definiteRegistrationRejection = phase == RegistrationPhase.REGISTERING && e is ApiHttpException && e.statusCode in setOf(400, 403, 422, 429)
+                val definiteCompanyRejection = phase in setOf(RegistrationPhase.COMPANY, RegistrationPhase.CHECK_COMPANY) && e is ApiHttpException && e.statusCode in setOf(400, 403, 404, 422, 429)
+                val signInRequired = phase == RegistrationPhase.SIGNING_IN || phase == RegistrationPhase.REGISTERING && !definiteRegistrationRejection || e is SetupSignInRequired || e is ApiHttpException && e.statusCode == 401
+                mutable.value = state.value.copy(
+                    busy = false,
+                    phase = when { definiteRegistrationRejection -> RegistrationPhase.EDITING; signInRequired -> RegistrationPhase.SIGN_IN_REQUIRED; definiteCompanyRejection -> RegistrationPhase.COMPANY; else -> RegistrationPhase.CHECK_COMPANY },
+                    companyStep = !definiteRegistrationRejection,
+                    account = state.value.account.copy(password = "", confirmation = ""),
+                    error = when {
+                        signInRequired -> "Your account may already be created. Sign in to finish company setup."
+                        e is CompanySetupUnconfirmed -> e.message
+                        e is ApiHttpException -> e.problem?.detail ?: "Could not complete setup. Check your connection and try again."
+                        else -> "Could not complete setup. Check your connection and try again."
+                    },
+                )
+            }
+        }
+    }
+}

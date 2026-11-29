@@ -1,0 +1,28 @@
+package org.bayoumebytes.ledgerflow.features.auth.data.dto
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class RegisterRequest(
+    val firstName: String, val lastName: String, val email: String,
+    val username: String, val password: String, val phoneNumber: String,
+) {
+    override fun toString() = "RegisterRequest([redacted])"
+}
+
+@Serializable
+data class CreateCompanyRequest(
+    val companyName: String,
+    val email: String? = null,
+    val phoneNumber: String? = null,
+    val address: String? = null,
+    val logo: String? = null,
+    val additionalDetails: String? = null,
+    val invoiceFooter: String? = null,
+)
+
+@Serializable
+data class RegisteredCompany(val id: String, val companyName: String)
+
+@Serializable
+internal data class CompanySetupAttempt(val companyId: String? = null)
