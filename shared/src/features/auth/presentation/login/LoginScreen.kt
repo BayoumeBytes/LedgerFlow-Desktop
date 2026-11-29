@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.unit.*
 import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.app.AppName
 import org.bayoumebytes.ledgerflow.core.ui.*
 
 @Composable
@@ -52,7 +53,7 @@ fun LoginScreen(
                         androidx.compose.ui.graphics.Color.White
                     )
                 }; Text(
-                "LedgerDesk",
+                AppName,
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold
             ); Spacer(Modifier.weight(1f)); TextButton(language) { Text(if (arabic) "English" else "العربية") }

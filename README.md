@@ -1,4 +1,4 @@
-# Kotlin Multiplatform project
+# LedgerFlow
 
 This project is targeting Android, iOS, Desktop (fast UI development with Compose Hot Reload), built with
 the [Kotlin Toolchain](https://kotlin-toolchain.org/latest/).

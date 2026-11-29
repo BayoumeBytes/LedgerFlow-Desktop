@@ -189,9 +189,7 @@
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1/classes.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar"
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar"
   ],
   "modules": [
     {
@@ -1033,10 +1031,10 @@
           "excludedUrls": []
         },
         {
-          "path": "/home/byomi/projects/ktc-kmp/build/generated/shared/jvm/src/compose/resources/collectors",
+          "path": "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/accessors",
           "sourceRoots": [
             {
-              "path": "/home/byomi/projects/ktc-kmp/build/generated/shared/jvm/src/compose/resources/collectors",
+              "path": "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/accessors",
               "type": "java-source"
             }
           ],
@@ -3250,6 +3248,12 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-android/5.3.2/okhttp-android-5.3.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
           "scope": "compile",
           "isExported": false
@@ -3466,7 +3470,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3520,6 +3524,42 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-core-jvm/3.4.3/ktor-client-core-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-content-negotiation-jvm/3.4.3/ktor-client-content-negotiation-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-json-jvm/3.4.3/ktor-serialization-kotlinx-json-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-okhttp-jvm/3.4.3/ktor-client-okhttp-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
           "scope": "compile",
           "isExported": false
@@ -3532,7 +3572,19 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3574,6 +3626,66 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-http-jvm/3.4.3/ktor-http-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-http-cio-jvm/3.4.3/ktor-http-cio-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-events-jvm/3.4.3/ktor-events-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websocket-serialization-jvm/3.4.3/ktor-websocket-serialization-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-sse-jvm/3.4.3/ktor-sse-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-jvm/3.4.3/ktor-serialization-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-jvm/3.4.3/ktor-serialization-kotlinx-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.jar",
           "scope": "compile",
           "isExported": false
@@ -3586,19 +3698,43 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-utils-jvm/3.4.3/ktor-utils-jvm-3.4.3.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-network-jvm/3.4.3/ktor-network-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-io-jvm/3.4.3/ktor-io-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websockets-jvm/3.4.3/ktor-websockets-jvm-3.4.3.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -6575,32 +6711,6 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1/classes.jar",
-      "level": "project",
-      "type": "java-imported",
-      "roots": [
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1/classes.jar",
-          "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        }
-      ],
-      "excludedRoots": []
-    },
-    {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar",
-      "level": "project",
-      "type": "java-imported",
-      "roots": [
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar",
-          "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        }
-      ],
-      "excludedRoots": []
-    },
-    {
       "name": "/home/byomi/projects/ktc-kmp/build/artifacts/CompiledJvmArtifact/sharedandroidTestdebug/kotlin-output",
       "level": "project",
       "type": "java-imported",
@@ -6663,7 +6773,7 @@
         "/home/byomi/projects/ktc-kmp/shared/src@jvm",
         "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/commonResClass",
         "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/collectors",
-        "/home/byomi/projects/ktc-kmp/build/generated/shared/jvm/src/compose/resources/collectors"
+        "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/accessors"
       ],
       "configFileItems": [],
       "useProjectSettings": false,
@@ -6800,7 +6910,7 @@
       "isHmppEnabled": true,
       "pureKotlinSourceFolders": [],
       "kind": "default",
-      "compilerArguments": "J{\"jvmTarget\":\"25\",\"multiPlatform\":true,\"pluginClasspaths\":[\"/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-compose-compiler-plugin-embeddable/2.4.20/kotlin-compose-compiler-plugin-embeddable-2.4.20.jar\"],\"pluginOptions\":[\"plugin:androidx.compose.compiler.plugins.kotlin:generateFunctionKeyMetaAnnotations=true\",\"plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true\"]}",
+      "compilerArguments": "J{\"jvmTarget\":\"25\",\"multiPlatform\":true,\"pluginClasspaths\":[\"/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-serialization-compiler-plugin-embeddable/2.4.20/kotlin-serialization-compiler-plugin-embeddable-2.4.20.jar\",\"/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-compose-compiler-plugin-embeddable/2.4.20/kotlin-compose-compiler-plugin-embeddable-2.4.20.jar\"],\"pluginOptions\":[\"plugin:androidx.compose.compiler.plugins.kotlin:generateFunctionKeyMetaAnnotations=true\",\"plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true\"]}",
       "additionalArguments": null,
       "scriptTemplates": null,
       "scriptTemplatesClasspath": null,

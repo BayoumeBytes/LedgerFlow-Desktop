@@ -46,7 +46,7 @@ internal fun Sidebar(
                 )
             }
             Text(
-                "LedgerDesk",
+                AppName,
                 Modifier.padding(start = 9.dp),
                 fontWeight = FontWeight.Bold,
                 fontSize = 19.sp,
