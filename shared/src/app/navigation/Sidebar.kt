@@ -1,4 +1,4 @@
-package org.example.ktckmp.app.navigation
+package org.bayoumebytes.ledgerflow.app.navigation
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -12,11 +12,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.navigation.compose.*
-import org.example.ktckmp.app.*
-import org.example.ktckmp.core.demo.*
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.auth.data.dto.LoginResponse
+import org.bayoumebytes.ledgerflow.app.*
+import org.bayoumebytes.ledgerflow.core.demo.*
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
 
 @Composable
 internal fun Sidebar(

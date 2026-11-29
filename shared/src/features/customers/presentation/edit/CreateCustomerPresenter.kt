@@ -1,12 +1,12 @@
-package org.example.ktckmp.features.customers.presentation.edit
+package org.bayoumebytes.ledgerflow.features.customers.presentation.edit
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.core.network.ApiHttpException
-import org.example.ktckmp.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 
 /** Form-scoped state; cancelled or failed forms do not mutate the demo store. */
 class CreateCustomerPresenter(private val repository: CustomerRepository, private val scope: CoroutineScope) {

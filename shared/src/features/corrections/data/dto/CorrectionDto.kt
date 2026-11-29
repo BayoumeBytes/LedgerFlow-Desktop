@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.corrections.data.dto
+package org.bayoumebytes.ledgerflow.features.corrections.data.dto
 
 import kotlinx.serialization.Serializable
-import org.example.ktckmp.core.network.PaginationDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
 
 /** Credit-note and refund lists share the correction controller's paginated response. */
 @Serializable

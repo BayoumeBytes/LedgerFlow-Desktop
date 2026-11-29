@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -7,10 +7,10 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.core.network.ApiHttpException
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
-import org.example.ktckmp.features.invoices.data.dto.VoidInvoiceRequest
-import org.example.ktckmp.features.invoices.data.dto.InvoiceMutationReceipt
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.VoidInvoiceRequest
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceMutationReceipt
 import kotlin.random.Random
 
 /** Detail reads and confirmed versioned issue/void actions share a dialog lifetime. */

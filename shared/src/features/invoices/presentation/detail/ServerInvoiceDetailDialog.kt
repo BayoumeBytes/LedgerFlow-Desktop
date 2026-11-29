@@ -1,18 +1,18 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteDetailDialog
-import org.example.ktckmp.features.invoices.presentation.invoicePaymentLabel
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteDetailDialog
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.invoicePaymentLabel
 
 /** Fetch the detail contract independently from the list summary. */
 @Composable
@@ -43,7 +43,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         return
     }
     if (draftAction != null && invoice != null && invoice.status == "DRAFT") {
-        org.example.ktckmp.features.invoices.presentation.edit.ServerInvoiceDraftDialog(invoice, deleting = draftAction == "delete",
+        org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.ServerInvoiceDraftDialog(invoice, deleting = draftAction == "delete",
             close = { draftAction = null }, onSaved = { deleted ->
                 draftAction = null
                 if (!deleted) presenter.load(invoiceId)
@@ -52,7 +52,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         return
     }
     if (creditOpen && invoice != null) {
-        org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteEditorDialog(
+        org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteEditorDialog(
             initialInvoice = invoice, close = { creditOpen = false },
             onSaved = { creditOpen = false; presenter.load(invoiceId); history.load(); onCreditChanged() },
         )

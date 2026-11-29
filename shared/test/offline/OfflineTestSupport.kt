@@ -1,6 +1,6 @@
-package org.example.ktckmp.core.offline
+package org.bayoumebytes.ledgerflow.core.offline
 
-import org.example.ktckmp.core.network.SessionStore
+import org.bayoumebytes.ledgerflow.core.network.SessionStore
 
 internal class MemorySnapshotStore : SessionStore {
     var saved: String? = null

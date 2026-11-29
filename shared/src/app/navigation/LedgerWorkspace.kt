@@ -1,4 +1,4 @@
-package org.example.ktckmp.app.navigation
+package org.bayoumebytes.ledgerflow.app.navigation
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -13,50 +13,50 @@ import androidx.compose.ui.unit.*
 import androidx.navigation.compose.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
-import org.example.ktckmp.features.invoices.presentation.list.InvoiceBrowserState
-import org.example.ktckmp.features.invoices.presentation.list.InvoiceBrowserViewModel
-import org.example.ktckmp.features.invoices.presentation.list.InvoicesScreen
-import org.example.ktckmp.features.invoices.presentation.list.InvoiceListState
-import org.example.ktckmp.features.invoices.presentation.list.InvoiceListViewModel
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.features.invoices.presentation.detail.ServerInvoiceDetailDialog
-import org.example.ktckmp.features.dashboard.presentation.Dashboard
-import org.example.ktckmp.features.settings.presentation.SettingsScreen
-import org.example.ktckmp.features.statements.presentation.statementCustomer
-import org.example.ktckmp.app.*
-import org.example.ktckmp.core.demo.*
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.auth.data.dto.LoginResponse
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.dashboard.presentation.DashboardMetricsState
-import org.example.ktckmp.features.products.presentation.stock.StockAttentionState
-import org.example.ktckmp.features.products.presentation.detail.ServerProductDetailDialog
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserState
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserViewModel
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoicesScreen
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceListState
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceListViewModel
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.detail.ServerInvoiceDetailDialog
+import org.bayoumebytes.ledgerflow.features.dashboard.presentation.Dashboard
+import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsScreen
+import org.bayoumebytes.ledgerflow.features.statements.presentation.statementCustomer
+import org.bayoumebytes.ledgerflow.app.*
+import org.bayoumebytes.ledgerflow.core.demo.*
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.dashboard.presentation.DashboardMetricsState
+import org.bayoumebytes.ledgerflow.features.products.presentation.stock.StockAttentionState
+import org.bayoumebytes.ledgerflow.features.products.presentation.detail.ServerProductDetailDialog
 
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.list.CustomerListState
-import org.example.ktckmp.features.customers.presentation.list.CustomerListViewModel
-import org.example.ktckmp.features.customers.presentation.list.CustomersScreen
-import org.example.ktckmp.features.customers.presentation.detail.ServerCustomerDetailDialog
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.list.CustomerListState
+import org.bayoumebytes.ledgerflow.features.customers.presentation.list.CustomerListViewModel
+import org.bayoumebytes.ledgerflow.features.customers.presentation.list.CustomersScreen
+import org.bayoumebytes.ledgerflow.features.customers.presentation.detail.ServerCustomerDetailDialog
 
-import org.example.ktckmp.features.inventory.presentation.list.InventoryListState
-import org.example.ktckmp.features.inventory.presentation.list.InventoryViewModel
-import org.example.ktckmp.features.inventory.presentation.list.InventoryScreen
-import org.example.ktckmp.features.inventory.presentation.adjustment.StockAdjustmentDialog
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.list.InventoryListState
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.list.InventoryViewModel
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.list.InventoryScreen
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment.StockAdjustmentDialog
 
-import org.example.ktckmp.features.products.presentation.list.ProductsListState
-import org.example.ktckmp.features.products.presentation.list.ProductsViewModel
-import org.example.ktckmp.features.products.presentation.list.ProductsScreen
-import org.example.ktckmp.features.products.presentation.edit.ProductEditorDialog
+import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsListState
+import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsViewModel
+import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsScreen
+import org.bayoumebytes.ledgerflow.features.products.presentation.edit.ProductEditorDialog
 
-import org.example.ktckmp.features.statements.presentation.StatementsScreen
-import org.example.ktckmp.features.statements.presentation.StatementsViewModel
+import org.bayoumebytes.ledgerflow.features.statements.presentation.StatementsScreen
+import org.bayoumebytes.ledgerflow.features.statements.presentation.StatementsViewModel
 
-import org.example.ktckmp.features.payments.presentation.list.PaymentsScreen
-import org.example.ktckmp.features.payments.presentation.list.PaymentsViewModel
-import org.example.ktckmp.features.payments.presentation.list.PaymentsListState
-import org.example.ktckmp.features.payments.presentation.record.PaymentRecordDialog
-import org.example.ktckmp.features.payments.presentation.detail.ServerPaymentDetailDialog
+import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsScreen
+import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsViewModel
+import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsListState
+import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
+import org.bayoumebytes.ledgerflow.features.payments.presentation.detail.ServerPaymentDetailDialog
 
 @Composable
 fun LedgerWorkspace(
@@ -82,7 +82,7 @@ fun LedgerWorkspace(
     selectPeriod: (Int) -> Unit,
     retryMetrics: () -> Unit,
 ) {
-    val connection by org.example.ktckmp.core.offline.OfflineServices.runtime.state.collectAsStateWithLifecycle()
+    val connection by org.bayoumebytes.ledgerflow.core.offline.OfflineServices.runtime.state.collectAsStateWithLifecycle()
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val page = backStack?.destination?.route ?: "Dashboard"
@@ -358,14 +358,14 @@ fun LedgerWorkspace(
                                             )
                                         }
 
-                                        "Credit notes" -> org.example.ktckmp.features.corrections.presentation.list.CorrectionsRoute(
+                                        "Credit notes" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
                                             refunds = false, onChanged = { paymentsChanged(); inventoryChanged() },
                                         )
-                                        "Refunds" -> org.example.ktckmp.features.corrections.presentation.list.CorrectionsRoute(
+                                        "Refunds" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
                                             refunds = true, onChanged = ::paymentsChanged,
                                         )
 
-                                        "Offline workspace" -> org.example.ktckmp.features.offline.presentation.OfflineWorkspaceScreen(
+                                        "Offline workspace" -> org.bayoumebytes.ledgerflow.features.offline.presentation.OfflineWorkspaceScreen(
                                             onChanged = { refreshAfterInvoice(false); paymentsChanged() },
                                         )
 

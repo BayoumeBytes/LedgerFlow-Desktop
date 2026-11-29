@@ -1,5 +1,5 @@
 @file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-package org.example.ktckmp.core.network
+package org.bayoumebytes.ledgerflow.core.network
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

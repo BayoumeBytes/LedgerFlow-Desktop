@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.auth.data
+package org.bayoumebytes.ledgerflow.features.auth.data
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -6,8 +6,8 @@ import io.ktor.client.request.*
 import io.ktor.http.*
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import org.example.ktckmp.core.network.*
-import org.example.ktckmp.features.auth.data.dto.*
+import org.bayoumebytes.ledgerflow.core.network.*
+import org.bayoumebytes.ledgerflow.features.auth.data.dto.*
 
 class AuthRepository(
     private val client: HttpClient, private val baseUrl: String,

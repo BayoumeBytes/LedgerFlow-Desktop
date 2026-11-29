@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.invoices.presentation.list
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.list
 
-import org.example.ktckmp.features.invoices.data.InvoiceListQuery
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceListQuery
 
 /** Independent from the dashboard's five recent invoices. */
 data class InvoiceBrowserState(

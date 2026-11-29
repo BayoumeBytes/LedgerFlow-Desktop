@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.customers.data.dto
+package org.bayoumebytes.ledgerflow.features.customers.data.dto
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -7,10 +7,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import org.example.ktckmp.features.customers.presentation.customerValue
-import org.example.ktckmp.features.customers.presentation.displayAddress
-import org.example.ktckmp.features.customers.presentation.displayCurrentBalance
-import org.example.ktckmp.features.customers.presentation.list.CustomerListState
+import org.bayoumebytes.ledgerflow.features.customers.presentation.customerValue
+import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
+import org.bayoumebytes.ledgerflow.features.customers.presentation.displayCurrentBalance
+import org.bayoumebytes.ledgerflow.features.customers.presentation.list.CustomerListState
 
 class CustomerPageDtoTest {
     private val response = """

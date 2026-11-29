@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.corrections.presentation.components
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.components
 
-import org.example.ktckmp.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 
 internal val creditReasonCodes = listOf("PRODUCT_RETURN", "INCORRECT_QUANTITY", "INCORRECT_PRICE", "DISCOUNT_ADJUSTMENT", "SERVICE_CANCELLATION", "DUPLICATE_INVOICE", "OTHER")
 internal val creditReasonLabels = listOf("Product return", "Incorrect quantity", "Incorrect price", "Discount adjustment", "Service cancellation", "Duplicate invoice", "Other")
@@ -25,7 +25,7 @@ internal fun availableCreditUnits(value: String?, currency: String): Long? {
         if (amount.substringAfter('.').any { it != '0' }) return null
         amount.substringBefore('.')
     } else amount
-    return org.example.ktckmp.features.payments.presentation.paymentUnits(normalized, currency, enforceReceiptMaximum = false)
+    return org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits(normalized, currency, enforceReceiptMaximum = false)
 }
 
 /** Display preview only; prior credits and stock eligibility remain authoritative on the server. */

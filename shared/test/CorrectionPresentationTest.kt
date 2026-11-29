@@ -1,15 +1,15 @@
-package org.example.ktckmp.features.corrections.presentation
+package org.bayoumebytes.ledgerflow.features.corrections.presentation
 
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
-import org.example.ktckmp.features.corrections.data.dto.*
-import org.example.ktckmp.features.corrections.presentation.components.*
-import org.example.ktckmp.features.corrections.presentation.refund.*
-import org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteEditorState
-import org.example.ktckmp.features.invoices.data.dto.*
-import org.example.ktckmp.features.invoices.presentation.detail.InvoiceDetailState
-import org.example.ktckmp.features.payments.data.dto.PaymentDetailDto
+import org.bayoumebytes.ledgerflow.features.corrections.data.dto.*
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.*
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.refund.*
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteEditorState
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.*
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.detail.InvoiceDetailState
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentDetailDto
 
 class CorrectionPresentationTest {
     @Test

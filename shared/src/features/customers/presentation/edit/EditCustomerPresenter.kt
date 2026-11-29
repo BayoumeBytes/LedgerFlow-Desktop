@@ -1,13 +1,13 @@
-package org.example.ktckmp.features.customers.presentation.edit
+package org.bayoumebytes.ledgerflow.features.customers.presentation.edit
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.core.network.ApiHttpException
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 
 /** Initialized entirely from the fetched profile; editing does not trigger GET requests. */
 class EditCustomerPresenter(

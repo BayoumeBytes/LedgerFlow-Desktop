@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -6,10 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.L
-import org.example.ktckmp.app.LedgerTheme
-import org.example.ktckmp.core.model.ThemeChoice
-import org.example.ktckmp.core.ui.*
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.app.LedgerTheme
+import org.bayoumebytes.ledgerflow.core.model.ThemeChoice
+import org.bayoumebytes.ledgerflow.core.ui.*
 
 /** Display values only. Missing server fields stay unknown instead of becoming demo data. */
 internal data class InvoiceDocumentState(

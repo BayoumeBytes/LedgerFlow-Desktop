@@ -10,4 +10,4 @@ dependencies:
 settings:
   compose: enabled
   jvm:
-    mainClass: org.example.ktckmp.MainKt
+    mainClass: org.bayoumebytes.ledgerflow.MainKt

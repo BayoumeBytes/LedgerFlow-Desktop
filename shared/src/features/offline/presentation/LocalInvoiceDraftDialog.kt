@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.offline.presentation
+package org.bayoumebytes.ledgerflow.features.offline.presentation
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -7,16 +7,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.serialization.json.*
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.model.validDateRange
-import org.example.ktckmp.core.network.*
-import org.example.ktckmp.core.offline.LocalInvoiceDraft
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.selection.*
-import org.example.ktckmp.features.invoices.presentation.edit.validInvoiceQuantity
-import org.example.ktckmp.features.payments.presentation.paymentUnits
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.model.validDateRange
+import org.bayoumebytes.ledgerflow.core.network.*
+import org.bayoumebytes.ledgerflow.core.offline.LocalInvoiceDraft
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.*
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.validInvoiceQuantity
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
 import kotlin.time.Clock
 
 private data class DraftLine(val id: String = newIdempotencyKey(), val body: JsonObject)

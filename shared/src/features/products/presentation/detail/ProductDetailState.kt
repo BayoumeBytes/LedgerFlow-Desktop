@@ -1,8 +1,8 @@
-package org.example.ktckmp.features.products.presentation.detail
+package org.bayoumebytes.ledgerflow.features.products.presentation.detail
 
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.inventory.data.dto.InventoryBalanceDto
-import org.example.ktckmp.features.inventory.data.dto.InventoryMovementPageDto
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.inventory.data.dto.InventoryBalanceDto
+import org.bayoumebytes.ledgerflow.features.inventory.data.dto.InventoryMovementPageDto
 
 data class ProductDetailState(
     val loading: Boolean = true,

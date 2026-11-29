@@ -1,11 +1,11 @@
-package org.example.ktckmp.features.payments.presentation
+package org.bayoumebytes.ledgerflow.features.payments.presentation
 
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
-import org.example.ktckmp.features.payments.data.dto.*
-import org.example.ktckmp.features.payments.presentation.record.*
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.*
+import org.bayoumebytes.ledgerflow.features.payments.presentation.record.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
 
 class PaymentPresentationTest {
     private fun invoice(id: String, due: String = "61.00") = InvoiceListItemDto(

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

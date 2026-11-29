@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
 import kotlinx.serialization.json.Json
 import kotlin.test.*
-import org.example.ktckmp.features.invoices.data.dto.InvoiceDetailDto
-import org.example.ktckmp.features.invoices.data.dto.InvoiceCustomerAccountDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceCustomerAccountDto
 
 class InvoiceDetailDtoTest {
     private val response = """
@@ -196,7 +196,7 @@ class InvoiceDetailDtoTest {
         assertNull(invoice.toDocumentState().netTotal)
         assertNull(invoice.copy(totals = invoice.totals.copy(credited = null)).toDocumentState().credited)
         val missing = invoice.copy(
-            corrections = org.example.ktckmp.features.invoices.data.dto.InvoiceCorrectionsDto(creditNoteCount = 1),
+            corrections = org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceCorrectionsDto(creditNoteCount = 1),
             totals = invoice.totals.copy(credited = null, netTotal = null),
         ).toDocumentState()
         assertEquals("—", missing.credited)

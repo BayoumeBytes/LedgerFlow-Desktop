@@ -1,6 +1,6 @@
 @file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
-package org.example.ktckmp.core.network
+package org.bayoumebytes.ledgerflow.core.network
 
 import kotlinx.cinterop.*
 import platform.CoreFoundation.*

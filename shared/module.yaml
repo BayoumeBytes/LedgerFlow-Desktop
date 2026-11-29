@@ -40,6 +40,6 @@ settings:
   compose:
     enabled: true
     resources:
-      packageName: org.example.ktckmp.resources
+      packageName: org.bayoumebytes.ledgerflow.resources
       # Generate public accessors so other modules (and previews) can use Res.*
       exposedAccessors: true

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.offline.presentation
+package org.bayoumebytes.ledgerflow.features.offline.presentation
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -8,10 +8,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.offline.*
-import org.example.ktckmp.core.ui.*
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.offline.*
+import org.bayoumebytes.ledgerflow.core.ui.*
 
 @Composable
 fun OfflineWorkspaceScreen(onChanged: () -> Unit) {

@@ -1,8 +1,8 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
-import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.features.invoices.data.dto.InvoiceDetailDto
+import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
 
 /** Only map known values. Never infer customer account balances from a single invoice. */
 internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {

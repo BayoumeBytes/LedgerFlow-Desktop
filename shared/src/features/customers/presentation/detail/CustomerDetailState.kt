@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.customers.presentation.detail
+package org.bayoumebytes.ledgerflow.features.customers.presentation.detail
 
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.data.dto.CustomerBalanceDto
-import org.example.ktckmp.features.invoices.data.dto.InvoicePageDto
-import org.example.ktckmp.features.payments.data.dto.PaymentPageDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerBalanceDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoicePageDto
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentPageDto
 
 data class CustomerDetailSection<T>(val loading: Boolean = true, val data: T? = null, val error: String? = null)
 

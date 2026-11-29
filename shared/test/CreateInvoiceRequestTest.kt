@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.invoices.data.dto
+package org.bayoumebytes.ledgerflow.features.invoices.data.dto
 
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
-import org.example.ktckmp.features.invoices.presentation.edit.*
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.*
 
 class CreateInvoiceRequestTest {
     @Test

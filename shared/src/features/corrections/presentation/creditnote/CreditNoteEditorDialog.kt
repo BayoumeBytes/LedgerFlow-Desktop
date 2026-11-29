@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.corrections.presentation.creditnote
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
@@ -8,15 +8,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.corrections.data.dto.CreditNoteDetailDto
-import org.example.ktckmp.features.corrections.presentation.components.*
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
-import org.example.ktckmp.features.invoices.data.dto.InvoiceDetailDto
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.corrections.data.dto.CreditNoteDetailDto
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
 
 @Composable
 fun CreditNoteEditorDialog(

@@ -1,11 +1,11 @@
-package org.example.ktckmp.features.statements.presentation.remote
+package org.bayoumebytes.ledgerflow.features.statements.presentation.remote
 
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.FormDialog
-import org.example.ktckmp.features.statements.data.StatementRepository
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.FormDialog
+import org.bayoumebytes.ledgerflow.features.statements.data.StatementRepository
 
 @Composable
 fun CustomerStatementRoute(customerId: String, close: () -> Unit) {

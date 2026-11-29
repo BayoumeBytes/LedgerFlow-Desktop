@@ -1,13 +1,13 @@
-package org.example.ktckmp.features.inventory.presentation.adjustment
+package org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.core.demo.DemoStore
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
+import org.bayoumebytes.ledgerflow.core.demo.DemoStore
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
 
 @Composable
 internal fun ColumnScope.AdjustmentForm(id: Int, s: DemoState, store: DemoStore, done: () -> Unit) {

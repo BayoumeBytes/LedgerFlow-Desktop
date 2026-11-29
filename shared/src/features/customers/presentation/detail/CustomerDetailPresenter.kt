@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.customers.presentation.detail
+package org.bayoumebytes.ledgerflow.features.customers.presentation.detail
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -7,8 +7,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 
 /** Independent requests keep the profile available if ledger or activity reads fail. */
 class CustomerDetailPresenter(private val repository: CustomerRepository, private val scope: CoroutineScope) {

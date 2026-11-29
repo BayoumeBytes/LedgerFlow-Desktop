@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.products.presentation.stock
+package org.bayoumebytes.ledgerflow.features.products.presentation.stock
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -7,9 +7,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 
 @Composable
 fun StockAttentionSection(

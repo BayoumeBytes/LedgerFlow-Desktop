@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.products.presentation.edit
+package org.bayoumebytes.ledgerflow.features.products.presentation.edit
 
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.products.data.dto.ProductCatalogRequest
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductCatalogRequest
 
 data class ProductEditorState(
     val name: String, val sku: String, val category: String, val unit: String,

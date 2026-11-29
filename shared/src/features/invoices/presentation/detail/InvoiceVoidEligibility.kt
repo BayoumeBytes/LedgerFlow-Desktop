@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
-import org.example.ktckmp.features.invoices.data.dto.InvoiceDetailDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
 
 /**
  * canVoid must describe the issued invoice's original posting, never today's product stock policy.

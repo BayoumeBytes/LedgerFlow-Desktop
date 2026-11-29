@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.customers.presentation.selection
+package org.bayoumebytes.ledgerflow.features.customers.presentation.selection
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -6,10 +6,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.customerValue
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.customerValue
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

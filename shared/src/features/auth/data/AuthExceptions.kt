@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.auth.data
+package org.bayoumebytes.ledgerflow.features.auth.data
 
-import org.example.ktckmp.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 
 class InvalidCredentialsException : Exception()
 

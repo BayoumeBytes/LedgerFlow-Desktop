@@ -1,23 +1,23 @@
-package org.example.ktckmp.features.customers.data
+package org.bayoumebytes.ledgerflow.features.customers.data
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.patch
-import org.example.ktckmp.features.customers.data.dto.UpdateCustomerRequest
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.UpdateCustomerRequest
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
-import org.example.ktckmp.features.customers.data.dto.CreateCustomerRequest
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CreateCustomerRequest
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
-import org.example.ktckmp.core.network.requireApiSuccess
-import org.example.ktckmp.features.customers.data.dto.CustomerPageDto
+import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerPageDto
 
-import org.example.ktckmp.features.customers.data.dto.CustomerBalanceDto
-import org.example.ktckmp.features.invoices.data.dto.InvoicePageDto
-import org.example.ktckmp.features.payments.data.dto.PaymentPageDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerBalanceDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoicePageDto
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentPageDto
 
 class CustomerRepository(private val client: HttpClient, private val baseUrl: String) {
     suspend fun getCustomers(

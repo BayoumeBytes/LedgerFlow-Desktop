@@ -1,5 +1,5 @@
 @file:OptIn(io.ktor.utils.io.InternalAPI::class)
-package org.example.ktckmp.core.offline
+package org.bayoumebytes.ledgerflow.core.offline
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.*

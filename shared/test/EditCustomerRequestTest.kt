@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.customers.presentation.edit
+package org.bayoumebytes.ledgerflow.features.customers.presentation.edit
 
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 
 class EditCustomerRequestTest {
     @Test

@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.network
+package org.bayoumebytes.ledgerflow.core.network
 
 import kotlinx.serialization.Serializable
 

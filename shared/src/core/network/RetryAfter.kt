@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.network
+package org.bayoumebytes.ledgerflow.core.network
 
 import io.ktor.http.fromHttpToGmtDate
 import io.ktor.util.date.getTimeMillis

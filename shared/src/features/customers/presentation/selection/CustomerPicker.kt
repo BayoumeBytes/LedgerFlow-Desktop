@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.customers.presentation.selection
+package org.bayoumebytes.ledgerflow.features.customers.presentation.selection
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -7,9 +7,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.customerValue
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.customerValue
 
 /** Shared searchable, paginated customer selection for forms and statements. */
 class CustomerPicker(

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -7,7 +7,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
 
 /** History loads independently: a failed history request must not hide the invoice. */
 class InvoiceCreditNotesPresenter(

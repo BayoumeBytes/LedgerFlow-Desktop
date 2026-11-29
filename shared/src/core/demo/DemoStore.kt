@@ -1,8 +1,8 @@
-package org.example.ktckmp.core.demo
+package org.bayoumebytes.ledgerflow.core.demo
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.example.ktckmp.core.model.*
+import org.bayoumebytes.ledgerflow.core.model.*
 
 class DemoStore {
     private val mutable = MutableStateFlow(seed())

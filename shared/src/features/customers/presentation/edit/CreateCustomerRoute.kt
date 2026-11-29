@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.customers.presentation.edit
+package org.bayoumebytes.ledgerflow.features.customers.presentation.edit
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -7,11 +7,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 
 @Composable
 fun CreateCustomerRoute(onSaved: () -> Unit, onBusy: (Boolean) -> Unit) {

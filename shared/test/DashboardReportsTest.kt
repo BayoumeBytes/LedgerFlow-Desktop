@@ -1,10 +1,10 @@
-package org.example.ktckmp.features.reports.data.dto
+package org.bayoumebytes.ledgerflow.features.reports.data.dto
 
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import org.example.ktckmp.features.dashboard.presentation.DashboardPeriod
+import org.bayoumebytes.ledgerflow.features.dashboard.presentation.DashboardPeriod
 import kotlin.time.Instant
 
 class DashboardReportsTest {

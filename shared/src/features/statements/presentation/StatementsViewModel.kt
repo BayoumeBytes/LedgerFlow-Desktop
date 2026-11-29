@@ -1,12 +1,12 @@
-package org.example.ktckmp.features.statements.presentation
+package org.bayoumebytes.ledgerflow.features.statements.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.selection.CustomerPicker
-import org.example.ktckmp.features.statements.data.StatementRepository
-import org.example.ktckmp.features.statements.presentation.remote.CustomerStatementPresenter
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
+import org.bayoumebytes.ledgerflow.features.statements.data.StatementRepository
+import org.bayoumebytes.ledgerflow.features.statements.presentation.remote.CustomerStatementPresenter
 
 /** Tab-owned selection and report state survives navigation and is cleared on logout. */
 class StatementsViewModel(customers: CustomerRepository, statements: StatementRepository) : ViewModel() {

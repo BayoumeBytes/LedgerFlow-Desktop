@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.sync
+package org.bayoumebytes.ledgerflow.core.sync
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -6,8 +6,8 @@ import io.ktor.client.request.*
 import io.ktor.http.*
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonElement
-import org.example.ktckmp.core.network.requireApiSuccess
-import org.example.ktckmp.core.offline.AuthoritativeRead
+import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
+import org.bayoumebytes.ledgerflow.core.offline.AuthoritativeRead
 
 interface SyncGateway {
     suspend fun status(): SyncStatusDto

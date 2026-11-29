@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.dashboard.presentation
+package org.bayoumebytes.ledgerflow.features.dashboard.presentation
 
-import org.example.ktckmp.features.reports.data.dto.ReportsDto
+import org.bayoumebytes.ledgerflow.features.reports.data.dto.ReportsDto
 import kotlin.time.Instant
 import kotlin.time.Duration.Companion.days
 

@@ -1,8 +1,8 @@
-package org.example.ktckmp.features.statements.data.dto
+package org.bayoumebytes.ledgerflow.features.statements.data.dto
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject
-import org.example.ktckmp.core.network.PaginationDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
 
 @Serializable
 data class CustomerStatementDto(

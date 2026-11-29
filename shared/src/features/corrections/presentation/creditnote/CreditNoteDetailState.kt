@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.corrections.presentation.creditnote
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote
 
-import org.example.ktckmp.features.corrections.data.dto.CreditNoteDetailDto
+import org.bayoumebytes.ledgerflow.features.corrections.data.dto.CreditNoteDetailDto
 
 data class CreditNoteDetailState(
     val note: CreditNoteDetailDto? = null, val loading: Boolean = true,

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.data
+package org.bayoumebytes.ledgerflow.features.invoices.data
 
 /** Optional GET /invoices filters. Blank fields are omitted from the request. */
 data class InvoiceListQuery(

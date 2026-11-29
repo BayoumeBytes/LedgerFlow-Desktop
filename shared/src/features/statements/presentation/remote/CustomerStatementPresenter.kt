@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.statements.presentation.remote
+package org.bayoumebytes.ledgerflow.features.statements.presentation.remote
 
-import org.example.ktckmp.core.model.validDateRange
+import org.bayoumebytes.ledgerflow.core.model.validDateRange
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.ensureActive
-import org.example.ktckmp.features.statements.data.StatementRepository
+import org.bayoumebytes.ledgerflow.features.statements.data.StatementRepository
 import kotlin.time.Clock
 
 class CustomerStatementPresenter(

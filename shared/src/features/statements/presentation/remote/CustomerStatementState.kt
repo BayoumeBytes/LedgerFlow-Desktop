@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.statements.presentation.remote
+package org.bayoumebytes.ledgerflow.features.statements.presentation.remote
 
-import org.example.ktckmp.features.statements.data.dto.CustomerStatementDto
+import org.bayoumebytes.ledgerflow.features.statements.data.dto.CustomerStatementDto
 
 data class CustomerStatementState(
     val from: String,

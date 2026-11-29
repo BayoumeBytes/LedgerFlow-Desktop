@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.corrections.presentation.list
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,9 +7,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.core.model.validDateRange
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.corrections.presentation.components.correctionMessage
+import org.bayoumebytes.ledgerflow.core.model.validDateRange
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.correctionMessage
 
 class CorrectionListViewModel(private val repository: CorrectionRepository, private val refunds: Boolean) : ViewModel() {
     private val mutableState = MutableStateFlow(CorrectionListState())

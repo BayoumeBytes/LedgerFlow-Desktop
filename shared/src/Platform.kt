@@ -1,4 +1,4 @@
-package org.example.ktckmp
+package org.bayoumebytes.ledgerflow
 
 interface Platform {
     val name: String

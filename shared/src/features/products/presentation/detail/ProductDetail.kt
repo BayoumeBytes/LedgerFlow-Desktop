@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.products.presentation.detail
+package org.bayoumebytes.ledgerflow.features.products.presentation.detail
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -6,9 +6,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
+import org.bayoumebytes.ledgerflow.app.navigation.Editor
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
 
 @Composable
 internal fun ColumnScope.ProductDetail(editor: Editor, s: DemoState, edit: (Editor) -> Unit) {

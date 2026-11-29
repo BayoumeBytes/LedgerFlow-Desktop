@@ -1,4 +1,4 @@
-package org.example.ktckmp.app
+package org.bayoumebytes.ledgerflow.app
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -11,40 +11,40 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import org.example.ktckmp.core.offline.OfflineServices
+import org.bayoumebytes.ledgerflow.core.offline.OfflineServices
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
-import org.example.ktckmp.app.navigation.*
-import org.example.ktckmp.app.presentation.LedgerViewModel
-import org.example.ktckmp.core.demo.*
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
-import org.example.ktckmp.features.invoices.presentation.list.InvoiceBrowserViewModel
-import org.example.ktckmp.features.invoices.presentation.list.InvoiceListViewModel
+import org.bayoumebytes.ledgerflow.app.navigation.*
+import org.bayoumebytes.ledgerflow.app.presentation.LedgerViewModel
+import org.bayoumebytes.ledgerflow.core.demo.*
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserViewModel
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceListViewModel
 import org.jetbrains.compose.reload.DevelopmentEntryPoint
-import org.example.ktckmp.features.auth.data.AuthRepository
-import org.example.ktckmp.features.auth.presentation.login.AuthState
-import org.example.ktckmp.features.auth.presentation.login.LoginViewModel
-import org.example.ktckmp.features.auth.presentation.login.LoginScreen
-import org.example.ktckmp.features.products.data.ProductRepository
-import org.example.ktckmp.features.products.presentation.list.ProductsViewModel
-import org.example.ktckmp.features.inventory.presentation.list.InventoryViewModel
-import org.example.ktckmp.features.products.presentation.stock.StockAttentionViewModel
+import org.bayoumebytes.ledgerflow.features.auth.data.AuthRepository
+import org.bayoumebytes.ledgerflow.features.auth.presentation.login.AuthState
+import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginViewModel
+import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginScreen
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsViewModel
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.list.InventoryViewModel
+import org.bayoumebytes.ledgerflow.features.products.presentation.stock.StockAttentionViewModel
 
-import org.example.ktckmp.features.reports.data.ReportsRepository
-import org.example.ktckmp.features.dashboard.presentation.DashboardMetricsViewModel
+import org.bayoumebytes.ledgerflow.features.reports.data.ReportsRepository
+import org.bayoumebytes.ledgerflow.features.dashboard.presentation.DashboardMetricsViewModel
 
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.presentation.list.CustomerListViewModel
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.presentation.list.CustomerListViewModel
 
-import org.example.ktckmp.features.statements.data.StatementRepository
-import org.example.ktckmp.features.statements.presentation.StatementsViewModel
+import org.bayoumebytes.ledgerflow.features.statements.data.StatementRepository
+import org.bayoumebytes.ledgerflow.features.statements.presentation.StatementsViewModel
 
-import org.example.ktckmp.features.payments.data.PaymentRepository
-import org.example.ktckmp.features.payments.presentation.list.PaymentsViewModel
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
+import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsViewModel
 
 @Composable
 @DevelopmentEntryPoint

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.dashboard.presentation
+package org.bayoumebytes.ledgerflow.features.dashboard.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,7 +7,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.features.reports.data.ReportsRepository
+import org.bayoumebytes.ledgerflow.features.reports.data.ReportsRepository
 import kotlin.time.Clock
 
 class DashboardMetricsViewModel(private val repository: ReportsRepository) : ViewModel() {

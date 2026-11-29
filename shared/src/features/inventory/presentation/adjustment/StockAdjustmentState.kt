@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.inventory.presentation.adjustment
+package org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment
 
-import org.example.ktckmp.features.inventory.data.dto.InventoryBalanceDto
+import org.bayoumebytes.ledgerflow.features.inventory.data.dto.InventoryBalanceDto
 
 internal const val MaximumStockQuantity = 9_007_199_254_740_991L
 

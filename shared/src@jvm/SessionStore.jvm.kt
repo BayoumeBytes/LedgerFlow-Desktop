@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.network
+package org.bayoumebytes.ledgerflow.core.network
 
 import com.github.javakeyring.Keyring
 import com.github.javakeyring.PasswordAccessException

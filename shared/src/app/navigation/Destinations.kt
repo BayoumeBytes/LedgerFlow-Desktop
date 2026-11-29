@@ -1,4 +1,4 @@
-package org.example.ktckmp.app.navigation
+package org.bayoumebytes.ledgerflow.app.navigation
 
 val Pages =
     listOf(

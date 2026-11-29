@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.inventory.presentation.list
+package org.bayoumebytes.ledgerflow.features.inventory.presentation.list
 
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 
 data class InventoryListState(
     val products: List<ProductListItemDto> = emptyList(),

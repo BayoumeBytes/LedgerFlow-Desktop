@@ -1,15 +1,15 @@
-package org.example.ktckmp.features.auth.presentation.login
+package org.bayoumebytes.ledgerflow.features.auth.presentation.login
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.example.ktckmp.core.network.*
-import org.example.ktckmp.core.offline.*
-import org.example.ktckmp.core.sync.*
-import org.example.ktckmp.features.auth.data.*
-import org.example.ktckmp.features.auth.data.dto.LoginResponse
+import org.bayoumebytes.ledgerflow.core.network.*
+import org.bayoumebytes.ledgerflow.core.offline.*
+import org.bayoumebytes.ledgerflow.core.sync.*
+import org.bayoumebytes.ledgerflow.features.auth.data.*
+import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
 import kotlin.random.Random
 
 class LoginViewModel(

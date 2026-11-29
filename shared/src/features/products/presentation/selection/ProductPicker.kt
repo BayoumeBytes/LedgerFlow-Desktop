@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.products.presentation.selection
+package org.bayoumebytes.ledgerflow.features.products.presentation.selection
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -6,9 +6,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.core.network.PaginationDto
-import org.example.ktckmp.features.products.data.ProductRepository
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 
 /** All pages are cached per form; search is local because /products has no search parameter. */
 class ProductPicker(

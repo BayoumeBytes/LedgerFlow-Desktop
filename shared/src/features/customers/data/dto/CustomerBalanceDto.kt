@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.customers.data.dto
+package org.bayoumebytes.ledgerflow.features.customers.data.dto
 
 import kotlinx.serialization.Serializable
 

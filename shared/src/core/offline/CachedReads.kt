@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.offline
+package org.bayoumebytes.ledgerflow.core.offline
 
 import io.ktor.http.Url
 import kotlinx.serialization.json.*

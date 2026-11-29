@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -7,13 +7,13 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.*
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.*
-import org.example.ktckmp.core.offline.LocalInvoiceDraft
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
-import org.example.ktckmp.features.invoices.data.dto.*
-import org.example.ktckmp.features.offline.presentation.LocalInvoiceDraftDialog
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.*
+import org.bayoumebytes.ledgerflow.core.offline.LocalInvoiceDraft
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.*
+import org.bayoumebytes.ledgerflow.features.offline.presentation.LocalInvoiceDraftDialog
 
 private data class DraftActionState(val busy: Boolean = false, val error: String? = null, val completed: Boolean = false)
 private class ServerDraftPresenter(private val repository: InvoiceRepository, private val invoice: InvoiceDetailDto, private val scope: CoroutineScope) {

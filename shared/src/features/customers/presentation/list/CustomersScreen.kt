@@ -1,16 +1,16 @@
-package org.example.ktckmp.features.customers.presentation.list
+package org.bayoumebytes.ledgerflow.features.customers.presentation.list
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.example.ktckmp.app.L
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.displayAddress
-import org.example.ktckmp.features.customers.presentation.displayCurrentBalance
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.app.navigation.Editor
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
+import org.bayoumebytes.ledgerflow.features.customers.presentation.displayCurrentBalance
 
 @Composable
 fun CustomersScreen(

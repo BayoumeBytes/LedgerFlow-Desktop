@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.ui
+package org.bayoumebytes.ledgerflow.core.ui
 
 internal object ApiMoneyFormatting {
     /** Presentation only: LBP hides fractional digits; the original API amount remains unchanged. */

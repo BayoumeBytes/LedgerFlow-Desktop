@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.payments.presentation
+package org.bayoumebytes.ledgerflow.features.payments.presentation
 
 internal fun paymentMethodLabel(method: String?): String = when (method) {
     "CASH" -> "Cash"; "BANK_TRANSFER" -> "Bank transfer"; "CARD" -> "Card"; "OTHER" -> "Other"; else -> method ?: "—"

@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.payments.presentation.detail
+package org.bayoumebytes.ledgerflow.features.payments.presentation.detail
 
-import org.example.ktckmp.features.payments.data.dto.*
-import org.example.ktckmp.features.customers.data.dto.*
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.*
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.*
 
 data class PaymentDetailsState(
     val loading: Boolean = true, val payment: PaymentDetailDto? = null, val error: String? = null,

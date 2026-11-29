@@ -1,7 +1,7 @@
-package org.example.ktckmp.app.presentation
+package org.bayoumebytes.ledgerflow.app.presentation
 
 import androidx.lifecycle.ViewModel
-import org.example.ktckmp.core.demo.DemoStore
+import org.bayoumebytes.ledgerflow.core.demo.DemoStore
 
 class LedgerViewModel : ViewModel() {
     val store = DemoStore()

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.products.data.dto
+package org.bayoumebytes.ledgerflow.features.products.data.dto
 
 import kotlinx.serialization.json.Json
 import kotlin.test.Test

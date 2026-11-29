@@ -1,11 +1,11 @@
-package org.example.ktckmp.features.products.presentation
+package org.bayoumebytes.ledgerflow.features.products.presentation
 
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.products.presentation.edit.newProductEditorState
-import org.example.ktckmp.features.products.presentation.list.ProductsListState
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.presentation.edit.newProductEditorState
+import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsListState
 
 class ProductCatalogPresentationTest {
     private fun product(index: Int, category: String) = ProductListItemDto(

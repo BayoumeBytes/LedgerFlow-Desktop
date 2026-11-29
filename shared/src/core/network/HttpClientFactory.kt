@@ -1,9 +1,9 @@
-package org.example.ktckmp.core.network
+package org.bayoumebytes.ledgerflow.core.network
 
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
-import org.example.ktckmp.core.offline.OfflineHttpEngine
-import org.example.ktckmp.core.offline.OfflineServices
+import org.bayoumebytes.ledgerflow.core.offline.OfflineHttpEngine
+import org.bayoumebytes.ledgerflow.core.offline.OfflineServices
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.cookies.CookiesStorage
 import io.ktor.client.plugins.cookies.HttpCookies

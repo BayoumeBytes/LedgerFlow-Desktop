@@ -1,18 +1,18 @@
-package org.example.ktckmp.features.inventory.presentation.adjustment
+package org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.inventory.data.InventoryRepository
-import org.example.ktckmp.features.products.data.ProductRepository
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.products.presentation.selection.ProductSelector
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductSelector
 
 @Composable
 fun StockAdjustmentDialog(initialProduct: ProductListItemDto? = null, close: () -> Unit, onSaved: () -> Unit) {

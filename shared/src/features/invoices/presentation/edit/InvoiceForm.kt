@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -7,12 +7,12 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.demo.DemoStore
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.invoices.presentation.edit.LineDraft
+import org.bayoumebytes.ledgerflow.app.navigation.Editor
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.demo.DemoStore
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.LineDraft
 
 @Composable
 fun ColumnScope.InvoiceForm(editor: Editor, s: DemoState, store: DemoStore, done: () -> Unit) {

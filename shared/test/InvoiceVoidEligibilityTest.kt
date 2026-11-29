@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
-import org.example.ktckmp.features.invoices.data.dto.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.*
 
 class InvoiceVoidEligibilityTest {
     private val eligible = InvoiceDetailDto(

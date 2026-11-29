@@ -1,12 +1,12 @@
-package org.example.ktckmp.features.expenses.presentation.edit
+package org.bayoumebytes.ledgerflow.features.expenses.presentation.edit
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
 
 @Composable
 internal fun ColumnScope.ExpenseForm(expense: Expense?, save: (Expense) -> Unit) {

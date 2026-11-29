@@ -9,5 +9,5 @@ dependencies:
 settings:
   compose: enabled
   android:
-    applicationId: org.example.ktckmp
-    namespace: org.example.ktckmp
+    applicationId: org.bayoumebytes.ledgerflow
+    namespace: org.bayoumebytes.ledgerflow

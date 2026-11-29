@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.invoices.presentation.list
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.list
 
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException

@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.customers.presentation
+package org.bayoumebytes.ledgerflow.features.customers.presentation
 
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.core.ui.balanceOrZero
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.core.ui.balanceOrZero
 
 internal fun String?.customerValue(): String = this?.takeIf { it.isNotBlank() } ?: "—"
 

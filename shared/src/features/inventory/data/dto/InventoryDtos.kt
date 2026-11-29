@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.inventory.data.dto
+package org.bayoumebytes.ledgerflow.features.inventory.data.dto
 
 import kotlinx.serialization.Serializable
-import org.example.ktckmp.core.network.PaginationDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
 
 @Serializable
 data class InventoryBalanceDto(

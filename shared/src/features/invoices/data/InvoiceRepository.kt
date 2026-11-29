@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.invoices.data
+package org.bayoumebytes.ledgerflow.features.invoices.data
 
-import org.example.ktckmp.core.network.requireApiSuccess
+import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
-import org.example.ktckmp.features.invoices.data.dto.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.*
 import io.ktor.client.request.patch
 import io.ktor.client.request.delete
 import io.ktor.client.request.post
@@ -74,7 +74,7 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
         }
         response.requireApiSuccess("Could not update server draft. Review any version conflict.")
         // PATCH response envelopes can differ from detail; fetch the authoritative detail after success.
-        val detail = client.get("${baseUrl.trimEnd('/')}/invoices/$id") { attributes.put(org.example.ktckmp.core.offline.AuthoritativeRead, true) }
+        val detail = client.get("${baseUrl.trimEnd('/')}/invoices/$id") { attributes.put(org.bayoumebytes.ledgerflow.core.offline.AuthoritativeRead, true) }
         detail.requireApiSuccess("Draft saved but updated details could not load.")
         return detail.body()
     }

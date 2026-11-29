@@ -91,6 +91,7 @@
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test-junit5/2.4.20/kotlin-test-junit5-2.4.20.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test/2.4.20/kotlin-test-2.4.20.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar",
@@ -1032,17 +1033,6 @@
           "excludedUrls": []
         },
         {
-          "path": "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/accessors",
-          "sourceRoots": [
-            {
-              "path": "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/accessors",
-              "type": "java-source"
-            }
-          ],
-          "excludedPatterns": [],
-          "excludedUrls": []
-        },
-        {
           "path": "/home/byomi/projects/ktc-kmp/build/generated/shared/jvm/src/compose/resources/collectors",
           "sourceRoots": [
             {
@@ -1179,6 +1169,12 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -5239,6 +5235,19 @@
       "excludedRoots": []
     },
     {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
       "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar",
       "level": "project",
       "type": "java-imported",
@@ -6654,7 +6663,6 @@
         "/home/byomi/projects/ktc-kmp/shared/src@jvm",
         "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/commonResClass",
         "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/collectors",
-        "/home/byomi/projects/ktc-kmp/build/generated/shared/common/src/compose/resources/accessors",
         "/home/byomi/projects/ktc-kmp/build/generated/shared/jvm/src/compose/resources/collectors"
       ],
       "configFileItems": [],

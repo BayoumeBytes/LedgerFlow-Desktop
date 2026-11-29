@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.statements.data.dto
+package org.bayoumebytes.ledgerflow.features.statements.data.dto
 
 import kotlinx.serialization.json.Json
 import kotlin.test.*
-import org.example.ktckmp.core.ui.detailValue
-import org.example.ktckmp.core.ui.moneyOrMissing
+import org.bayoumebytes.ledgerflow.core.ui.detailValue
+import org.bayoumebytes.ledgerflow.core.ui.moneyOrMissing
 
 class StatementResponseTest {
     @Test

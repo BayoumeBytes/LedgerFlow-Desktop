@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.products.presentation.stock
+package org.bayoumebytes.ledgerflow.features.products.presentation.stock
 
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 
 // Start with loading so the first dashboard frame does not report an empty result before fetching.
 data class StockAttentionState(

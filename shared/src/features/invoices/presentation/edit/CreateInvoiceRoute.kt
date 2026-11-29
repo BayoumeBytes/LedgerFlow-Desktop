@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
-import org.example.ktckmp.features.customers.presentation.selection.CustomerSelector
-import org.example.ktckmp.features.products.presentation.selection.ProductSelector
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
+import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductSelector
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -9,15 +9,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.products.data.ProductRepository
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 
 @Composable
 fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, initialCustomer: CustomerDto? = null) {
@@ -70,7 +70,7 @@ private fun CreateInvoiceForm(
     customerSelector: @Composable () -> Unit,
     productSelector: @Composable () -> Unit,
 ) {
-    val connection by org.example.ktckmp.core.offline.OfflineServices.runtime.state.collectAsStateWithLifecycle()
+    val connection by org.bayoumebytes.ledgerflow.core.offline.OfflineServices.runtime.state.collectAsStateWithLifecycle()
     Text(L("Save locally keeps an offline draft. Server posting requires a verified connection."), color = Muted)
     customerSelector()
     if (state.locked) InfoRow("Currency", state.currency)

@@ -1,11 +1,11 @@
-package org.example.ktckmp.features.payments.presentation.detail
+package org.bayoumebytes.ledgerflow.features.payments.presentation.detail
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import org.example.ktckmp.features.payments.data.PaymentRepository
-import org.example.ktckmp.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 
 class PaymentDetailsPresenter(private val payments: PaymentRepository, private val customers: CustomerRepository, private val id: String, private val scope: CoroutineScope) {
     private val mutableState = MutableStateFlow(PaymentDetailsState())

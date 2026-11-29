@@ -1,8 +1,8 @@
-package org.example.ktckmp.app
+package org.bayoumebytes.ledgerflow.app
 
 import androidx.compose.runtime.*
 import org.jetbrains.compose.resources.stringResource
-import org.example.ktckmp.resources.*
+import org.bayoumebytes.ledgerflow.resources.*
 
 val LocalArabic = staticCompositionLocalOf { false }
 private val englishResources = mapOf(

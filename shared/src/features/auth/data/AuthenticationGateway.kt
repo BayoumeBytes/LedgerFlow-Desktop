@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.auth.data
+package org.bayoumebytes.ledgerflow.features.auth.data
 
-import org.example.ktckmp.features.auth.data.dto.LoginResponse
+import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
 
 /** Cookie auth today; replace this interface when a real native device-session contract exists. */
 interface AuthenticationGateway {

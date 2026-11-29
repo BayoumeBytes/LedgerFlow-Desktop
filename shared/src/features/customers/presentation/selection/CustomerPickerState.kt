@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.customers.presentation.selection
+package org.bayoumebytes.ledgerflow.features.customers.presentation.selection
 
-import org.example.ktckmp.core.network.PaginationDto
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 
 data class CustomerPickerState(
     val input: String = "",

@@ -1,26 +1,26 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
-import org.example.ktckmp.features.customers.presentation.selection.CustomerPicker
-import org.example.ktckmp.features.products.presentation.selection.ProductPicker
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
+import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductPicker
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.core.network.ApiHttpException
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.products.data.ProductRepository
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
-import org.example.ktckmp.features.invoices.data.dto.CreateInvoiceRequest
-import org.example.ktckmp.features.invoices.data.dto.InvoiceMutationReceipt
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.CreateInvoiceRequest
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceMutationReceipt
 import kotlin.random.Random
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
-import org.example.ktckmp.core.offline.OfflineServices
-import org.example.ktckmp.core.offline.LocalInvoiceDraft
+import org.bayoumebytes.ledgerflow.core.offline.OfflineServices
+import org.bayoumebytes.ledgerflow.core.offline.LocalInvoiceDraft
 import kotlin.time.Clock
 
 /** Form-scoped presentation state. Never writes server IDs into the demo store. */

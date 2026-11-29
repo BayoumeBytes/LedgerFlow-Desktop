@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.invoices.data.dto
+package org.bayoumebytes.ledgerflow.features.invoices.data.dto
 
 import kotlinx.serialization.json.Json
-import org.example.ktckmp.features.invoices.presentation.detail.toDocumentState
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.detail.toDocumentState
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

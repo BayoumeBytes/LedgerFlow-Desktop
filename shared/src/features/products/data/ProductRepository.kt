@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.products.data
+package org.bayoumebytes.ledgerflow.features.products.data
 
 import io.ktor.client.request.header
 import io.ktor.client.request.post
@@ -6,14 +6,14 @@ import io.ktor.client.request.patch
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
-import org.example.ktckmp.features.products.data.dto.ProductCatalogRequest
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductCatalogRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
-import org.example.ktckmp.core.network.requireApiSuccess
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.products.data.dto.ProductPageDto
+import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductPageDto
 
 class ProductRepository(private val client: HttpClient, private val baseUrl: String) {
     suspend fun getProducts(page: Int = 1, pageSize: Int = 100, includeArchived: Boolean = false): ProductPageDto {

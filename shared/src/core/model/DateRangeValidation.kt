@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.model
+package org.bayoumebytes.ledgerflow.core.model
 
 import kotlin.time.Instant
 

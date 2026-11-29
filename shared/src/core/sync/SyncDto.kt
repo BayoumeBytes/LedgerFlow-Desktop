@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.sync
+package org.bayoumebytes.ledgerflow.core.sync
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonObject

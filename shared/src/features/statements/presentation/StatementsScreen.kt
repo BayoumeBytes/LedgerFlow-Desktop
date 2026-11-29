@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.statements.presentation
+package org.bayoumebytes.ledgerflow.features.statements.presentation
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -7,13 +7,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.presentation.selection.CustomerSelector
-import org.example.ktckmp.features.customers.presentation.selection.CustomerPickerState
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.displayAddress
-import org.example.ktckmp.features.statements.presentation.remote.*
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPickerState
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
+import org.bayoumebytes.ledgerflow.features.statements.presentation.remote.*
 
 @Composable
 fun StatementsScreen(viewModel: StatementsViewModel) {

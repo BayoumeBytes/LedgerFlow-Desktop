@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.model
+package org.bayoumebytes.ledgerflow.core.model
 
 // Money is always USD cents. Percentage calculations round half up to the nearest cent.
 fun money(cents: Long): String {

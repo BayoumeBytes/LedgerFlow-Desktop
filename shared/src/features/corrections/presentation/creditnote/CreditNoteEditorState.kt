@@ -1,8 +1,8 @@
-package org.example.ktckmp.features.corrections.presentation.creditnote
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote
 
-import org.example.ktckmp.core.network.PaginationDto
-import org.example.ktckmp.features.invoices.data.dto.InvoiceDetailDto
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
 
 data class CreditNoteEditorState(
     val invoice: InvoiceDetailDto? = null,

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.corrections.data.dto
+package org.bayoumebytes.ledgerflow.features.corrections.data.dto
 
 import kotlinx.serialization.Serializable
 

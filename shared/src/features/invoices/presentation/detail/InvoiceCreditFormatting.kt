@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.invoices.presentation.detail
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
-import org.example.ktckmp.core.ui.MissingFieldValue
-import org.example.ktckmp.core.ui.moneyOrMissing
+import org.bayoumebytes.ledgerflow.core.ui.MissingFieldValue
+import org.bayoumebytes.ledgerflow.core.ui.moneyOrMissing
 
 /** A positive credit reduces the invoice; a negative credit reverses that reduction. Display only. */
 internal fun invoiceCreditChange(amount: String?, currency: String?): String {

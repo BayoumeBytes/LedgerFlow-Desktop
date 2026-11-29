@@ -1,11 +1,11 @@
-package org.example.ktckmp.features.customers.presentation.edit
+package org.bayoumebytes.ledgerflow.features.customers.presentation.edit
 
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 
 @Composable
 fun EditCustomerRoute(customer: CustomerDto, onSaved: (CustomerDto) -> Unit, onBusy: (Boolean) -> Unit) {

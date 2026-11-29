@@ -1,15 +1,15 @@
-package org.example.ktckmp.features.corrections.presentation.creditnote
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.example.ktckmp.core.network.newIdempotencyKey
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.corrections.data.dto.*
-import org.example.ktckmp.features.corrections.presentation.components.*
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
-import org.example.ktckmp.features.invoices.data.InvoiceListQuery
-import org.example.ktckmp.features.invoices.data.dto.*
+import org.bayoumebytes.ledgerflow.core.network.newIdempotencyKey
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.corrections.data.dto.*
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceListQuery
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.*
 
 class CreditNoteEditorPresenter(
     private val repository: CorrectionRepository, private val invoices: InvoiceRepository,

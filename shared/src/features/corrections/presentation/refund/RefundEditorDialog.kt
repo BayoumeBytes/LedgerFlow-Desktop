@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.corrections.presentation.refund
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.refund
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
@@ -8,16 +8,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.presentation.selection.CustomerSelector
-import org.example.ktckmp.features.payments.data.PaymentRepository
-import org.example.ktckmp.features.payments.data.dto.PaymentDetailDto
-import org.example.ktckmp.features.payments.presentation.paymentMethodLabel
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentDetailDto
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodLabel
 
 @Composable
 fun RefundEditorDialog(close: () -> Unit, onSaved: () -> Unit, initialPayment: PaymentDetailDto? = null) {

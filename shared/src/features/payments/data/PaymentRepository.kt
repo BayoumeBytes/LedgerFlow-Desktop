@@ -1,13 +1,13 @@
-package org.example.ktckmp.features.payments.data
+package org.bayoumebytes.ledgerflow.features.payments.data
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.*
 import io.ktor.http.*
-import org.example.ktckmp.core.network.requireApiSuccess
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.features.invoices.data.dto.InvoicePageDto
-import org.example.ktckmp.features.payments.data.dto.*
+import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoicePageDto
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.*
 
 class PaymentRepository(private val client: HttpClient, private val baseUrl: String) {
     private val root = baseUrl.trimEnd('/')

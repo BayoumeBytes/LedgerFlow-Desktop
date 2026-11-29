@@ -1,14 +1,14 @@
-package org.example.ktckmp.features.products.presentation.edit
+package org.bayoumebytes.ledgerflow.features.products.presentation.edit
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.core.network.ApiHttpException
-import org.example.ktckmp.core.network.newIdempotencyKey
-import org.example.ktckmp.features.products.data.ProductRepository
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.core.network.newIdempotencyKey
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 
 class ProductEditorPresenter(private val repository: ProductRepository, private val original: ProductListItemDto?, private val scope: CoroutineScope) {
     private val mutableState = MutableStateFlow(original?.toEditorState() ?: newProductEditorState())

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.list
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -8,8 +8,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.features.invoices.data.InvoiceListQuery
-import org.example.ktckmp.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceListQuery
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 
 class InvoiceBrowserViewModel(private val repository: InvoiceRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(InvoiceBrowserState())

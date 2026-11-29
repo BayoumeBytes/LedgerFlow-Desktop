@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.customers.presentation.detail
+package org.bayoumebytes.ledgerflow.features.customers.presentation.detail
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -6,17 +6,17 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.presentation.edit.EditCustomerRoute
-import org.example.ktckmp.features.invoices.presentation.edit.CreateInvoiceRoute
-import org.example.ktckmp.features.payments.presentation.record.PaymentRecordDialog
-import org.example.ktckmp.features.customers.presentation.displayAddress
-import org.example.ktckmp.features.statements.presentation.remote.CustomerStatementRoute
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.edit.EditCustomerRoute
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.CreateInvoiceRoute
+import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
+import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
+import org.bayoumebytes.ledgerflow.features.statements.presentation.remote.CustomerStatementRoute
 
 private enum class CustomerDialogMode { Details, Statement, Edit, Invoice, Payment }
 

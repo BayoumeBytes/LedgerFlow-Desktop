@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.products.presentation.detail
+package org.bayoumebytes.ledgerflow.features.products.presentation.detail
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -7,9 +7,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.example.ktckmp.features.products.data.ProductRepository
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.inventory.data.InventoryRepository
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
 
 class ProductDetailPresenter(
     private val products: ProductRepository, private val inventory: InventoryRepository,

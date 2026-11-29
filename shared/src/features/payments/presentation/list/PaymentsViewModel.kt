@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.payments.presentation.list
+package org.bayoumebytes.ledgerflow.features.payments.presentation.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -6,10 +6,10 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import org.example.ktckmp.core.model.validDateRange
-import org.example.ktckmp.features.payments.data.PaymentListQuery
-import org.example.ktckmp.features.payments.data.PaymentRepository
-import org.example.ktckmp.features.reports.data.ReportsRepository
+import org.bayoumebytes.ledgerflow.core.model.validDateRange
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentListQuery
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
+import org.bayoumebytes.ledgerflow.features.reports.data.ReportsRepository
 import kotlin.time.Clock
 
 class PaymentsViewModel(private val payments: PaymentRepository, private val reports: ReportsRepository) : ViewModel() {

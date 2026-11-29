@@ -1,11 +1,11 @@
-package org.example.ktckmp.features.corrections.presentation.creditnote
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.example.ktckmp.core.network.newIdempotencyKey
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.corrections.presentation.components.*
+import org.bayoumebytes.ledgerflow.core.network.newIdempotencyKey
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.*
 
 class CreditNoteDetailPresenter(private val repository: CorrectionRepository, private val id: String, private val scope: CoroutineScope) {
     private val mutableState = MutableStateFlow(CreditNoteDetailState())

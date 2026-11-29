@@ -1,13 +1,13 @@
-package org.example.ktckmp.features.inventory.presentation
+package org.bayoumebytes.ledgerflow.features.inventory.presentation
 
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
-import org.example.ktckmp.features.inventory.data.dto.*
-import org.example.ktckmp.features.inventory.presentation.adjustment.StockAdjustmentState
-import org.example.ktckmp.features.inventory.presentation.list.InventoryListState
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.products.presentation.edit.toEditorState
+import org.bayoumebytes.ledgerflow.features.inventory.data.dto.*
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment.StockAdjustmentState
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.list.InventoryListState
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.presentation.edit.toEditorState
 
 class InventoryPresentationTest {
     private fun product(id: String, name: String = "Keyboard", sku: String = "KB-001", active: Boolean = true) = ProductListItemDto(

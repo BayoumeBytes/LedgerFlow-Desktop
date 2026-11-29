@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.network
+package org.bayoumebytes.ledgerflow.core.network
 
 /** Platform-protected persistence for the cookie jar. Implementations must not log its contents. */
 interface SessionStore {

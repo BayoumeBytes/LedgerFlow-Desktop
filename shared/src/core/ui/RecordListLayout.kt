@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.ui
+package org.bayoumebytes.ledgerflow.core.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -6,8 +6,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.model.*
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.model.*
 
 @Composable
 fun RecordListLayout(

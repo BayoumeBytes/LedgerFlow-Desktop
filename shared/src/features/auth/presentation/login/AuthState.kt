@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.auth.presentation.login
+package org.bayoumebytes.ledgerflow.features.auth.presentation.login
 
-import org.example.ktckmp.features.auth.data.dto.LoginResponse
+import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
 
 sealed interface AuthState {
     data object CheckingSession : AuthState

@@ -1,6 +1,6 @@
-package org.example.ktckmp.features.corrections.presentation.list
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.list
 
-import org.example.ktckmp.features.corrections.data.dto.CorrectionPageDto
+import org.bayoumebytes.ledgerflow.features.corrections.data.dto.CorrectionPageDto
 
 data class CorrectionListState(
     val records: CorrectionPageDto? = null, val page: Int = 1,

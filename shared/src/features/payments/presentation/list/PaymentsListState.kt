@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.payments.presentation.list
+package org.bayoumebytes.ledgerflow.features.payments.presentation.list
 
-import org.example.ktckmp.features.payments.data.PaymentListQuery
-import org.example.ktckmp.features.payments.data.dto.PaymentPageDto
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentListQuery
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentPageDto
 
 data class PaymentsListState(
     val query: PaymentListQuery,

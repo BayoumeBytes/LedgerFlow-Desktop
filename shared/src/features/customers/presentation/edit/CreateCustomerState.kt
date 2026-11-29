@@ -1,9 +1,9 @@
-package org.example.ktckmp.features.customers.presentation.edit
+package org.bayoumebytes.ledgerflow.features.customers.presentation.edit
 
-import org.example.ktckmp.features.customers.data.dto.CustomerDto
-import org.example.ktckmp.features.customers.data.dto.UpdateCustomerRequest
-import org.example.ktckmp.features.customers.data.dto.CreateCustomerRequest
-import org.example.ktckmp.features.customers.data.dto.CreateCustomerOpeningBalance
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.UpdateCustomerRequest
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CreateCustomerRequest
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CreateCustomerOpeningBalance
 
 data class CreateCustomerState(
     val name: String = "",

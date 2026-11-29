@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.dashboard.presentation
+package org.bayoumebytes.ledgerflow.features.dashboard.presentation
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -11,16 +11,16 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.features.invoices.presentation.list.InvoiceListState
-import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.products.presentation.stock.StockAttentionState
-import org.example.ktckmp.features.products.presentation.stock.StockAttentionSection
+import org.bayoumebytes.ledgerflow.app.navigation.Editor
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceListState
+import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.presentation.stock.StockAttentionState
+import org.bayoumebytes.ledgerflow.features.products.presentation.stock.StockAttentionSection
 
 @Composable
 fun Dashboard(

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.corrections.presentation.list
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.list
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -7,15 +7,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteDetailDialog
-import org.example.ktckmp.features.corrections.presentation.creditnote.CreditNoteEditorDialog
-import org.example.ktckmp.features.corrections.presentation.refund.RefundDetailDialog
-import org.example.ktckmp.features.corrections.presentation.refund.RefundEditorDialog
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteDetailDialog
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteEditorDialog
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.refund.RefundDetailDialog
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.refund.RefundEditorDialog
 
 @Composable
 fun CorrectionsRoute(refunds: Boolean, onChanged: () -> Unit) {
@@ -89,7 +89,7 @@ private fun CorrectionsScreen(
                 row.postedAt?.substringBefore('T').detailValue(),
                 (if (refunds) row.paymentId else row.invoiceId).detailValue(),
                 moneyOrMissing(row.amount, row.currency), row.status,
-                if (refunds) org.example.ktckmp.features.payments.presentation.paymentMethodLabel(row.paymentMethod) else L(if (row.hasReturn) "Yes" else "No"),
+                if (refunds) org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodLabel(row.paymentMethod) else L(if (row.hasReturn) "Yes" else "No"),
             ) }, { detail(rows[it].id) }, badges = setOf(4),
         )
         val pagination = state.records?.pagination

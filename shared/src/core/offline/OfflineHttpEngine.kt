@@ -1,5 +1,5 @@
 @file:OptIn(io.ktor.utils.io.InternalAPI::class)
-package org.example.ktckmp.core.offline
+package org.bayoumebytes.ledgerflow.core.offline
 
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.request.HttpRequestData
@@ -12,8 +12,8 @@ import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.readRemaining
 import kotlinx.io.readByteArray
 import kotlinx.coroutines.CancellationException
-import org.example.ktckmp.core.network.newIdempotencyKey
-import org.example.ktckmp.core.network.retryAfterMillis
+import org.bayoumebytes.ledgerflow.core.network.newIdempotencyKey
+import org.bayoumebytes.ledgerflow.core.network.retryAfterMillis
 import io.ktor.util.date.getTimeMillis
 
 val AuthoritativeRead = AttributeKey<Boolean>("ledger-authoritative-read")

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
 /** Visual estimate only. Round each line's subtotal, discount and tax half up to a cent. */
 internal data class InvoiceTotalsPreview(

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.inventory.presentation.adjustment
+package org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -6,12 +6,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.core.network.ApiHttpException
-import org.example.ktckmp.features.inventory.data.InventoryRepository
-import org.example.ktckmp.features.inventory.data.dto.AdjustInventoryRequest
-import org.example.ktckmp.features.products.data.ProductRepository
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
-import org.example.ktckmp.features.products.presentation.selection.ProductPicker
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
+import org.bayoumebytes.ledgerflow.features.inventory.data.dto.AdjustInventoryRequest
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductPicker
 import kotlin.random.Random
 
 class StockAdjustmentPresenter(

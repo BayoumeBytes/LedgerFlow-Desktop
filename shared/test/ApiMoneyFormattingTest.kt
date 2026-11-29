@@ -1,8 +1,8 @@
-package org.example.ktckmp.core.ui
+package org.bayoumebytes.ledgerflow.core.ui
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
+import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
 
 class ApiMoneyFormattingTest {
     @Test

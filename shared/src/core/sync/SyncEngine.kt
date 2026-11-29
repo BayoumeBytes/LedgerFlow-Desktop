@@ -1,11 +1,11 @@
-package org.example.ktckmp.core.sync
+package org.bayoumebytes.ledgerflow.core.sync
 
 import io.ktor.http.encodeURLPathPart
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.*
-import org.example.ktckmp.core.network.ApiHttpException
-import org.example.ktckmp.core.offline.*
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.core.offline.*
 
 /** Server-authoritative pull only. A replay page and its cursor are committed together. */
 class SyncEngine(

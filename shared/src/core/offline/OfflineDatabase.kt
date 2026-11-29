@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.offline
+package org.bayoumebytes.ledgerflow.core.offline
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -8,7 +8,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
-import org.example.ktckmp.core.network.SessionStore
+import org.bayoumebytes.ledgerflow.core.network.SessionStore
 
 /** One atomic encrypted/protected snapshot. Commit to disk before publishing a new in-memory revision. */
 class OfflineDatabase(private val storage: SessionStore) {

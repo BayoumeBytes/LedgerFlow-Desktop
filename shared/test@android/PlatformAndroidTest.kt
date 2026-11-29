@@ -1,4 +1,4 @@
-package org.example.ktckmp
+package org.bayoumebytes.ledgerflow
 
 import kotlin.test.Test
 import kotlin.test.assertTrue

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.offline.presentation
+package org.bayoumebytes.ledgerflow.features.offline.presentation
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -9,9 +9,9 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.*
-import org.example.ktckmp.core.network.requireApiSuccess
-import org.example.ktckmp.core.network.newIdempotencyKey
-import org.example.ktckmp.core.offline.*
+import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
+import org.bayoumebytes.ledgerflow.core.network.newIdempotencyKey
+import org.bayoumebytes.ledgerflow.core.offline.*
 import kotlin.time.Clock
 
 data class OfflineWorkspaceState(

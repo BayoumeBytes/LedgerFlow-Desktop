@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.products.presentation.selection
+package org.bayoumebytes.ledgerflow.features.products.presentation.selection
 
-import org.example.ktckmp.core.network.PaginationDto
-import org.example.ktckmp.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 
 data class ProductPickerState(
     val input: String = "",

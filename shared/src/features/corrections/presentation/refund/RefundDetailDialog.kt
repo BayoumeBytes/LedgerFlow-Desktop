@@ -1,14 +1,14 @@
-package org.example.ktckmp.features.corrections.presentation.refund
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.refund
 
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.payments.presentation.paymentMethodLabel
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodLabel
 
 @Composable
 fun RefundDetailDialog(id: String, close: () -> Unit) {

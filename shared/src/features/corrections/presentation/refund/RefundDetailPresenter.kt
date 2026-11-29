@@ -1,11 +1,11 @@
-package org.example.ktckmp.features.corrections.presentation.refund
+package org.bayoumebytes.ledgerflow.features.corrections.presentation.refund
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import org.example.ktckmp.features.corrections.data.CorrectionRepository
-import org.example.ktckmp.features.corrections.data.dto.CorrectionSummaryDto
-import org.example.ktckmp.features.corrections.presentation.components.correctionMessage
+import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
+import org.bayoumebytes.ledgerflow.features.corrections.data.dto.CorrectionSummaryDto
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.correctionMessage
 
 data class RefundDetailState(val refund: CorrectionSummaryDto? = null, val loading: Boolean = true, val error: String? = null)
 

@@ -1,8 +1,8 @@
-package org.example.ktckmp.features.payments.presentation.record
+package org.bayoumebytes.ledgerflow.features.payments.presentation.record
 
-import org.example.ktckmp.features.customers.data.dto.CustomerBalanceDto
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.features.payments.presentation.paymentUnits
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerBalanceDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
 
 data class PaymentAllocationDraft(val invoice: InvoiceListItemDto, val amount: String = "")
 data class PaymentRecordState(

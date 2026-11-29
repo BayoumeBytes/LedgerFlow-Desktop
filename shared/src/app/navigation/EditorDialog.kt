@@ -1,22 +1,22 @@
-package org.example.ktckmp.app.navigation
+package org.bayoumebytes.ledgerflow.app.navigation
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.demo.DemoStore
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.presentation.edit.CreateCustomerRoute
-import org.example.ktckmp.features.customers.presentation.edit.CustomerForm
-import org.example.ktckmp.features.products.presentation.edit.ProductForm
-import org.example.ktckmp.features.expenses.presentation.edit.ExpenseForm
-import org.example.ktckmp.features.inventory.presentation.adjustment.AdjustmentForm
-import org.example.ktckmp.features.invoices.presentation.edit.InvoiceForm
-import org.example.ktckmp.features.invoices.presentation.edit.CreateInvoiceRoute
-import org.example.ktckmp.features.payments.presentation.record.PaymentForm
+import org.bayoumebytes.ledgerflow.app.navigation.Editor
+import org.bayoumebytes.ledgerflow.core.demo.DemoStore
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.presentation.edit.CreateCustomerRoute
+import org.bayoumebytes.ledgerflow.features.customers.presentation.edit.CustomerForm
+import org.bayoumebytes.ledgerflow.features.products.presentation.edit.ProductForm
+import org.bayoumebytes.ledgerflow.features.expenses.presentation.edit.ExpenseForm
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment.AdjustmentForm
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.InvoiceForm
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.CreateInvoiceRoute
+import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentForm
 
 @Composable
 fun EditorDialog(editor: Editor, s: DemoState, store: DemoStore, close: () -> Unit, notify: (String) -> Unit, onInvoiceSaved: (Boolean) -> Unit = {}, onCustomerSaved: () -> Unit = {}) {

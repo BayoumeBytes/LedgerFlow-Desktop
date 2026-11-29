@@ -1,13 +1,13 @@
-package org.example.ktckmp.features.expenses.presentation.list
+package org.bayoumebytes.ledgerflow.features.expenses.presentation.list
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
+import org.bayoumebytes.ledgerflow.app.navigation.Editor
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
 
 @Composable
 fun ExpensesScreen(s: DemoState, edit: (Editor) -> Unit, detail: (Editor) -> Unit) {

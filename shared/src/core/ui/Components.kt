@@ -1,4 +1,4 @@
-package org.example.ktckmp.core.ui
+package org.bayoumebytes.ledgerflow.core.ui
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -15,7 +15,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import org.example.ktckmp.app.L
+import org.bayoumebytes.ledgerflow.app.L
 
 val Teal = Color(0xFF137C70)
 val Muted: Color

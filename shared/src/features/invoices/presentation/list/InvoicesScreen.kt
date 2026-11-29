@@ -1,17 +1,17 @@
-package org.example.ktckmp.features.invoices.presentation.list
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.list
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.example.ktckmp.app.L
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
-import org.example.ktckmp.features.invoices.data.InvoiceListQuery
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.features.invoices.presentation.invoicePaymentLabel
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.app.navigation.Editor
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
+import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceListQuery
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.invoicePaymentLabel
 
 @Composable
 fun InvoicesScreen(

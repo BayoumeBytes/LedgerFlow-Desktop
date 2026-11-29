@@ -1,16 +1,16 @@
-package org.example.ktckmp.features.payments.presentation.list
+package org.bayoumebytes.ledgerflow.features.payments.presentation.list
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.model.validDateRange
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
-import org.example.ktckmp.features.payments.presentation.paymentMethodLabel
-import org.example.ktckmp.features.payments.presentation.paymentStatusLabel
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.model.validDateRange
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodLabel
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentStatusLabel
 
 @Composable
 fun PaymentsScreen(state: PaymentsListState, viewModel: PaymentsViewModel, create: () -> Unit, detail: (String) -> Unit) {

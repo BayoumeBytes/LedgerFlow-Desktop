@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.invoices.presentation.list
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.list
 
-import org.example.ktckmp.features.invoices.data.dto.InvoiceListItemDto
-import org.example.ktckmp.core.network.PaginationDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
 
 data class InvoiceListState(
     val loading: Boolean = false,

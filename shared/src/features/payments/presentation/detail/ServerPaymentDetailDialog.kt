@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.payments.presentation.detail
+package org.bayoumebytes.ledgerflow.features.payments.presentation.detail
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -6,16 +6,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.network.ApiClient
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.data.CustomerRepository
-import org.example.ktckmp.features.payments.data.PaymentRepository
-import org.example.ktckmp.features.payments.presentation.paymentMethodLabel
-import org.example.ktckmp.features.payments.presentation.paymentCorrectionLabel
-import org.example.ktckmp.features.payments.presentation.paymentUnits
-import org.example.ktckmp.features.payments.presentation.record.PaymentRecordDialog
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.network.ApiClient
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodLabel
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentCorrectionLabel
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
+import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 
 @Composable
 fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: () -> Unit) {
@@ -30,7 +30,7 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
     val payment = state.payment
     when {
-        refund && payment != null -> org.example.ktckmp.features.corrections.presentation.refund.RefundEditorDialog(
+        refund && payment != null -> org.bayoumebytes.ledgerflow.features.corrections.presentation.refund.RefundEditorDialog(
             initialPayment = payment, close = { refund = false; presenter.load() },
             onSaved = { refund = false; presenter.load(); onChanged() },
         )
@@ -63,7 +63,7 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
                     val native = payment.accounting != null && payment.status == "POSTED" && payment.version > 0
                     if (native && (paymentUnits(payment.unallocatedAmount, payment.currency) ?: 0) > 0)
                         Action("Allocate payment", { allocate = true }, false)
-                    if (native && (org.example.ktckmp.features.corrections.presentation.components.availableCreditUnits(payment.unallocatedAmount, payment.currency) ?: 0) > 0)
+                    if (native && (org.bayoumebytes.ledgerflow.features.corrections.presentation.components.availableCreditUnits(payment.unallocatedAmount, payment.currency) ?: 0) > 0)
                         Action("Record refund", { refund = true }, false)
                     SectionLabel("Invoice allocations")
                     if (payment.allocations.isEmpty()) Text(L("No invoice allocations. Funds remain as customer credit."), color = Muted)

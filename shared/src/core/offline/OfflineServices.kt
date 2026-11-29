@@ -1,7 +1,7 @@
-package org.example.ktckmp.core.offline
+package org.bayoumebytes.ledgerflow.core.offline
 
-import org.example.ktckmp.core.network.ApiConfig
-import org.example.ktckmp.core.network.createCacheStore
+import org.bayoumebytes.ledgerflow.core.network.ApiConfig
+import org.bayoumebytes.ledgerflow.core.network.createCacheStore
 
 internal object OfflineServices {
     val database by lazy { OfflineDatabase(createCacheStore(ApiConfig.BASE_URL)) }

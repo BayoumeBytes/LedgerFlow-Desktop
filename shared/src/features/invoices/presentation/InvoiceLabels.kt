@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.invoices.presentation
+package org.bayoumebytes.ledgerflow.features.invoices.presentation
 
 internal fun invoicePaymentLabel(status: String): String = when (status) {
     "UNPAID" -> "Unpaid"

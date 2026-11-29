@@ -1,18 +1,18 @@
-package org.example.ktckmp.app.navigation
+package org.bayoumebytes.ledgerflow.app.navigation
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.navigation.Editor
-import org.example.ktckmp.core.demo.DemoStore
-import org.example.ktckmp.core.model.*
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.features.customers.presentation.detail.CustomerDetail
-import org.example.ktckmp.features.products.presentation.detail.ProductDetail
-import org.example.ktckmp.features.payments.presentation.detail.PaymentDetail
-import org.example.ktckmp.features.invoices.presentation.detail.DemoInvoiceDetail
+import org.bayoumebytes.ledgerflow.app.navigation.Editor
+import org.bayoumebytes.ledgerflow.core.demo.DemoStore
+import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.presentation.detail.CustomerDetail
+import org.bayoumebytes.ledgerflow.features.products.presentation.detail.ProductDetail
+import org.bayoumebytes.ledgerflow.features.payments.presentation.detail.PaymentDetail
+import org.bayoumebytes.ledgerflow.features.invoices.presentation.detail.DemoInvoiceDetail
 
 @Composable
 fun DetailDialog(

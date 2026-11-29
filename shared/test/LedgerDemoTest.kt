@@ -1,8 +1,8 @@
-package org.example.ktckmp
+package org.bayoumebytes.ledgerflow
 
 import kotlin.test.*
-import org.example.ktckmp.core.demo.*
-import org.example.ktckmp.core.model.*
+import org.bayoumebytes.ledgerflow.core.demo.*
+import org.bayoumebytes.ledgerflow.core.model.*
 
 class LedgerDemoTest {
     @Test

@@ -1,12 +1,12 @@
-package org.example.ktckmp.features.corrections.data
+package org.bayoumebytes.ledgerflow.features.corrections.data
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.*
 import io.ktor.http.*
-import org.example.ktckmp.core.network.requireApiSuccess
-import org.example.ktckmp.features.corrections.data.dto.*
-import org.example.ktckmp.features.payments.data.dto.PaymentPageDto
+import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
+import org.bayoumebytes.ledgerflow.features.corrections.data.dto.*
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentPageDto
 
 /** Shared cookie client is supplied by the application. No independent session or local ledger. */
 class CorrectionRepository(private val client: HttpClient, baseUrl: String) {

@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.auth.presentation.login
+package org.bayoumebytes.ledgerflow.features.auth.presentation.login
 
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -13,8 +13,8 @@ import androidx.compose.ui.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.unit.*
-import org.example.ktckmp.app.L
-import org.example.ktckmp.core.ui.*
+import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.core.ui.*
 
 @Composable
 fun LoginScreen(

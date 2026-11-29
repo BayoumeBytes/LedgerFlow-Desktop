@@ -1,12 +1,12 @@
-package org.example.ktckmp.features.customers.data.dto
+package org.bayoumebytes.ledgerflow.features.customers.data.dto
 
 import kotlinx.serialization.json.Json
 import kotlin.test.*
-import org.example.ktckmp.core.ui.MissingFieldValue
-import org.example.ktckmp.core.ui.moneyOrMissing
-import org.example.ktckmp.features.payments.data.dto.PaymentPageDto
-import org.example.ktckmp.features.statements.data.dto.CustomerStatementDto
-import org.example.ktckmp.core.model.validDateRange
+import org.bayoumebytes.ledgerflow.core.ui.MissingFieldValue
+import org.bayoumebytes.ledgerflow.core.ui.moneyOrMissing
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentPageDto
+import org.bayoumebytes.ledgerflow.features.statements.data.dto.CustomerStatementDto
+import org.bayoumebytes.ledgerflow.core.model.validDateRange
 
 class CustomerFinancialReadsTest {
     private val json = Json { ignoreUnknownKeys = true }

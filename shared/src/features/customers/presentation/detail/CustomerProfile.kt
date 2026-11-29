@@ -1,11 +1,11 @@
-package org.example.ktckmp.features.customers.presentation.detail
+package org.bayoumebytes.ledgerflow.features.customers.presentation.detail
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontWeight
-import org.example.ktckmp.core.ui.*
-import org.example.ktckmp.app.L
+import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.app.L
 
 /** Shared profile layout; unavailable server balances are unknown rather than zero. */
 @Composable

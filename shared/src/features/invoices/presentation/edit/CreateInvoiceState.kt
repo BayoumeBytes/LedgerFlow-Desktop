@@ -1,7 +1,7 @@
-package org.example.ktckmp.features.invoices.presentation.edit
+package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
-import org.example.ktckmp.core.model.DemoDate
-import org.example.ktckmp.features.invoices.data.dto.CreateInvoiceItem
+import org.bayoumebytes.ledgerflow.core.model.DemoDate
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.CreateInvoiceItem
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 

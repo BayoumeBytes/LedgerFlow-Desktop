@@ -1,6 +1,6 @@
-package org.example.ktckmp.core.ui
+package org.bayoumebytes.ledgerflow.core.ui
 
-import org.example.ktckmp.core.ui.ApiMoneyFormatting.display
+import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
 
 internal const val MissingFieldValue = "—"
 

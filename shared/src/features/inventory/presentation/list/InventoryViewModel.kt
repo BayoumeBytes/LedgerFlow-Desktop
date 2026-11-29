@@ -1,4 +1,4 @@
-package org.example.ktckmp.features.inventory.presentation.list
+package org.bayoumebytes.ledgerflow.features.inventory.presentation.list
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,7 +7,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.example.ktckmp.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 
 class InventoryViewModel(private val products: ProductRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(InventoryListState())

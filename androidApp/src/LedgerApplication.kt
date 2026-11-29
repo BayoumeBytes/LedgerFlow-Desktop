@@ -1,7 +1,7 @@
-package org.example.ktckmp
+package org.bayoumebytes.ledgerflow
 
 import android.app.Application
-import org.example.ktckmp.core.network.initializeSessionStorage
+import org.bayoumebytes.ledgerflow.core.network.initializeSessionStorage
 
 class LedgerApplication : Application() {
     override fun onCreate() {
