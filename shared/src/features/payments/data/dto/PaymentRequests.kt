@@ -20,3 +20,20 @@ data class ReversePaymentRequest(val version: Int, val reason: String, val reaso
 
 @Serializable
 data class ReverseAllocationRequest(val version: Int, val reason: String)
+
+@Serializable
+data class InvoicePaymentTender(
+    val currency: String, val amount: String, val paymentMethod: String,
+    val reference: String? = null, val notes: String? = null,
+)
+
+@Serializable
+data class RecordInvoicePaymentRequest(val tenders: List<InvoicePaymentTender>)
+
+internal fun InvoicePaymentTender.forInvoice(customerId: String, invoiceId: String) = CreatePaymentRequest(
+    customerId, currency, amount, paymentMethod, reference, notes,
+    allocations = listOf(PaymentAllocationInput(invoiceId, amount)),
+)
+
+@Serializable
+data class RecordInvoicePaymentResponse(val payments: List<PaymentDetailDto>)

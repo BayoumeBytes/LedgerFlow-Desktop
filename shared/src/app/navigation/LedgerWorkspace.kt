@@ -20,8 +20,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserState
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserViewModel
@@ -149,7 +147,6 @@ fun LedgerWorkspace(
 
     val statementState by statementsVm.statement.state.collectAsStateWithLifecycle()
     var correctionRefresh by remember { mutableIntStateOf(0) }
-    var manualRefresh by remember(page) { mutableIntStateOf(0) }
     var reconnecting by remember { mutableStateOf(false) }
     val refreshable = page in allowed && when (page) {
         "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Credit notes", "Refunds", "Offline workspace" -> true
@@ -197,16 +194,14 @@ fun LedgerWorkspace(
 
     val refreshCurrentPage by rememberUpdatedState<suspend (Boolean) -> Unit> { refreshPage(it) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(page, refreshable, manualRefresh, lifecycle) {
-        if (refreshable && page != "Offline workspace") lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while (isActive) {
-                delay(15_000)
+    LaunchedEffect(page, refreshable, lifecycle) {
+        if (refreshable && page != "Offline workspace") {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 refreshCurrentPage(false)
             }
         }
     }
     fun requestRefresh() {
-        manualRefresh++
         scope.launch { refreshCurrentPage(true) }
     }
 
@@ -603,7 +598,12 @@ fun LedgerWorkspace(
             editor?.let { value ->
                 if (value.kind == "Payment") PaymentRecordDialog(
                     close = { editor = null },
-                    onSaved = { receipt -> editor = null; paymentsChanged(); selectedApiPaymentId = receipt.id; notify("Payment recorded.") },
+                    onSaved = { receipts ->
+                        editor = null
+                        paymentsChanged()
+                        selectedApiPaymentId = receipts.singleOrNull()?.id
+                        notify("Payment recorded.")
+                    },
                 ) else key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
                     customerVm.refreshAfterCreate()
                     retryMetrics()

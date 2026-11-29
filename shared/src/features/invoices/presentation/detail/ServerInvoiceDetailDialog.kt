@@ -114,6 +114,7 @@ private fun InvoiceDetailDialog(
                 InvoiceDocument(document)
                 InvoiceBalanceSummary(document)
                 if (!state.voidConfirming && recordPayment != null) Action("Record payment", recordPayment)
+                if (invoice.status == "ISSUED" || invoice.status == "VOIDED") InvoicePaymentsSection(invoice.id)
                 InvoiceCreditNotesSection(creditNotes, showEmpty = document.credited != null,
                     select = selectCreditNote, retry = retryCreditNotes,
                     previous = previousCreditNotes, next = nextCreditNotes)

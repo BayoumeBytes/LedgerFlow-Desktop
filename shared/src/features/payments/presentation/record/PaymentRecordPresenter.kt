@@ -10,7 +10,7 @@ import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
-import org.bayoumebytes.ledgerflow.features.payments.data.dto.*
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentDetailDto
 
 class PaymentRecordPresenter(
     private val payments: PaymentRepository, customers: CustomerRepository, private val scope: CoroutineScope,
@@ -25,10 +25,9 @@ class PaymentRecordPresenter(
 
     fun start() { if (initialInvoice == null && picker.state.value.selected != null) reloadInvoices() }
 
-    fun update(form: PaymentRecordState) {
+    fun update(change: (PaymentRecordState) -> PaymentRecordState) {
         mutableState.update { current ->
-            if (current.locked) current
-            else current.copy(amount = form.amount, method = form.method, reference = form.reference, notes = form.notes, error = null)
+            if (current.locked) current else change(current).copy(error = null)
         }
     }
 
@@ -36,7 +35,7 @@ class PaymentRecordPresenter(
         if (state.value.locked || initialInvoice != null) return
         customerJob?.cancel()
         picker.search(value)
-        mutableState.update { it.copy(invoices = emptyList(), invoice = null, amount = "", invoicesLoading = false, invoiceError = null, error = null) }
+        mutableState.update { it.copy(invoices = emptyList(), invoice = null, amount = "", tenderCurrency = null, secondAmount = null, invoicesLoading = false, invoiceError = null, error = null) }
     }
 
     fun selectCustomer(customer: CustomerDto) {
@@ -48,7 +47,7 @@ class PaymentRecordPresenter(
     fun reloadInvoices() {
         val customer = picker.state.value.selected ?: return
         customerJob?.cancel()
-        mutableState.update { it.copy(invoicesLoading = true, invoiceError = null, invoices = emptyList(), invoice = null, amount = "", error = null) }
+        mutableState.update { it.copy(invoicesLoading = true, invoiceError = null, invoices = emptyList(), invoice = null, amount = "", tenderCurrency = null, secondAmount = null, error = null) }
         customerJob = scope.launch {
             try {
                 val invoices = payments.eligibleInvoices(customer.id).mapNotNull { PayableInvoice.from(it) }
@@ -65,10 +64,10 @@ class PaymentRecordPresenter(
     fun selectInvoice(index: Int) {
         if (state.value.locked || initialInvoice != null) return
         val invoice = state.value.invoices.getOrNull(index) ?: return
-        mutableState.update { it.copy(invoice = invoice, amount = "", error = null) }
+        mutableState.update { it.copy(invoice = invoice, amount = "", tenderCurrency = null, secondAmount = null, error = null) }
     }
 
-    fun save(onSaved: (PaymentDetailDto) -> Unit) {
+    fun save(onSaved: (List<PaymentDetailDto>) -> Unit) {
         val form = state.value
         if (form.saving || completed) return
         val customer = picker.state.value.selected ?: return
@@ -78,26 +77,25 @@ class PaymentRecordPresenter(
             mutableState.update { it.copy(error = error) }
             return
         }
-        val amount = form.amount.trim()
-        val request = CreatePaymentRequest(
-            customer.id, invoice.currency, amount, form.method,
-            form.reference.trim().takeIf { it.isNotEmpty() },
-            form.notes.trim().takeIf { it.isNotEmpty() },
-            listOf(PaymentAllocationInput(invoice.id, amount)),
-        )
+        val request = form.toRequest()
         mutableState.update { it.copy(saving = true, locked = true, error = null) }
         scope.launch {
             try {
-                val receipt = payments.create(request, key)
+                val result = payments.recordInvoicePayment(invoice.id, customer.id, request, key)
                 completed = true
                 mutableState.update { it.copy(saving = false) }
-                onSaved(receipt)
+                onSaved(result.payments)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 val rejected = e is ApiHttpException && e.statusCode in 400..499 && e.statusCode != 429
                 if (rejected) key = newIdempotencyKey()
-                mutableState.update { it.copy(saving = false, locked = !rejected, error = (e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Could not record payment.") }
+                val problem = (e as? ApiHttpException)?.problem
+                val splitRouteMissing = request.tenders.size == 2 && e is ApiHttpException &&
+                    (e.statusCode == 405 || e.statusCode == 404 && (problem == null || problem.detail.startsWith("Cannot POST ")))
+                val message = if (splitRouteMissing) "This server does not support split payments yet."
+                    else problem?.detail ?: e.message ?: "Could not record payment."
+                mutableState.update { it.copy(saving = false, locked = !rejected, error = message) }
             }
         }
     }

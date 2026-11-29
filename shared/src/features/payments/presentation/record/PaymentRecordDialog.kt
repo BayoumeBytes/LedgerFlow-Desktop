@@ -18,7 +18,7 @@ import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodL
 
 @Composable
 fun PaymentRecordDialog(
-    close: () -> Unit, onSaved: (PaymentDetailDto) -> Unit,
+    close: () -> Unit, onSaved: (List<PaymentDetailDto>) -> Unit,
     initialCustomer: CustomerDto? = null, initialInvoice: PayableInvoice? = null,
 ) {
     val scope = rememberCoroutineScope()
@@ -59,29 +59,59 @@ fun PaymentRecordDialog(
         }
         state.invoice?.let { invoice ->
             InfoRow("Remaining invoice balance", moneyOrMissing(invoice.amountDue, invoice.currency), true)
-            val amountError = state.amountError.takeIf { state.amount.isNotBlank() }
-            OutlinedTextField(
-                state.amount, { presenter.update(state.copy(amount = it)) },
-                label = { Text(L("Amount") + " · " + invoice.currency) },
-                modifier = Modifier.fillMaxWidth(), enabled = !state.locked, singleLine = true,
-                isError = amountError != null,
-                supportingText = amountError?.let { error -> { Text(L(error)) } },
-            )
+            if (!state.locked && state.secondAmount == null) {
+                val currencies = listOf("USD", "LBP")
+                SectionLabel("Payment currency")
+                SelectField("Payment currency", state.currency, currencies, { index ->
+                    presenter.update { it.copy(tenderCurrency = currencies[index], amount = "") }
+                })
+            }
+            TenderAmount(state.currency, state.amount, state.amountError, !state.locked) { value ->
+                presenter.update { it.copy(amount = value) }
+            }
+            val secondAmount = state.secondAmount
+            if (secondAmount != null) {
+                TenderAmount(state.secondCurrency, secondAmount, state.secondAmountError, !state.locked) { value ->
+                    presenter.update { it.copy(secondAmount = value) }
+                }
+            }
+            if (!state.locked) {
+                TextButton({
+                    presenter.update { it.copy(secondAmount = if (it.secondAmount == null) "" else null) }
+                }) {
+                    Text(L(if (secondAmount == null) "Add another currency" else "Remove second currency"))
+                }
+            }
+            if (secondAmount != null || state.currency != invoice.currency) {
+                Text(L("The server applies the exchange rate and checks the remaining invoice balance."), color = Muted)
+            }
             val methods = listOf("CASH", "BANK_TRANSFER", "CARD", "OTHER")
             if (state.locked) InfoRow("Method", L(paymentMethodLabel(state.method)))
-            else SelectField("Method", paymentMethodLabel(state.method), methods.map(::paymentMethodLabel), { presenter.update(state.copy(method = methods[it])) })
+            else SelectField("Method", paymentMethodLabel(state.method), methods.map(::paymentMethodLabel), { presenter.update { current -> current.copy(method = methods[it]) } })
             OutlinedTextField(
-                state.reference, { presenter.update(state.copy(reference = it)) },
+                state.reference, { value -> presenter.update { it.copy(reference = value) } },
                 label = { Text(L("Reference")) }, modifier = Modifier.fillMaxWidth(), enabled = !state.locked,
             )
             OutlinedTextField(
-                state.notes, { presenter.update(state.copy(notes = it)) },
+                state.notes, { value -> presenter.update { it.copy(notes = value) } },
                 label = { Text(L("Notes")) }, modifier = Modifier.fillMaxWidth(), enabled = !state.locked,
             )
         }
         ErrorText(state.error)
         if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
         if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
-        Action("Record payment", { presenter.save(onSaved) }, enabled = !state.saving && state.amountError == null)
+        Action("Record payment", { presenter.save(onSaved) }, enabled = !state.saving && state.amountError == null && state.secondAmountError == null)
     }
+}
+
+@Composable
+private fun TenderAmount(currency: String, amount: String, error: String?, enabled: Boolean, onChange: (String) -> Unit) {
+    val visibleError = error.takeIf { amount.isNotBlank() }
+    OutlinedTextField(
+        amount, onChange,
+        label = { Text(L("Amount") + " · " + currency) },
+        modifier = Modifier.fillMaxWidth(), enabled = enabled, singleLine = true,
+        isError = visibleError != null,
+        supportingText = visibleError?.let { message -> { Text(L(message)) } },
+    )
 }

@@ -21,4 +21,5 @@ data class PaymentListItemDto(
     val refundedAmount: String? = null,
     val reversedAmount: String? = null,
     val unallocatedAmount: String? = null,
+    val allocations: List<PaymentAllocationDto> = emptyList(),
 )

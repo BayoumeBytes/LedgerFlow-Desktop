@@ -45,6 +45,42 @@ class PaymentPresentationTest {
     }
 
     @Test
+    fun invoicePaymentSendsDistinctTendersInTheirOriginalCurrencies() {
+        val form = PaymentRecordState(amount = "40.00", secondAmount = "5376000", invoice = invoice("100.00"))
+        assertNull(form.validationError())
+        val json = Json.parseToJsonElement(Json.encodeToString(form.toRequest())).jsonObject
+        assertEquals(setOf("tenders"), json.keys)
+        val tenders = json.getValue("tenders").jsonArray.map { it.jsonObject }
+        assertEquals(listOf("USD", "LBP"), tenders.map { it.getValue("currency").jsonPrimitive.content })
+        assertEquals(listOf("40.00", "5376000"), tenders.map { it.getValue("amount").jsonPrimitive.content })
+        assertNotNull(form.copy(secondAmount = "5376000.01").validationError())
+        assertNotNull(form.copy(tenderCurrency = "LBP", amount = "5376000", secondAmount = "100.01").validationError())
+        assertEquals("LBP", form.copy(tenderCurrency = "LBP", amount = "5376000", secondAmount = null)
+            .toRequest().tenders.single().currency)
+    }
+
+    @Test
+    fun singleLbpPaymentUsesOneFullAllocationOnTheExistingReceiptRoute() {
+        val request = InvoicePaymentTender("LBP", "9000000", "CASH", "test", "test")
+            .forInvoice("customer-1", "invoice-1")
+        assertEquals("LBP", request.currency)
+        assertEquals("9000000", request.amount)
+        assertEquals("test", request.reference)
+        assertEquals("test", request.notes)
+        assertEquals(listOf(PaymentAllocationInput("invoice-1", "9000000")), request.allocations)
+    }
+
+    @Test
+    fun invoicePaymentHistoryReadsOriginalTenderAndAppliedInvoiceAmount() {
+        val payment = Json.decodeFromString<PaymentListItemDto>(
+            """{"id":"p","currency":"LBP","amount":"6000000","allocations":[{"id":"a","invoiceId":"invoice-1","paymentAmount":"5376000","invoiceCurrency":"USD","invoiceAmount":"60.00"}]}"""
+        )
+        assertEquals("LBP", payment.currency)
+        assertEquals("5376000", payment.allocations.single().paymentAmount)
+        assertEquals("60.00", payment.allocations.single().invoiceAmount)
+    }
+
+    @Test
     fun pageTotalsCountOnlyPostedReceiptsInTheirOwnCurrency() {
         val page = PaymentPageDto(
             listOf(

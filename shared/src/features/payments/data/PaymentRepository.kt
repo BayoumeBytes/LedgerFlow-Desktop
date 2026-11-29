@@ -23,6 +23,34 @@ class PaymentRepository(private val client: HttpClient, private val baseUrl: Str
         response.requireApiSuccess("Could not load payments: HTTP ${response.status.value}")
         return response.body<PaymentPageDto>()
     }
+    suspend fun invoicePayments(invoiceId: String, page: Int): PaymentPageDto {
+        require(page in 1..100_000)
+        val response = client.get("$root/invoices/${invoiceId.encodeURLPathPart()}/payments") {
+            parameter("page", page)
+            parameter("pageSize", 10)
+            parameter("sort", "-paidAt")
+        }
+        response.requireApiSuccess("Could not load invoice payments: HTTP ${response.status.value}")
+        return response.body<PaymentPageDto>()
+    }
+
+    suspend fun recordInvoicePayment(
+        invoiceId: String, customerId: String, request: RecordInvoicePaymentRequest, key: String,
+    ): RecordInvoicePaymentResponse {
+        val tender = request.tenders.singleOrNull()
+        if (tender != null) {
+            val receipt = create(tender.forInvoice(customerId, invoiceId), key)
+            return RecordInvoicePaymentResponse(listOf(receipt))
+        }
+        val response = client.post("$root/invoices/${invoiceId.encodeURLPathPart()}/payments") {
+            contentType(ContentType.Application.Json)
+            header("Idempotency-Key", key)
+            setBody(request)
+        }
+        response.requireApiSuccess("Could not record invoice payment: HTTP ${response.status.value}")
+        return response.body<RecordInvoicePaymentResponse>()
+    }
+
     suspend fun detail(id: String): PaymentDetailDto {
         val response = client.get("$root/payments/$id")
         response.requireApiSuccess("Could not load payment: HTTP ${response.status.value}")

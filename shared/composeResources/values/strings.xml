@@ -1228,4 +1228,24 @@
     <string name="payments_page_total_ar">المدفوعات المستلمة في هذه الصفحة</string>
     <string name="payment_exceeds_invoice_balance_ar">لا يمكن أن يتجاوز مبلغ الدفعة الرصيد المتبقي للفاتورة.</string>
     <string name="page_refresh_ar">تحديث</string>
+    <string name="invoice_payment_history">Payment history</string>
+    <string name="invoice_payment_history_ar">سجل المدفوعات</string>
+    <string name="invoice_payment_received_in">Received in</string>
+    <string name="invoice_payment_received_in_ar">المبلغ المستلم</string>
+    <string name="invoice_payment_applied">Applied to invoice</string>
+    <string name="invoice_payment_applied_ar">المبلغ المطبق على الفاتورة</string>
+    <string name="invoice_payment_load_error">Could not load invoice payments.</string>
+    <string name="invoice_payment_load_error_ar">تعذّر تحميل مدفوعات الفاتورة.</string>
+    <string name="invoice_payment_empty">No payments recorded for this invoice.</string>
+    <string name="invoice_payment_empty_ar">لم تُسجّل دفعات لهذه الفاتورة.</string>
+    <string name="invoice_payment_currency">Payment currency</string>
+    <string name="invoice_payment_currency_ar">عملة الدفع</string>
+    <string name="invoice_payment_add_currency">Add another currency</string>
+    <string name="invoice_payment_add_currency_ar">إضافة عملة أخرى</string>
+    <string name="invoice_payment_remove_currency">Remove second currency</string>
+    <string name="invoice_payment_remove_currency_ar">إزالة العملة الثانية</string>
+    <string name="invoice_payment_fx_check">The server applies the exchange rate and checks the remaining invoice balance.</string>
+    <string name="invoice_payment_fx_check_ar">يطبّق الخادم سعر الصرف ويتحقق من الرصيد المتبقي للفاتورة.</string>
+    <string name="split_payment_unavailable">This server does not support split payments yet.</string>
+    <string name="split_payment_unavailable_ar">هذا الخادم لا يدعم الدفع بعملتين بعد.</string>
 </resources>

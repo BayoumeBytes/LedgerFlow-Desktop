@@ -88,7 +88,14 @@
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-io-jvm/3.4.3/ktor-io-jvm-3.4.3.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websockets-jvm/3.4.3/ktor-websockets-jvm-3.4.3.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
-    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar"
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test-junit5/2.4.20/kotlin-test-junit5-2.4.20.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test/2.4.20/kotlin-test-2.4.20.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar"
   ],
   "modules": [
     {
@@ -965,6 +972,534 @@
           "type": "sdk",
           "name": "Kotlin Toolchain JDK /usr/local/sdkman/candidates/java/current",
           "kind": "JavaSDK"
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-swing/1.11.0/kotlinx-coroutines-swing-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/github/javakeyring/java-keyring/1.0.4/java-keyring-1.0.4.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test-junit5/2.4.20/kotlin-test-junit5-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test/2.4.20/kotlin-test-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-compose-desktop/2.9.2/navigation-compose-desktop-2.9.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.1/foundation-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-desktop/1.12.0-alpha03/material3-desktop-1.12.0-alpha03.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.1/ui-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/components/components-resources-desktop/1.12.1/components-resources-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.1/ui-tooling-preview-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-jvm/1.2.0/hot-reload-runtime-api-jvm-1.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose-desktop/2.11.0/lifecycle-viewmodel-compose-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose-desktop/2.11.0/lifecycle-runtime-compose-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-core-jvm/3.4.3/ktor-client-core-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-content-negotiation-jvm/3.4.3/ktor-client-content-negotiation-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-json-jvm/3.4.3/ktor-serialization-kotlinx-json-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-okhttp-jvm/3.4.3/ktor-client-okhttp-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/1.8.1-jdk17/secret-service-1.8.1-jdk17.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/pt/davidafsilva/apple/jkeychain/1.1.0/jkeychain-1.1.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/4.2.1/dbus-java-core-4.2.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/4.2.1/dbus-java-transport-native-unixsocket-4.2.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-common-desktop/2.9.2/navigation-common-desktop-2.9.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-runtime-desktop/2.9.2/navigation-runtime-desktop-2.9.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.1/animation-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/collection/collection-jvm/1.5.0/collection-jvm-1.5.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.1/skiko-awt-0.150.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-desktop/1.1.0/graphics-shapes-desktop-1.1.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.1/foundation-layout-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-desktop/1.12.0-beta01/material-ripple-desktop-1.12.0-beta01.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.1/ui-text-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-retain-desktop/1.12.1/runtime-retain-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-compose-desktop/1.4.0/savedstate-compose-desktop-1.4.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.1/ui-geometry-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.1/ui-graphics-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.1/ui-unit-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.1/ui-util-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-jvm/1.2.0/hot-reload-annotations-jvm-1.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-compose-desktop/2.11.0/lifecycle-viewmodel-compose-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-desktop/2.11.0/lifecycle-viewmodel-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-savedstate-desktop/2.11.0/lifecycle-viewmodel-savedstate-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-compose-desktop/2.11.0/lifecycle-runtime-compose-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-desktop/2.11.0/lifecycle-runtime-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-http-jvm/3.4.3/ktor-http-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-http-cio-jvm/3.4.3/ktor-http-cio-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-events-jvm/3.4.3/ktor-events-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websocket-serialization-jvm/3.4.3/ktor-websocket-serialization-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-sse-jvm/3.4.3/ktor-sse-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-jvm/3.4.3/ktor-serialization-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-jvm/3.4.3/ktor-serialization-kotlinx-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.1/animation-core-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/savedstate/savedstate-compose-desktop/1.3.6/savedstate-compose-desktop-1.3.6.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-annotation-jvm/1.12.1/runtime-annotation-jvm-1.12.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-desktop/1.4.0/savedstate-desktop-1.4.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-desktop/2.11.0/lifecycle-viewmodel-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-savedstate-desktop/2.11.0/lifecycle-viewmodel-savedstate-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-desktop/2.11.0/lifecycle-runtime-desktop-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-utils-jvm/3.4.3/ktor-utils-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-network-jvm/3.4.3/ktor-network-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-io-jvm/3.4.3/ktor-io-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websockets-jvm/3.4.3/ktor-websockets-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+          "scope": "compile",
+          "isExported": false
         },
         {
           "type": "module",
@@ -2131,6 +2666,97 @@
       "roots": [
         {
           "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test-junit5/2.4.20/kotlin-test-junit5-2.4.20.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test-junit5/2.4.20/kotlin-test-junit5-2.4.20.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test/2.4.20/kotlin-test-2.4.20.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test/2.4.20/kotlin-test-2.4.20.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }

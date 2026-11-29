@@ -2,6 +2,8 @@ package org.bayoumebytes.ledgerflow.features.payments.presentation.record
 
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.InvoicePaymentTender
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.RecordInvoicePaymentRequest
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
 
 data class PayableInvoice(val id: String, val number: String, val currency: String, val amountDue: String) {
@@ -23,21 +25,39 @@ data class PaymentRecordState(
     val amount: String = "", val method: String = "CASH", val reference: String = "", val notes: String = "",
     val invoices: List<PayableInvoice> = emptyList(), val invoice: PayableInvoice? = null,
     val invoicesLoading: Boolean = false, val invoiceError: String? = null,
+    val tenderCurrency: String? = null,
+    val secondAmount: String? = null,
     val saving: Boolean = false, val locked: Boolean = false, val error: String? = null,
 ) {
-    val amountError: String?
-        get() {
-            val selected = invoice ?: return "Select an invoice."
-            val received = paymentUnits(amount, selected.currency)
-            if (received == null || received <= 0) return "Enter a positive payment amount in the selected currency."
-            val due = paymentUnits(selected.amountDue, selected.currency, enforceReceiptMaximum = false)
-            if (due == null || received > due) return "Payment cannot exceed the remaining invoice balance."
-            return null
+    val currency: String get() = tenderCurrency ?: invoice?.currency ?: "USD"
+    val secondCurrency: String get() = if (currency == "USD") "LBP" else "USD"
+    val amountError: String? get() = if (invoice == null) "Select an invoice." else validateAmount(amount, currency)
+    val secondAmountError: String? get() = secondAmount?.let { validateAmount(it, secondCurrency) }
+
+    private fun validateAmount(value: String, currency: String): String? {
+        val units = paymentUnits(value, currency)
+        if (units == null || units <= 0) return "Enter a positive payment amount in the selected currency."
+        val selected = invoice ?: return "Select an invoice."
+        if (selected.currency == currency) {
+            val due = paymentUnits(selected.amountDue, currency, enforceReceiptMaximum = false)
+            if (due == null || units > due) return "Payment cannot exceed the remaining invoice balance."
         }
+        return null
+    }
 
     fun validationError(): String? {
         amountError?.let { return it }
+        secondAmountError?.let { return it }
         if (reference.length > 255 || notes.length > 2000) return "Reference must be at most 255 characters and notes at most 2000."
         return null
+    }
+
+    internal fun toRequest(): RecordInvoicePaymentRequest {
+        val reference = reference.trim().takeIf { it.isNotEmpty() }
+        val notes = notes.trim().takeIf { it.isNotEmpty() }
+        return RecordInvoicePaymentRequest(buildList {
+            add(InvoicePaymentTender(currency, amount.trim(), method, reference, notes))
+            secondAmount?.let { add(InvoicePaymentTender(secondCurrency, it.trim(), method, reference, notes)) }
+        })
     }
 }
