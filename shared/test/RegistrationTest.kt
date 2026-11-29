@@ -118,7 +118,7 @@ class RegistrationTest {
         override val config = HttpClientEngineConfig()
         override suspend fun execute(data: HttpRequestData): HttpResponseData {
             val (status, body) = action(data)
-            return HttpResponseData(HttpStatusCode.fromValue(status), GMTDate(), headersOf(HttpHeaders.ContentType, "application/json"), HttpProtocolVersion.HTTP_1_1, ByteReadChannel(body.encodeToByteArray()), kotlin.coroutines.coroutineContext)
+            return HttpResponseData(HttpStatusCode.fromValue(status), GMTDate(), headersOf(HttpHeaders.ContentType, "application/json"), HttpProtocolVersion.HTTP_1_1, ByteReadChannel(body.encodeToByteArray()), callContext())
         }
     }
     private val base = "https://example.test/api/v1/"
@@ -159,11 +159,24 @@ class RegistrationTest {
             assertNull(store.saved)
         }
     }
+    @Test fun unreadableSuccessfulCompanyResponseCanBeConfirmedByMembership() = runTest {
+        val auth = Auth(); val store = Store(); var posts = 0
+        client {
+            posts++
+            auth.identity = LoginResponse(user, company)
+            201 to "{}"
+        }.use { client ->
+            val repository = RegistrationRepository(client, base, auth) { store }
+            assertEquals(company.id, repository.finishCompany(user.id, CreateCompanyRequest("Jane Trading")).activeCompany?.id)
+            assertEquals(1, posts)
+            assertNull(store.saved)
+        }
+    }
     @Test fun successfulCompanyPostWithoutActiveMembershipDoesNotFinishOrPostAgain() = runTest {
         val auth = Auth(); val store = Store(); var posts = 0
         client { posts++; 201 to """{"id":"company-a","companyName":"Jane Trading"}""" }.use { client ->
             val repository = RegistrationRepository(client, base, auth) { store }
-            assertFailsWith<IllegalStateException> { repository.finishCompany(user.id, CreateCompanyRequest("Jane Trading")) }
+            assertFailsWith<CompanySetupUnconfirmed> { repository.finishCompany(user.id, CreateCompanyRequest("Jane Trading")) }
             assertFailsWith<CompanySetupUnconfirmed> { repository.finishCompany(user.id, CreateCompanyRequest("Jane Trading")) }
             assertEquals(1, posts)
         }

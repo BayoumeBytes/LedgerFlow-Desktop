@@ -11,6 +11,7 @@ import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodLabel
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentStatusLabel
+import org.bayoumebytes.ledgerflow.features.payments.presentation.receivedOnPage
 
 @Composable
 fun PaymentsScreen(state: PaymentsListState, viewModel: PaymentsViewModel, create: () -> Unit, detail: (String) -> Unit) {
@@ -42,7 +43,7 @@ fun PaymentsScreen(state: PaymentsListState, viewModel: PaymentsViewModel, creat
         },
     ) {
         when {
-            state.loading -> CircularProgressIndicator()
+            state.loading && state.result == null -> CircularProgressIndicator()
             state.error != null -> { ErrorText(state.error); TextButton(viewModel::retry) { Text(L("Retry")) } }
             state.result != null -> {
                 val result = state.result
@@ -53,19 +54,18 @@ fun PaymentsScreen(state: PaymentsListState, viewModel: PaymentsViewModel, creat
                     { detail(result.data[it].id) }, setOf(5),
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    TextButton(viewModel::previous, enabled = state.page > 1) { Text(L("Previous")) }
+                    TextButton(viewModel::previous, enabled = !state.loading && state.page > 1) { Text(L("Previous")) }
                     Text(L("Page") + " ${state.page} " + L("of") + " ${result.pagination.totalPages.coerceAtLeast(1)}")
-                    TextButton(viewModel::next, enabled = result.pagination.hasNextPage && state.page < 100_000) { Text(L("Next")) }
+                    TextButton(viewModel::next, enabled = !state.loading && result.pagination.hasNextPage && state.page < 100_000) { Text(L("Next")) }
                 }
             }
         }
-        HorizontalDivider()
-        SectionLabel("Payments received")
-        when {
-            state.totalsLoading -> LinearProgressIndicator(Modifier.fillMaxWidth())
-            state.totalsError != null -> { ErrorText(state.totalsError); TextButton(viewModel::loadTotals) { Text(L("Retry")) } }
-            else -> listOf("USD", "LBP").forEach { currency ->
-                InfoRow(currency, state.totals?.get(currency)?.display(currency) ?: "—", true)
+        state.result?.let { result ->
+            HorizontalDivider()
+            SectionLabel("Payments received on this page")
+            for (currency in listOf("USD", "LBP")) {
+                val amount = result.receivedOnPage(currency)
+                InfoRow(currency, amount?.display(currency) ?: "—", true)
             }
         }
     }

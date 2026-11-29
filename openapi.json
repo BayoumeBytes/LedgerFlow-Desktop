@@ -1132,7 +1132,7 @@
     "/api/v1/invoices/{invoiceId}/payments": {
       "get": {
         "tags": ["Invoices"],
-        "summary": "List payments associated with this invoice.",
+        "summary": "List receipts and their active allocations to this invoice.",
         "parameters": [
           {
             "in": "path",
@@ -1239,7 +1239,24 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/PaymentSummary"
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/PaymentSummary"
+                          },
+                          {
+                            "type": "object",
+                            "required": ["allocations"],
+                            "properties": {
+                              "allocations": {
+                                "type": "array",
+                                "description": "Active allocations to this invoice only.",
+                                "items": {
+                                  "$ref": "#/components/schemas/PaymentAllocation"
+                                }
+                              }
+                            }
+                          }
+                        ]
                       }
                     },
                     "pagination": {
@@ -1247,6 +1264,132 @@
                     }
                   },
                   "required": ["data", "pagination"]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem500"
+          }
+        }
+      },
+      "post": {
+        "tags": ["Invoices"],
+        "summary": "Record one or two currencies against an issued invoice.",
+        "description": "Posts all tenders atomically and fully applies them to the invoice using the effective company rate. Combined overpayments are rejected. Retrying the same request with the same Idempotency-Key returns the original receipts.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invoiceId",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tenders": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 2,
+                    "description": "One tender per currency.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "currency": {
+                          "type": "string",
+                          "enum": ["USD", "LBP"]
+                        },
+                        "amount": {
+                          "type": "string",
+                          "pattern": "^(?:0|[1-9][0-9]*)(\\.[0-9]+)?$",
+                          "maxLength": 24,
+                          "description": "Positive amount in the tender currency. USD supports two decimal places and LBP uses whole pounds."
+                        },
+                        "paymentMethod": {
+                          "enum": ["CASH", "BANK_TRANSFER", "CARD", "OTHER"]
+                        },
+                        "reference": {
+                          "type": ["string", "null"]
+                        },
+                        "notes": {
+                          "type": ["string", "null"]
+                        }
+                      },
+                      "required": ["currency", "amount", "paymentMethod"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["tenders"],
+                "additionalProperties": false
+              },
+              "example": {
+                "tenders": [
+                  {
+                    "currency": "USD",
+                    "amount": "40.00",
+                    "paymentMethod": "CASH"
+                  },
+                  {
+                    "currency": "LBP",
+                    "amount": "5376000",
+                    "paymentMethod": "CASH"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "One posted receipt per currency. Each receipt includes its invoice allocation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "payments": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 2,
+                      "items": {
+                        "$ref": "#/components/schemas/Payment"
+                      }
+                    }
+                  },
+                  "required": ["payments"]
                 }
               }
             }
@@ -6526,49 +6669,7 @@
           "allocations": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "invoiceId": {
-                  "type": "string"
-                },
-                "invoiceNumber": {
-                  "type": "string"
-                },
-                "paymentAmount": {
-                  "type": "string",
-                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
-                },
-                "invoiceCurrency": {
-                  "type": "string",
-                  "enum": ["USD", "LBP"]
-                },
-                "invoiceAmount": {
-                  "type": "string",
-                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
-                },
-                "exchangeRate": {
-                  "type": ["object", "null"]
-                },
-                "accountingCurrency": {
-                  "type": ["string", "null"],
-                  "enum": ["USD", "LBP", null]
-                },
-                "tenderCarryingAmount": {
-                  "type": ["string", "null"],
-                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
-                },
-                "receivableCarryingAmount": {
-                  "type": ["string", "null"],
-                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
-                },
-                "realizedFxDifference": {
-                  "type": ["string", "null"],
-                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
-                }
-              }
+              "$ref": "#/components/schemas/PaymentAllocation"
             }
           },
           "version": {
@@ -7004,6 +7105,51 @@
           "creditNoteCount",
           "hasReturns"
         ]
+      },
+      "PaymentAllocation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "invoiceId": {
+            "type": "string"
+          },
+          "invoiceNumber": {
+            "type": "string"
+          },
+          "paymentAmount": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "invoiceCurrency": {
+            "type": "string",
+            "enum": ["USD", "LBP"]
+          },
+          "invoiceAmount": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "exchangeRate": {
+            "type": ["object", "null"]
+          },
+          "accountingCurrency": {
+            "type": ["string", "null"],
+            "enum": ["USD", "LBP", null]
+          },
+          "tenderCarryingAmount": {
+            "type": ["string", "null"],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "receivableCarryingAmount": {
+            "type": ["string", "null"],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          },
+          "realizedFxDifference": {
+            "type": ["string", "null"],
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+          }
+        }
       }
     },
     "responses": {

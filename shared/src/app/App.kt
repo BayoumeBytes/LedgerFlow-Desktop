@@ -10,7 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import org.bayoumebytes.ledgerflow.core.offline.OfflineServices
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
@@ -77,7 +76,7 @@ fun App() {
     }
     val customerState by customerVm.state.collectAsStateWithLifecycle()
     val paymentsVm: PaymentsViewModel = viewModel {
-        PaymentsViewModel(PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL), ReportsRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+        PaymentsViewModel(PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val paymentsState by paymentsVm.state.collectAsStateWithLifecycle()
     val statementsVm: StatementsViewModel = viewModel {
@@ -105,24 +104,11 @@ fun App() {
 
     val connection by OfflineServices.runtime.state.collectAsStateWithLifecycle()
     var boundIdentity by remember { mutableStateOf<String?>(null) }
-    LifecycleResumeEffect(authViewModel) {
-        authViewModel.resume()
-        onPauseOrDispose { authViewModel.pause() }
-    }
     LaunchedEffect(identityKey) {
         // Hide the workspace until every previous-account presentation holder has been cleared.
         invoiceVm.clear(); stockVm.clear(); metricsVm.clear(); invoiceBrowserVm.clear()
         customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear()
         boundIdentity = identityKey
-        if (identityKey != null && signedIn.session.activeCompany != null) {
-            invoiceVm.loadInvoices(); stockVm.loadStockAttention(); metricsVm.load()
-        }
-    }
-    LaunchedEffect(connection.cacheRevision, identityKey, connection.validated) {
-        if (identityKey != null && connection.scope != null && connection.validated && boundIdentity == identityKey) {
-            invoiceVm.loadInvoices(); invoiceBrowserVm.retry(); customerVm.retry()
-            stockVm.loadStockAttention(); metricsVm.load(); inventoryVm.refresh(); productsVm.refresh(); paymentsVm.refresh()
-        }
     }
     LedgerTheme(state.theme) {
         CompositionLocalProvider(
@@ -169,6 +155,8 @@ fun App() {
                             store = store,
                             session = current.session,
                             logout = authViewModel::signOut,
+                            reconnect = authViewModel::reconnect,
+                            syncOfflineCache = authViewModel::syncOfflineCache,
                             invoiceState = invoiceState,
                             invoiceVm = invoiceVm,
                             invoiceBrowserState = invoiceBrowserState,

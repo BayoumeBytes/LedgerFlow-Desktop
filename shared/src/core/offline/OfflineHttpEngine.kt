@@ -2,6 +2,7 @@
 package org.bayoumebytes.ledgerflow.core.offline
 
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.engine.callContext
 import io.ktor.client.request.HttpRequestData
 import io.ktor.client.request.HttpResponseData
 import io.ktor.http.*
@@ -75,7 +76,7 @@ class OfflineHttpEngine(
     private suspend fun cached(data: HttpRequestData, scope: CacheScope, epoch: Long): HttpResponseData {
         val body = database.partition(scope).cachedRead(data.url, base.encodedPath) ?: throw OfflineUnavailableException()
         if (!runtime.unchanged(scope, epoch)) throw SessionChangedException()
-        return HttpResponseData(HttpStatusCode.OK, GMTDate(), headersOf(HttpHeaders.ContentType, "application/json"), HttpProtocolVersion.HTTP_1_1, ByteReadChannel(body.encodeToByteArray()), kotlin.coroutines.coroutineContext)
+        return HttpResponseData(HttpStatusCode.OK, GMTDate(), headersOf(HttpHeaders.ContentType, "application/json"), HttpProtocolVersion.HTTP_1_1, ByteReadChannel(body.encodeToByteArray()), callContext())
     }
     private suspend fun write(data: HttpRequestData, scope: CacheScope, epoch: Long): HttpResponseData {
         if (!runtime.unchanged(scope, epoch) || !runtime.state.value.validated) throw SessionChangedException()
@@ -95,7 +96,7 @@ class OfflineHttpEngine(
         val operation = journal.prepare(scope, original)
         if (operation.status == OperationStatus.CONFIRMED) return HttpResponseData(
             HttpStatusCode.fromValue(operation.responseStatus ?: 200), GMTDate(), headersOf(HttpHeaders.ContentType, "application/json"),
-            HttpProtocolVersion.HTTP_1_1, ByteReadChannel(operation.response.orEmpty().encodeToByteArray()), kotlin.coroutines.coroutineContext)
+            HttpProtocolVersion.HTTP_1_1, ByteReadChannel(operation.response.orEmpty().encodeToByteArray()), callContext())
         check((operation.retryAt ?: 0) <= getTimeMillis()) { "Server rate limit: wait before retrying this operation." }
         if (reviewedId != null) {
             check(key == null && operation.status == OperationStatus.READY) { "Read the current server version before retrying this operation." }

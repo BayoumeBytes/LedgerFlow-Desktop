@@ -36,6 +36,11 @@ class CustomerStatementPresenter(
         load(current.from, current.to, current.page, current.cutoff)
     }
 
+    fun refresh() {
+        val current = state.value
+        if (!current.loading) load(current.from, current.to, current.page, null)
+    }
+
     fun previousPage() {
         val current = mutableState.value
         if (!current.loading && current.error == null && current.page > 1)

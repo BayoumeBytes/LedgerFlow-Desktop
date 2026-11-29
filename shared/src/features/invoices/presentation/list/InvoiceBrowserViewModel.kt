@@ -42,11 +42,17 @@ class InvoiceBrowserViewModel(private val repository: InvoiceRepository) : ViewM
 
     fun retry() = load(mutableState.value.requestedPage)
 
-    private fun load(page: Int, debounce: Boolean = false) {
+    fun refreshVisiblePage() {
+        if (request?.isActive != true) load(mutableState.value.requestedPage, keepRows = true)
+    }
+
+    private fun load(page: Int, debounce: Boolean = false, keepRows: Boolean = false) {
         request?.cancel()
         initialized = true
         val query = mutableState.value.query
-        mutableState.value = InvoiceBrowserState(query, page)
+        val previous = mutableState.value.result
+        mutableState.value = if (keepRows) InvoiceBrowserState(query, page, previous.copy(loading = true, error = null))
+            else InvoiceBrowserState(query, page)
         request = viewModelScope.launch {
             try {
                 if (debounce) delay(300)

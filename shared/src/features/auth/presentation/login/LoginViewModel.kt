@@ -10,7 +10,6 @@ import org.bayoumebytes.ledgerflow.core.offline.*
 import org.bayoumebytes.ledgerflow.core.sync.*
 import org.bayoumebytes.ledgerflow.features.auth.data.*
 import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
-import kotlin.random.Random
 
 class LoginViewModel(
     private val authApi: AuthenticationGateway,
@@ -20,8 +19,7 @@ class LoginViewModel(
 ) : ViewModel() {
     private val mutableState = MutableStateFlow<AuthState>(AuthState.CheckingSession)
     val state = mutableState.asStateFlow()
-    private var active = false
-    private var polling: Job? = null
+    private var syncJob: Job? = null
     private var authJob: Job? = null
     private var needsOnlineIdentity = false
     private val validation = kotlinx.coroutines.sync.Mutex()
@@ -35,10 +33,10 @@ class LoginViewModel(
             runtime.authFailures.collect { status ->
                 val previous = (state.value as? AuthState.SignedIn)?.session?.let(::scopeFor)
                 if (status == 401) {
-                    polling?.cancel(); authJob?.cancel(); runtime.lock()
+                    syncJob?.cancel(); authJob?.cancel(); runtime.lock()
                     authApi.clearSession(); mutableState.value = AuthState.SignedOut
                 } else {
-                    polling?.cancel()
+                    syncJob?.cancel()
                     needsOnlineIdentity = true
                     runtime.lock("Refreshing permissions")
                     mutableState.value = AuthState.CheckingSession
@@ -106,43 +104,37 @@ class LoginViewModel(
                 }
             }
             validateSession()
-            if (active) startPolling()
         }
     }
-    fun resume() { active = true; runtime.offline(); checkSession() }
-    fun pause() { active = false; polling?.cancel(); polling = null; runtime.syncing(false) }
-    private fun startPolling() {
-        polling?.cancel()
-        if (state.value !is AuthState.SignedIn) return
-        polling = viewModelScope.launch {
-            var failures = 0
-            while (active && isActive) {
-                var wait = 10_000L
-                try {
-                    val identity = validateSession() ?: break
-                    val scope = scopeFor(identity)
-                    if (scope != null && runtime.state.value.validated) {
-                        val previous = database.partition(scope)
-                        runtime.syncing(true)
-                        sync.catchUp(scope)
-                        val updated = database.partition(scope)
-                        if (!previous.bootstrapped || previous.cursor != updated.cursor) runtime.dataChanged()
-                    }
-                    failures = if (runtime.state.value.offline) failures + 1 else 0
-                } catch (e: CancellationException) { throw e } catch (e: Exception) {
-                    failures++
-                    if (e is ApiHttpException && e.statusCode == 429) wait = maxOf(wait, e.retryAfterMillis ?: wait)
-                    if (runtime.state.value.scope != null) runtime.offline()
-                } finally { runtime.syncing(false) }
-                if (failures > 0) wait = maxOf(wait, (1_000L shl failures.coerceAtMost(6)) + Random.nextLong(1_000))
-                delay(wait)
+    suspend fun reconnect() {
+        if (runtime.state.value.offline && state.value is AuthState.SignedIn && authJob?.isActive != true) {
+            checkSession()
+            authJob?.join()
+        }
+    }
+
+    fun syncOfflineCache() {
+        if (state.value !is AuthState.SignedIn || syncJob?.isActive == true || authJob?.isActive == true) return
+        syncJob = viewModelScope.launch {
+            try {
+                val identity = validateSession() ?: return@launch
+                val scope = scopeFor(identity) ?: return@launch
+                if (!runtime.state.value.validated) return@launch
+                runtime.syncing(true)
+                sync.catchUp(scope)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                if (runtime.state.value.scope != null) runtime.offline()
+            } finally {
+                runtime.syncing(false)
             }
         }
     }
     fun signIn(identifier: String, password: String) {
         if (state.value is AuthState.SigningIn) return
         if (identifier.isBlank() || password.isBlank()) { mutableState.value = AuthState.Error("Enter your username or email and password."); return }
-        polling?.cancel()
+        syncJob?.cancel()
         val previous = authJob
         previous?.cancel(); runtime.lock()
         mutableState.value = AuthState.SigningIn
@@ -154,7 +146,6 @@ class LoginViewModel(
                 needsOnlineIdentity = false
                 runtime.select(scopeFor(identity), validated = true, role = identity.activeCompany?.role)
                 mutableState.value = AuthState.SignedIn(identity)
-                if (active) startPolling()
             } catch (e: CancellationException) { throw e } catch (_: InvalidCredentialsException) {
                 mutableState.value = AuthState.Error("Incorrect username/email or password.")
             } catch (_: Exception) {
@@ -168,7 +159,7 @@ class LoginViewModel(
         checkSession()
     }
     fun signOut() {
-        polling?.cancel(); authJob?.cancel(); runtime.lock()
+        syncJob?.cancel(); authJob?.cancel(); runtime.lock()
         mutableState.value = AuthState.SignedOut // Hide all scoped records before attempting the network.
         authJob = viewModelScope.launch {
             var confirmed = false

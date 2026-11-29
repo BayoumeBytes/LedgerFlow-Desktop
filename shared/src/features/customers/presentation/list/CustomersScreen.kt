@@ -32,7 +32,7 @@ fun CustomersScreen(
     ) {
         Text(L("Search this page by name, email or phone"), color = Muted)
         when {
-            state.loading -> CircularProgressIndicator()
+            state.loading && state.pagination == null -> CircularProgressIndicator()
             state.error != null -> {
                 ErrorText(state.error)
                 TextButton(retry) { Text(L("Retry")) }

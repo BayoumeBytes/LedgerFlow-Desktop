@@ -39,10 +39,16 @@ class CustomerListViewModel(private val repository: CustomerRepository) : ViewMo
 
     fun refreshAfterCreate() = load(1)
 
-    private fun load(page: Int) {
+    fun refreshVisiblePage() {
+        if (request?.isActive != true) load(mutableState.value.requestedPage, keepRows = true)
+    }
+
+    private fun load(page: Int, keepRows: Boolean = false) {
         request?.cancel()
         initialized = true
-        mutableState.value = CustomerListState(requestedPage = page, search = mutableState.value.search)
+        val current = mutableState.value
+        mutableState.value = if (keepRows) current.copy(loading = true, error = null)
+            else CustomerListState(requestedPage = page, search = current.search)
         request = viewModelScope.launch {
             try {
                 val response = repository.getCustomers(page = page, pageSize = 20)

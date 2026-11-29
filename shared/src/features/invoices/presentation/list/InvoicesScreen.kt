@@ -34,7 +34,7 @@ fun InvoicesScreen(
         Text(L("Search by invoice number"), color = Muted)
         val result = state.result
         when {
-            result.loading -> CircularProgressIndicator()
+            result.loading && result.pagination == null -> CircularProgressIndicator()
             result.error != null -> {
                 ErrorText(result.error)
                 TextButton(retry) { Text(L("Retry")) }

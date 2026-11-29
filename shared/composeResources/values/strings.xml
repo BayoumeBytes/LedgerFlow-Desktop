@@ -868,8 +868,8 @@
     <string name="payment_reverse_receipt_ar">عكس الدفعة</string>
     <string name="payment_corrections_history">Refund and reversal history</string>
     <string name="payment_corrections_history_ar">سجل الاسترداد والعكس</string>
-    <string name="payment_reverse_help">This reverses the full receipt or allocation on the server. A reason is required.</string>
-    <string name="payment_reverse_help_ar">يعكس هذا الإيصال أو التخصيص بالكامل على الخادم. السبب مطلوب.</string>
+    <string name="payment_reverse_help">This reverses the full receipt on the server. A reason is required.</string>
+    <string name="payment_reverse_help_ar">يعكس هذا الإيصال بالكامل على الخادم. السبب مطلوب.</string>
     <string name="payment_reverse_erroneous">Erroneous receipt</string>
     <string name="payment_reverse_erroneous_ar">إيصال مسجل بالخطأ</string>
     <string name="payment_reverse_duplicate">Duplicate receipt</string>
@@ -1222,4 +1222,10 @@
     <string name="registration_3bc276266a_ar">قد يكون حسابك قد أُنشئ بالفعل. سجّل الدخول لإكمال إعداد الشركة.</string>
     <string name="registration_d226cf0707">Could not complete setup. Check your connection and try again.</string>
     <string name="registration_d226cf0707_ar">تعذر إكمال الإعداد. تحقق من اتصالك وحاول مجددًا.</string>
+    <string name="payments_page_total">Payments received on this page</string>
+    <string name="payment_exceeds_invoice_balance">Payment cannot exceed the remaining invoice balance.</string>
+    <string name="page_refresh">Refresh</string>
+    <string name="payments_page_total_ar">المدفوعات المستلمة في هذه الصفحة</string>
+    <string name="payment_exceeds_invoice_balance_ar">لا يمكن أن يتجاوز مبلغ الدفعة الرصيد المتبقي للفاتورة.</string>
+    <string name="page_refresh_ar">تحديث</string>
 </resources>

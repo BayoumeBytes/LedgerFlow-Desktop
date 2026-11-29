@@ -1,17 +1,27 @@
 package org.bayoumebytes.ledgerflow.app.navigation
 
 import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.*
 import androidx.compose.material3.*
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.navigation.compose.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserState
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserViewModel
@@ -58,12 +68,15 @@ import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsL
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 import org.bayoumebytes.ledgerflow.features.payments.presentation.detail.ServerPaymentDetailDialog
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LedgerWorkspace(
     state: DemoState,
     store: DemoStore,
     session: LoginResponse,
     logout: () -> Unit,
+    reconnect: suspend () -> Unit,
+    syncOfflineCache: () -> Unit,
     invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel,
     invoiceBrowserState: InvoiceBrowserState,
     invoiceBrowserVm: InvoiceBrowserViewModel,
@@ -134,6 +147,69 @@ fun LedgerWorkspace(
             state.role != DemoRole.Salesperson || it !in listOf("Expenses", "Reports", "Settings", "Credit notes", "Refunds")
         }
 
+    val statementState by statementsVm.statement.state.collectAsStateWithLifecycle()
+    var correctionRefresh by remember { mutableIntStateOf(0) }
+    var manualRefresh by remember(page) { mutableIntStateOf(0) }
+    var reconnecting by remember { mutableStateOf(false) }
+    val refreshable = page in allowed && when (page) {
+        "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Credit notes", "Refunds", "Offline workspace" -> true
+        "Statements" -> statementState.customerId != null
+        else -> false
+    }
+    val loadingPage = reconnecting || when (page) {
+        "Dashboard" -> invoiceState.loading || metricsState.loading || stockState.loading
+        "Invoices" -> invoiceBrowserState.result.loading
+        "Customers" -> customerState.loading
+        "Inventory" -> inventoryState.loading
+        "Products" -> productsState.loading
+        "Payments" -> paymentsState.loading
+        "Statements" -> statementState.loading
+        "Offline workspace" -> connection.syncing
+        else -> false
+    }
+
+    suspend fun refreshPage(manual: Boolean) {
+        if (!refreshable || loadingPage) return
+        if (page == "Offline workspace") {
+            if (manual) syncOfflineCache()
+            return
+        }
+        if (connection.offline) {
+            reconnecting = true
+            try { reconnect() } finally { reconnecting = false }
+            if (nav.currentDestination?.route != page) return
+        }
+        when (page) {
+            "Dashboard" -> {
+                invoiceVm.loadInvoices()
+                retryMetrics()
+                if (manual) retryStock()
+            }
+            "Invoices" -> invoiceBrowserVm.refreshVisiblePage()
+            "Customers" -> customerVm.refreshVisiblePage()
+            "Inventory" -> inventoryVm.refresh()
+            "Products" -> productsVm.refresh()
+            "Payments" -> paymentsVm.refresh()
+            "Statements" -> statementsVm.statement.refresh()
+            "Credit notes", "Refunds" -> correctionRefresh++
+        }
+    }
+
+    val refreshCurrentPage by rememberUpdatedState<suspend (Boolean) -> Unit> { refreshPage(it) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(page, refreshable, manualRefresh, lifecycle) {
+        if (refreshable && page != "Offline workspace") lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (isActive) {
+                delay(15_000)
+                refreshCurrentPage(false)
+            }
+        }
+    }
+    fun requestRefresh() {
+        manualRefresh++
+        scope.launch { refreshCurrentPage(true) }
+    }
+
     fun navigate(target: String) {
         nav.navigate(target) {
             launchSingleTop = true
@@ -184,6 +260,24 @@ fun LedgerWorkspace(
                                         fontSize = 11.sp,
                                         color = MaterialTheme.colorScheme.primary,
                                     )
+                                }
+                                if (refreshable) {
+                                    TextButton(
+                                        onClick = ::requestRefresh,
+                                        enabled = !loadingPage,
+                                        modifier = Modifier.pointerInput(page, loadingPage) {
+                                            if (loadingPage) return@pointerInput
+                                            var distance = 0f
+                                            detectVerticalDragGestures(
+                                                onDragStart = { distance = 0f },
+                                                onDragEnd = { if (distance >= 48.dp.toPx()) requestRefresh() },
+                                                onVerticalDrag = { change, delta ->
+                                                    change.consume()
+                                                    distance += delta
+                                                },
+                                            )
+                                        },
+                                    ) { Text(L("Refresh")) }
                                 }
                                 Spacer(Modifier.width(14.dp))
                                 var menu by remember { mutableStateOf(false) }
@@ -262,154 +356,168 @@ fun LedgerWorkspace(
                             }
                     },
                 ) { padding ->
-                    NavHost(
-                        navController = nav,
-                        startDestination = "Dashboard",
-                        modifier = Modifier
-                            .padding(padding)
-                            .fillMaxSize(),
+                    val refreshState = rememberPullToRefreshState()
+                    PullToRefreshBox(
+                        isRefreshing = refreshable && loadingPage,
+                        onRefresh = { if (refreshable) requestRefresh() },
+                        modifier = Modifier.padding(padding).fillMaxSize(),
+                        indicator = {
+                            if (refreshable) PullToRefreshDefaults.Indicator(
+                                state = refreshState, isRefreshing = loadingPage,
+                                modifier = Modifier.align(Alignment.TopCenter),
+                            )
+                        },
+                        state = refreshState,
                     ) {
-                        (Pages + "More").forEach { route ->
-                            composable(route) {
-                                if (route !in allowed && route != "More") {
-                                    Column(Modifier.padding(24.dp)) {
-                                        Text(
-                                            L("This page is hidden for the salesperson demo role.")
-                                        )
-                                        TextButton({ navigate("Dashboard") }) {
-                                            Text(L("Dashboard"))
-                                        }
-                                    }
-                                } else {
-                                    when (route) {
-                                        "Dashboard" ->
-                                            Dashboard(
-                                                state,
-                                                { editor = it },
-                                                { navigate(it) },
-                                                { detail = it },
-                                                invoiceState = invoiceState,
-                                                retryInvoices = invoiceVm::loadInvoices,
-                                                onInvoiceClick = { selectedApiInvoice = it },
-                                                metricsState = metricsState,
-                                                selectPeriod = selectPeriod,
-                                                retryMetrics = retryMetrics,
-                                                stockState = stockState,
-                                                retryStock = retryStock,
-                                                onProductClick = { selectedApiProduct = it },
+                        NavHost(
+                            navController = nav,
+                            startDestination = "Dashboard",
+                            modifier = Modifier.fillMaxSize(),
+                        ) {
+                            (Pages + "More").forEach { route ->
+                                composable(route) {
+                                    if (route !in allowed && route != "More") {
+                                        Column(Modifier.padding(24.dp)) {
+                                            Text(
+                                                L("This page is hidden for the salesperson demo role.")
                                             )
-
-                                        "Invoices" -> {
-                                            LaunchedEffect(Unit) { invoiceBrowserVm.ensureLoaded() }
-                                            InvoicesScreen(
-                                                state = invoiceBrowserState,
-                                                edit = { editor = it },
-                                                detail = { selectedApiInvoice = it },
-                                                updateQuery = invoiceBrowserVm::setQuery,
-                                                previousPage = invoiceBrowserVm::previousPage,
-                                                nextPage = invoiceBrowserVm::nextPage,
-                                                retry = invoiceBrowserVm::retry,
-                                            )
+                                            TextButton({ navigate("Dashboard") }) {
+                                                Text(L("Dashboard"))
+                                            }
                                         }
-
-                                        "Customers" -> {
-                                            LaunchedEffect(Unit) { customerVm.ensureLoaded() }
-                                            CustomersScreen(
-                                                state = customerState,
-                                                edit = { editor = it },
-                                                detail = { selectedApiCustomer = it },
-                                                setSearch = customerVm::setSearch,
-                                                previousPage = customerVm::previousPage,
-                                                nextPage = customerVm::nextPage,
-                                                retry = customerVm::retry,
-                                                offline = connection.offline,
-                                            )
-                                        }
-
-                                        "Inventory" -> {
-                                            LaunchedEffect(Unit) { inventoryVm.ensureLoaded() }
-                                            InventoryScreen(
-                                                inventoryState, inventoryVm::search, inventoryVm::filter,
-                                                adjust = { stockAdjustmentOpen = true },
-                                                detail = { selectedApiProduct = it },
-                                                previous = inventoryVm::previousPage, next = inventoryVm::nextPage,
-                                                retry = inventoryVm::refresh,
-                                            )
-                                        }
-
-                                        "Products" -> {
-                                            LaunchedEffect(Unit) { productsVm.ensureLoaded() }
-                                            ProductsScreen(
-                                                productsState, productsVm::search, productsVm::category,
-                                                add = { productCreationOpen = true },
-                                                detail = { selectedApiProduct = it },
-                                                previous = productsVm::previousPage, next = productsVm::nextPage,
-                                                retry = productsVm::refresh,
-                                            )
-                                        }
-
-                                        "Statements" -> StatementsScreen(statementsVm)
-
-                                        "Payments" -> {
-                                            LaunchedEffect(Unit) { paymentsVm.ensureLoaded() }
-                                            PaymentsScreen(paymentsState, paymentsVm,
-                                                create = { editor = Editor("Payment") },
-                                                detail = { selectedApiPaymentId = it },
-                                            )
-                                        }
-
-                                        "Credit notes" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
-                                            refunds = false, onChanged = { paymentsChanged(); inventoryChanged() },
-                                        )
-                                        "Refunds" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
-                                            refunds = true, onChanged = ::paymentsChanged,
-                                        )
-
-                                        "Offline workspace" -> org.bayoumebytes.ledgerflow.features.offline.presentation.OfflineWorkspaceScreen(
-                                            onChanged = { refreshAfterInvoice(false); paymentsChanged() },
-                                        )
-
-                                        "Settings" ->
-                                            SettingsScreen(
-                                                state,
-                                                store,
-                                                logout,
-                                            ) { notify(store.simulateUpdate()) }
-
-                                        "More" ->
-                                            Column(
-                                                Modifier
-                                                    .verticalScroll(rememberScrollState())
-                                                    .padding(20.dp)
-                                            ) {
-                                                allowed
-                                                    .filter {
-                                                        it !in
-                                                                listOf(
-                                                                    "Dashboard",
-                                                                    "Invoices",
-                                                                    "Customers",
-                                                                    "Inventory",
-                                                                )
-                                                    }
-                                                    .forEach { p ->
-                                                        ListItem(
-                                                            headlineContent = { Text(L(p)) },
-                                                            leadingContent = { Glyph(p) },
-                                                            modifier =
-                                                                Modifier.clickable { navigate(p) },
-                                                        )
-                                                    }
-                                                TextButton(logout) { Text(L("Log out")) }
+                                    } else {
+                                        when (route) {
+                                            "Dashboard" -> {
+                                                LaunchedEffect(Unit) { invoiceVm.loadInvoices(); retryStock(); retryMetrics() }
+                                                Dashboard(
+                                                    state,
+                                                    { editor = it },
+                                                    { navigate(it) },
+                                                    { detail = it },
+                                                    invoiceState = invoiceState,
+                                                    retryInvoices = invoiceVm::loadInvoices,
+                                                    onInvoiceClick = { selectedApiInvoice = it },
+                                                    metricsState = metricsState,
+                                                    selectPeriod = selectPeriod,
+                                                    retryMetrics = retryMetrics,
+                                                    stockState = stockState,
+                                                    retryStock = retryStock,
+                                                    onProductClick = { selectedApiProduct = it },
+                                                )
                                             }
 
-                                        else ->
-                                            RecordDestination(
-                                                route,
-                                                state,
-                                                { editor = it },
-                                                { detail = it },
+                                            "Invoices" -> {
+                                                LaunchedEffect(Unit) { invoiceBrowserVm.ensureLoaded() }
+                                                InvoicesScreen(
+                                                    state = invoiceBrowserState,
+                                                    edit = { editor = it },
+                                                    detail = { selectedApiInvoice = it },
+                                                    updateQuery = invoiceBrowserVm::setQuery,
+                                                    previousPage = invoiceBrowserVm::previousPage,
+                                                    nextPage = invoiceBrowserVm::nextPage,
+                                                    retry = invoiceBrowserVm::retry,
+                                                )
+                                            }
+
+                                            "Customers" -> {
+                                                LaunchedEffect(Unit) { customerVm.ensureLoaded() }
+                                                CustomersScreen(
+                                                    state = customerState,
+                                                    edit = { editor = it },
+                                                    detail = { selectedApiCustomer = it },
+                                                    setSearch = customerVm::setSearch,
+                                                    previousPage = customerVm::previousPage,
+                                                    nextPage = customerVm::nextPage,
+                                                    retry = customerVm::retry,
+                                                    offline = connection.offline,
+                                                )
+                                            }
+
+                                            "Inventory" -> {
+                                                LaunchedEffect(Unit) { inventoryVm.ensureLoaded() }
+                                                InventoryScreen(
+                                                    inventoryState, inventoryVm::search, inventoryVm::filter,
+                                                    adjust = { stockAdjustmentOpen = true },
+                                                    detail = { selectedApiProduct = it },
+                                                    previous = inventoryVm::previousPage, next = inventoryVm::nextPage,
+                                                    retry = inventoryVm::refresh,
+                                                )
+                                            }
+
+                                            "Products" -> {
+                                                LaunchedEffect(Unit) { productsVm.ensureLoaded() }
+                                                ProductsScreen(
+                                                    productsState, productsVm::search, productsVm::category,
+                                                    add = { productCreationOpen = true },
+                                                    detail = { selectedApiProduct = it },
+                                                    previous = productsVm::previousPage, next = productsVm::nextPage,
+                                                    retry = productsVm::refresh,
+                                                )
+                                            }
+
+                                            "Statements" -> StatementsScreen(statementsVm)
+
+                                            "Payments" -> {
+                                                LaunchedEffect(Unit) { paymentsVm.ensureLoaded() }
+                                                PaymentsScreen(paymentsState, paymentsVm,
+                                                    create = { editor = Editor("Payment") },
+                                                    detail = { selectedApiPaymentId = it },
+                                                )
+                                            }
+
+                                            "Credit notes" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
+                                                refunds = false, refreshRequest = correctionRefresh, onChanged = { paymentsChanged(); inventoryChanged() },
                                             )
+                                            "Refunds" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
+                                                refunds = true, refreshRequest = correctionRefresh, onChanged = ::paymentsChanged,
+                                            )
+
+                                            "Offline workspace" -> org.bayoumebytes.ledgerflow.features.offline.presentation.OfflineWorkspaceScreen(
+                                                onChanged = { refreshAfterInvoice(false); paymentsChanged() },
+                                            )
+
+                                            "Settings" ->
+                                                SettingsScreen(
+                                                    state,
+                                                    store,
+                                                    logout,
+                                                ) { notify(store.simulateUpdate()) }
+
+                                            "More" ->
+                                                Column(
+                                                    Modifier
+                                                        .verticalScroll(rememberScrollState())
+                                                        .padding(20.dp)
+                                                ) {
+                                                    allowed
+                                                        .filter {
+                                                            it !in
+                                                                    listOf(
+                                                                        "Dashboard",
+                                                                        "Invoices",
+                                                                        "Customers",
+                                                                        "Inventory",
+                                                                    )
+                                                        }
+                                                        .forEach { p ->
+                                                            ListItem(
+                                                                headlineContent = { Text(L(p)) },
+                                                                leadingContent = { Glyph(p) },
+                                                                modifier =
+                                                                    Modifier.clickable { navigate(p) },
+                                                            )
+                                                        }
+                                                    TextButton(logout) { Text(L("Log out")) }
+                                                }
+
+                                            else ->
+                                                RecordDestination(
+                                                    route,
+                                                    state,
+                                                    { editor = it },
+                                                    { detail = it },
+                                                )
+                                        }
                                     }
                                 }
                             }
@@ -450,6 +558,7 @@ fun LedgerWorkspace(
                         notify("Invoice issued.")
                     },
                     onCreditChanged = { paymentsChanged(); inventoryChanged() },
+                    onPaymentSaved = { paymentsChanged(); notify("Payment recorded.") },
                     onVoided = {
                         refreshAfterInvoice(false)
                         val statement = statementsVm.statement.state.value

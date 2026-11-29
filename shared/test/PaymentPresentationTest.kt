@@ -3,38 +3,34 @@ package org.bayoumebytes.ledgerflow.features.payments.presentation
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.*
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.*
-import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
 
 class PaymentPresentationTest {
-    private fun invoice(id: String, due: String = "61.00") = InvoiceListItemDto(
-        id, "111.00", "ISSUED", "2026-12-20", "0.00", "USD", "111.00", due, false,
-        "2026-11-25", false, "Ahmad", "INV-$id", "PARTIALLY_PAID", 0,
-    )
+    private fun invoice(due: String = "61.00", currency: String = "USD") =
+        PayableInvoice("invoice-1", "INV-1", currency, due)
 
     @Test
     fun receiptBodyUsesExactStringsAndOnlyAllowedFields() {
-        val body = CreatePaymentRequest("customer-1", "USD", "50.00", "CASH", allocations = listOf(PaymentAllocationInput("invoice-1", "25.00")))
+        val body = CreatePaymentRequest("customer-1", "USD", "50.00", "CASH", allocations = listOf(PaymentAllocationInput("invoice-1", "50.00")))
         val json = Json.parseToJsonElement(Json.encodeToString(body)).jsonObject
         assertEquals(setOf("customerId", "currency", "amount", "paymentMethod", "allocations"), json.keys)
         assertEquals("50.00", json.getValue("amount").jsonPrimitive.content)
         assertTrue(json.getValue("amount").jsonPrimitive.isString)
         val allocation = json.getValue("allocations").jsonArray.single().jsonObject
         assertEquals(setOf("invoiceId", "paymentAmount"), allocation.keys)
-        assertEquals("25.00", allocation.getValue("paymentAmount").jsonPrimitive.content)
+        assertEquals("50.00", allocation.getValue("paymentAmount").jsonPrimitive.content)
     }
 
     @Test
-    fun allowsCustomerCreditAndValidatesCombinedAllocationsAgainstPaymentAndInvoices() {
-        val form = PaymentRecordState(amount = "50.00")
-        assertNull(form.validationError(true, false))
-        assertNotNull(form.validationError(false, false))
-        assertNotNull(form.validationError(true, true))
-        assertNull(form.copy(allocations = listOf(PaymentAllocationDraft(invoice("1"), "50.00"))).validationError(true, false))
-        assertNotNull(form.copy(allocations = listOf(PaymentAllocationDraft(invoice("1", "10.00"), "11.00"))).validationError(true, false))
-        assertNull(form.copy(allocations = listOf(PaymentAllocationDraft(invoice("1", "80000000000000.00"), "50.00"))).validationError(true, false))
-        assertNotNull(form.copy(allocations = listOf(PaymentAllocationDraft(invoice("1"), "30.00"), PaymentAllocationDraft(invoice("2"), "30.00"))).validationError(true, false))
+    fun requiresOneInvoiceAndCapsPaymentAtItsRemainingBalance() {
+        val form = PaymentRecordState(amount = "50.00", invoice = invoice())
+        assertNull(form.validationError())
+        assertNotNull(form.copy(invoice = null).validationError())
+        assertNotNull(form.copy(invoice = invoice(due = "49.99")).validationError())
+        assertNull(form.copy(invoice = invoice(due = "50.00")).validationError())
+        assertNull(form.copy(invoice = invoice(due = "80000000000000.00")).validationError())
     }
 
     @Test
@@ -44,7 +40,24 @@ class PaymentPresentationTest {
         assertEquals(3000000L, paymentUnits("3000000", "LBP"))
         assertNull(paymentUnits("3000000.50", "LBP"))
         assertNull(paymentUnits("99999999999999999999999", "USD"))
-        assertNotNull(PaymentRecordState(currency = "LBP", amount = "500", allocations = listOf(PaymentAllocationDraft(invoice("1"), "5"))).validationError(true, false))
+        assertNotNull(PaymentRecordState(amount = "500.01", invoice = invoice("500", "LBP")).validationError())
+        assertNull(PaymentRecordState(amount = "500", invoice = invoice("500.00", "LBP")).validationError())
+    }
+
+    @Test
+    fun pageTotalsCountOnlyPostedReceiptsInTheirOwnCurrency() {
+        val page = PaymentPageDto(
+            listOf(
+                PaymentListItemDto("1", amount = "50.00", currency = "USD", status = "REVERSED"),
+                PaymentListItemDto("2", amount = "10.01", currency = "USD", status = "POSTED"),
+                PaymentListItemDto("3", amount = "20.09", currency = "USD", status = "POSTED"),
+                PaymentListItemDto("4", amount = "4480000.00", currency = "LBP", status = "POSTED"),
+            ),
+            PaginationDto(1, 25, 4, 1, false),
+        )
+        assertEquals("30.10", page.receivedOnPage("USD"))
+        assertEquals("4480000", page.receivedOnPage("LBP"))
+        assertEquals("0.00", page.copy(data = page.data.take(1)).receivedOnPage("USD"))
     }
 
     @Test

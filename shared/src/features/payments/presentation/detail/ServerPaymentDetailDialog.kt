@@ -15,7 +15,6 @@ import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodLabel
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentCorrectionLabel
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
-import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 
 @Composable
 fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: () -> Unit) {
@@ -23,9 +22,7 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
     val presenter = remember(paymentId, scope) { PaymentDetailsPresenter(PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL), CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), paymentId, scope) }
     val state by presenter.state.collectAsStateWithLifecycle()
     var refund by remember(paymentId) { mutableStateOf(false) }
-    var allocate by remember(paymentId) { mutableStateOf(false) }
     var reverse by remember(paymentId) { mutableStateOf(false) }
-    var allocationId by remember(paymentId) { mutableStateOf<String?>(null) }
     LaunchedEffect(presenter) { presenter.load() }
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
     val payment = state.payment
@@ -34,11 +31,7 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
             initialPayment = payment, close = { refund = false; presenter.load() },
             onSaved = { refund = false; presenter.load(); onChanged() },
         )
-        allocate && payment != null -> PaymentRecordDialog(
-            close = { allocate = false; presenter.load() }, initialCustomer = state.customer, existing = payment,
-            onSaved = { allocate = false; presenter.load(); onChanged() },
-        )
-        reverse && payment != null -> PaymentReversalDialog(payment, allocationId,
+        reverse && payment != null -> PaymentReversalDialog(payment,
             close = { reverse = false; presenter.load() }, onSaved = { reverse = false; presenter.load(); onChanged() })
         else -> FormDialog("Payment", close) {
             when {
@@ -47,7 +40,7 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
                 payment != null -> {
                     Badge(if (payment.status == "REVERSED") "Reversed" else "Recorded")
                     Text(payment.reference ?: payment.id, style = MaterialTheme.typography.titleLarge.merge(LtrRecordTextStyle))
-                    InfoRow("Payment received", moneyOrMissing(payment.amount, payment.currency), true)
+                    InfoRow(if (payment.status == "REVERSED") "Amount" else "Payment received", moneyOrMissing(payment.amount, payment.currency), true)
                     InfoRow("Customer", state.customer?.name.detailValue())
                     InfoRow("Date", payment.paidAt?.substringBefore('T').detailValue())
                     InfoRow("Method", paymentMethodLabel(payment.paymentMethod))
@@ -61,8 +54,6 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
                         InfoRow("Current balance · الرصيد الحالي", state.balance?.let { balanceOrZero(it.summary?.netBalance, it.accountingCurrency) } ?: "—", true)
                     }
                     val native = payment.accounting != null && payment.status == "POSTED" && payment.version > 0
-                    if (native && (paymentUnits(payment.unallocatedAmount, payment.currency) ?: 0) > 0)
-                        Action("Allocate payment", { allocate = true }, false)
                     if (native && (org.bayoumebytes.ledgerflow.features.corrections.presentation.components.availableCreditUnits(payment.unallocatedAmount, payment.currency) ?: 0) > 0)
                         Action("Record refund", { refund = true }, false)
                     SectionLabel("Invoice allocations")
@@ -71,10 +62,9 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
                         InfoRow("Invoice", row.invoiceNumber ?: row.invoiceId)
                         InfoRow("Payment allocated", moneyOrMissing(row.paymentAmount, payment.currency))
                         InfoRow("Invoice amount", moneyOrMissing(row.invoiceAmount, row.invoiceCurrency))
-                        if (native && row.id != payment.id) TextButton({ allocationId = row.id; reverse = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Reverse allocation")) }
                     } } }
                     if (native && paymentUnits(payment.refundedAmount, payment.currency) == 0L)
-                        TextButton({ allocationId = null; reverse = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Reverse payment")) }
+                        TextButton({ reverse = true }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Reverse payment")) }
                     SectionLabel("Refund and reversal history")
                     val history = state.history
                     when {

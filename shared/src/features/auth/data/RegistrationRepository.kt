@@ -4,6 +4,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.*
 import io.ktor.http.*
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.encodeToString
@@ -65,12 +66,19 @@ class RegistrationRepository(
             if (response.status.value in setOf(400, 401, 403, 404, 422, 429)) store.clear()
             response.requireApiSuccess("Company creation failed.")
         }
-        val company = response.body<RegisteredCompany>()
-        store.write(json.encodeToString(CompanySetupAttempt(company.id)))
-        val updated = auth.me() ?: throw SetupSignInRequired()
-        check(updated.user.id == userId && updated.activeCompany?.id == company.id) {
-            "Your account is created. Check company status to finish setup."
+        val companyId = try {
+            response.body<RegisteredCompany>().id
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // The POST succeeded. Confirm membership even if its response body could not be read.
+            null
         }
+        if (companyId != null) store.write(json.encodeToString(CompanySetupAttempt(companyId)))
+        val updated = auth.me() ?: throw SetupSignInRequired()
+        if (updated.user.id != userId) throw SetupSignInRequired()
+        val activeCompany = updated.activeCompany ?: throw CompanySetupUnconfirmed()
+        if (companyId != null && activeCompany.id != companyId) throw CompanySetupUnconfirmed()
         store.clear()
         updated
     }

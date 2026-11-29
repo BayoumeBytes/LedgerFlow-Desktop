@@ -31,8 +31,12 @@ class AuthenticationTest {
         override suspend fun forgetIdentity() { identity = null }
         override suspend fun clearSession() { clears++; identity = null; remote = null }
     }
+    private var syncStatusRequests = 0
     private val noSync = object : SyncGateway {
-        override suspend fun status(): SyncStatusDto = error("not active")
+        override suspend fun status(): SyncStatusDto {
+            syncStatusRequests++
+            error("fixture has no sync service")
+        }
         override suspend fun bootstrap(): BootstrapDto = error("not active")
         override suspend fun feed(endpoint: String, after: String?): FeedPage = error("not active")
         override suspend fun detail(path: String): JsonObject = error("not active")
@@ -49,10 +53,9 @@ class AuthenticationTest {
         val offline = withTimeout(5_000) { vm.state.first { it is AuthState.SignedIn } as AuthState.SignedIn }
         assertTrue(offline.offline); assertFalse(runtime.state.value.validated)
         assertEquals("user-a", runtime.state.value.scope?.userId)
-        auth.failure = null; vm.checkSession()
+        auth.failure = null; vm.reconnect()
         withTimeout(5_000) { vm.state.first { it is AuthState.SignedIn && !it.offline } }
         assertTrue(runtime.state.value.validated)
-        vm.pause()
     }
     @Test fun unauthorizedDoesNotFallBackToCachedIdentity() = runBlocking {
         val auth = Auth(identity).apply { failure = ApiHttpException(401, "Unauthorized") }
@@ -99,14 +102,21 @@ class AuthenticationTest {
         assertTrue(database.partition(scoped).records.isEmpty())
         assertEquals("VIEWER", runtime.state.value.role)
     }
+    @Test fun companyCacheSyncRequiresExplicitRequest() = runBlocking {
+        val auth = Auth(identity)
+        val vm = LoginViewModel(auth, OfflineDatabase(MemorySnapshotStore()), OfflineRuntime(), noSync).also { models += it }
+        withTimeout(5_000) { vm.state.first { it is AuthState.SignedIn } }
+        assertEquals(0, syncStatusRequests)
+        vm.syncOfflineCache()
+        assertEquals(1, syncStatusRequests)
+    }
+
     @Test fun nullCompanyDoesNotStartCompanySynchronization() = runBlocking {
         val auth = Auth(identity.copy(activeCompany = null)); val runtime = OfflineRuntime()
         val vm = LoginViewModel(auth, OfflineDatabase(MemorySnapshotStore()), runtime, noSync).also { models += it }
-        vm.resume()
         withTimeout(5_000) { vm.state.first { it is AuthState.SignedIn } }
         assertNull(runtime.state.value.scope)
         assertTrue(runtime.state.value.validated)
-        vm.pause()
     }
 
 }

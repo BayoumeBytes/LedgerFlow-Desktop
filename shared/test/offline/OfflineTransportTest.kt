@@ -11,7 +11,6 @@ import io.ktor.util.date.GMTDate
 import io.ktor.utils.io.ByteReadChannel
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.*
-import kotlin.coroutines.coroutineContext
 import kotlin.test.*
 
 class OfflineTransportTest {
@@ -21,7 +20,7 @@ class OfflineTransportTest {
     private val scope = CacheScope("https://example.test/api/v1", "user-a", "company-a")
     private class Engine(val action: suspend (HttpRequestData) -> String) : HttpClientEngineBase("offline-test") {
         override val config = HttpClientEngineConfig()
-        override suspend fun execute(data: HttpRequestData) = HttpResponseData(HttpStatusCode.OK, GMTDate(), headersOf(HttpHeaders.ContentType, "application/json"), HttpProtocolVersion.HTTP_1_1, ByteReadChannel(action(data).encodeToByteArray()), kotlin.coroutines.coroutineContext)
+        override suspend fun execute(data: HttpRequestData) = HttpResponseData(HttpStatusCode.OK, GMTDate(), headersOf(HttpHeaders.ContentType, "application/json"), HttpProtocolVersion.HTTP_1_1, ByteReadChannel(action(data).encodeToByteArray()), callContext())
     }
     private fun client(db: OfflineDatabase, runtime: OfflineRuntime, action: suspend (HttpRequestData) -> String) =
         HttpClient(OfflineHttpEngine(Engine(action), db, runtime, WriteJournal(db), Url(scope.environment)))

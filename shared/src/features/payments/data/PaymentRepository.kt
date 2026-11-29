@@ -52,12 +52,12 @@ class PaymentRepository(private val client: HttpClient, private val baseUrl: Str
         response.requireApiSuccess("Could not load payment corrections: HTTP ${response.status.value}")
         return response.body<PaymentCorrectionPageDto>()
     }
-    suspend fun eligibleInvoices(customerId: String, currency: String): List<InvoiceListItemDto> {
+    suspend fun eligibleInvoices(customerId: String): List<InvoiceListItemDto> {
         val records = mutableListOf<InvoiceListItemDto>()
         var page = 1
         while (true) {
             val response = client.get("$root/customers/$customerId/invoices") {
-                parameter("page", page); parameter("pageSize", 100); parameter("status", "ISSUED"); parameter("currency", currency)
+                parameter("page", page); parameter("pageSize", 100); parameter("status", "ISSUED")
             }
             response.requireApiSuccess("Could not load customer invoices: HTTP ${response.status.value}")
             val result = response.body<InvoicePageDto>()

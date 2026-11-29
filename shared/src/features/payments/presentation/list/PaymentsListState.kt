@@ -9,7 +9,4 @@ data class PaymentsListState(
     val loading: Boolean = true,
     val result: PaymentPageDto? = null,
     val error: String? = null,
-    val totals: Map<String, String>? = null,
-    val totalsLoading: Boolean = true,
-    val totalsError: String? = null,
 )

@@ -18,7 +18,7 @@ import org.bayoumebytes.ledgerflow.features.corrections.presentation.refund.Refu
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.refund.RefundEditorDialog
 
 @Composable
-fun CorrectionsRoute(refunds: Boolean, onChanged: () -> Unit) {
+fun CorrectionsRoute(refunds: Boolean, refreshRequest: Int, onChanged: () -> Unit) {
     val vm: CorrectionListViewModel = viewModel(key = "corrections-$refunds") {
         CorrectionListViewModel(CorrectionRepository(ApiClient.httpClient, ApiConfig.BASE_URL), refunds)
     }
@@ -26,7 +26,7 @@ fun CorrectionsRoute(refunds: Boolean, onChanged: () -> Unit) {
     var create by remember { mutableStateOf(false) }
     var selected by remember { mutableStateOf<String?>(null) }
     // Returning from other screens can follow an invoice issue, credit or refund; reload authoritative data.
-    LaunchedEffect(vm) { vm.refresh() }
+    LaunchedEffect(vm, refreshRequest) { if (!state.loading) vm.refresh() }
     fun changed() { vm.refresh(); onChanged() }
     CorrectionsScreen(refunds, state, create = { create = true }, detail = { selected = it },
         filter = vm::filter, previous = vm::previous, next = vm::next, retry = vm::refresh)

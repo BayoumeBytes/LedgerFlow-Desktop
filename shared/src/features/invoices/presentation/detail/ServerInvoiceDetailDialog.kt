@@ -13,10 +13,13 @@ import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteDetailDialog
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.invoicePaymentLabel
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PayableInvoice
+import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 
 /** Fetch the detail contract independently from the list summary. */
 @Composable
-fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}, onIssued: () -> Unit = {}, onCreditChanged: () -> Unit = {}, onDraftChanged: (Boolean) -> Unit = {}) {
+fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}, onIssued: () -> Unit = {}, onCreditChanged: () -> Unit = {}, onDraftChanged: (Boolean) -> Unit = {}, onPaymentSaved: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val presenter = remember(invoiceId, scope) {
         InvoiceDetailPresenter(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope)
@@ -33,7 +36,19 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
     var draftAction by remember(invoiceId) { mutableStateOf<String?>(null) }
     var creditOpen by remember(invoiceId) { mutableStateOf(false) }
+    var paymentOpen by remember(invoiceId) { mutableStateOf(false) }
     val invoice = state.invoice
+    val payableInvoice = invoice?.let { PayableInvoice.from(it) }
+    val customerId = invoice?.customer?.id
+    if (paymentOpen && payableInvoice != null && customerId != null) {
+        PaymentRecordDialog(
+            initialCustomer = CustomerDto(customerId, name = invoice.customer.name),
+            initialInvoice = payableInvoice,
+            close = { paymentOpen = false },
+            onSaved = { paymentOpen = false; presenter.load(invoiceId); onPaymentSaved() },
+        )
+        return
+    }
     val selectedNoteId = selectedCreditNote
     if (selectedNoteId != null) {
         CreditNoteDetailDialog(
@@ -59,6 +74,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         return
     }
     InvoiceDetailDialog(
+        recordPayment = { paymentOpen = true }.takeIf { payableInvoice != null && customerId != null },
         editDraft = { draftAction = "edit" }, deleteDraft = { draftAction = "delete" },
         beginIssue = presenter::beginIssue, cancelIssue = presenter::cancelIssue,
         confirmIssue = { presenter.confirmIssue { history.load(); onIssued() } }, createCredit = { creditOpen = true },
@@ -72,6 +88,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
 
 @Composable
 private fun InvoiceDetailDialog(
+    recordPayment: (() -> Unit)?,
     editDraft: () -> Unit, deleteDraft: () -> Unit,
     beginIssue: () -> Unit, cancelIssue: () -> Unit, confirmIssue: () -> Unit, createCredit: () -> Unit,
     creditNotes: InvoiceCreditNotesState, selectCreditNote: (String) -> Unit,
@@ -96,6 +113,7 @@ private fun InvoiceDetailDialog(
                 val document = invoice.toDocumentState()
                 InvoiceDocument(document)
                 InvoiceBalanceSummary(document)
+                if (!state.voidConfirming && recordPayment != null) Action("Record payment", recordPayment)
                 InvoiceCreditNotesSection(creditNotes, showEmpty = document.credited != null,
                     select = selectCreditNote, retry = retryCreditNotes,
                     previous = previousCreditNotes, next = nextCreditNotes)
