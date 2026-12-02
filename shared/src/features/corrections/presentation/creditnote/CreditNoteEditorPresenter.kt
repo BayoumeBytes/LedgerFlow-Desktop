@@ -32,8 +32,9 @@ class CreditNoteEditorPresenter(
     private var submitRequest: Job? = null
     private val editable get() = !state.value.submitting && !state.value.locked && !state.value.stale && !state.value.completed
     fun start() {
-        if (existing != null && state.value.invoice == null) selectInvoice(existing.invoiceId)
-        else if (state.value.invoice != null) loadPreviouslyCredited(state.value.invoice.id)
+        val invoice = state.value.invoice
+        if (existing != null && invoice == null) selectInvoice(existing.invoiceId)
+        else if (invoice != null) loadPreviouslyCredited(invoice.id)
         else loadInvoices()
     }
     fun retry() {

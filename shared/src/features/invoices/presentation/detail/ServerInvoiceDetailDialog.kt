@@ -3,6 +3,7 @@ package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.bayoumebytes.ledgerflow.app.L
