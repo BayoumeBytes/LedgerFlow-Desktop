@@ -36,6 +36,7 @@ import org.bayoumebytes.ledgerflow.features.inventory.presentation.list.Inventor
 import org.bayoumebytes.ledgerflow.features.products.presentation.stock.StockAttentionViewModel
 
 import org.bayoumebytes.ledgerflow.features.reports.data.ReportsRepository
+import org.bayoumebytes.ledgerflow.features.reports.presentation.ReportsViewModel
 import org.bayoumebytes.ledgerflow.features.dashboard.presentation.DashboardMetricsViewModel
 
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
@@ -100,8 +101,13 @@ fun App() {
         StockAttentionViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
 
+    val reportsRepository = remember { ReportsRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
+    val reportsVm: ReportsViewModel = viewModel {
+        ReportsViewModel(reportsRepository, CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
+    val reportsState by reportsVm.state.collectAsStateWithLifecycle()
     val metricsVm: DashboardMetricsViewModel = viewModel {
-        DashboardMetricsViewModel(ReportsRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+        DashboardMetricsViewModel(reportsRepository)
     }
     val metricsState by metricsVm.state.collectAsStateWithLifecycle()
 
@@ -113,7 +119,7 @@ fun App() {
     LaunchedEffect(identityKey) {
         // Hide the workspace until every previous-account presentation holder has been cleared.
         invoiceVm.clear(); stockVm.clear(); metricsVm.clear(); invoiceBrowserVm.clear()
-        customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear(); expensesVm.clear()
+        customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear(); expensesVm.clear(); reportsVm.clear()
         boundIdentity = identityKey
     }
     LedgerTheme(state.theme) {
@@ -177,6 +183,8 @@ fun App() {
                             paymentsState = paymentsState,
                             expensesVm = expensesVm,
                             expensesState = expensesState,
+                            reportsVm = reportsVm,
+                            reportsState = reportsState,
                             stockState = stockState,
                             retryStock = stockVm::loadStockAttention,
                             metricsState = metricsState,
