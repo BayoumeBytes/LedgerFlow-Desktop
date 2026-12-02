@@ -107,7 +107,7 @@ fun App() {
     }
     val reportsState by reportsVm.state.collectAsStateWithLifecycle()
     val metricsVm: DashboardMetricsViewModel = viewModel {
-        DashboardMetricsViewModel(reportsRepository)
+        DashboardMetricsViewModel(reportsRepository, CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val metricsState by metricsVm.state.collectAsStateWithLifecycle()
 

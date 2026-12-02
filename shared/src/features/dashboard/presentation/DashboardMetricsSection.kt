@@ -12,7 +12,14 @@ import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
 
-private data class DashboardMetric(val title: String, val amounts: Map<String, String>?, val note: String)
+private data class DashboardMetric(
+    val title: String,
+    val amounts: Map<String, String>?,
+    val note: String,
+    val loading: Boolean = false,
+    val unavailable: Boolean = false,
+    val showZero: Boolean = false,
+)
 
 @Composable
 fun DashboardMetricsSection(state: DashboardMetricsState, retry: () -> Unit) {
@@ -20,8 +27,18 @@ fun DashboardMetricsSection(state: DashboardMetricsState, retry: () -> Unit) {
     val metrics = listOf(
         DashboardMetric("Invoiced sales", report?.sales?.invoicedSales, "Posted invoices in period"),
         DashboardMetric("Payments received", report?.collections?.totalReceived, "Cash collected in period"),
-        // The operational /reports response does not contain a receivables balance.
-        DashboardMetric("Outstanding balances", null, "Not included in this report"),
+        DashboardMetric(
+            "Outstanding balances",
+            state.outstandingBalances,
+            when {
+                state.balancesError != null -> state.balancesError
+                state.balancesLoading -> "Loading customer balances"
+                else -> "Positive customer balances due"
+            },
+            loading = state.balancesLoading,
+            unavailable = state.balancesError != null,
+            showZero = !state.balancesLoading && state.balancesError == null,
+        ),
         DashboardMetric("Expenses", report?.expenses?.totalExpenses, "Recorded in period"),
     )
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -69,7 +86,12 @@ private fun Metric(metric: DashboardMetric, modifier: Modifier) {
         ).orEmpty()
         Column(Modifier.padding(top = 16.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (amounts.isEmpty()) Text(
-                "—", style = LtrRecordTextStyle, fontSize = 25.sp, fontWeight = FontWeight.SemiBold,
+                when {
+                    metric.loading -> "Loading…"
+                    metric.unavailable -> "Unavailable"
+                    metric.showZero -> "0"
+                    else -> "—"
+                }, style = LtrRecordTextStyle, fontSize = 25.sp, fontWeight = FontWeight.SemiBold,
             )
             amounts.forEachIndexed { index, (currency, amount) ->
                 Text(

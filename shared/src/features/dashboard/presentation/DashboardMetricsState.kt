@@ -23,5 +23,8 @@ data class DashboardMetricsState(
     val period: DashboardPeriod = DashboardPeriod.ThisYear,
     val loading: Boolean = true,
     val report: ReportsDto? = null,
+    val balancesLoading: Boolean = true,
+    val outstandingBalances: Map<String, String>? = null,
+    val balancesError: String? = null,
     val error: String? = null,
 )

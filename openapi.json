@@ -5411,7 +5411,24 @@
                 "type": "object",
                 "properties": {
                   "logo": {
-                    "type": ["string", "null"]
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https?://",
+                        "maxLength": 2048,
+                        "description": "Existing externally hosted image URL."
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 2796224,
+                        "pattern": "^data:image/(png|jpeg|webp);base64,",
+                        "description": "Base64 data URI. PNG, JPEG, and WebP are accepted, up to 2 MB decoded. The server stores it and returns an authenticated company logo URL."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "additionalDetails": {
                     "type": ["string", "null"]
@@ -5680,7 +5697,24 @@
                 "type": "object",
                 "properties": {
                   "logo": {
-                    "type": ["string", "null"]
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https?://",
+                        "maxLength": 2048,
+                        "description": "Existing externally hosted image URL."
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 2796224,
+                        "pattern": "^data:image/(png|jpeg|webp);base64,",
+                        "description": "Base64 data URI. PNG, JPEG, and WebP are accepted, up to 2 MB decoded. The server stores it and returns an authenticated company logo URL."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "email": {
                     "type": ["string", "null"]
@@ -6155,6 +6189,57 @@
           },
           "500": {
             "$ref": "#/components/responses/Problem500"
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{companyId}/logo": {
+      "get": {
+        "tags": ["Companies"],
+        "summary": "Get the authenticated company logo",
+        "description": "Returns the image uploaded for the company in the authenticated active company. Requires active company membership.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "companyId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Company logo image.",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
           }
         }
       }
@@ -6774,7 +6859,7 @@
           },
           "canVoid": {
             "type": "boolean",
-            "description": "Whether this caller can void the current invoice. Requires owner/admin, authoritative ledger, a native issued invoice with a valid version and original posting, no active settlements or issued credit notes, and no stock deductions. Eligibility and version are rechecked on submission."
+            "description": "Whether this owner/admin caller can void the current issued invoice. Requires an authoritative ledger, a native issued invoice with a valid version and original posting, no active settlements or issued credit notes, and active products for any stock reversals. Voiding reverses invoice stock movements atomically; eligibility and version are rechecked on submission."
           },
           "description": {
             "type": "string"
