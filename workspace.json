@@ -45,6 +45,7 @@
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/github/javakeyring/java-keyring/1.0.4/java-keyring-1.0.4.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-compose-desktop/2.9.2/navigation-compose-desktop-2.9.2.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-desktop/1.12.0-alpha03/material3-desktop-1.12.0-alpha03.jar",
@@ -95,7 +96,101 @@
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
     "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar",
-    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar"
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
+    "/home/codespace/Android/Sdk/platforms/android-37.0/android.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.13.0/activity-1.13.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.18.0/core-ktx-1.18.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/components/components-resources-android/1.12.1/components-resources-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.18.0/core-1.18.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.0.0/navigationevent-compose-android-1.0.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.0.0/navigationevent-android-1.0.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-livedata-core/2.11.0/lifecycle-livedata-core-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-annotation-android/1.12.1/runtime-annotation-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-compose-android/1.4.0/savedstate-compose-android-1.4.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-retain-android/1.12.1/runtime-retain-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-ktx-android/2.11.0/lifecycle-runtime-ktx-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-android/1.12.0-alpha03/material3-android-1.12.0-alpha03/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-android/1.2.0/hot-reload-runtime-api-android-1.2.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/profileinstaller/profileinstaller/1.4.0/profileinstaller-1.4.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/tracing/tracing/1.2.0/tracing-1.2.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-compose-android/2.9.7/navigation-compose-android-2.9.7/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/libs/repackaged.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.13.0/activity-ktx-1.13.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/autofill/autofill/1.0.0/autofill-1.0.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-ktx/2.11.0/lifecycle-viewmodel-ktx-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window/1.5.0/window-1.5.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material3/material3-android/1.5.0-alpha22/material3-android-1.5.0-alpha22/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-common-android/2.9.7/navigation-common-android-2.9.7/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-runtime-android/2.9.7/navigation-runtime-android-2.9.7/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-process/2.11.0/lifecycle-process-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-android/1.1.0/graphics-shapes-android-1.1.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-android/1.2.0/hot-reload-annotations-android-1.2.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-android/5.3.2/okhttp-android-5.3.2/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window-core-android/1.5.0/window-core-android-1.5.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.4.20/kotlin-stdlib-jdk7-2.4.20.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.4.20/kotlin-stdlib-jdk8-2.4.20.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar",
+    "/workspaces/LedgerFlow-Desktop/build/tasks/_androidApp_prepareAndroidDebug/gradle-project/build/_androidApp/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+    "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar"
   ],
   "modules": [
     {
@@ -407,6 +502,12 @@
         {
           "type": "library",
           "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-swing/1.11.0/kotlinx-coroutines-swing-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -981,6 +1082,12 @@
         },
         {
           "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/github/javakeyring/java-keyring/1.0.4/java-keyring-1.0.4.jar",
           "scope": "compile",
           "isExported": false
@@ -1526,6 +1633,2155 @@
           "sourceRoots": [
             {
               "path": "/workspaces/LedgerFlow-Desktop/shared/test@jvm",
+              "type": "java-test"
+            }
+          ],
+          "excludedPatterns": [],
+          "excludedUrls": []
+        }
+      ]
+    },
+    {
+      "name": "androidApp.android.main",
+      "type": "JAVA_MODULE",
+      "facets": [],
+      "dependencies": [
+        {
+          "type": "moduleSource"
+        },
+        {
+          "type": "sdk",
+          "name": "Kotlin Toolchain JDK /usr/local/sdkman/candidates/java/current",
+          "kind": "JavaSDK"
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/Android/Sdk/platforms/android-37.0/android.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.13.0/activity-1.13.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.18.0/core-ktx-1.18.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/components/components-resources-android/1.12.1/components-resources-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.18.0/core-1.18.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.0.0/navigationevent-compose-android-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.0.0/navigationevent-android-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-livedata-core/2.11.0/lifecycle-livedata-core-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-annotation-android/1.12.1/runtime-annotation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-compose-android/1.4.0/savedstate-compose-android-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-retain-android/1.12.1/runtime-retain-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-ktx-android/2.11.0/lifecycle-runtime-ktx-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-android/1.12.0-alpha03/material3-android-1.12.0-alpha03/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-android/1.2.0/hot-reload-runtime-api-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/profileinstaller/profileinstaller/1.4.0/profileinstaller-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/tracing/tracing/1.2.0/tracing-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-compose-android/2.9.7/navigation-compose-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/libs/repackaged.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.13.0/activity-ktx-1.13.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/autofill/autofill/1.0.0/autofill-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-ktx/2.11.0/lifecycle-viewmodel-ktx-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window/1.5.0/window-1.5.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material3/material3-android/1.5.0-alpha22/material3-android-1.5.0-alpha22/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-common-android/2.9.7/navigation-common-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-runtime-android/2.9.7/navigation-runtime-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-process/2.11.0/lifecycle-process-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-android/1.1.0/graphics-shapes-android-1.1.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-android/1.2.0/hot-reload-annotations-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-android/5.3.2/okhttp-android-5.3.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window-core-android/1.5.0/window-core-android-1.5.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.4.20/kotlin-stdlib-jdk7-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.4.20/kotlin-stdlib-jdk8-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/collection/collection-jvm/1.5.0/collection-jvm-1.5.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/workspaces/LedgerFlow-Desktop/build/tasks/_androidApp_prepareAndroidDebug/gradle-project/build/_androidApp/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "module",
+          "name": "shared.android.main",
+          "scope": "compile",
+          "isExported": false,
+          "isTestJar": false
+        }
+      ],
+      "contentRoots": [
+        {
+          "path": "/workspaces/LedgerFlow-Desktop/androidApp/src",
+          "sourceRoots": [
+            {
+              "path": "/workspaces/LedgerFlow-Desktop/androidApp/src",
+              "type": "java-source"
+            }
+          ],
+          "excludedPatterns": [],
+          "excludedUrls": []
+        }
+      ]
+    },
+    {
+      "name": "shared.android.main",
+      "type": "JAVA_MODULE",
+      "facets": [],
+      "dependencies": [
+        {
+          "type": "moduleSource"
+        },
+        {
+          "type": "sdk",
+          "name": "Kotlin Toolchain JDK /usr/local/sdkman/candidates/java/current",
+          "kind": "JavaSDK"
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/Android/Sdk/platforms/android-37.0/android.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-android/1.12.0-alpha03/material3-android-1.12.0-alpha03/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/components/components-resources-android/1.12.1/components-resources-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-android/1.2.0/hot-reload-runtime-api-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-compose-android/2.9.7/navigation-compose-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-common-android/2.9.7/navigation-common-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-runtime-android/2.9.7/navigation-runtime-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material3/material3-android/1.5.0-alpha22/material3-android-1.5.0-alpha22/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-android/1.1.0/graphics-shapes-android-1.1.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-retain-android/1.12.1/runtime-retain-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-compose-android/1.4.0/savedstate-compose-android-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-android/1.2.0/hot-reload-annotations-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-android/5.3.2/okhttp-android-5.3.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-ktx/2.11.0/lifecycle-viewmodel-ktx-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-ktx-android/2.11.0/lifecycle-runtime-ktx-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-annotation-android/1.12.1/runtime-annotation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-livedata-core/2.11.0/lifecycle-livedata-core-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/libs/repackaged.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/autofill/autofill/1.0.0/autofill-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/profileinstaller/profileinstaller/1.4.0/profileinstaller-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window/1.5.0/window-1.5.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/tracing/tracing/1.2.0/tracing-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-process/2.11.0/lifecycle-process-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window-core-android/1.5.0/window-core-android-1.5.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.4.20/kotlin-stdlib-jdk7-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.4.20/kotlin-stdlib-jdk8-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-core-jvm/3.4.3/ktor-client-core-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-content-negotiation-jvm/3.4.3/ktor-client-content-negotiation-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-json-jvm/3.4.3/ktor-serialization-kotlinx-json-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-okhttp-jvm/3.4.3/ktor-client-okhttp-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/collection/collection-jvm/1.5.0/collection-jvm-1.5.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-http-jvm/3.4.3/ktor-http-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-http-cio-jvm/3.4.3/ktor-http-cio-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-events-jvm/3.4.3/ktor-events-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websocket-serialization-jvm/3.4.3/ktor-websocket-serialization-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-sse-jvm/3.4.3/ktor-sse-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-jvm/3.4.3/ktor-serialization-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-jvm/3.4.3/ktor-serialization-kotlinx-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-utils-jvm/3.4.3/ktor-utils-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-network-jvm/3.4.3/ktor-network-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-io-jvm/3.4.3/ktor-io-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websockets-jvm/3.4.3/ktor-websockets-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedandroiddebug/kotlin-output",
+          "scope": "compile",
+          "isExported": true
+        }
+      ],
+      "contentRoots": [
+        {
+          "path": "/workspaces/LedgerFlow-Desktop/shared/src@android",
+          "sourceRoots": [
+            {
+              "path": "/workspaces/LedgerFlow-Desktop/shared/src@android",
+              "type": "java-source"
+            }
+          ],
+          "excludedPatterns": [],
+          "excludedUrls": []
+        },
+        {
+          "path": "/workspaces/LedgerFlow-Desktop/build/generated/shared/android/src/compose/resources/collectors",
+          "sourceRoots": [
+            {
+              "path": "/workspaces/LedgerFlow-Desktop/build/generated/shared/android/src/compose/resources/collectors",
+              "type": "java-source"
+            }
+          ],
+          "excludedPatterns": [],
+          "excludedUrls": []
+        }
+      ]
+    },
+    {
+      "name": "shared.android.test",
+      "type": "JAVA_MODULE",
+      "facets": [],
+      "dependencies": [
+        {
+          "type": "moduleSource"
+        },
+        {
+          "type": "sdk",
+          "name": "Kotlin Toolchain JDK /usr/local/sdkman/candidates/java/current",
+          "kind": "JavaSDK"
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/Android/Sdk/platforms/android-37.0/android.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-android/1.12.0-alpha03/material3-android-1.12.0-alpha03/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/components/components-resources-android/1.12.1/components-resources-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-android/1.2.0/hot-reload-runtime-api-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-compose-android/2.9.7/navigation-compose-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-common-android/2.9.7/navigation-common-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-runtime-android/2.9.7/navigation-runtime-android-2.9.7/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material3/material3-android/1.5.0-alpha22/material3-android-1.5.0-alpha22/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-android/1.1.0/graphics-shapes-android-1.1.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-retain-android/1.12.1/runtime-retain-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-compose-android/1.4.0/savedstate-compose-android-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-android/1.2.0/hot-reload-annotations-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-android/5.3.2/okhttp-android-5.3.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-ktx/2.11.0/lifecycle-viewmodel-ktx-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-ktx-android/2.11.0/lifecycle-runtime-ktx-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-annotation-android/1.12.1/runtime-annotation-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-livedata-core/2.11.0/lifecycle-livedata-core-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/libs/repackaged.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/autofill/autofill/1.0.0/autofill-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/profileinstaller/profileinstaller/1.4.0/profileinstaller-1.4.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window/1.5.0/window-1.5.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/tracing/tracing/1.2.0/tracing-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-process/2.11.0/lifecycle-process-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window-core-android/1.5.0/window-core-android-1.5.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.4.20/kotlin-stdlib-jdk7-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.4.20/kotlin-stdlib-jdk8-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test-junit5/2.4.20/kotlin-test-junit5-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test/2.4.20/kotlin-test-2.4.20.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-core-jvm/3.4.3/ktor-client-core-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-content-negotiation-jvm/3.4.3/ktor-client-content-negotiation-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-json-jvm/3.4.3/ktor-serialization-kotlinx-json-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-okhttp-jvm/3.4.3/ktor-client-okhttp-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/junit/platform/junit-platform-commons/1.10.1/junit-platform-commons-1.10.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/collection/collection-jvm/1.5.0/collection-jvm-1.5.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-http-jvm/3.4.3/ktor-http-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-http-cio-jvm/3.4.3/ktor-http-cio-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-events-jvm/3.4.3/ktor-events-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websocket-serialization-jvm/3.4.3/ktor-websocket-serialization-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-sse-jvm/3.4.3/ktor-sse-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-jvm/3.4.3/ktor-serialization-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-jvm/3.4.3/ktor-serialization-kotlinx-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-utils-jvm/3.4.3/ktor-utils-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-network-jvm/3.4.3/ktor-network-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-io-jvm/3.4.3/ktor-io-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websockets-jvm/3.4.3/ktor-websockets-jvm-3.4.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedandroidTestdebug/kotlin-output",
+          "scope": "compile",
+          "isExported": true
+        },
+        {
+          "type": "module",
+          "name": "shared.android.main",
+          "scope": "compile",
+          "isExported": false,
+          "isTestJar": false
+        }
+      ],
+      "contentRoots": [
+        {
+          "path": "/workspaces/LedgerFlow-Desktop/shared/test@android",
+          "sourceRoots": [
+            {
+              "path": "/workspaces/LedgerFlow-Desktop/shared/test@android",
               "type": "java-test"
             }
           ],
@@ -2094,6 +4350,19 @@
       "roots": [
         {
           "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
@@ -2762,6 +5031,1254 @@
         }
       ],
       "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/Android/Sdk/platforms/android-37.0/android.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/Android/Sdk/platforms/android-37.0/android.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.13.0/activity-1.13.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.13.0/activity-1.13.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.18.0/core-ktx-1.18.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.18.0/core-ktx-1.18.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/components/components-resources-android/1.12.1/components-resources-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/components/components-resources-android/1.12.1/components-resources-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.18.0/core-1.18.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.18.0/core-1.18.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.0.0/navigationevent-compose-android-1.0.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.0.0/navigationevent-compose-android-1.0.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.0.0/navigationevent-android-1.0.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.0.0/navigationevent-android-1.0.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-livedata-core/2.11.0/lifecycle-livedata-core-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-livedata-core/2.11.0/lifecycle-livedata-core-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-annotation-android/1.12.1/runtime-annotation-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-annotation-android/1.12.1/runtime-annotation-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-compose-android/1.4.0/savedstate-compose-android-1.4.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-compose-android/1.4.0/savedstate-compose-android-1.4.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-retain-android/1.12.1/runtime-retain-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-retain-android/1.12.1/runtime-retain-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose-android/2.11.0/lifecycle-runtime-compose-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-ktx-android/2.11.0/lifecycle-runtime-ktx-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-ktx-android/2.11.0/lifecycle-runtime-ktx-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-android/2.11.0/lifecycle-runtime-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-android/1.12.0-alpha03/material3-android-1.12.0-alpha03/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-android/1.12.0-alpha03/material3-android-1.12.0-alpha03/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-android/1.2.0/hot-reload-runtime-api-android-1.2.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-android/1.2.0/hot-reload-runtime-api-android-1.2.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/profileinstaller/profileinstaller/1.4.0/profileinstaller-1.4.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/profileinstaller/profileinstaller/1.4.0/profileinstaller-1.4.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/tracing/tracing/1.2.0/tracing-1.2.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/tracing/tracing/1.2.0/tracing-1.2.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-compose-android/2.9.7/navigation-compose-android-2.9.7/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-compose-android/2.9.7/navigation-compose-android-2.9.7/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.11.0/lifecycle-viewmodel-savedstate-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/libs/repackaged.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0/libs/repackaged.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.13.0/activity-ktx-1.13.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.13.0/activity-ktx-1.13.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/autofill/autofill/1.0.0/autofill-1.0.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/autofill/autofill/1.0.0/autofill-1.0.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-ktx/2.11.0/lifecycle-viewmodel-ktx-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-ktx/2.11.0/lifecycle-viewmodel-ktx-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window/1.5.0/window-1.5.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window/1.5.0/window-1.5.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material3/material3-android/1.5.0-alpha22/material3-android-1.5.0-alpha22/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material3/material3-android/1.5.0-alpha22/material3-android-1.5.0-alpha22/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-common-android/2.9.7/navigation-common-android-2.9.7/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-common-android/2.9.7/navigation-common-android-2.9.7/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-runtime-android/2.9.7/navigation-runtime-android-2.9.7/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigation/navigation-runtime-android/2.9.7/navigation-runtime-android-2.9.7/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-process/2.11.0/lifecycle-process-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-process/2.11.0/lifecycle-process-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-android/1.1.0/graphics-shapes-android-1.1.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-android/1.1.0/graphics-shapes-android-1.1.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-android/1.2.0/hot-reload-annotations-android-1.2.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-android/1.2.0/hot-reload-annotations-android-1.2.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-compose-android/2.11.0/lifecycle-viewmodel-compose-android-2.11.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-android/5.3.2/okhttp-android-5.3.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-android/5.3.2/okhttp-android-5.3.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window-core-android/1.5.0/window-core-android-1.5.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window-core-android/1.5.0/window-core-android-1.5.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.4.20/kotlin-stdlib-jdk7-2.4.20.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.4.20/kotlin-stdlib-jdk7-2.4.20.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.4.20/kotlin-stdlib-jdk8-2.4.20.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.4.20/kotlin-stdlib-jdk8-2.4.20.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/workspaces/LedgerFlow-Desktop/build/tasks/_androidApp_prepareAndroidDebug/gradle-project/build/_androidApp/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/workspaces/LedgerFlow-Desktop/build/tasks/_androidApp_prepareAndroidDebug/gradle-project/build/_androidApp/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedandroiddebug/kotlin-output",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedandroiddebug/kotlin-output",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedandroidTestdebug/kotlin-output",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedandroidTestdebug/kotlin-output",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
     }
   ],
   "sdks": [
@@ -2854,6 +6371,97 @@
       "additionalVisibleModuleNames": [],
       "productionOutputPath": null,
       "testOutputPath": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedjvmTest/kotlin-output",
+      "sourceSetNames": [],
+      "isTestModule": true,
+      "externalProjectId": "shared",
+      "isHmppEnabled": true,
+      "pureKotlinSourceFolders": [],
+      "kind": "default",
+      "compilerArguments": "J{\"jvmTarget\":\"25\",\"multiPlatform\":true,\"pluginClasspaths\":[\"/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-serialization-compiler-plugin-embeddable/2.4.20/kotlin-serialization-compiler-plugin-embeddable-2.4.20.jar\",\"/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-compose-compiler-plugin-embeddable/2.4.20/kotlin-compose-compiler-plugin-embeddable-2.4.20.jar\"],\"pluginOptions\":[\"plugin:androidx.compose.compiler.plugins.kotlin:generateFunctionKeyMetaAnnotations=true\",\"plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true\"]}",
+      "additionalArguments": null,
+      "scriptTemplates": null,
+      "scriptTemplatesClasspath": null,
+      "copyJsLibraryFiles": false,
+      "outputDirectoryForJsLibraryFiles": null,
+      "targetPlatform": null,
+      "externalSystemRunTasks": [],
+      "version": 5,
+      "flushNeeded": false
+    },
+    {
+      "name": "Kotlin",
+      "module": "androidApp.android.main",
+      "sourceRoots": [
+        "/workspaces/LedgerFlow-Desktop/androidApp/src"
+      ],
+      "configFileItems": [],
+      "useProjectSettings": false,
+      "implementedModuleNames": [],
+      "dependsOnModuleNames": [],
+      "additionalVisibleModuleNames": [],
+      "productionOutputPath": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/androidAppandroiddebug/kotlin-output",
+      "testOutputPath": null,
+      "sourceSetNames": [],
+      "isTestModule": false,
+      "externalProjectId": "androidApp",
+      "isHmppEnabled": false,
+      "pureKotlinSourceFolders": [],
+      "kind": "default",
+      "compilerArguments": "J{\"jvmTarget\":\"25\",\"pluginClasspaths\":[\"/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-compose-compiler-plugin-embeddable/2.4.20/kotlin-compose-compiler-plugin-embeddable-2.4.20.jar\"],\"pluginOptions\":[\"plugin:androidx.compose.compiler.plugins.kotlin:generateFunctionKeyMetaAnnotations=true\",\"plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true\"]}",
+      "additionalArguments": null,
+      "scriptTemplates": null,
+      "scriptTemplatesClasspath": null,
+      "copyJsLibraryFiles": false,
+      "outputDirectoryForJsLibraryFiles": null,
+      "targetPlatform": null,
+      "externalSystemRunTasks": [],
+      "version": 5,
+      "flushNeeded": false
+    },
+    {
+      "name": "Kotlin",
+      "module": "shared.android.main",
+      "sourceRoots": [
+        "/workspaces/LedgerFlow-Desktop/shared/src@android",
+        "/workspaces/LedgerFlow-Desktop/build/generated/shared/android/src/compose/resources/collectors"
+      ],
+      "configFileItems": [],
+      "useProjectSettings": false,
+      "implementedModuleNames": [],
+      "dependsOnModuleNames": [],
+      "additionalVisibleModuleNames": [],
+      "productionOutputPath": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedandroiddebug/kotlin-output",
+      "testOutputPath": null,
+      "sourceSetNames": [],
+      "isTestModule": false,
+      "externalProjectId": "shared",
+      "isHmppEnabled": true,
+      "pureKotlinSourceFolders": [],
+      "kind": "default",
+      "compilerArguments": "J{\"jvmTarget\":\"25\",\"multiPlatform\":true,\"pluginClasspaths\":[\"/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-serialization-compiler-plugin-embeddable/2.4.20/kotlin-serialization-compiler-plugin-embeddable-2.4.20.jar\",\"/home/codespace/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-compose-compiler-plugin-embeddable/2.4.20/kotlin-compose-compiler-plugin-embeddable-2.4.20.jar\"],\"pluginOptions\":[\"plugin:androidx.compose.compiler.plugins.kotlin:generateFunctionKeyMetaAnnotations=true\",\"plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true\"]}",
+      "additionalArguments": null,
+      "scriptTemplates": null,
+      "scriptTemplatesClasspath": null,
+      "copyJsLibraryFiles": false,
+      "outputDirectoryForJsLibraryFiles": null,
+      "targetPlatform": null,
+      "externalSystemRunTasks": [],
+      "version": 5,
+      "flushNeeded": false
+    },
+    {
+      "name": "Kotlin",
+      "module": "shared.android.test",
+      "sourceRoots": [
+        "/workspaces/LedgerFlow-Desktop/shared/test@android"
+      ],
+      "configFileItems": [],
+      "useProjectSettings": false,
+      "implementedModuleNames": [],
+      "dependsOnModuleNames": [],
+      "additionalVisibleModuleNames": [],
+      "productionOutputPath": null,
+      "testOutputPath": "/workspaces/LedgerFlow-Desktop/build/artifacts/CompiledJvmArtifact/sharedandroidTestdebug/kotlin-output",
       "sourceSetNames": [],
       "isTestModule": true,
       "externalProjectId": "shared",

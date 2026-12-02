@@ -17,7 +17,7 @@ fun initializeLocalDatabase(context: Context) {
         }
         override fun onOpen(db: SQLiteDatabase) {
             super.onOpen(db)
-            db.execSQL("PRAGMA busy_timeout=5000")
+            db.rawQuery("PRAGMA busy_timeout=5000", null).use { it.moveToFirst() }
         }
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
     }
