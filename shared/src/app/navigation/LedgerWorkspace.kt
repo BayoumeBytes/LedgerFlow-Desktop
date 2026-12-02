@@ -74,7 +74,6 @@ fun LedgerWorkspace(
     session: LoginResponse,
     logout: () -> Unit,
     reconnect: suspend () -> Unit,
-    syncOfflineCache: () -> Unit,
     invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel,
     invoiceBrowserState: InvoiceBrowserState,
     invoiceBrowserVm: InvoiceBrowserViewModel,
@@ -149,7 +148,7 @@ fun LedgerWorkspace(
     var correctionRefresh by remember { mutableIntStateOf(0) }
     var reconnecting by remember { mutableStateOf(false) }
     val refreshable = page in allowed && when (page) {
-        "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Credit notes", "Refunds", "Offline workspace" -> true
+        "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Credit notes", "Refunds" -> true
         "Statements" -> statementState.customerId != null
         else -> false
     }
@@ -161,16 +160,11 @@ fun LedgerWorkspace(
         "Products" -> productsState.loading
         "Payments" -> paymentsState.loading
         "Statements" -> statementState.loading
-        "Offline workspace" -> connection.syncing
         else -> false
     }
 
     suspend fun refreshPage(manual: Boolean) {
         if (!refreshable || loadingPage) return
-        if (page == "Offline workspace") {
-            if (manual) syncOfflineCache()
-            return
-        }
         if (connection.offline) {
             reconnecting = true
             try { reconnect() } finally { reconnecting = false }
@@ -195,7 +189,7 @@ fun LedgerWorkspace(
     val refreshCurrentPage by rememberUpdatedState<suspend (Boolean) -> Unit> { refreshPage(it) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(page, refreshable, lifecycle) {
-        if (refreshable && page != "Offline workspace") {
+        if (refreshable) {
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 refreshCurrentPage(false)
             }
@@ -465,10 +459,6 @@ fun LedgerWorkspace(
                                             )
                                             "Refunds" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
                                                 refunds = true, refreshRequest = correctionRefresh, onChanged = ::paymentsChanged,
-                                            )
-
-                                            "Offline workspace" -> org.bayoumebytes.ledgerflow.features.offline.presentation.OfflineWorkspaceScreen(
-                                                onChanged = { refreshAfterInvoice(false); paymentsChanged() },
                                             )
 
                                             "Settings" ->

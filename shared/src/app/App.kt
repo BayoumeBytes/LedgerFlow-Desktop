@@ -156,7 +156,6 @@ fun App() {
                             session = current.session,
                             logout = authViewModel::signOut,
                             reconnect = authViewModel::reconnect,
-                            syncOfflineCache = authViewModel::syncOfflineCache,
                             invoiceState = invoiceState,
                             invoiceVm = invoiceVm,
                             invoiceBrowserState = invoiceBrowserState,

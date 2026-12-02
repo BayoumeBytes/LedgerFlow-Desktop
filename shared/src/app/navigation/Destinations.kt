@@ -3,7 +3,6 @@ package org.bayoumebytes.ledgerflow.app.navigation
 val Pages =
     listOf(
         "Dashboard",
-        "Offline workspace",
         "Invoices",
         "Customers",
         "Products",
