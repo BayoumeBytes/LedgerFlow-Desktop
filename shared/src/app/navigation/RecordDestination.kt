@@ -9,12 +9,14 @@ import org.bayoumebytes.ledgerflow.app.navigation.Editor
 import org.bayoumebytes.ledgerflow.core.model.*
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesScreen
+import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesListState
+import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesViewModel
 import org.bayoumebytes.ledgerflow.features.reports.presentation.ReportsScreen
 
 @Composable
-fun RecordDestination(page: String, state: DemoState, edit: (Editor) -> Unit, detail: (Editor) -> Unit) {
+fun RecordDestination(page: String, state: DemoState, expensesState: ExpensesListState, expensesVm: ExpensesViewModel, createExpense: () -> Unit, online: Boolean, edit: (Editor) -> Unit, detail: (Editor) -> Unit) {
     when (page) {
-        "Expenses" -> ExpensesScreen(state, edit, detail)
+        "Expenses" -> ExpensesScreen(expensesState, expensesVm, createExpense, online)
         "Reports" -> ReportsScreen(state)
     }
 }

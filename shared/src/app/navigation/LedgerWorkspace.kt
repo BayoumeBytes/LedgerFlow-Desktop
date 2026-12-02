@@ -65,6 +65,8 @@ import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsV
 import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsListState
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 import org.bayoumebytes.ledgerflow.features.payments.presentation.detail.ServerPaymentDetailDialog
+import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesListState
+import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,6 +88,8 @@ fun LedgerWorkspace(
     statementsVm: StatementsViewModel,
     paymentsVm: PaymentsViewModel,
     paymentsState: PaymentsListState,
+    expensesVm: ExpensesViewModel,
+    expensesState: ExpensesListState,
     stockState: StockAttentionState,
     retryStock: () -> Unit,
     metricsState: DashboardMetricsState,
@@ -148,7 +152,7 @@ fun LedgerWorkspace(
     var correctionRefresh by remember { mutableIntStateOf(0) }
     var reconnecting by remember { mutableStateOf(false) }
     val refreshable = page in allowed && when (page) {
-        "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Credit notes", "Refunds" -> true
+        "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Expenses", "Credit notes", "Refunds" -> true
         "Statements" -> statementState.customerId != null
         else -> false
     }
@@ -159,6 +163,7 @@ fun LedgerWorkspace(
         "Inventory" -> inventoryState.loading
         "Products" -> productsState.loading
         "Payments" -> paymentsState.loading
+        "Expenses" -> expensesState.loading
         "Statements" -> statementState.loading
         else -> false
     }
@@ -181,6 +186,7 @@ fun LedgerWorkspace(
             "Inventory" -> inventoryVm.refresh()
             "Products" -> productsVm.refresh()
             "Payments" -> paymentsVm.refresh()
+            "Expenses" -> expensesVm.refresh()
             "Statements" -> statementsVm.statement.refresh()
             "Credit notes", "Refunds" -> correctionRefresh++
         }
@@ -499,6 +505,10 @@ fun LedgerWorkspace(
                                                 RecordDestination(
                                                     route,
                                                     state,
+                                                    expensesState,
+                                                    expensesVm,
+                                                    { editor = Editor("Expense") },
+                                                    !connection.offline,
                                                     { editor = it },
                                                     { detail = it },
                                                 )
@@ -594,7 +604,7 @@ fun LedgerWorkspace(
                         selectedApiPaymentId = receipts.singleOrNull()?.id
                         notify("Payment recorded.")
                     },
-                ) else key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
+                ) else key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, expensesVm = expensesVm, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
                     customerVm.refreshAfterCreate()
                     retryMetrics()
                 }) }

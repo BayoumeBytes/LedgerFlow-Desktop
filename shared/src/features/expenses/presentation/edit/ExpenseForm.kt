@@ -5,45 +5,55 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
-import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.model.DemoDate
+import org.bayoumebytes.ledgerflow.core.model.parseMoney
+import org.bayoumebytes.ledgerflow.core.model.moneyInput
 import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.expenses.data.dto.CreateExpenseRequest
+import kotlin.random.Random
 
 @Composable
-internal fun ColumnScope.ExpenseForm(expense: Expense?, save: (Expense) -> Unit) {
-    var category by remember { mutableStateOf(expense?.category ?: "Office supplies") };
-    var amount by remember { mutableStateOf(expense?.let { moneyInput(it.amount) } ?: "") };
-    var date by remember { mutableStateOf(expense?.date ?: DemoDate.Today) };
-    var method by remember { mutableStateOf(expense?.method ?: "Cash") };
-    var reference by remember { mutableStateOf(expense?.reference ?: "") };
-    var notes by remember { mutableStateOf(expense?.notes ?: "") };
-    var error by remember { mutableStateOf<String?>(null) }
-    Field("Category", category, { category = it }); Field(
-        "Amount · USD",
-        amount,
-        { amount = it }); Field("Date · YYYY-MM-DD", date, { date = it });
-    val methods = listOf("Cash", "Bank transfer", "Card"); SelectField(
-        "Method",
-        method,
-        methods,
-        { method = methods[it] }); Field("Reference", reference, { reference = it }); Field(
-        "Notes",
-        notes,
-        { notes = it },
-        single = false
-    ); ErrorText(error); Action("Save expense",
-        {
-            val a =
-                parseMoney(amount); if (category.isBlank() || a == null || a <= 0 || !DemoDate.valid(date) || date > DemoDate.Today) error =
-            "Enter a category, positive amount and valid date." else save(
-            Expense(
-                expense?.id ?: 0,
-                category.trim(),
-                a,
-                date,
-                method,
-                reference.trim(),
-                notes.trim()
-            )
+internal fun ColumnScope.ExpenseForm(
+    busy: Boolean,
+    error: String?,
+    save: (CreateExpenseRequest, String) -> Unit,
+) {
+    var category by remember { mutableStateOf("") }
+    var amount by remember { mutableStateOf("") }
+    var date by remember { mutableStateOf(DemoDate.Today) }
+    var method by remember { mutableStateOf("Cash") }
+    var reference by remember { mutableStateOf("") }
+    var notes by remember { mutableStateOf("") }
+    var validationError by remember { mutableStateOf<String?>(null) }
+    val operationId = remember { List(32) { Random.nextInt(16).toString(16) }.joinToString("") }
+
+    Field("Category", category, { category = it })
+    Field("Amount · USD", amount, { amount = it })
+    Field("Date · YYYY-MM-DD", date, { date = it })
+    val methods = listOf("Cash", "Bank transfer", "Card", "Other")
+    val apiMethods = listOf("CASH", "BANK_TRANSFER", "CARD", "OTHER")
+    SelectField("Method", method, methods, { method = methods[it] })
+    Field("Reference", reference, { reference = it })
+    Field("Notes", notes, { notes = it }, single = false)
+    ErrorText(error ?: validationError)
+    Action("Save expense", {
+        val cents = parseMoney(amount)
+        if (category.isBlank() || cents == null || cents <= 0 || !DemoDate.valid(date) || date > DemoDate.Today) {
+            validationError = "Enter a category, positive amount and valid date."
+            return@Action
+        }
+        validationError = null
+        save(
+            CreateExpenseRequest(
+                category = category.trim(),
+                amount = moneyInput(cents),
+                currency = "USD",
+                date = date,
+                paymentMethod = apiMethods[methods.indexOf(method)],
+                reference = reference.trim().ifBlank { null },
+                notes = notes.trim().ifBlank { null },
+            ),
+            operationId,
         )
-        })
+    }, enabled = !busy)
 }

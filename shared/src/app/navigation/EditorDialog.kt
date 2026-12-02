@@ -17,10 +17,12 @@ import org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment.Ad
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.InvoiceForm
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.CreateInvoiceRoute
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentForm
+import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesViewModel
 
 @Composable
-fun EditorDialog(editor: Editor, s: DemoState, store: DemoStore, close: () -> Unit, notify: (String) -> Unit, onInvoiceSaved: (Boolean) -> Unit = {}, onCustomerSaved: () -> Unit = {}) {
+fun EditorDialog(editor: Editor, s: DemoState, store: DemoStore, close: () -> Unit, notify: (String) -> Unit, expensesVm: ExpensesViewModel, onInvoiceSaved: (Boolean) -> Unit = {}, onCustomerSaved: () -> Unit = {}) {
     var editorBusy by remember { mutableStateOf(false) }
+    var expenseError by remember { mutableStateOf<String?>(null) }
     FormDialog(
         when (editor.kind) {
             "Invoice" -> if (editor.id == 0) "Create invoice" else "Edit draft"; "Customer" -> if (editor.id == 0) "Add customer" else "Edit customer"; "Product" -> if (editor.id == 0) "Add product" else "Edit product"; "Expense" -> if (editor.id == 0) "Add expense" else "Edit expense"; "Payment" -> "Record payment"; else -> "Adjust stock"
@@ -38,8 +40,20 @@ fun EditorDialog(editor: Editor, s: DemoState, store: DemoStore, close: () -> Un
                 s,
                 { store.saveProduct(it); close(); notify("Product saved.") })
 
-            "Expense" -> ExpenseForm(s.expenses.firstOrNull { it.id == editor.id },
-                { store.saveExpense(it); close(); notify("Expense saved.") })
+            "Expense" -> ExpenseForm(
+                busy = editorBusy,
+                error = expenseError,
+                save = { request, operationId ->
+                    editorBusy = true
+                    expenseError = null
+                    expensesVm.create(
+                        request,
+                        operationId,
+                        onSaved = { editorBusy = false; close(); notify("Expense saved.") },
+                        onError = { message -> editorBusy = false; expenseError = message },
+                    )
+                },
+            )
 
             "Adjustment" -> AdjustmentForm(editor.id, s, store, { close(); notify("Stock adjusted.") })
             "Invoice" -> if (editor.id == 0) CreateInvoiceRoute(

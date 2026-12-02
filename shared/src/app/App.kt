@@ -46,6 +46,8 @@ import org.bayoumebytes.ledgerflow.features.statements.presentation.StatementsVi
 
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsViewModel
+import org.bayoumebytes.ledgerflow.features.expenses.data.ExpenseRepository
+import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesViewModel
 
 @Composable
 @DevelopmentEntryPoint
@@ -79,6 +81,10 @@ fun App() {
         PaymentsViewModel(PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val paymentsState by paymentsVm.state.collectAsStateWithLifecycle()
+    val expensesVm: ExpensesViewModel = viewModel {
+        ExpensesViewModel(ExpenseRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
+    val expensesState by expensesVm.state.collectAsStateWithLifecycle()
     val statementsVm: StatementsViewModel = viewModel {
         StatementsViewModel(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), StatementRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
@@ -107,7 +113,7 @@ fun App() {
     LaunchedEffect(identityKey) {
         // Hide the workspace until every previous-account presentation holder has been cleared.
         invoiceVm.clear(); stockVm.clear(); metricsVm.clear(); invoiceBrowserVm.clear()
-        customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear()
+        customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear(); expensesVm.clear()
         boundIdentity = identityKey
     }
     LedgerTheme(state.theme) {
@@ -169,6 +175,8 @@ fun App() {
                             statementsVm = statementsVm,
                             paymentsVm = paymentsVm,
                             paymentsState = paymentsState,
+                            expensesVm = expensesVm,
+                            expensesState = expensesState,
                             stockState = stockState,
                             retryStock = stockVm::loadStockAttention,
                             metricsState = metricsState,
