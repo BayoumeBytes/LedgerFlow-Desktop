@@ -130,7 +130,7 @@ data class DemoState(
     val movements: List<Movement>,
     val company: Company = Company(),
     val role: DemoRole = DemoRole.Owner,
-    val theme: ThemeChoice = ThemeChoice.Light,
+    val theme: ThemeChoice = ThemeChoice.System,
     val arabic: Boolean = false,
     val syncRevision: Int = 0
 ) {

@@ -3,9 +3,16 @@ package org.bayoumebytes.ledgerflow.core.demo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.bayoumebytes.ledgerflow.core.model.*
+import org.bayoumebytes.ledgerflow.core.preferences.LocalAppPreferences
 
 class DemoStore {
-    private val mutable = MutableStateFlow(seed())
+    private val mutable = MutableStateFlow(
+        seed().copy(
+            theme = ThemeChoice.entries.firstOrNull { it.name == LocalAppPreferences.theme() }
+                ?: ThemeChoice.System,
+            arabic = LocalAppPreferences.isArabic(),
+        )
+    )
     val state = mutable.asStateFlow()
     private fun change(block: (DemoState) -> DemoState) {
         mutable.value = block(mutable.value)
@@ -15,7 +22,12 @@ class DemoStore {
         role: DemoRole = state.value.role,
         theme: ThemeChoice = state.value.theme,
         arabic: Boolean = state.value.arabic
-    ) = change { it.copy(role = role, theme = theme, arabic = arabic) }
+    ) = change {
+        val updated = it.copy(role = role, theme = theme, arabic = arabic)
+        LocalAppPreferences.setArabic(updated.arabic)
+        LocalAppPreferences.setTheme(updated.theme.name)
+        updated
+    }
 
     fun company(company: Company) = change { it.copy(company = company) }
     fun saveCustomer(customer: Customer) = change { s ->

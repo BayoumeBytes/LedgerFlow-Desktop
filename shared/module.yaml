@@ -28,6 +28,7 @@ dependencies@android:
 dependencies@jvm:
   - $libs.ktor.client.okhttp
   - $libs.kotlinx.coroutines.swing
+  - $libs.sqlite.jdbc
   - com.github.javakeyring:java-keyring:1.0.4
 
 dependencies@ios:

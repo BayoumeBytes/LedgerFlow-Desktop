@@ -2,8 +2,10 @@
 
 The frontend uses the existing Ktor client, constructor injection, Compose lifecycle integration,
 StateFlow presentation holders, and platform session-store implementations. No NestJS files were
-changed and no backend routes were added. Synchronization is HTTP pull only; there is no push,
-WebSocket, background financial posting, refresh-token flow, or saved-password login.
+changed and no backend routes were added. Synchronization is HTTP pull only; there is no direct
+client connection to PostgreSQL, push, WebSocket, background financial posting, refresh-token flow,
+or saved-password login. SQLite is the local store; the API's sync routes remain the boundary for
+exchanging changes with the server. SQLite does not replicate or synchronize itself with PostgreSQL.
 
 ## Authentication
 
@@ -43,20 +45,23 @@ synchronization. VIEWER sessions cannot send business writes; backend permission
 Every partition, local draft, pending operation, and cursor is keyed by API environment, user ID and
 company ID. In-flight HTTP results carry an authorization generation; results from an older session
 cannot populate the new session's UI. Presentation holders and navigation reset before a new identity
-is shown. Existing demo-only settings/expense/report state is separately scoped so local edits do not
-carry across accounts.
+is shown. Language and theme preferences are device-wide and persist across sign-in. Demo-only
+role/expense/report state remains separately scoped so local edits do not carry across accounts.
 
-`core/offline/OfflineDatabase.kt` persists an atomic JSON snapshot before publishing its in-memory
-revision. The snapshot holds active cache partitions, bootstrap stages, local invoice drafts, and the
-operation journal. Snapshot serialization runs outside the main dispatcher. A failed write does not
-advance the in-memory cursor. Unsupported/corrupt storage is reported rather than silently deleting
-financial requests whose results may be uncertain.
+`core/offline/OfflineDatabase.kt` persists its versioned JSON snapshot as one SQLite value before
+publishing its in-memory revision. The SQLite database also stores app language and theme
+preferences. The snapshot holds active cache partitions, bootstrap stages, local invoice drafts, and
+the operation journal. Snapshot serialization runs outside the main dispatcher. A failed write does
+not advance the in-memory cursor. Unsupported/corrupt storage is reported rather than silently
+deleting financial requests whose results may be uncertain. Existing platform cache files and
+language/theme preferences are migrated on first access.
 
-Android's bulk cache reuses Keystore encryption and atomic files. iOS uses an atomic Application
-Support file with data protection until first unlock and excludes it from backup. Desktop cookies
-remain in the OS keyring; its business-cache file has owner-only filesystem permissions. Desktop bulk
-cache is not encrypted by this implementation. Do not manually delete a cache with ambiguous writes
-without reviewing those operations against the server first.
+Android stores the bulk cache in SQLite under `noBackupFilesDir`; the serialized snapshot is
+encrypted with the existing device-bound Keystore AES-GCM key. iOS stores it in an Application
+Support SQLite database protected until first unlock and excluded from backup. Desktop cookies remain
+in the OS keyring; the SQLite database and parent directory have owner-only permissions. Desktop
+bulk cache is not encrypted by this implementation. Do not manually delete a cache with ambiguous
+writes without reviewing those operations against the server first.
 
 ## Pull synchronization
 
@@ -161,8 +166,9 @@ or with separate build directories to avoid the incremental snapshot conflict ob
 ## Limits
 
 - Foreground polling detects reconnect; there is no background service or public server push API.
-- JSON snapshots reuse the existing persistence foundation and are intended for moderate datasets;
-  large deployments need indexed storage and cache/journal retention policies.
+- SQLite currently stores the existing versioned JSON snapshot as a value, preserving bootstrap,
+  cursor, draft, and journal transaction semantics. It is not yet a normalized set of indexed business
+  tables; large deployments need that migration plus cache/journal retention policies.
 - Statements/reports that were never fetched for the requested range remain unavailable offline.
 - Existing demo-only expense/report/settings views are not converted to new server CRUD by this change;
   downloaded expenses are retained in the scoped sync cache. Demo data is not represented as synced data.
