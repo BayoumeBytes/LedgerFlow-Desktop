@@ -30,7 +30,7 @@ class CreditNoteDetailPresenter(private val repository: CorrectionRepository, pr
         val note = current.note ?: return
         if (current.submitting || current.locked || current.blocked || note.status != "DRAFT") return
         if (action != null && action !in listOf("issue", "delete")) return
-        if (action == "issue" && note.reasonCode == "PRODUCT_RETURN" && !note.restock) {
+        if (action == "issue" && note.reasonCode in listOf("PRODUCT_RETURN", "INCORRECT_QUANTITY") && !note.restock) {
             mutableState.value = current.copy(error = "Edit and save this draft to enable its stock return before issuing.")
             return
         }
@@ -42,7 +42,7 @@ class CreditNoteDetailPresenter(private val repository: CorrectionRepository, pr
         val note = current.note ?: return
         val action = current.confirmation ?: return
         if (current.submitting || current.blocked || current.deleted || note.status != "DRAFT") return
-        if (action == "issue" && note.reasonCode == "PRODUCT_RETURN" && !note.restock) return
+        if (action == "issue" && note.reasonCode in listOf("PRODUCT_RETURN", "INCORRECT_QUANTITY") && !note.restock) return
         mutableState.value = current.copy(submitting = true, locked = true, error = null)
         request = scope.launch {
             try {
@@ -53,7 +53,7 @@ class CreditNoteDetailPresenter(private val repository: CorrectionRepository, pr
                 val blocked = e.isStaleCorrection() || (action == "delete" && !rejected)
                 if (rejected) key = newIdempotencyKey()
                 mutableState.value = state.value.copy(submitting = false, locked = !rejected, blocked = blocked,
-                    error = if (blocked) "Credit note changed. Close and reload its details." else e.correctionMessage())
+                    error = e.correctionMessage())
                 return@launch
             }
             mutableState.value = state.value.copy(submitting = false, deleted = action == "delete", confirmation = null)

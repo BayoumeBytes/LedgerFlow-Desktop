@@ -9,6 +9,8 @@ import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.network.ApiClient
 import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.quantityFromUnits
+import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.quantityUnits
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteDetailDialog
@@ -79,6 +81,9 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         beginIssue = presenter::beginIssue, cancelIssue = presenter::cancelIssue,
         confirmIssue = { presenter.confirmIssue { history.load(); onIssued() } }, createCredit = { creditOpen = true },
         creditNotes = historyState, selectCreditNote = { selectedCreditNote = it },
+        creditedQuantities = historyState.creditedQuantities,
+        quantityHistoryLoading = historyState.quantityLoading,
+        quantityHistoryError = historyState.quantityError,
         retryCreditNotes = history::retry, previousCreditNotes = history::previous, nextCreditNotes = history::next,
         state = state, retry = { presenter.load(invoiceId) }, close = close,
         beginVoid = presenter::beginVoid, changeReason = presenter::changeReason,
@@ -92,6 +97,7 @@ private fun InvoiceDetailDialog(
     editDraft: () -> Unit, deleteDraft: () -> Unit,
     beginIssue: () -> Unit, cancelIssue: () -> Unit, confirmIssue: () -> Unit, createCredit: () -> Unit,
     creditNotes: InvoiceCreditNotesState, selectCreditNote: (String) -> Unit,
+    creditedQuantities: Map<String, String>, quantityHistoryLoading: Boolean, quantityHistoryError: String?,
     retryCreditNotes: () -> Unit, previousCreditNotes: () -> Unit, nextCreditNotes: () -> Unit,
     state: InvoiceDetailState, retry: () -> Unit, close: () -> Unit,
     beginVoid: () -> Unit, changeReason: (String) -> Unit, cancelVoid: () -> Unit, confirmVoid: () -> Unit,
@@ -113,6 +119,24 @@ private fun InvoiceDetailDialog(
                 val document = invoice.toDocumentState()
                 InvoiceDocument(document)
                 InvoiceBalanceSummary(document)
+                if (creditedQuantities.isNotEmpty() || quantityHistoryLoading || quantityHistoryError != null) {
+                    Panel {
+                        SectionLabel("Item quantities credited")
+                        Text(L("Issued credit note quantities reduce the amount still creditable on each invoice line."), color = Muted)
+                        if (quantityHistoryLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                        quantityHistoryError?.let { ErrorText(it) }
+                        if (creditedQuantities.isNotEmpty()) DataTable(
+                            listOf("Description", "Invoiced", "Credited", "Remaining"),
+                            invoice.items.mapNotNull { item ->
+                                val id = item.id ?: return@mapNotNull null
+                                val credited = creditedQuantities[id]?.let(::quantityUnits) ?: 0L
+                                if (credited == 0L) return@mapNotNull null
+                                val original = item.quantity?.let(::quantityUnits) ?: return@mapNotNull null
+                                listOf(item.description.detailValue(), item.quantity, quantityFromUnits(credited), quantityFromUnits((original - credited).coerceAtLeast(0L)))
+                            }, null,
+                        )
+                    }
+                }
                 if (!state.voidConfirming && recordPayment != null) Action("Record payment", recordPayment)
                 if (invoice.status == "ISSUED" || invoice.status == "VOIDED") InvoicePaymentsSection(invoice.id)
                 InvoiceCreditNotesSection(creditNotes, showEmpty = document.credited != null,

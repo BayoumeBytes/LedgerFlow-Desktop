@@ -47,7 +47,7 @@ private fun CreditNoteEditorScreen(
     val editable = !state.submitting && !state.locked && !state.stale
     FormDialog(if (editing) "Edit credit note" else "Create credit note", close,
         dismissEnabled = !state.submitting && (!state.locked || state.stale),
-        footer = { Button(save, enabled = !state.submitting && !state.stale && state.invoice != null && !state.completed) { Text(L("Save draft")) } },
+        footer = { Button(save, enabled = !state.submitting && !state.stale && state.invoice != null && !state.loadingCreditHistory && state.creditHistoryError == null && !state.completed) { Text(L("Save draft")) } },
     ) {
         Text(L("Select original invoice lines. The server calculates credit totals when issued."), color = Muted)
         if (selectInvoice) InvoicePicker(state, editable, search, reload, more, select)
@@ -56,34 +56,38 @@ private fun CreditNoteEditorScreen(
         if (invoice != null) {
             InfoRow("Invoice", invoice.invoiceNumber ?: invoice.id)
             InfoRow("Customer", invoice.customer?.name.detailValue())
-            if (editable) SelectField("Reason", creditReasonLabels[creditReasonCodes.indexOf(state.reasonCode).coerceAtLeast(0)], creditReasonLabels, reasonCode)
-            else InfoRow("Reason", L(creditReasonLabels[creditReasonCodes.indexOf(state.reasonCode).coerceAtLeast(0)]))
-            OutlinedTextField(state.reason, reason, enabled = editable, label = { Text(L("Reason")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
-            Text(L(if (state.restock)
-                "Returned sellable items are added back to stock when this credit note is issued."
-                else "Only Product return changes stock. For goods coming back, choose Product return and explain why in Reason."), color = Muted)
-            Text(L("Quantity preview covers this note only. Earlier credits are checked by the server."), color = Muted)
+            if (editable) SelectField("Credit type", creditReasonLabels[creditReasonCodes.indexOf(state.reasonCode).coerceAtLeast(0)], selectableCreditReasonLabels, reasonCode)
+            else InfoRow("Credit type", L(creditReasonLabels[creditReasonCodes.indexOf(state.reasonCode).coerceAtLeast(0)]))
+            SectionLabel("Credit behavior")
+            Text(L(state.quantityGuidance), color = Muted)
+            InfoRow("Stock effect", L(if (state.restock) "Stock is updated when issued; saving this draft changes nothing." else "No stock movement is recorded for this correction."))
+            OutlinedTextField(state.reason, reason, enabled = editable, label = { Text(L("Explanation")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
+            Text(L("Enter the quantity for this credit note. Previous issued credits are shown separately and are not subtracted from your entry."), color = Muted)
+            if (state.loadingCreditHistory) LinearProgressIndicator(Modifier.fillMaxWidth())
+            state.creditHistoryError?.let { ErrorText(it) }
+            if (state.creditHistoryError != null) TextButton(reload) { Text(L("Retry")) }
             invoice.items.forEach { line ->
                 val id = line.id
                 key(id ?: line.position) { Panel(Modifier.fillMaxWidth()) {
                     Text(line.description.detailValue(), style = MaterialTheme.typography.titleSmall.merge(RecordTextStyle))
                     InfoRow("Original quantity", line.quantity.detailValue())
                     if (id != null) {
+                        val originalUnits = line.quantity?.let(::quantityUnits)
+                        val previouslyCredited = state.previouslyCreditedQuantities[id].orEmpty()
+                        val creditedUnits = previouslyCredited.let(::quantityUnits) ?: 0L
+                        val availableUnits = originalUnits?.minus(creditedUnits)?.coerceAtLeast(0L)
+                        if (creditedUnits > 0) InfoRow("Previously credited", previouslyCredited)
+                        if (availableUnits != null) InfoRow("Available to credit", quantityFromUnits(availableUnits))
                         val entered = state.quantities[id].orEmpty()
                         OutlinedTextField(entered, { quantity(id, it) },
-                            enabled = editable, singleLine = true,
+                            enabled = editable && !state.loadingCreditHistory && state.creditHistoryError == null, singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = if (state.restock) KeyboardType.Number else KeyboardType.Decimal),
-                            label = { Text(L(if (state.restock) "Quantity returned" else "Quantity to credit")) },
+                            label = { Text(L(state.quantityLabel)) },
                             placeholder = { Text(L("e.g. 2")) },
-                            supportingText = { Text(L(if (state.restock)
-                                "Enter how many items came back, not how many are left."
-                                else "Enter how many units to credit, not how many are left.")) },
+                            supportingText = { Text(L(if (creditedUnits > 0 && availableUnits != null)
+                                "Enter units to credit on this note; prior issued credits are shown above."
+                                else state.quantityHint)) },
                             modifier = Modifier.fillMaxWidth())
-                        val remaining = remainingOriginalQuantity(line.quantity, entered)
-                        if (remaining != null) {
-                            InfoRow("Remaining from original quantity", remaining)
-                            Text("${line.quantity} − ${entered.trim().ifBlank { "0" }} = $remaining", style = LtrRecordTextStyle, color = Muted)
-                        }
                     } else Text(L("Original line ID is missing. This line cannot be credited."), color = MaterialTheme.colorScheme.error)
                 } }
             }

@@ -28,12 +28,14 @@ class CorrectionRepository(private val client: HttpClient, baseUrl: String) {
         response.requireApiSuccess("Could not load credit note: HTTP ${response.status.value}")
         return response.body()
     }
-    suspend fun invoiceCreditNotes(invoiceId: String, page: Int = 1): CorrectionPageDto {
+    suspend fun invoiceCreditNotes(invoiceId: String, page: Int = 1, pageSize: Int = 25, status: String? = null): CorrectionPageDto {
         require(page in 1..100_000)
+        require(pageSize in 1..100)
         val response = client.get("$root/invoices/$invoiceId/credit-notes") {
             parameter("page", page)
-            parameter("pageSize", 25)
+            parameter("pageSize", pageSize)
             parameter("sort", "-postedAt")
+            status?.takeIf { it.isNotBlank() }?.let { parameter("status", it) }
         }
         response.requireApiSuccess("Could not load invoice credit notes: HTTP ${response.status.value}")
         return response.body()
@@ -55,6 +57,8 @@ class CorrectionRepository(private val client: HttpClient, baseUrl: String) {
         response.requireApiSuccess("Could not delete credit note: HTTP ${response.status.value}")
     }
     suspend fun issue(id: String, version: Int, key: String) {
+        // The API applies a draft's linked stock return inside this issue transaction. Do not
+        // follow with /inventory/adjustments, which would split the correction or double-count stock.
         val response = client.post("$root/credit-notes/$id/issue") {
             contentType(ContentType.Application.Json); header("Idempotency-Key", key); setBody(IssueCreditNoteRequest(version))
         }

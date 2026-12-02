@@ -42,17 +42,24 @@ fun CreditNoteDetailDialog(id: String, close: () -> Unit, onChanged: () -> Unit)
             DataTable(listOf("Description", "Quantity", "Unit price", "Amount"), note.items.map {
                 listOf(it.description.detailValue(), it.quantity, moneyOrMissing(it.unitPrice, note.currency), moneyOrMissing(it.total, note.currency))
             }, null)
-            Panel(Modifier.fillMaxWidth()) {
-                InfoRow("Subtotal", moneyOrMissing(note.totals?.subtotal, note.currency))
-                InfoRow("Discount", moneyOrMissing(note.totals?.discount, note.currency))
-                InfoRow("Tax", moneyOrMissing(note.totals?.tax, note.currency))
-                InfoRow("Total", moneyOrMissing(note.totals?.total, note.currency), true)
+            if (note.totals != null) {
+                Panel(Modifier.fillMaxWidth()) {
+                    InfoRow("Subtotal", moneyOrMissing(note.totals.subtotal, note.currency))
+                    InfoRow("Discount", moneyOrMissing(note.totals.discount, note.currency))
+                    InfoRow("Tax", moneyOrMissing(note.totals.tax, note.currency))
+                    InfoRow("Total", moneyOrMissing(note.totals.total, note.currency), true)
+                }
+            } else if (note.status == "DRAFT") {
+                Text(L("Draft totals are calculated by the server when issued."), color = Muted)
+            } else {
+                Text(L("Totals were not provided by the server."), color = Muted)
             }
             if (note.status == "DRAFT") {
-                Text(L("Draft totals are calculated by the server when issued."), color = Muted)
+                if (note.reasonCode == "INCORRECT_QUANTITY")
+                    Text(L("This legacy draft uses Incorrect quantity. Edit and save it as Product return / quantity incorrect to return stock when issued."), color = Muted)
                 if (!state.blocked && state.confirmation == null) {
                     Action("Edit credit note", { edit = true }, false)
-                    if (note.reasonCode == "PRODUCT_RETURN" && !note.restock)
+                    if (note.reasonCode in listOf("PRODUCT_RETURN", "INCORRECT_QUANTITY") && !note.restock)
                         Text(L("Edit and save this draft to enable its stock return before issuing."), color = Muted)
                     else Action("Issue credit note", { presenter.confirm("issue") })
                     TextButton({ presenter.confirm("delete") }, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Delete draft")) }

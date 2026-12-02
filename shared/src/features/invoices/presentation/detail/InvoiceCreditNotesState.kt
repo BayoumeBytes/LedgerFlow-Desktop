@@ -7,4 +7,7 @@ data class InvoiceCreditNotesState(
     val page: Int = 1,
     val loading: Boolean = true,
     val error: String? = null,
+    val creditedQuantities: Map<String, String> = emptyMap(),
+    val quantityLoading: Boolean = false,
+    val quantityError: String? = null,
 )

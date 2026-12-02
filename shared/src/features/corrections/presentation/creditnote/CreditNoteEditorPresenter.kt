@@ -17,7 +17,10 @@ class CreditNoteEditorPresenter(
     private val existing: CreditNoteDetailDto?,
 ) {
     private val mutableState = MutableStateFlow(CreditNoteEditorState(
-        invoice = initialInvoice, reasonCode = existing?.reasonCode ?: "PRODUCT_RETURN",
+        invoice = initialInvoice,
+        // The retired reason now shares the return workflow. Saving an edited legacy draft
+        // upgrades it to PRODUCT_RETURN and enables the linked stock movement at issue time.
+        reasonCode = existing?.reasonCode?.let { if (it == "INCORRECT_QUANTITY") "PRODUCT_RETURN" else it } ?: "PRODUCT_RETURN",
         reason = existing?.reason.orEmpty(),
         quantities = existing?.items?.associate { it.invoiceItemId to it.quantity }.orEmpty(),
     ))
@@ -25,15 +28,18 @@ class CreditNoteEditorPresenter(
     private var key = newIdempotencyKey()
     private var listRequest: Job? = null
     private var detailRequest: Job? = null
+    private var creditHistoryRequest: Job? = null
     private var submitRequest: Job? = null
     private val editable get() = !state.value.submitting && !state.value.locked && !state.value.stale && !state.value.completed
     fun start() {
         if (existing != null && state.value.invoice == null) selectInvoice(existing.invoiceId)
-        else if (state.value.invoice == null) loadInvoices()
+        else if (state.value.invoice != null) loadPreviouslyCredited(state.value.invoice.id)
+        else loadInvoices()
     }
     fun retry() {
         val id = existing?.invoiceId
-        if (id != null) selectInvoice(id) else loadInvoices()
+        if (id != null) selectInvoice(id)
+        else state.value.invoice?.id?.let(::loadPreviouslyCredited) ?: loadInvoices()
     }
     fun search(value: String) {
         if (!editable || existing != null) return
@@ -62,22 +68,56 @@ class CreditNoteEditorPresenter(
     fun selectInvoice(id: String) {
         if (!editable || (existing != null && existing.invoiceId != id)) return
         detailRequest?.cancel()
+        creditHistoryRequest?.cancel()
         mutableState.value = state.value.copy(loadingInvoice = true, error = null, invoice = null,
-            quantities = existing?.items?.associate { it.invoiceItemId to it.quantity }.orEmpty())
+            quantities = existing?.items?.associate { it.invoiceItemId to it.quantity }.orEmpty(),
+            previouslyCreditedQuantities = emptyMap(), creditHistoryError = null, loadingCreditHistory = false)
         detailRequest = scope.launch {
             try {
                 val invoice = invoices.getInvoiceById(id)
                 check(invoice.status == "ISSUED") { "Credit notes require an issued invoice." }
-                mutableState.value = state.value.copy(loadingInvoice = false, invoice = invoice)
+                mutableState.value = state.value.copy(loadingInvoice = false, invoice = invoice, loadingCreditHistory = true)
+                loadPreviouslyCredited(id)
             } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 mutableState.value = state.value.copy(loadingInvoice = false, error = e.correctionMessage())
             }
         }
     }
+    private fun loadPreviouslyCredited(invoiceId: String) {
+        creditHistoryRequest?.cancel()
+        mutableState.value = state.value.copy(loadingCreditHistory = true, creditHistoryError = null)
+        creditHistoryRequest = scope.launch {
+            try {
+                val totals = mutableMapOf<String, Long>()
+                var page = 1
+                var pages: Int
+                do {
+                    val result = repository.invoiceCreditNotes(invoiceId, page, pageSize = 100, status = "ISSUED")
+                    pages = result.pagination.totalPages.coerceAtLeast(1)
+                    result.data.filter { it.status == "ISSUED" }.forEach { summary ->
+                        val detail = repository.creditNote(summary.id)
+                        if (detail.status == "ISSUED" && detail.invoiceId == invoiceId) {
+                            detail.items.forEach { item ->
+                                val units = quantityUnits(item.quantity) ?: error("An issued credit note has an invalid quantity.")
+                                totals[item.invoiceItemId] = (totals[item.invoiceItemId] ?: 0L) + units
+                            }
+                        }
+                    }
+                    page++
+                } while (page <= pages)
+                mutableState.value = state.value.copy(
+                    loadingCreditHistory = false,
+                    previouslyCreditedQuantities = totals.mapValues { quantityFromUnits(it.value) },
+                )
+            } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                mutableState.value = state.value.copy(loadingCreditHistory = false, creditHistoryError = e.correctionMessage())
+            }
+        }
+    }
     fun reason(value: String) { if (editable) mutableState.value = state.value.copy(reason = value.take(1000), error = null) }
     fun reasonCode(index: Int) {
-        if (editable && index in creditReasonCodes.indices) mutableState.value = state.value.copy(
-            reasonCode = creditReasonCodes[index])
+        if (editable && index in selectableCreditReasonCodes.indices) mutableState.value = state.value.copy(
+            reasonCode = selectableCreditReasonCodes[index])
     }
     fun quantity(id: String, value: String) {
         if (editable) mutableState.value = state.value.copy(quantities = state.value.quantities + (id to value.take(24)), error = null)
@@ -86,6 +126,10 @@ class CreditNoteEditorPresenter(
         val current = state.value
         val invoice = current.invoice
         if (current.submitting || current.completed || current.stale) return
+        if (current.loadingCreditHistory || current.creditHistoryError != null) {
+            mutableState.value = current.copy(error = "Load issued credit note quantities before saving.")
+            return
+        }
         val lines = current.quantities.filterValues { it.isNotBlank() && quantityUnits(it.trim()) != 0L }
         if (current.restock && lines.values.any { value ->
             quantityUnits(value.trim())?.let { it % 1_000_000L != 0L } == true
@@ -96,10 +140,12 @@ class CreditNoteEditorPresenter(
         val validLines = invoice != null && lines.isNotEmpty() && lines.size <= 100 && lines.all { (id, value) ->
             val qty = quantityUnits(value.trim())
             val original = invoice.items.find { it.id == id }?.quantity?.let(::quantityUnits)
-            qty != null && qty > 0 && original != null && qty <= original
+            val credited = current.previouslyCreditedQuantities[id]?.let(::quantityUnits) ?: 0L
+            val available = original?.minus(credited)
+            qty != null && qty > 0 && available != null && available >= 0 && qty <= available
         }
         if (invoice == null || !validLines || current.reason.trim().length !in 3..1000) {
-            mutableState.value = current.copy(error = "Choose invoice lines, enter valid quantities and a reason of 3 to 1000 characters.")
+            mutableState.value = current.copy(error = "Choose invoice lines, enter quantities within the remaining uncredited amount and a reason of 3 to 1000 characters.")
             return
         }
         val body = CreateCreditNoteRequest(invoice.id, current.reasonCode, current.reason.trim(),
@@ -115,12 +161,12 @@ class CreditNoteEditorPresenter(
                 val stale = existing != null && (!rejected || e.isStaleCorrection())
                 if (rejected) key = newIdempotencyKey()
                 mutableState.value = state.value.copy(submitting = false, locked = !rejected, stale = stale,
-                    error = if (stale) "Credit note changed. Close and reload its details." else e.correctionMessage())
+                    error = e.correctionMessage())
                 return@launch
             }
             mutableState.value = state.value.copy(submitting = false, completed = true)
             onSaved()
         }
     }
-    fun cancel() { listRequest?.cancel(); detailRequest?.cancel(); submitRequest?.cancel() }
+    fun cancel() { listRequest?.cancel(); detailRequest?.cancel(); creditHistoryRequest?.cancel(); submitRequest?.cancel() }
 }
