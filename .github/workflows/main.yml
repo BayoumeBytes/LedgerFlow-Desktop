@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build
-        run: ./kotlin.bat build -m desktopApp
+        run: ./kotlin.bat build -m desktopApp -p jvm -v release
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
