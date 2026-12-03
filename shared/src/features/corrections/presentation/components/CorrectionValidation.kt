@@ -21,6 +21,13 @@ internal fun quantityFromUnits(units: Long): String {
     return if (fraction.isEmpty()) whole.toString() else "$whole.$fraction"
 }
 
+internal fun remainingOriginalQuantity(originalQuantity: String?, returnedQuantity: String?): String? {
+    val originalUnits = originalQuantity?.let(::quantityUnits) ?: return null
+    val returnedUnits = if (returnedQuantity.isNullOrBlank()) 0L else quantityUnits(returnedQuantity) ?: return null
+    if (returnedUnits > originalUnits) return null
+    return quantityFromUnits(originalUnits - returnedUnits)
+}
+
 internal fun Exception.correctionMessage(): String =
     (this as? ApiHttpException)?.problem?.detail ?: message ?: "Could not save correction."
 
