@@ -1,6 +1,6 @@
 name: Build KMP (Toolchain)
 
-on: [pull_request]
+on: [push,pull_request]
 
 jobs:
   build-windows:
@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build
-        run: ./kotlin.bat build -m desktopApp -p jvm -v release
+        run: ./kotlin build -m desktopApp -p jvm -f executable-jar -v release
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
