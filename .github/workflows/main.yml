@@ -1,6 +1,6 @@
 name: Build KMP (Toolchain)
 
-on: [push, pull_request]
+on: [ pull_request]
 
 jobs:
   build-windows:
@@ -15,4 +15,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: desktopApp-windows
-          path: build/   
+          path: build/tasks
