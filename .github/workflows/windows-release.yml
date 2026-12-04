@@ -1,4 +1,4 @@
-name: Build KMP (Toolchain)
+name: windows-release kotlin build
 
 on: [push,pull_request,workflow_dispatch]
 
