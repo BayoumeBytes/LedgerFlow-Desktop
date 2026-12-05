@@ -2,6 +2,8 @@
 
 package org.bayoumebytes.ledgerflow.core.preferences
 
+import cnames.structs.sqlite3
+import cnames.structs.sqlite3_stmt
 import kotlinx.cinterop.*
 import platform.Foundation.*
 import sqlite3.*
