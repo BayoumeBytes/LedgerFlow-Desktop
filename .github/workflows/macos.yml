@@ -8,11 +8,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build
-        run: ./kotlin package -m iosApp -p iosArm64 -v debug --format=ipa
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild \
+            -project iosApp/module.xcodeproj \
+            -scheme app \
+            -configuration Debug \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/ios-derived \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Create unsigned IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          ditto build/ios-derived/Build/Products/Debug-iphoneos/LedgerFlow.app build/ipa/Payload/LedgerFlow.app
+          (cd build/ipa && zip -r ../LedgerFlow-unsigned.ipa Payload)
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: iosApp
-          path: build/tasks
+          name: iosApp-unsigned-ipa
+          path: build/
