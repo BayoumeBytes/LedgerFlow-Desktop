@@ -45,6 +45,6 @@ class ProductDetailPresenter(
             } catch (e: CancellationException) { throw e } catch (_: Exception) { mutableState.update { it.copy(movementsLoading = false, movementsError = "Could not load stock movements.") } }
         }
     }
-    fun acceptProduct(product: ProductListItemDto) { mutableState.update { it.copy(product = product, balance = it.balance?.copy(quantity = product.quantity, lowStockThreshold = product.lowStockThreshold, isLowStock = product.isLowStock)) } }
+    fun acceptProduct(product: ProductListItemDto) { mutableState.update { it.copy(product = product, balance = it.balance?.copy(lowStockThreshold = product.lowStockThreshold, isLowStock = product.isLowStock)) } }
     fun cancel() { request?.cancel(); historyRequest?.cancel() }
 }

@@ -39,7 +39,7 @@ class ProductPageDtoTest {
     fun decodesZeroStockAndKeepsPricesAsDecimalStrings() {
         val page = Json.decodeFromString<ProductPageDto>(response)
         val product = page.data.single()
-        assertEquals(0L, product.quantity)
+        assertEquals(0.0, product.quantity)
         assertEquals(5L, product.lowStockThreshold)
         assertTrue(product.isLowStock)
         assertTrue(product.tracksStock)
@@ -62,6 +62,13 @@ class ProductPageDtoTest {
         assertNull(product.costPrice)
         assertNull(product.sku)
         assertNull(product.lowStockThreshold)
+    }
+
+    @Test
+    fun decodesFractionalProductQuantity() {
+        val fractional = response.replace("\"quantity\": 0", "\"quantity\": 4.5")
+        val product = Json.decodeFromString<ProductPageDto>(fractional).data.single()
+        assertEquals(4.5, product.quantity)
     }
 
     @Test

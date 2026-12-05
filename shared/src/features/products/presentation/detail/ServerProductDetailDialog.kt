@@ -66,7 +66,8 @@ private fun ProductDetails(
                 InfoRow("Unit", product.unit)
                 InfoRow("Selling price", product.unitPrice.display(product.currency))
                 InfoRow("Cost", product.costPrice?.display(product.currency) ?: "—")
-                InfoRow("Stock on hand", (state.balance?.quantity ?: product.quantity).toString(), true)
+                val quantity = state.balance?.quantity?.toString() ?: product.quantity.toString().removeSuffix(".0")
+                InfoRow("Stock on hand", quantity, true)
                 InfoRow("Low-stock threshold", product.lowStockThreshold?.toString() ?: "—")
                 product.description?.takeIf { it.isNotBlank() }?.let { InfoRow("Description", it) }
                 ErrorText(state.balanceError)

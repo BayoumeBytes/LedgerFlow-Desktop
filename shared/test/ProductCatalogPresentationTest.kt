@@ -10,7 +10,7 @@ import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsL
 class ProductCatalogPresentationTest {
     private fun product(index: Int, category: String) = ProductListItemDto(
         "product-$index", "Keyboard $index", category, null, null,
-        true, 0, false, "KB-$index", null, "piece", "50.00", "USD", index != 26,
+        true, 0.0, false, "KB-$index", null, "piece", "50.00", "USD", index != 26,
         "company-1", "2026-11-27T00:00:00Z", "2026-11-27T00:00:00Z",
     )
 

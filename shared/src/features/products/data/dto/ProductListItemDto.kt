@@ -11,7 +11,7 @@ data class ProductListItemDto(
     val costPrice: String?,
     val lowStockThreshold: Long?,
     val tracksStock: Boolean,
-    val quantity: Long,
+    val quantity: Double,
     val isLowStock: Boolean,
     val sku: String?,
     val description: String?,

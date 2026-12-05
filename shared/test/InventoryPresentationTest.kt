@@ -11,7 +11,7 @@ import org.bayoumebytes.ledgerflow.features.products.presentation.edit.toEditorS
 
 class InventoryPresentationTest {
     private fun product(id: String, name: String = "Keyboard", sku: String = "KB-001", active: Boolean = true) = ProductListItemDto(
-        id, name, "Electronics", "30.00", 5, true, 1, true, sku,
+        id, name, "Electronics", "30.00", 5, true, 1.0, true, sku,
         null, "piece", "50.00", "USD", active, "company-1", "2026-11-25T00:00:00Z", "2026-11-25T00:00:00Z",
     )
     private val stock = InventoryBalanceDto(InventoryProductDto("product-1", "Keyboard"), 10)

@@ -32,7 +32,7 @@ fun InventoryScreen(
                 DataTable(
                     listOf("Product", "SKU", "Stock on hand", "Threshold", "Status"),
                     rows.map { product -> listOf(
-                        product.name, product.sku.detailValue(), "${product.quantity} · ${product.unit}",
+                        product.name, product.sku.detailValue(), "${product.quantity.toString().removeSuffix(".0")} · ${product.unit}",
                         product.lowStockThreshold?.toString() ?: "—",
                         when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.isLowStock -> "Low stock"; else -> "In stock" },
                     ) }, { detail(rows[it]) }, setOf(4),
