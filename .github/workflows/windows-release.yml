@@ -1,6 +1,6 @@
-name: windows-release kotlin build
+name: package the app for desktop
 
-on: [push,pull_request,workflow_dispatch]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   build-windows:
@@ -9,10 +9,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build
-        run: ./kotlin package -m desktopApp -p jvm -f executable-jar -v release
+        run: ./kotlin.bat package -f executable-jar -v release
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: desktopApp-windows-release
-          path: build/
+          path: build/tasks

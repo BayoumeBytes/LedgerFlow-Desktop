@@ -35,6 +35,8 @@ dependencies@ios:
   - $libs.ktor.client.darwin
 
 settings:
+  android:
+    namespace: org.bayoumebytes.ledgerflow.shared
   kotlin:
     serialization: enabled
     compileIncrementally: true
