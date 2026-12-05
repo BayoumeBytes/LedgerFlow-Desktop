@@ -4,7 +4,7 @@ package org.bayoumebytes.ledgerflow.core.preferences
 
 import kotlinx.cinterop.*
 import platform.Foundation.*
-import platform.SQLite3.*
+import sqlite3.*
 
 actual object LocalSqliteStore {
     private val directory: String by lazy {
