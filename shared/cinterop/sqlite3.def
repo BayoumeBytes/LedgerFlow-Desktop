@@ -1,0 +1,3 @@
+headers = sqlite3.h
+package = platform.SQLite3
+linkerOpts = -lsqlite3
