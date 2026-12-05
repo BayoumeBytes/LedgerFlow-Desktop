@@ -7,6 +7,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 
 class InventoryViewModel(private val products: ProductRepository) : ViewModel() {
@@ -54,7 +55,10 @@ class InventoryViewModel(private val products: ProductRepository) : ViewModel() 
                 )
             } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 println("InventoryViewModel: failed to load inventory (${e::class.simpleName}): ${e.message}")
-                val detail = e.message?.takeIf { it.isNotBlank() } ?: e::class.simpleName ?: "Unknown error"
+                val detail = (e as? ApiHttpException)?.problem?.detail?.takeIf { it.isNotBlank() }
+                    ?: e.message?.takeIf { it.isNotBlank() }
+                    ?: e::class.simpleName
+                    ?: "Unknown error"
                 mutableState.value = mutableState.value.copy(loading = false, error = "Could not load inventory: $detail")
             }
         }

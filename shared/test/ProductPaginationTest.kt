@@ -1,13 +1,14 @@
-@file:OptIn(io.ktor.utils.io.InternalAPI::class)
+@file:OptIn(
+    io.ktor.utils.io.InternalAPI::class,
+    kotlinx.coroutines.ExperimentalCoroutinesApi::class,
+)
 
 package org.bayoumebytes.ledgerflow.features.products
 
 import io.ktor.client.HttpClient
-import io.ktor.client.engine.HttpClientEngineBase
-import io.ktor.client.engine.HttpClientEngineConfig
-import io.ktor.client.engine.HttpRequestData
-import io.ktor.client.engine.HttpResponseData
+import io.ktor.client.engine.*
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.*
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpProtocolVersion
 import io.ktor.http.HttpStatusCode
@@ -15,8 +16,14 @@ import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.util.date.GMTDate
 import io.ktor.utils.io.ByteReadChannel
-import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
@@ -66,14 +73,19 @@ class ProductPaginationTest {
     @Test
     fun retriesTransientProductReadButDoesNotRetryClientErrors() = runTest {
         var attempts = 0
+        val requestTimes = mutableListOf<Long>()
         client {
             attempts++
-            if (attempts == 1) HttpStatusCode.ServiceUnavailable to """{"title":"Temporarily unavailable"}"""
+            requestTimes += testScheduler.currentTime
+            if (attempts < 3) HttpStatusCode.ServiceUnavailable to """{"title":"Temporarily unavailable"}"""
             else HttpStatusCode.OK to page(1, false)
         }.use { http ->
             assertEquals(1, ProductRepository(http, "https://example.test").getProducts(pageSize = 25).data.size)
         }
-        assertEquals(2, attempts)
+        assertEquals(3, attempts)
+        assertEquals(0L, requestTimes[0])
+        assertEquals(300L, requestTimes[1])
+        assertEquals(900L, requestTimes[2])
 
         attempts = 0
         client {
@@ -88,24 +100,35 @@ class ProductPaginationTest {
     }
 
     @Test
-    fun pickerFetchesNextProductPageOnlyWhenRequested() = runTest {
+    fun pickerFetchesNextProductPageOnlyWhenRequested() = runBlocking {
         val requestedPages = mutableListOf<Int>()
-        client { request ->
-            val requestedPage = request.url.parameters["page"]!!.toInt()
-            requestedPages += requestedPage
-            HttpStatusCode.OK to page(requestedPage, hasNext = requestedPage == 1)
-        }.use { http ->
-            val picker = ProductPicker(ProductRepository(http, "https://example.test"), this)
-            picker.ensureLoaded()
-            runCurrent()
-            assertEquals(listOf(1), requestedPages)
-            assertEquals(listOf("product-1"), picker.state.value.products.map { it.id })
+        val scope = CoroutineScope(Dispatchers.Default + SupervisorJob())
+        try {
+            client { request ->
+                val requestedPage = request.url.parameters["page"]!!.toInt()
+                requestedPages += requestedPage
+                HttpStatusCode.OK to page(requestedPage, hasNext = requestedPage == 1)
+            }.use { http ->
+                val picker = ProductPicker(ProductRepository(http, "https://example.test"), scope)
+                picker.ensureLoaded()
+                withTimeout(5_000) { picker.state.first { !it.loading } }
+                assertEquals(1, requestedPages.size)
+                assertEquals(1, requestedPages[0])
+                assertEquals(1, picker.state.value.products.size)
+                assertEquals("product-1", picker.state.value.products[0].id)
 
-            picker.loadMore()
-            runCurrent()
-            assertEquals(listOf(1, 2), requestedPages)
-            assertEquals(listOf("product-1", "product-2"), picker.state.value.products.map { it.id })
-            assertTrue(picker.state.value.pagination?.hasNextPage == false)
+                picker.loadMore()
+                withTimeout(5_000) { picker.state.first { !it.loading } }
+                assertEquals(2, requestedPages.size)
+                assertEquals(1, requestedPages[0])
+                assertEquals(2, requestedPages[1])
+                assertEquals(2, picker.state.value.products.size)
+                assertEquals("product-1", picker.state.value.products[0].id)
+                assertEquals("product-2", picker.state.value.products[1].id)
+                assertTrue(picker.state.value.pagination?.hasNextPage == false)
+            }
+        } finally {
+            scope.cancel()
         }
     }
 }

@@ -20,7 +20,7 @@ fun ProductsScreen(
     RecordListLayout(
         page = "Products", subtitle = "Your catalogue, thoughtfully organised.", filters = filters,
         action = "Add product", onAction = add,
-        footerLabel = "Products are loaded and saved on the server. Search matches name and SKU locally.",
+        footerLabel = "Products are loaded from the server in pages. Search matches loaded products by name and SKU.",
         filterBar = {
             val options = listOf("All categories") + state.categories
             SelectField("Category", state.category ?: "All categories", options, { category(if (it == 0) null else options[it]) })
@@ -45,7 +45,7 @@ fun ProductsScreen(
                     Text(L("Page") + " ${state.page} " + L("of") + " ${state.totalPages}")
                     TextButton(
                         next,
-                        enabled = !state.loading && state.error == null && (state.page < state.totalPages || state.canLoadMore),
+                        enabled = state.page < state.totalPages || state.canLoadMore,
                     ) {
                         Text(L(if (state.page < state.totalPages) "Next" else "Load more products"))
                     }

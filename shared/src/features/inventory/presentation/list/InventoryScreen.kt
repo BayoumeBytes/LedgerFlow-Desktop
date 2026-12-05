@@ -21,7 +21,7 @@ fun InventoryScreen(
         page = "Inventory", subtitle = "Know what’s on hand and what needs attention.", filters = filters,
         action = "Adjust stock", onAction = adjust,
         options = listOf("All products", "Low stock", "Archived"),
-        footerLabel = "Inventory uses server data. Search matches product name and SKU locally.",
+        footerLabel = "Inventory is loaded from the server in pages. Search matches loaded products by name and SKU.",
     ) {
         when {
             state.loading -> CircularProgressIndicator()
@@ -42,7 +42,7 @@ fun InventoryScreen(
                     Text(L("Page") + " ${state.page} " + L("of") + " ${state.totalPages}")
                     TextButton(
                         next,
-                        enabled = !state.loading && state.error == null && (state.page < state.totalPages || state.canLoadMore),
+                        enabled = state.page < state.totalPages || state.canLoadMore,
                     ) {
                         Text(L(if (state.page < state.totalPages) "Next" else "Load more products"))
                     }

@@ -599,7 +599,8 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                          "pattern": "^(?=.*[1-9])(?:0|[1-9][0-9]{0,13})(?:\\.[0-9]{1,6})?$",
+                          "description": "Positive quantity with up to 6 decimal places."
                         },
                         "unitPrice": {
                           "type": "string",
@@ -683,7 +684,8 @@
                       "properties": {
                         "quantity": {
                           "type": "string",
-                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                          "pattern": "^(?=.*[1-9])(?:0|[1-9][0-9]{0,13})(?:\\.[0-9]{1,6})?$",
+                          "description": "Positive quantity with up to 6 decimal places."
                         },
                         "unitPrice": {
                           "type": "string",
@@ -866,7 +868,8 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                          "pattern": "^(?=.*[1-9])(?:0|[1-9][0-9]{0,13})(?:\\.[0-9]{1,6})?$",
+                          "description": "Positive quantity with up to 6 decimal places."
                         },
                         "unitPrice": {
                           "type": "string",
@@ -1056,7 +1059,7 @@
     "/api/v1/invoices/{invoiceId}/void": {
       "post": {
         "tags": ["Invoices"],
-        "summary": "Void an eligible unpaid invoice without conflicting corrections or stock deductions. Send the current version and a reason.",
+        "summary": "Void an eligible issued invoice without conflicting settlements or credit notes. Invoice stock movements are reversed; send the current version and a reason.",
         "parameters": [
           {
             "in": "path",
@@ -2385,7 +2388,8 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                          "pattern": "^(?=.*[1-9])(?:0|[1-9][0-9]{0,13})(?:\\.[0-9]{1,6})?$",
+                          "description": "Positive quantity with up to 6 decimal places."
                         }
                       },
                       "required": ["invoiceItemId", "quantity"],
@@ -2540,7 +2544,8 @@
                         },
                         "quantity": {
                           "type": "string",
-                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                          "pattern": "^(?=.*[1-9])(?:0|[1-9][0-9]{0,13})(?:\\.[0-9]{1,6})?$",
+                          "description": "Positive quantity with up to 6 decimal places."
                         }
                       },
                       "required": ["invoiceItemId", "quantity"],
@@ -4648,7 +4653,11 @@
                     "type": "string"
                   },
                   "quantityChange": {
-                    "type": "integer"
+                    "type": "number",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "multipleOf": 0.000001,
+                    "description": "Signed quantity change with up to 6 decimal places."
                   },
                   "reason": {
                     "type": "string"
@@ -4657,7 +4666,10 @@
                     "type": ["string", "null"]
                   },
                   "expectedQuantity": {
-                    "type": "integer"
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "multipleOf": 0.000001
                   }
                 },
                 "required": ["productId", "quantityChange", "reason"],
@@ -4732,7 +4744,10 @@
                     "type": "string"
                   },
                   "expectedQuantity": {
-                    "type": "integer"
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "multipleOf": 0.000001
                   }
                 },
                 "required": ["notes"],
@@ -6017,182 +6032,6 @@
         }
       }
     },
-    "/api/v1/invoices/offline-submit": {
-      "post": {
-        "tags": ["Invoices"],
-        "summary": "Submit an offline-created invoice",
-        "description": "Creates and issues an invoice in one transaction after validating current company, customer, product, currency, and stock state. operationId is idempotent within the authenticated company. Retry the same operationId with an unchanged payload after an ambiguous network failure. Reusing it with a different payload returns 409. Stock is checked against current server inventory; cached client stock is not authoritative. Other offline writes remain unsupported.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["operationId", "invoiceId", "invoice"],
-                "properties": {
-                  "operationId": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 128,
-                    "pattern": "^[A-Za-z0-9._:-]+$",
-                    "description": "Stable ID reused for retries of this exact payload."
-                  },
-                  "invoiceId": {
-                    "type": "string",
-                    "format": "uuid",
-                    "description": "Client-generated invoice ID preserved by the server."
-                  },
-                  "invoice": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": ["customerId", "currency", "dueDate", "items"],
-                    "properties": {
-                      "customerId": {
-                        "type": "string",
-                        "format": "uuid"
-                      },
-                      "currency": {
-                        "type": "string",
-                        "enum": ["USD", "LBP"]
-                      },
-                      "issueDate": {
-                        "type": "string",
-                        "format": "date"
-                      },
-                      "dueDate": {
-                        "type": "string",
-                        "format": "date"
-                      },
-                      "notes": {
-                        "type": "string",
-                        "maxLength": 2000
-                      },
-                      "items": {
-                        "type": "array",
-                        "minItems": 1,
-                        "maxItems": 100,
-                        "items": {
-                          "type": "object",
-                          "additionalProperties": false,
-                          "required": ["quantity"],
-                          "properties": {
-                            "productId": {
-                              "type": "string",
-                              "format": "uuid"
-                            },
-                            "description": {
-                              "type": "string"
-                            },
-                            "unit": {
-                              "type": "string"
-                            },
-                            "quantity": {
-                              "type": "string",
-                              "pattern": "^[0-9]+(\\.[0-9]{1,6})?$"
-                            },
-                            "unitPrice": {
-                              "type": "string",
-                              "pattern": "^[0-9]+(\\.[0-9]{1,4})?$"
-                            },
-                            "discountPercent": {
-                              "type": "string",
-                              "pattern": "^[0-9]+(\\.[0-9]{1,4})?$"
-                            },
-                            "fixedDiscountAmount": {
-                              "type": "string",
-                              "pattern": "^[0-9]+(\\.[0-9]{1,2})?$"
-                            },
-                            "taxPercent": {
-                              "type": "string",
-                              "pattern": "^[0-9]+(\\.[0-9]{1,4})?$"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Invoice issued; retries return the original result.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "id",
-                    "invoiceNumber",
-                    "version",
-                    "status",
-                    "paymentStatus",
-                    "currency",
-                    "issuedAt",
-                    "totals"
-                  ],
-                  "properties": {
-                    "id": {
-                      "type": "string",
-                      "format": "uuid"
-                    },
-                    "invoiceNumber": {
-                      "type": "string"
-                    },
-                    "version": {
-                      "type": "integer"
-                    },
-                    "status": {
-                      "type": "string",
-                      "const": "ISSUED"
-                    },
-                    "paymentStatus": {
-                      "type": "string",
-                      "enum": ["PAID", "UNPAID"]
-                    },
-                    "currency": {
-                      "type": "string",
-                      "enum": ["USD", "LBP"]
-                    },
-                    "issuedAt": {
-                      "type": "string",
-                      "format": "date-time"
-                    },
-                    "totals": {
-                      "type": "object",
-                      "additionalProperties": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/Problem400"
-          },
-          "401": {
-            "$ref": "#/components/responses/Problem401"
-          },
-          "403": {
-            "$ref": "#/components/responses/Problem403"
-          },
-          "404": {
-            "$ref": "#/components/responses/Problem404"
-          },
-          "409": {
-            "$ref": "#/components/responses/Problem409"
-          },
-          "500": {
-            "$ref": "#/components/responses/Problem500"
-          }
-        }
-      }
-    },
     "/api/v1/companies/{companyId}/logo": {
       "get": {
         "tags": ["Companies"],
@@ -6573,7 +6412,10 @@
             "type": "string"
           },
           "quantity": {
-            "type": "integer"
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "multipleOf": 0.000001
           },
           "isLowStock": {
             "type": "boolean"
@@ -6759,7 +6601,8 @@
                 },
                 "quantity": {
                   "type": "string",
-                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  "pattern": "^(?=.*[1-9])(?:0|[1-9][0-9]{0,13})(?:\\.[0-9]{1,6})?$",
+                  "description": "Positive quantity with up to 6 decimal places."
                 },
                 "unitPrice": {
                   "type": "string",
@@ -7118,7 +6961,8 @@
                 },
                 "quantity": {
                   "type": "string",
-                  "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                  "pattern": "^(?=.*[1-9])(?:0|[1-9][0-9]{0,13})(?:\\.[0-9]{1,6})?$",
+                  "description": "Positive quantity with up to 6 decimal places."
                 },
                 "unitPrice": {
                   "type": "string",
