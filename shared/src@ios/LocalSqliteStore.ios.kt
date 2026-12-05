@@ -33,7 +33,7 @@ actual object LocalSqliteStore {
     }
 
     private fun execute(database: CPointer<sqlite3>, sql: String) {
-        val result = sqlite3_exec(database, sql.cstr.ptr, null, null, null)
+        val result = sqlite3_exec(database, sql, null, null, null)
         check(result == SQLITE_OK) { "Could not update local SQLite database ($result)" }
     }
 
