@@ -26,9 +26,11 @@ class StockAttentionViewModel(private val repository: ProductRepository) : ViewM
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                println("StockAttentionViewModel: failed to load stock attention (${e::class.simpleName}): ${e.message}")
+                val msg = e.message?.takeIf { it.isNotBlank() } ?: e::class.simpleName ?: "Unknown error"
                 mutableState.value = StockAttentionState(
                     loading = false,
-                    error = e.message ?: "Could not load products.",
+                    error = "Could not load products: " + msg,
                 )
             }
         }

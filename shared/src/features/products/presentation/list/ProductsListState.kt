@@ -1,9 +1,11 @@
 package org.bayoumebytes.ledgerflow.features.products.presentation.list
 
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.core.network.PaginationDto
 
 data class ProductsListState(
     val products: List<ProductListItemDto> = emptyList(),
+    val pagination: PaginationDto? = null,
     val loading: Boolean = true,
     val error: String? = null,
     val search: String = "",
@@ -17,4 +19,5 @@ data class ProductsListState(
         }
     val rows: List<ProductListItemDto> get() = filtered.drop((page - 1) * 25).take(25)
     val totalPages: Int get() = ((filtered.size + 24) / 25).coerceAtLeast(1)
+    val canLoadMore: Boolean get() = pagination?.hasNextPage == true && pagination.page < 100_000
 }

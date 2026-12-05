@@ -43,7 +43,12 @@ fun ProductsScreen(
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     TextButton(previous, enabled = state.page > 1) { Text(L("Previous")) }
                     Text(L("Page") + " ${state.page} " + L("of") + " ${state.totalPages}")
-                    TextButton(next, enabled = state.page < state.totalPages) { Text(L("Next")) }
+                    TextButton(
+                        next,
+                        enabled = !state.loading && state.error == null && (state.page < state.totalPages || state.canLoadMore),
+                    ) {
+                        Text(L(if (state.page < state.totalPages) "Next" else "Load more products"))
+                    }
                 }
             }
         }

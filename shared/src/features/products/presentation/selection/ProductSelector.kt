@@ -77,11 +77,11 @@ fun ProductSelector(
                     DropdownMenuItem(text = { Text(L(state.error), color = MaterialTheme.colorScheme.error) }, onClick = {}, enabled = false)
                     DropdownMenuItem(text = { Text(L("Retry")) }, onClick = onRetry)
                 }
-                state.products.isEmpty() -> DropdownMenuItem(
-                    text = { Text(L("No products found.")) }, onClick = {}, enabled = false,
-                )
                 state.pagination?.hasNextPage == true -> DropdownMenuItem(
                     text = { Text(L("Load more products")) }, onClick = onLoadMore,
+                )
+                state.products.isEmpty() -> DropdownMenuItem(
+                    text = { Text(L("No products found.")) }, onClick = {}, enabled = false,
                 )
             }
         }

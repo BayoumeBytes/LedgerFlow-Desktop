@@ -18,19 +18,45 @@ class InventoryViewModel(private val products: ProductRepository) : ViewModel() 
     fun ensureLoaded() { if (!initialized) refresh() }
     fun search(value: String) { mutableState.value = mutableState.value.copy(search = value, page = 1) }
     fun filter(value: Int) { mutableState.value = mutableState.value.copy(filter = value, page = 1) }
-    fun previousPage() { if (mutableState.value.page > 1) mutableState.value = mutableState.value.copy(page = mutableState.value.page - 1) }
-    fun nextPage() { if (mutableState.value.page < mutableState.value.totalPages) mutableState.value = mutableState.value.copy(page = mutableState.value.page + 1) }
+    fun previousPage() {
+        val current = mutableState.value
+        if (!current.loading && current.page > 1) mutableState.value = current.copy(page = current.page - 1)
+    }
+
+    fun nextPage() {
+        val current = mutableState.value
+        if (current.loading || current.error != null) return
+        when {
+            current.page < current.totalPages -> mutableState.value = current.copy(page = current.page + 1)
+            current.canLoadMore -> loadPage(current.pagination!!.page + 1, append = true)
+        }
+    }
 
     fun refresh() {
+        mutableState.value = mutableState.value.copy(page = 1)
+        loadPage(1, append = false)
+    }
+
+    private fun loadPage(page: Int, append: Boolean) {
         request?.cancel()
         initialized = true
         mutableState.value = mutableState.value.copy(loading = true, error = null)
         request = viewModelScope.launch {
             try {
-                val records = products.getAllProducts(includeArchived = true)
-                val updated = mutableState.value.copy(loading = false, products = records)
-                mutableState.value = updated.copy(page = updated.page.coerceAtMost(updated.totalPages))
-            } catch (e: CancellationException) { throw e } catch (_: Exception) { mutableState.value = mutableState.value.copy(loading = false, error = "Could not load inventory.") }
+                val response = products.getProducts(page = page, pageSize = 100, includeArchived = true)
+                check(response.pagination.page == page) { "Unexpected product pagination." }
+                val previous = mutableState.value
+                val records = if (append) (previous.products + response.data).distinctBy { it.id } else response.data
+                val updated = previous.copy(loading = false, products = records, pagination = response.pagination)
+                mutableState.value = updated.copy(
+                    page = if (append && updated.page < updated.totalPages) updated.page + 1
+                    else updated.page.coerceAtMost(updated.totalPages),
+                )
+            } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                println("InventoryViewModel: failed to load inventory (${e::class.simpleName}): ${e.message}")
+                val detail = e.message?.takeIf { it.isNotBlank() } ?: e::class.simpleName ?: "Unknown error"
+                mutableState.value = mutableState.value.copy(loading = false, error = "Could not load inventory: $detail")
+            }
         }
     }
 

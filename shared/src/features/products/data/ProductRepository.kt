@@ -11,21 +11,41 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
+import io.ktor.client.network.sockets.ConnectTimeoutException
+import io.ktor.client.network.sockets.SocketTimeoutException
+import io.ktor.client.plugins.HttpRequestTimeoutException
+import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductPageDto
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 
 class ProductRepository(private val client: HttpClient, private val baseUrl: String) {
     suspend fun getProducts(page: Int = 1, pageSize: Int = 100, includeArchived: Boolean = false): ProductPageDto {
         require(page in 1..100_000)
         require(pageSize in 1..100)
-        val response = client.get("${baseUrl.trimEnd('/')}/products") {
-            parameter("page", page)
-            parameter("pageSize", pageSize)
-            parameter("includeArchived", includeArchived)
+        var backoffMillis = 300L
+        for (attempt in 1..3) {
+            try {
+                val response = client.get("${baseUrl.trimEnd('/')}/products") {
+                    parameter("page", page)
+                    parameter("pageSize", pageSize)
+                    parameter("includeArchived", includeArchived)
+                }
+                response.requireApiSuccess("Could not load products: HTTP ${response.status.value}")
+                return response.body<ProductPageDto>()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                println("ProductRepository: page request failed (${e::class.simpleName}), attempt $attempt: ${e.message}")
+                if (attempt == 3 || !e.isTransientProductReadFailure()) throw e
+                val retryAfter = (e as? ApiHttpException)?.retryAfterMillis
+                delay((retryAfter ?: backoffMillis).coerceIn(0, 5_000))
+                backoffMillis = (backoffMillis * 2).coerceAtMost(5_000)
+            }
         }
-        response.requireApiSuccess("Could not load products: HTTP ${response.status.value}")
-        return response.body<ProductPageDto>()
+        error("Product page retry loop exited unexpectedly.")
     }
 
     /** Fetch every catalog page so local name/SKU search never misses later pages. */
@@ -70,4 +90,10 @@ class ProductRepository(private val client: HttpClient, private val baseUrl: Str
 
     suspend fun getStockAttention(): List<ProductListItemDto> =
         getAllProducts().filter { it.isActive && it.tracksStock && it.isLowStock }
+
+    private fun Throwable.isTransientProductReadFailure(): Boolean {
+        if (this is ApiHttpException) return statusCode == 408 || statusCode == 429 || statusCode in 500..599
+        if (this is HttpRequestTimeoutException || this is ConnectTimeoutException || this is SocketTimeoutException) return true
+        return cause?.isTransientProductReadFailure() == true
+    }
 }
