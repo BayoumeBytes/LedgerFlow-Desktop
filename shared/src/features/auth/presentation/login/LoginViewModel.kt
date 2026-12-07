@@ -68,7 +68,7 @@ class LoginViewModel(
                 mutableState.value = AuthState.SignedIn(identity)
                 return identity
             } catch (e: CancellationException) { throw e } catch (e: Exception) {
-                logAuthFailure("session validation", e)
+                val diagnostic = logAuthFailure("session validation", e)
                 if (e is ApiHttpException && e.statusCode in listOf(401, 403)) {
                     runtime.lock()
                     previous?.let(::scopeFor)?.let { database.quarantine(it) }
@@ -94,7 +94,9 @@ class LoginViewModel(
                     return cached
                 }
                 runtime.lock("Server unavailable")
-                mutableState.value = AuthState.Error("Could not verify your session. Connect to the server and try again.")
+                mutableState.value = AuthState.Error(
+                    "Could not verify your session. Connect to the server and try again.\nDiagnostic: $diagnostic"
+                )
                 return null
             }
         } finally { validation.unlock() }
@@ -160,20 +162,31 @@ class LoginViewModel(
             } catch (e: CancellationException) { throw e } catch (_: InvalidCredentialsException) {
                 mutableState.value = AuthState.Error("Incorrect username/email or password.")
             } catch (e: Exception) {
-                logAuthFailure("sign-in", e)
-                mutableState.value = AuthState.Error("Could not sign in. Check your connection and try again.")
+                val diagnostic = logAuthFailure("sign-in", e)
+                mutableState.value = AuthState.Error(
+                    "Could not sign in. Check your connection and try again.\nDiagnostic: $diagnostic"
+                )
             }
         }
     }
 
-    private fun logAuthFailure(stage: String, error: Throwable) {
+    private fun logAuthFailure(stage: String, error: Throwable): String {
         val details = mutableListOf<String>()
         var cause: Throwable? = error
         while (cause != null && details.size < 8) {
-            details += "${cause::class.simpleName}: ${cause.message}"
+            val message = cause.message
+                ?.replace(Regex("(?i)(password|authorization|cookie|set-cookie|token)\\s*[:=]\\s*[^\\r\\n,;]+"), "$1=[redacted]")
+                ?.take(240)
+            details += if (message.isNullOrBlank()) {
+                cause::class.simpleName ?: "Exception"
+            } else {
+                "${cause::class.simpleName ?: "Exception"}: $message"
+            }
             cause = cause.cause
         }
-        println("Auth diagnostic [$stage]: ${details.joinToString(" <- ")}")
+        val diagnostic = details.joinToString(" <- ")
+        println("Auth diagnostic [$stage]: $diagnostic")
+        return diagnostic
     }
 
     /** Re-read the cookie session and membership before opening a newly created workspace. */
