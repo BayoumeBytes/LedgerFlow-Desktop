@@ -62,7 +62,7 @@ internal actual fun createSessionStore(namespace: String): SessionStore = object
             kCFTypeDictionaryValueCallBacks.ptr,
         ) ?: error("Could not create Keychain query dictionary")
         val retainedValues = mutableListOf<CFTypeRef>()
-        try {
+        return try {
             values.forEach { (key, value) ->
                 val keyReference = key as CFTypeRef?
                     ?: error("Keychain query contains a null key")
