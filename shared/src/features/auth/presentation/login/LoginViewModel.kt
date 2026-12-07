@@ -68,6 +68,7 @@ class LoginViewModel(
                 mutableState.value = AuthState.SignedIn(identity)
                 return identity
             } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                logAuthFailure("session validation", e)
                 if (e is ApiHttpException && e.statusCode in listOf(401, 403)) {
                     runtime.lock()
                     previous?.let(::scopeFor)?.let { database.quarantine(it) }
@@ -78,7 +79,14 @@ class LoginViewModel(
                 }
                 // Only transport/5xx/429 failures permit offline access; malformed 200 responses do not erase identity.
                 val cached = if (!needsOnlineIdentity && (e !is ApiHttpException || e.statusCode >= 500 || e.statusCode == 429)) {
-                    try { authApi.cachedIdentity() } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { null }
+                    try {
+                        authApi.cachedIdentity()
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (cacheError: Exception) {
+                        logAuthFailure("cached session fallback", cacheError)
+                        null
+                    }
                 } else null
                 if (cached != null) {
                     runtime.select(scopeFor(cached), validated = false, role = cached.activeCompany?.role)
@@ -97,7 +105,10 @@ class LoginViewModel(
         authJob = viewModelScope.launch {
             previous?.join()
             if (state.value == AuthState.CheckingSession) {
-                val cached = try { authApi.cachedIdentity() } catch (e: CancellationException) { throw e } catch (_: Exception) { null }
+                val cached = try { authApi.cachedIdentity() } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                    logAuthFailure("cached session lookup", e)
+                    null
+                }
                 if (cached != null && !needsOnlineIdentity) {
                     runtime.select(scopeFor(cached), validated = false, role = cached.activeCompany?.role)
                     mutableState.value = AuthState.SignedIn(cached, offline = true)
@@ -148,11 +159,23 @@ class LoginViewModel(
                 mutableState.value = AuthState.SignedIn(identity)
             } catch (e: CancellationException) { throw e } catch (_: InvalidCredentialsException) {
                 mutableState.value = AuthState.Error("Incorrect username/email or password.")
-            } catch (_: Exception) {
+            } catch (e: Exception) {
+                logAuthFailure("sign-in", e)
                 mutableState.value = AuthState.Error("Could not sign in. Check your connection and try again.")
             }
         }
     }
+
+    private fun logAuthFailure(stage: String, error: Throwable) {
+        val details = mutableListOf<String>()
+        var cause: Throwable? = error
+        while (cause != null && details.size < 8) {
+            details += "${cause::class.simpleName}: ${cause.message}"
+            cause = cause.cause
+        }
+        println("Auth diagnostic [$stage]: ${details.joinToString(" <- ")}")
+    }
+
     /** Re-read the cookie session and membership before opening a newly created workspace. */
     fun finishRegistration() {
         mutableState.value = AuthState.CheckingSession
