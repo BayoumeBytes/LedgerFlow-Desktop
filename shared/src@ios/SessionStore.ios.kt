@@ -55,8 +55,20 @@ internal actual fun createSessionStore(namespace: String): SessionStore = object
     }
 
     private fun <T> withDictionary(values: Map<Any?, Any?>, block: (CFDictionaryRef?) -> T): T {
-        val dictionary = NSDictionary(dictionary = values)
-        val reference = CFBridgingRetain(dictionary) as CFDictionaryRef?
-        return try { block(reference) } finally { CFRelease(reference) }
+        return memScoped {
+            val objects = allocArray<ObjCObjectVar<Any?>>(values.size)
+            val keys = allocArray<ObjCObjectVar<NSCopyingProtocol?>>(values.size)
+            values.entries.forEachIndexed { index, (key, value) ->
+                objects[index].value = value
+                keys[index].value = key as NSCopyingProtocol
+            }
+            val dictionary = NSDictionary(
+                objects = objects,
+                forKeys = keys,
+                count = values.size.toULong(),
+            )
+            val reference = CFBridgingRetain(dictionary) as CFDictionaryRef?
+            try { block(reference) } finally { CFRelease(reference) }
+        }
     }
 }
