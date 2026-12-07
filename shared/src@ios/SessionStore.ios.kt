@@ -55,7 +55,8 @@ internal actual fun createSessionStore(namespace: String): SessionStore = object
     }
 
     private fun <T> withDictionary(values: Map<Any?, Any?>, block: (CFDictionaryRef?) -> T): T {
-        val reference = CFBridgingRetain(values) as CFDictionaryRef?
+        val dictionary = NSDictionary(dictionary = values)
+        val reference = CFBridgingRetain(dictionary) as CFDictionaryRef?
         return try { block(reference) } finally { CFRelease(reference) }
     }
 }
