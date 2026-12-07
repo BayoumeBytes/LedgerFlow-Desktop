@@ -55,39 +55,33 @@ internal actual fun createSessionStore(namespace: String): SessionStore = object
     }
 
     private fun <T> withDictionary(values: Map<Any?, Any?>, block: (CFDictionaryRef?) -> T): T {
-        return memScoped {
-            val keys = allocArray<CFTypeRefVar>(values.size)
-            val dictionaryValues = allocArray<CFTypeRefVar>(values.size)
-            val retainedValues = mutableListOf<CFTypeRef>()
-            var dictionary: CFDictionaryRef? = null
-            try {
-                values.entries.forEachIndexed { index, (key, value) ->
-                    keys[index].value = key as CFTypeRef?
-                        ?: error("Keychain query contains a null key")
-                    dictionaryValues[index].value = when (value) {
-                        is String -> (CFBridgingRetain(value as NSString) as CFTypeRef?).also {
-                            retainedValues += it ?: error("Could not bridge Keychain query string")
-                        }
-                        is NSData -> (CFBridgingRetain(value) as CFTypeRef?).also {
-                            retainedValues += it ?: error("Could not bridge Keychain query data")
-                        }
-                        is Boolean -> (if (value) kCFBooleanTrue else kCFBooleanFalse) as CFTypeRef?
-                        else -> value as CFTypeRef?
-                    } ?: error("Keychain query contains a null value")
-                }
-                dictionary = CFDictionaryCreate(
-                    kCFAllocatorDefault,
-                    keys,
-                    dictionaryValues,
-                    values.size.toLong(),
-                    kCFTypeDictionaryKeyCallBacks.ptr,
-                    kCFTypeDictionaryValueCallBacks.ptr,
-                ) ?: error("Could not create Keychain query dictionary")
-                block(dictionary)
-            } finally {
-                retainedValues.forEach { CFRelease(it) }
-                dictionary?.let { CFRelease(it) }
+        val dictionary = CFDictionaryCreateMutable(
+            kCFAllocatorDefault,
+            values.size.toLong(),
+            kCFTypeDictionaryKeyCallBacks.ptr,
+            kCFTypeDictionaryValueCallBacks.ptr,
+        ) ?: error("Could not create Keychain query dictionary")
+        val retainedValues = mutableListOf<CFTypeRef>()
+        try {
+            values.forEach { (key, value) ->
+                val keyReference = key as CFTypeRef?
+                    ?: error("Keychain query contains a null key")
+                val valueReference = when (value) {
+                    is String -> (CFBridgingRetain(value as NSString) as CFTypeRef?).also {
+                        retainedValues += it ?: error("Could not bridge Keychain query string")
+                    }
+                    is NSData -> (CFBridgingRetain(value) as CFTypeRef?).also {
+                        retainedValues += it ?: error("Could not bridge Keychain query data")
+                    }
+                    is Boolean -> (if (value) kCFBooleanTrue else kCFBooleanFalse) as CFTypeRef?
+                    else -> value as CFTypeRef?
+                } ?: error("Keychain query contains a null value")
+                CFDictionarySetValue(dictionary, keyReference, valueReference)
             }
+            block(dictionary)
+        } finally {
+            retainedValues.forEach { CFRelease(it) }
+            CFRelease(dictionary)
         }
     }
 }
