@@ -56,19 +56,38 @@ internal actual fun createSessionStore(namespace: String): SessionStore = object
 
     private fun <T> withDictionary(values: Map<Any?, Any?>, block: (CFDictionaryRef?) -> T): T {
         return memScoped {
-            val objects = allocArray<ObjCObjectVar<Any?>>(values.size)
-            val keys = allocArray<ObjCObjectVar<NSCopyingProtocol?>>(values.size)
-            values.entries.forEachIndexed { index, (key, value) ->
-                objects[index].value = value
-                keys[index].value = key as NSCopyingProtocol
+            val keys = allocArray<CFTypeRefVar>(values.size)
+            val dictionaryValues = allocArray<CFTypeRefVar>(values.size)
+            val retainedValues = mutableListOf<CFTypeRef>()
+            var dictionary: CFDictionaryRef? = null
+            try {
+                values.entries.forEachIndexed { index, (key, value) ->
+                    keys[index].value = key as CFTypeRef?
+                        ?: error("Keychain query contains a null key")
+                    dictionaryValues[index].value = when (value) {
+                        is String -> (CFBridgingRetain(value as NSString) as CFTypeRef?).also {
+                            retainedValues += it ?: error("Could not bridge Keychain query string")
+                        }
+                        is NSData -> (CFBridgingRetain(value) as CFTypeRef?).also {
+                            retainedValues += it ?: error("Could not bridge Keychain query data")
+                        }
+                        is Boolean -> (if (value) kCFBooleanTrue else kCFBooleanFalse) as CFTypeRef?
+                        else -> value as CFTypeRef?
+                    } ?: error("Keychain query contains a null value")
+                }
+                dictionary = CFDictionaryCreate(
+                    kCFAllocatorDefault,
+                    keys,
+                    dictionaryValues,
+                    values.size.toLong(),
+                    kCFTypeDictionaryKeyCallBacks.ptr,
+                    kCFTypeDictionaryValueCallBacks.ptr,
+                ) ?: error("Could not create Keychain query dictionary")
+                block(dictionary)
+            } finally {
+                retainedValues.forEach { CFRelease(it) }
+                dictionary?.let { CFRelease(it) }
             }
-            val dictionary = NSDictionary(
-                objects = objects,
-                forKeys = keys,
-                count = values.size.toULong(),
-            )
-            val reference = CFBridgingRetain(dictionary) as CFDictionaryRef?
-            try { block(reference) } finally { CFRelease(reference) }
         }
     }
 }
