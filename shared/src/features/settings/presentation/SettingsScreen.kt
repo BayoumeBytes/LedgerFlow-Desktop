@@ -35,6 +35,7 @@ fun SettingsScreen(
     settings: SettingsState,
     settingsVm: SettingsViewModel,
     logout: () -> Unit,
+    profile: Boolean = false,
 ) {
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -42,7 +43,8 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         item {
-            Heading("Settings", "Manage your account, company, and financial preferences.")
+            if (profile) Heading("Profile", "Your account details.")
+            else Heading("Settings", "Company and financial preferences.")
         }
         settings.message?.let { message ->
             item {
@@ -70,48 +72,51 @@ fun SettingsScreen(
                 }
             }
         }
-        settings.user?.let { user ->
+        if (profile) {
+            settings.user?.let { user ->
+                item {
+                    UserProfilePanel(user, settings, settingsVm)
+                }
+            }
+        } else {
+            settings.company?.let { company ->
+                item {
+                    CompanyProfilePanel(company, settings, settingsVm)
+                }
+            }
+            settings.finance?.let { finance ->
+                item {
+                    FinanceSettingsPanel(finance, settings, settingsVm)
+                }
+            }
             item {
-                UserProfilePanel(user, settings, settingsVm)
+                Panel {
+                    SectionLabel("Appearance & language")
+                    SelectField(
+                        "Language",
+                        if (s.arabic) "العربية" else "English",
+                        listOf("English", "العربية"),
+                        { store.preferences(arabic = it == 1) },
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    SelectField(
+                        "Theme",
+                        s.theme.name,
+                        ThemeChoice.entries.map { it.name },
+                        { store.preferences(theme = ThemeChoice.entries[it]) },
+                    )
+                    Text(
+                        L("Appearance preferences are saved on this device."),
+                        Modifier.padding(top = 8.dp),
+                        fontSize = 11.sp,
+                        color = Muted,
+                    )
+                }
             }
-        }
-        settings.company?.let { company ->
             item {
-                CompanyProfilePanel(company, settings, settingsVm)
-            }
-        }
-        settings.finance?.let { finance ->
-            item {
-                FinanceSettingsPanel(finance, settings, settingsVm)
-            }
-        }
-        item {
-            Panel {
-                SectionLabel("Appearance & language")
-                SelectField(
-                    "Language",
-                    if (s.arabic) "العربية" else "English",
-                    listOf("English", "العربية"),
-                    { store.preferences(arabic = it == 1) },
-                )
-                Spacer(Modifier.height(12.dp))
-                SelectField(
-                    "Theme",
-                    s.theme.name,
-                    ThemeChoice.entries.map { it.name },
-                    { store.preferences(theme = ThemeChoice.entries[it]) },
-                )
-                Text(
-                    L("Appearance preferences are saved on this device."),
-                    Modifier.padding(top = 8.dp),
-                    fontSize = 11.sp,
-                    color = Muted,
-                )
-            }
-        }
-        item {
-            Panel {
-                Action("Log out", logout, primary = false)
+                Panel {
+                    Action("Log out", logout, primary = false)
+                }
             }
         }
     }

@@ -130,7 +130,7 @@ data class DemoState(
     val company: Company = Company(),
     val theme: ThemeChoice = ThemeChoice.System,
     val arabic: Boolean = false,
-    val syncRevision: Int = 0
+    val syncRevision: Int = 0,
 ) {
     fun customer(id: Int) = customers.first { it.id == id }
     fun paid(invoiceId: Int) = payments.filter { it.invoiceId == invoiceId }.sumOf { it.amount }

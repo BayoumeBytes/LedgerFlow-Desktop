@@ -5,7 +5,6 @@
     <string name="s_b322a532c3">نظرة عملية إلى أرقام أعمالك.</string>
     <string name="s_0f645cbb3c">السبب مطلوب.</string>
     <string name="s_8de33e9a89">كشف حساب العميل</string>
-    <string name="s_7516132c51">المحاسب</string>
     <string name="s_4d3d769b81">نشط</string>
     <string name="s_e3ec664efb">إضافة عميل</string>
     <string name="s_709928b142">إضافة مصروف</string>
@@ -78,9 +77,6 @@
     <string name="s_009534719f">مدين</string>
     <string name="s_d400fa43be">التاريخ التجريبي: ١٨ نوفمبر ٢٠٢٦ · المبالغ بالدولار</string>
     <string name="s_0f52634324">قيد تجريبي: لا يمكن إلغاء فاتورة لها دفعات مسجّلة.</string>
-    <string name="s_1de027c125">مزامنة تجريبية</string>
-    <string name="s_9bf411b617">مستخدم تجريبي</string>
-    <string name="s_908f64336d">المستخدمون والأدوار التجريبية</string>
     <string name="s_b5a7adde1a">الوصف</string>
     <string name="s_104d9898c0">الخصم</string>
     <string name="s_f03ab16cd5">مسودة</string>
@@ -138,10 +134,8 @@
     <string name="s_9914a0ce04">فاتح</string>
     <string name="s_8d5230a2b3">إجمالي البند</string>
     <string name="s_e840063f40">دخول محلي تجريبي فقط. تُمسح التغييرات عند إعادة التشغيل.</string>
-    <string name="s_851b5677e3">تم تحديث السجلات التجريبية محلياً.</string>
     <string name="s_0458bcb4b8">تجربة محلية · بالدولار فقط · تُمسح التغييرات عند إعادة التشغيل</string>
     <string name="s_5da6cb88b3">تجربة محلية · التغييرات مؤقتة</string>
-    <string name="s_e7bf5afca7">عدد التحديثات المحلية</string>
     <string name="s_ce5bf55137">الموقع</string>
     <string name="s_4394c8d8e6">تسجيل الخروج</string>
     <string name="s_7e2525a11b">مخزون منخفض</string>
@@ -165,7 +159,6 @@
     <string name="s_1bd1ae1259">الأرصدة المستحقة</string>
     <string name="s_85a630402d">الذمم المدينة المستحقة</string>
     <string name="s_3f165a1b2a">متأخرة</string>
-    <string name="s_b6f4a2ec63">المالك</string>
     <string name="s_e0010a0a1a">مدفوعة</string>
     <string name="s_d46e976648">مدفوعة جزئياً</string>
     <string name="s_dc647eb65e">كلمة المرور</string>
@@ -207,15 +200,12 @@
     <string name="s_1063e38cb5">إزالة</string>
     <string name="s_c91c7b93c2">التقارير</string>
     <string name="s_22c89da546">عكس القيد</string>
-    <string name="s_bbbabdbe1b">الدور</string>
     <string name="s_c55b2822e5">الرصيد التراكمي</string>
     <string name="s_6665e37610">رمز المنتج</string>
     <string name="s_24223e21d0">الرمز / الفئة</string>
     <string name="s_7bd07d8d5b">المبيعات والتحصيلات</string>
     <string name="s_456dd05468">تشمل المبيعات الفواتير المرحّلة ناقص القيود المعكوسة في الفترة.</string>
     <string name="s_08512c0c5d">تقرير المبيعات</string>
-    <string name="s_5eb407a8eb">مندوب المبيعات</string>
-    <string name="s_0bcf4f00d1">تُخفى المصروفات والتقارير والإعدادات عن مندوب المبيعات ولا يمكنه إلغاء الفواتير. الصلاحيات الحقيقية تحتاج إلى تطبيق على الخادم.</string>
     <string name="s_ce1325e856">حفظ الشركة</string>
     <string name="s_cb6e350b66">حفظ العميل</string>
     <string name="s_48ca50ce77">حفظ المسودة</string>
@@ -230,8 +220,6 @@
     <string name="s_f4f70727dc">الإعدادات</string>
     <string name="s_498f79c4c5">إظهار</string>
     <string name="s_a909073b3f">تسجيل الدخول</string>
-    <string name="s_86079dcdbe">محاكاة تحديث من جهاز آخر</string>
-    <string name="s_76ac7d8c2b">يحاكي دفعة محلية أو تزويد مخزون دون فتح اتصال أو التواصل مع جهاز آخر.</string>
     <string name="s_5187c223ff">كشوف الحساب</string>
     <string name="s_ec53a8c4f0">الحالة</string>
     <string name="s_7d71485846">تمت تسوية المخزون.</string>
@@ -240,15 +228,12 @@
     <string name="s_ae055e01a4">مخزون يحتاج إلى متابعة</string>
     <string name="s_4d86c416fd">المخزون المتاح</string>
     <string name="s_2194aaec8c">المجموع الفرعي</string>
-    <string name="s_ece4f3e253">تغيير الدور المحلي</string>
-    <string name="s_a971d226e9">غيّر الدور من قائمة المستخدم في أي صفحة.</string>
     <string name="s_a45da96d0b">النظام</string>
     <string name="s_4b78ac8eb1">الضريبة</string>
     <string name="s_0e4d515135">الضريبة · %</string>
     <string name="s_d721757161">المظهر</string>
     <string name="s_fd276a300f">لا توجد فواتير مرحّلة مستحقة لهذا العميل.</string>
     <string name="s_96165d6df5">هذا الشهر</string>
-    <string name="s_43186a91e9">هذه الصفحة مخفية لدور مندوب المبيعات التجريبي.</string>
     <string name="s_6fce2a5471">يعكس هذا رصيد الفاتورة ويعيد المخزون محلياً.</string>
     <string name="s_c35890fced">هذا العام</string>
     <string name="s_2a63f55598">حد التنبيه</string>

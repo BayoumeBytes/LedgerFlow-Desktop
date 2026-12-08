@@ -518,7 +518,6 @@ private val englishResources = mapOf(
     "Light" to Res.string.s_9914a0ce04,
     "Line total" to Res.string.s_8d5230a2b3,
     "Local authentication only. All changes reset when the app restarts." to Res.string.s_e840063f40,
-    "Local demo records updated." to Res.string.s_851b5677e3,
     "Local demo · USD only · changes reset on restart" to Res.string.s_0458bcb4b8,
     "Local demo · changes are temporary" to Res.string.s_5da6cb88b3,
     "Location" to Res.string.s_ce5bf55137,
@@ -605,7 +604,6 @@ private val englishResources = mapOf(
     "Settings" to Res.string.s_f4f70727dc,
     "Show" to Res.string.s_498f79c4c5,
     "Sign in" to Res.string.s_a909073b3f,
-    "Simulate update from another device" to Res.string.s_86079dcdbe,
     "Statements" to Res.string.s_5187c223ff,
     "Status" to Res.string.s_ec53a8c4f0,
     "Stock adjusted." to Res.string.s_7d71485846,
@@ -651,7 +649,6 @@ private val englishResources = mapOf(
     "Your latest activity, at a glance." to Res.string.s_8f85ae0903,
     "demo@ledgerdesk.app  /  demo1234" to Res.string.s_df88d47235,
     "⌄" to Res.string.s_21b1868dde,
-    "Manage your account, company, and financial preferences." to Res.string.settings_subtitle,
     "Loading settings…" to Res.string.settings_loading,
     "Account profile" to Res.string.settings_account_profile,
     "Full name" to Res.string.settings_full_name,
@@ -670,6 +667,9 @@ private val englishResources = mapOf(
     "Company profile updated." to Res.string.settings_company_updated,
     "Appearance preferences are saved on this device." to Res.string.settings_appearance_local,
     "This page is unavailable." to Res.string.settings_unavailable,
+    "Profile" to Res.string.settings_profile,
+    "Your account details." to Res.string.settings_profile_subtitle,
+    "Company and financial preferences." to Res.string.settings_subtitle,
 )
 private val arabicResources = mapOf(
     "Create your account" to Res.string.registration_9e709348f5_ar,
@@ -1184,7 +1184,6 @@ private val arabicResources = mapOf(
     "Light" to Res.string.s_9914a0ce04_ar,
     "Line total" to Res.string.s_8d5230a2b3_ar,
     "Local authentication only. All changes reset when the app restarts." to Res.string.s_e840063f40_ar,
-    "Local demo records updated." to Res.string.s_851b5677e3_ar,
     "Local demo · USD only · changes reset on restart" to Res.string.s_0458bcb4b8_ar,
     "Local demo · changes are temporary" to Res.string.s_5da6cb88b3_ar,
     "Location" to Res.string.s_ce5bf55137_ar,
@@ -1271,7 +1270,6 @@ private val arabicResources = mapOf(
     "Settings" to Res.string.s_f4f70727dc_ar,
     "Show" to Res.string.s_498f79c4c5_ar,
     "Sign in" to Res.string.s_a909073b3f_ar,
-    "Simulate update from another device" to Res.string.s_86079dcdbe_ar,
     "Statements" to Res.string.s_5187c223ff_ar,
     "Status" to Res.string.s_ec53a8c4f0_ar,
     "Stock adjusted." to Res.string.s_7d71485846_ar,
@@ -1317,7 +1315,6 @@ private val arabicResources = mapOf(
     "Your latest activity, at a glance." to Res.string.s_8f85ae0903_ar,
     "demo@ledgerdesk.app  /  demo1234" to Res.string.s_df88d47235_ar,
     "⌄" to Res.string.s_21b1868dde_ar,
-    "Manage your account, company, and financial preferences." to Res.string.settings_subtitle_ar,
     "Loading settings…" to Res.string.settings_loading_ar,
     "Account profile" to Res.string.settings_account_profile_ar,
     "Full name" to Res.string.settings_full_name_ar,
@@ -1335,6 +1332,9 @@ private val arabicResources = mapOf(
     "Company profile updated." to Res.string.settings_company_updated_ar,
     "Appearance preferences are saved on this device." to Res.string.settings_appearance_local_ar,
     "This page is unavailable." to Res.string.settings_unavailable_ar,
+    "Profile" to Res.string.settings_profile_ar,
+    "Your account details." to Res.string.settings_profile_subtitle_ar,
+    "Company and financial preferences." to Res.string.settings_subtitle_company_ar,
 )
 
 @Composable

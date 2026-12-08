@@ -13,7 +13,6 @@ val Pages =
         "Statements",
         "Expenses",
         "Reports",
-        "Settings",
     )
 
 data class Editor(val kind: String, val id: Int = 0, val customerId: Int = 0)

@@ -11,8 +11,6 @@
     <string name="s_0f645cbb3c_ar">السبب مطلوب.</string>
     <string name="s_8de33e9a89">Account statement · كشف حساب</string>
     <string name="s_8de33e9a89_ar">كشف حساب العميل</string>
-    <string name="s_7516132c51">Accountant</string>
-    <string name="s_7516132c51_ar">المحاسب</string>
     <string name="s_4d3d769b81">Active</string>
     <string name="s_4d3d769b81_ar">نشط</string>
     <string name="s_e3ec664efb">Add customer</string>
@@ -165,12 +163,6 @@
     <string name="s_d400fa43be_ar">التاريخ التجريبي: ١٨ نوفمبر ٢٠٢٦ · المبالغ بالدولار</string>
     <string name="s_0f52634324">Demo limitation: invoices with payments cannot be voided.</string>
     <string name="s_0f52634324_ar">لا يمكن إلغاء فاتورة لها دفعات مسجّلة.</string>
-    <string name="s_1de027c125">Demo sync</string>
-    <string name="s_1de027c125_ar">مزامنة تجريبية</string>
-    <string name="s_9bf411b617">Demo user</string>
-    <string name="s_9bf411b617_ar">مستخدم تجريبي</string>
-    <string name="s_908f64336d">Demo users &amp; roles</string>
-    <string name="s_908f64336d_ar">المستخدمون والأدوار التجريبية</string>
     <string name="s_b5a7adde1a">Description</string>
     <string name="s_b5a7adde1a_ar">الوصف</string>
     <string name="s_104d9898c0">Discount</string>
@@ -285,14 +277,10 @@
     <string name="s_8d5230a2b3_ar">إجمالي البند</string>
     <string name="s_e840063f40">Local authentication only. All changes reset when the app restarts.</string>
     <string name="s_e840063f40_ar">دخول محلي تجريبي فقط. تُمسح التغييرات عند إعادة التشغيل.</string>
-    <string name="s_851b5677e3">Local demo records updated.</string>
-    <string name="s_851b5677e3_ar">تم تحديث السجلات التجريبية محلياً.</string>
     <string name="s_0458bcb4b8">Local demo · USD only · changes reset on restart</string>
     <string name="s_0458bcb4b8_ar">تجربة محلية · بالدولار فقط · تُمسح التغييرات عند إعادة التشغيل</string>
     <string name="s_5da6cb88b3">Local demo · changes are temporary</string>
     <string name="s_5da6cb88b3_ar">تجربة محلية · التغييرات مؤقتة</string>
-    <string name="s_e7bf5afca7">Local update count</string>
-    <string name="s_e7bf5afca7_ar">عدد التحديثات المحلية</string>
     <string name="s_ce5bf55137">Location</string>
     <string name="s_ce5bf55137_ar">الموقع</string>
     <string name="s_4394c8d8e6">Log out</string>
@@ -339,8 +327,6 @@
     <string name="s_85a630402d_ar">الذمم المدينة المستحقة</string>
     <string name="s_3f165a1b2a">Overdue</string>
     <string name="s_3f165a1b2a_ar">متأخرة</string>
-    <string name="s_b6f4a2ec63">Owner</string>
-    <string name="s_b6f4a2ec63_ar">المالك</string>
     <string name="s_e0010a0a1a">Paid</string>
     <string name="s_e0010a0a1a_ar">مدفوعة</string>
     <string name="s_d46e976648">Partially paid</string>
@@ -423,8 +409,6 @@
     <string name="s_c91c7b93c2_ar">التقارير</string>
     <string name="s_22c89da546">Reversal</string>
     <string name="s_22c89da546_ar">عكس القيد</string>
-    <string name="s_bbbabdbe1b">Role</string>
-    <string name="s_bbbabdbe1b_ar">الدور</string>
     <string name="s_c55b2822e5">Running balance</string>
     <string name="s_c55b2822e5_ar">الرصيد التراكمي</string>
     <string name="s_6665e37610">SKU</string>
@@ -437,14 +421,6 @@
     <string name="s_456dd05468_ar">تشمل المبيعات الفواتير المرحّلة ناقص القيود المعكوسة في الفترة.</string>
     <string name="s_08512c0c5d">Sales report</string>
     <string name="s_08512c0c5d_ar">تقرير المبيعات</string>
-    <string name="s_5eb407a8eb">Salesperson</string>
-    <string name="s_5eb407a8eb_ar">مندوب المبيعات</string>
-    <string name="s_0bcf4f00d1">Salesperson hides expenses, reports and settings, and cannot void invoices. Real
-        permissions require backend enforcement.
-    </string>
-    <string name="s_0bcf4f00d1_ar">تُخفى المصروفات والتقارير والإعدادات عن مندوب المبيعات ولا يمكنه إلغاء الفواتير.
-        الصلاحيات الحقيقية تحتاج إلى تطبيق على الخادم.
-    </string>
     <string name="s_ce1325e856">Save company</string>
     <string name="s_ce1325e856_ar">حفظ الشركة</string>
     <string name="s_cb6e350b66">Save customer</string>
@@ -473,12 +449,6 @@
     <string name="s_498f79c4c5_ar">إظهار</string>
     <string name="s_a909073b3f">Sign in</string>
     <string name="s_a909073b3f_ar">تسجيل الدخول</string>
-    <string name="s_86079dcdbe">Simulate update from another device</string>
-    <string name="s_86079dcdbe_ar">محاكاة تحديث من جهاز آخر</string>
-    <string name="s_76ac7d8c2b">Simulates a local payment or stock replenishment. No connection is opened and no other
-        device is contacted.
-    </string>
-    <string name="s_76ac7d8c2b_ar">يحاكي دفعة محلية أو تزويد مخزون دون فتح اتصال أو التواصل مع جهاز آخر.</string>
     <string name="s_5187c223ff">Statements</string>
     <string name="s_5187c223ff_ar">كشوف الحساب</string>
     <string name="s_ec53a8c4f0">Status</string>
@@ -497,10 +467,6 @@
     <string name="s_4d86c416fd_ar">المخزون المتاح</string>
     <string name="s_2194aaec8c">Subtotal</string>
     <string name="s_2194aaec8c_ar">المجموع الفرعي</string>
-    <string name="s_ece4f3e253">Switch local role</string>
-    <string name="s_ece4f3e253_ar">تغيير الدور المحلي</string>
-    <string name="s_a971d226e9">Switch roles from the demo help panel on any page.</string>
-    <string name="s_a971d226e9_ar">غيّر الدور من قائمة المستخدم في أي صفحة.</string>
     <string name="s_a45da96d0b">System</string>
     <string name="s_a45da96d0b_ar">النظام</string>
     <string name="s_4b78ac8eb1">Tax</string>
@@ -513,8 +479,6 @@
     <string name="s_fd276a300f_ar">لا توجد فواتير مرحّلة مستحقة لهذا العميل.</string>
     <string name="s_96165d6df5">This month</string>
     <string name="s_96165d6df5_ar">هذا الشهر</string>
-    <string name="s_43186a91e9">This page is hidden for the salesperson demo role.</string>
-    <string name="s_43186a91e9_ar">هذه الصفحة مخفية لدور مندوب المبيعات التجريبي.</string>
     <string name="s_6fce2a5471">This reverses the invoice balance and restores stock locally.</string>
     <string name="s_6fce2a5471_ar">يعكس هذا رصيد الفاتورة ويعيد المخزون محلياً.</string>
     <string name="s_c35890fced">This year</string>
@@ -1310,8 +1274,12 @@
     <string name="credit_note_qty_validation_ar">اختر بنود الفاتورة وأدخل كميات ضمن المتبقي غير المُشعَر به وسببًا من 3 إلى 1000 حرف.</string>
     <string name="credit_note_qty_entry_help">Enter the quantity for this credit note. Previous issued credits are shown separately and are not subtracted from your entry.</string>
     <string name="credit_note_qty_entry_help_ar">أدخل كمية هذا الإشعار. تظهر الإشعارات الصادرة سابقًا منفصلة ولا تُطرح من الكمية التي تدخلها.</string>
-    <string name="settings_subtitle">Manage your account, company, and financial preferences.</string>
-    <string name="settings_subtitle_ar">إدارة حسابك وشركتك وتفضيلاتك المالية.</string>
+    <string name="settings_subtitle">Company and financial preferences.</string>
+    <string name="settings_subtitle_company_ar">تفضيلات الشركة والشؤون المالية.</string>
+    <string name="settings_profile">Profile</string>
+    <string name="settings_profile_ar">الملف الشخصي</string>
+    <string name="settings_profile_subtitle">Your account details.</string>
+    <string name="settings_profile_subtitle_ar">تفاصيل حسابك.</string>
     <string name="settings_loading">Loading settings…</string>
     <string name="settings_loading_ar">جارٍ تحميل الإعدادات…</string>
     <string name="settings_account_profile">Account profile</string>

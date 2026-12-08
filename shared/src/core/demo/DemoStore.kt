@@ -150,7 +150,7 @@ class DemoStore {
     }
 
     fun simulateUpdate(): String {
-        val s = state.value;
+        val s = state.value
         val invoice = s.invoices.firstOrNull { s.remaining(it) >= 1000 }
         if (invoice != null) recordPayment(
             invoice.id,
@@ -161,8 +161,10 @@ class DemoStore {
             "Simulated device update"
         )
         else adjust(s.products.first().id, 5, "Simulated device replenishment")
-        change { it.copy(syncRevision = it.syncRevision + 1) }; return "Local demo records updated."
+        change { it.copy(syncRevision = it.syncRevision + 1) }
+        return "Local demo records updated."
     }
+
 }
 
 fun seed(): DemoState {

@@ -311,12 +311,10 @@ fun LedgerWorkspace(
                                     }
                                     DropdownMenu(menu, { menu = false }) {
                                         DropdownMenuItem(
-                                            text = {
-                                                Text(L("Simulate update from another device"))
-                                            },
+                                            text = { Text(L("Profile")) },
                                             onClick = {
                                                 menu = false
-                                                notify(store.simulateUpdate())
+                                                navigate("Profile")
                                             },
                                         )
                                         DropdownMenuItem(
@@ -374,9 +372,9 @@ fun LedgerWorkspace(
                             startDestination = "Dashboard",
                             modifier = Modifier.fillMaxSize(),
                         ) {
-                            (Pages + "More").forEach { route ->
+                            (Pages + listOf("Profile", "Settings", "More")).forEach { route ->
                                 composable(route) {
-                                    if (route !in allowed && route != "More") {
+                                    if (route !in allowed && route !in setOf("More", "Profile", "Settings")) {
                                         Column(Modifier.padding(24.dp)) {
                                             Text(L("This page is unavailable."))
                                             TextButton({ navigate("Dashboard") }) {
@@ -470,7 +468,7 @@ fun LedgerWorkspace(
                                                 refunds = true, refreshRequest = correctionRefresh, onChanged = ::paymentsChanged,
                                             )
 
-                                            "Settings" -> {
+                                            "Profile", "Settings" -> {
                                                 LaunchedEffect(session.activeCompany?.id) {
                                                     session.activeCompany?.id?.let(settingsVm::ensureLoaded)
                                                 }
@@ -480,6 +478,7 @@ fun LedgerWorkspace(
                                                     settings = settingsState,
                                                     settingsVm = settingsVm,
                                                     logout = logout,
+                                                    profile = route == "Profile",
                                                 )
                                             }
 
