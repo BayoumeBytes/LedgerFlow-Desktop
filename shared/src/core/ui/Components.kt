@@ -163,6 +163,15 @@ fun Glyph(
                 for (x in listOf(.1f, .9f)) line(x, .5f, if (x < .5f) .2f else .8f, .5f)
             }
 
+            "Edit" -> {
+                line(.2f, .8f, .3f, .55f)
+                line(.3f, .55f, .7f, .15f)
+                line(.7f, .15f, .85f, .3f)
+                line(.85f, .3f, .45f, .7f)
+                line(.45f, .7f, .2f, .8f)
+                line(.15f, .88f, .52f, .88f)
+            }
+
             else -> {
                 drawRoundRect(
                     color,

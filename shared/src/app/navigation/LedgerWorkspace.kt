@@ -578,10 +578,6 @@ fun LedgerWorkspace(
                     close = { selectedApiCustomer = null },
                     onCustomerUpdated = { customerVm.retry(); notify("Customer saved.") },
                     onPaymentSaved = { paymentsChanged(); notify("Payment recorded.") },
-                    onInvoiceSaved = { posted ->
-                        refreshAfterInvoice(posted)
-                        notify(if (posted) "Invoice posted." else "Invoice saved.")
-                    },
                 )
             }
             selectedApiPaymentId?.let { paymentId ->

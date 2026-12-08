@@ -644,6 +644,8 @@
     <string name="customer_opening_date_help_ar">اترك التاريخ فارغاً لاستخدام تاريخ إنشاء العميل بالتوقيت العالمي UTC.</string>
     <string name="customer_profile_validation">Enter a name, valid email and phone (maximum 255 characters each).</string>
     <string name="customer_profile_validation_ar">أدخل الاسم وبريداً إلكترونياً صالحاً ورقم هاتف، بحد أقصى ٢٥٥ حرفاً لكل حقل.</string>
+    <string name="customer_add_balance">Add balance</string>
+    <string name="customer_add_balance_ar">إضافة رصيد</string>
     <string name="customer_address_validation">Address and city must be 255 characters or fewer.</string>
     <string name="customer_address_validation_ar">يجب ألا يتجاوز العنوان أو المدينة ٢٥٥ حرفاً.</string>
     <string name="customer_opening_amount_validation">Enter a non-negative opening amount with up to two decimal places.</string>

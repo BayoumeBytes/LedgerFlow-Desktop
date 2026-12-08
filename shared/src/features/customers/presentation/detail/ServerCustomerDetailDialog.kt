@@ -13,19 +13,17 @@ import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.customers.presentation.edit.EditCustomerRoute
-import org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.CreateInvoiceRoute
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
 import org.bayoumebytes.ledgerflow.features.statements.presentation.remote.CustomerStatementRoute
 
-private enum class CustomerDialogMode { Details, Statement, Edit, Invoice, Payment }
+private enum class CustomerDialogMode { Details, Statement, Edit, Payment }
 
 @Composable
 fun ServerCustomerDetailDialog(
     customerId: String,
     close: () -> Unit,
     onCustomerUpdated: () -> Unit = {},
-    onInvoiceSaved: (Boolean) -> Unit = {},
     onPaymentSaved: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
@@ -48,15 +46,6 @@ fun ServerCustomerDetailDialog(
                 onCustomerUpdated()
             },
         )
-        mode == CustomerDialogMode.Invoice && customer != null -> CustomerInvoiceDialog(
-            customer = customer,
-            close = { mode = CustomerDialogMode.Details },
-            onSaved = { posted ->
-                mode = CustomerDialogMode.Details
-                presenter.load(customerId)
-                onInvoiceSaved(posted)
-            },
-        )
         mode == CustomerDialogMode.Payment && customer != null -> PaymentRecordDialog(
             initialCustomer = customer,
             close = { mode = CustomerDialogMode.Details },
@@ -66,7 +55,7 @@ fun ServerCustomerDetailDialog(
             state, retry = { presenter.load(customerId) },
             viewStatement = { mode = CustomerDialogMode.Statement },
             editCustomer = { mode = CustomerDialogMode.Edit },
-            newInvoice = { mode = CustomerDialogMode.Invoice }, recordPayment = { mode = CustomerDialogMode.Payment }, close = close,
+            recordPayment = { mode = CustomerDialogMode.Payment }, close = close,
         )
     }
 }
@@ -79,19 +68,11 @@ private fun EditCustomerDialog(customer: CustomerDto, close: () -> Unit, onSaved
     }
 }
 
-@Composable
-private fun CustomerInvoiceDialog(customer: CustomerDto, close: () -> Unit, onSaved: (Boolean) -> Unit) {
-    var busy by remember { mutableStateOf(false) }
-    FormDialog("Create invoice", close, dismissEnabled = !busy) {
-        CreateInvoiceRoute(onSaved, onBusy = { busy = it }, initialCustomer = customer)
-    }
-}
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CustomerDetailDialog(
     state: CustomerDetailState, retry: () -> Unit, viewStatement: () -> Unit,
-    editCustomer: () -> Unit, newInvoice: () -> Unit, recordPayment: () -> Unit, close: () -> Unit,
+    editCustomer: () -> Unit, recordPayment: () -> Unit, close: () -> Unit,
 ) {
     FormDialog("Customer", close) {
         DetailSection(state.profile, retry) { customer ->
@@ -100,6 +81,9 @@ private fun CustomerDetailDialog(
                 name = customer.name.detailValue(), email = customer.email.detailValue(),
                 phone = customer.phone.detailValue(), address = address,
                 showBalances = false,
+                editCustomer = editCustomer.takeIf {
+                    state.profile.data != null && !state.profile.loading
+                },
             )
         }
         Panel(Modifier.fillMaxWidth()) {
@@ -110,12 +94,9 @@ private fun CustomerDetailDialog(
         }
         // Profile actions use the loaded server customer, never the local demo editor IDs.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Action("Edit customer", editCustomer, false, enabled = state.profile.data != null && !state.profile.loading)
-            Action("View statement", viewStatement, false)
-        }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Action("New invoice", newInvoice, enabled = state.profile.data != null && !state.profile.loading)
+            Action("Add balance", {}, enabled = false)
             Action("Record payment", recordPayment, false, enabled = state.profile.data != null && !state.profile.loading)
+            Action("View statement", viewStatement, false)
         }
         SectionLabel("Related invoices")
         DetailSection(state.invoices, retry) { page ->

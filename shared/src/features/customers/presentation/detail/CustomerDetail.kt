@@ -17,18 +17,16 @@ internal fun ColumnScope.CustomerDetail(editor: Editor, s: DemoState, edit: (Edi
             CustomerProfile(
                 name = c.name, email = c.email, phone = c.phone, address = c.address,
                 openingBalance = money(c.opening), currentBalance = money(s.balance(c.id)),
+                editCustomer = { edit(Editor("Customer", c.id)) },
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Action("Edit customer", { edit(Editor("Customer", c.id)) }, false)
-                Action("View statement", { statement(c.id) }, false)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Action("New invoice", { edit(Editor("Invoice", customerId = c.id)) })
+                Action("Add balance", {}, enabled = false)
                 Action(
                     "Record payment",
                     { edit(Editor("Payment", customerId = c.id)) },
                     false,
                 )
+                Action("View statement", { statement(c.id) }, false)
             }
             SectionLabel("Related invoices")
             val invoices = s.invoices.filter { it.customerId == c.id }
