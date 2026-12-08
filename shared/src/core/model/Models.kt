@@ -119,7 +119,6 @@ data class Company(
     val footer: String = "Thank you for your business."
 )
 
-enum class DemoRole { Owner, Accountant, Salesperson }
 enum class ThemeChoice { Light, Dark, System }
 data class DemoState(
     val customers: List<Customer>,
@@ -129,7 +128,6 @@ data class DemoState(
     val expenses: List<Expense>,
     val movements: List<Movement>,
     val company: Company = Company(),
-    val role: DemoRole = DemoRole.Owner,
     val theme: ThemeChoice = ThemeChoice.System,
     val arabic: Boolean = false,
     val syncRevision: Int = 0

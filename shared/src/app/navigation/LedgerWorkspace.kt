@@ -30,6 +30,8 @@ import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.detail.ServerInvoiceDetailDialog
 import org.bayoumebytes.ledgerflow.features.dashboard.presentation.Dashboard
 import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsScreen
+import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsState
+import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsViewModel
 import org.bayoumebytes.ledgerflow.features.statements.presentation.statementCustomer
 import org.bayoumebytes.ledgerflow.app.*
 import org.bayoumebytes.ledgerflow.core.demo.*
@@ -78,6 +80,8 @@ fun LedgerWorkspace(
     session: LoginResponse,
     logout: () -> Unit,
     reconnect: suspend () -> Unit,
+    settingsState: SettingsState,
+    settingsVm: SettingsViewModel,
     invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel,
     invoiceBrowserState: InvoiceBrowserState,
     invoiceBrowserVm: InvoiceBrowserViewModel,
@@ -104,6 +108,13 @@ fun LedgerWorkspace(
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val page = backStack?.destination?.route ?: "Dashboard"
+    val userInitials = remember(session.user.fullName, session.user.username) {
+        session.user.fullName.trim().split(Regex("\\s+"))
+            .filter(String::isNotBlank)
+            .take(2)
+            .joinToString("") { it.take(1).uppercase() }
+            .ifBlank { session.user.username.take(2).uppercase() }
+    }
 
     var editor by remember { mutableStateOf<Editor?>(null) }
     var detail by remember { mutableStateOf<Editor?>(null) }
@@ -147,10 +158,7 @@ fun LedgerWorkspace(
         if (statement.customerId != null) statementsVm.statement.applyRange(statement.from, statement.to)
     }
 
-    val allowed =
-        Pages.filter {
-            state.role != DemoRole.Salesperson || it !in listOf("Expenses", "Reports", "Settings", "Credit notes", "Refunds")
-        }
+    val allowed = Pages
 
     val statementState by statementsVm.statement.state.collectAsStateWithLifecycle()
     var correctionRefresh by remember { mutableIntStateOf(0) }
@@ -286,7 +294,7 @@ fun LedgerWorkspace(
                                     TextButton({ menu = true }) {
                                         Surface(color = Color(0xFFEDF0E7), shape = CircleShape) {
                                             Text(
-                                                "NK",
+                                                userInitials,
                                                 Modifier.padding(9.dp),
                                                 color = Color(0xFF53604D),
                                                 fontSize = 11.sp,
@@ -302,15 +310,6 @@ fun LedgerWorkspace(
                                         }
                                     }
                                     DropdownMenu(menu, { menu = false }) {
-                                        DemoRole.entries.forEach { role ->
-                                            DropdownMenuItem(
-                                                text = { Text(L(role.name)) },
-                                                onClick = {
-                                                    menu = false
-                                                    store.preferences(role = role)
-                                                },
-                                            )
-                                        }
                                         DropdownMenuItem(
                                             text = {
                                                 Text(L("Simulate update from another device"))
@@ -379,9 +378,7 @@ fun LedgerWorkspace(
                                 composable(route) {
                                     if (route !in allowed && route != "More") {
                                         Column(Modifier.padding(24.dp)) {
-                                            Text(
-                                                L("This page is hidden for the salesperson demo role.")
-                                            )
+                                            Text(L("This page is unavailable."))
                                             TextButton({ navigate("Dashboard") }) {
                                                 Text(L("Dashboard"))
                                             }
@@ -473,12 +470,18 @@ fun LedgerWorkspace(
                                                 refunds = true, refreshRequest = correctionRefresh, onChanged = ::paymentsChanged,
                                             )
 
-                                            "Settings" ->
+                                            "Settings" -> {
+                                                LaunchedEffect(session.activeCompany?.id) {
+                                                    session.activeCompany?.id?.let(settingsVm::ensureLoaded)
+                                                }
                                                 SettingsScreen(
-                                                    state,
-                                                    store,
-                                                    logout,
-                                                ) { notify(store.simulateUpdate()) }
+                                                    s = state,
+                                                    store = store,
+                                                    settings = settingsState,
+                                                    settingsVm = settingsVm,
+                                                    logout = logout,
+                                                )
+                                            }
 
                                             "More" ->
                                                 Column(

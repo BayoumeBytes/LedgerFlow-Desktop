@@ -19,11 +19,10 @@ class DemoStore {
     }
 
     fun preferences(
-        role: DemoRole = state.value.role,
         theme: ThemeChoice = state.value.theme,
         arabic: Boolean = state.value.arabic
     ) = change {
-        val updated = it.copy(role = role, theme = theme, arabic = arabic)
+        val updated = it.copy(theme = theme, arabic = arabic)
         LocalAppPreferences.setArabic(updated.arabic)
         LocalAppPreferences.setTheme(updated.theme.name)
         updated

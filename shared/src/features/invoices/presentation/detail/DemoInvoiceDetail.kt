@@ -43,7 +43,7 @@ internal fun ColumnScope.DemoInvoiceDetail(
     )
     InvoiceDocument(document)
     InvoiceBalanceSummary(document)
-    if (invoice.lifecycle == Lifecycle.Posted && s.role != DemoRole.Salesperson) {
+    if (invoice.lifecycle == Lifecycle.Posted) {
         var confirming by remember { mutableStateOf(false) }
         var reason by remember { mutableStateOf("") }
         var error by remember { mutableStateOf<String?>(null) }

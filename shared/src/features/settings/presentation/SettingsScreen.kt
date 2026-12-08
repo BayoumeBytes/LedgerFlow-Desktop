@@ -4,20 +4,278 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.*
-import androidx.compose.ui.unit.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.demo.DemoStore
-import org.bayoumebytes.ledgerflow.core.model.*
-import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.core.model.DemoState
+import org.bayoumebytes.ledgerflow.core.model.ThemeChoice
+import org.bayoumebytes.ledgerflow.core.ui.Action
+import org.bayoumebytes.ledgerflow.core.ui.ErrorText
+import org.bayoumebytes.ledgerflow.core.ui.Field
+import org.bayoumebytes.ledgerflow.core.ui.Heading
+import org.bayoumebytes.ledgerflow.core.ui.LocalCompact
+import org.bayoumebytes.ledgerflow.core.ui.Muted
+import org.bayoumebytes.ledgerflow.core.ui.Panel
+import org.bayoumebytes.ledgerflow.core.ui.SectionLabel
+import org.bayoumebytes.ledgerflow.core.ui.SelectField
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.CompanyProfileDto
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.FinanceSettingsDto
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.SettingsUserDto
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateCompanyProfileRequest
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateFinanceSettingsRequest
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateUserProfileRequest
 
-@Composable fun SettingsScreen(s: DemoState,store: DemoStore,logout: ()->Unit,simulate: ()->Unit) {
-    var name by remember{mutableStateOf(s.company.name)};var email by remember{mutableStateOf(s.company.email)};var phone by remember{mutableStateOf(s.company.phone)};var address by remember{mutableStateOf(s.company.address)};var footer by remember{mutableStateOf(s.company.footer)};var error by remember{mutableStateOf<String?>(null)};var saved by remember{mutableStateOf(false)}
-    LazyColumn(Modifier.fillMaxSize(),contentPadding=PaddingValues(if(LocalCompact.current)18.dp else 30.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
-        item {Heading("Settings","Make this workspace feel like your business.")}
-        item {Panel {SectionLabel("Company profile");Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)){Surface(shape=androidx.compose.foundation.shape.RoundedCornerShape(8.dp),color=Teal){Glyph("Invoices",Modifier.padding(16.dp).size(25.dp),androidx.compose.ui.graphics.Color.White)};Text(L("Bundled company mark · demo placeholder"),fontSize=11.sp,color=Muted)};Spacer(Modifier.height(16.dp));Field("Company name",name,{name=it;saved=false});Spacer(Modifier.height(12.dp));Field("Email",email,{email=it});Spacer(Modifier.height(12.dp));Field("Phone",phone,{phone=it});Spacer(Modifier.height(12.dp));Field("Address",address,{address=it});Spacer(Modifier.height(12.dp));Field("Invoice footer",footer,{footer=it},single=false);Spacer(Modifier.height(14.dp));ErrorText(error);Action("Save company",{if(name.isBlank()||!email.contains('@'))error="Enter a company name and valid email." else {store.company(Company(name,email,phone,address,footer));saved=true;error=null}});if(saved)Text(L("Company profile saved for this session."),color=Teal,fontSize=11.sp)} }
-        item {Panel {SectionLabel("Appearance & language");SelectField("Language",if(s.arabic)"العربية" else "English",listOf("English","العربية"),{store.preferences(arabic=it==1)});Spacer(Modifier.height(12.dp));SelectField("Theme",s.theme.name,ThemeChoice.entries.map{it.name},{store.preferences(theme=ThemeChoice.entries[it])});Spacer(Modifier.height(12.dp));InfoRow("Currency","USD · $1,234.56");Text(L("All demo records use USD. No exchange rates or mixed-currency totals."),fontSize=11.sp,color=Muted)} }
-        item {Panel {SectionLabel("Demo users & roles");SelectField("Switch local role",s.role.name,DemoRole.entries.map{it.name},{store.preferences(role=DemoRole.entries[it])});DataTable(listOf("Demo user","Role"),listOf(listOf("Nadine Khoury","Owner"),listOf("Karim Haddad","Accountant"),listOf("Maya Saad","Salesperson")),{store.preferences(role=DemoRole.entries[it])});Text(L("Salesperson hides expenses, reports and settings, and cannot void invoices. Real permissions require backend enforcement."),fontSize=11.sp,color=Muted);Text(L("Switch roles from the demo help panel on any page."),fontSize=11.sp,color=Muted)} }
-        item {Panel {SectionLabel("Demo sync");Text(L("Simulates a local payment or stock replenishment. No connection is opened and no other device is contacted."),fontSize=12.sp,color=Muted);Spacer(Modifier.height(16.dp));Action("Simulate update from another device",simulate,false);InfoRow("Local update count",s.syncRevision.toString());Text(L("All records live in memory and reset when the application restarts. Authentication, permissions and sync are demonstrations only."),fontSize=11.sp,color=Muted);TextButton(logout){Text(L("Log out"))}} }
+@Composable
+fun SettingsScreen(
+    s: DemoState,
+    store: DemoStore,
+    settings: SettingsState,
+    settingsVm: SettingsViewModel,
+    logout: () -> Unit,
+) {
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(if (LocalCompact.current) 18.dp else 30.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
+    ) {
+        item {
+            Heading("Settings", "Manage your account, company, and financial preferences.")
+        }
+        settings.message?.let { message ->
+            item {
+                Text(L(message), color = MaterialTheme.colorScheme.primary, fontSize = 12.sp)
+            }
+        }
+        if (settings.loading && settings.user == null && settings.company == null) {
+            item {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CircularProgressIndicator()
+                    Spacer(Modifier.width(12.dp))
+                    Text(L("Loading settings…"), color = Muted, fontSize = 12.sp)
+                }
+            }
+        }
+        settings.error?.let { error ->
+            item {
+                Panel {
+                    ErrorText(error)
+                    Action("Retry", settingsVm::retry, primary = false)
+                }
+            }
+        }
+        settings.user?.let { user ->
+            item {
+                UserProfilePanel(user, settings, settingsVm)
+            }
+        }
+        settings.company?.let { company ->
+            item {
+                CompanyProfilePanel(company, settings, settingsVm)
+            }
+        }
+        settings.finance?.let { finance ->
+            item {
+                FinanceSettingsPanel(finance, settings, settingsVm)
+            }
+        }
+        item {
+            Panel {
+                SectionLabel("Appearance & language")
+                SelectField(
+                    "Language",
+                    if (s.arabic) "العربية" else "English",
+                    listOf("English", "العربية"),
+                    { store.preferences(arabic = it == 1) },
+                )
+                Spacer(Modifier.height(12.dp))
+                SelectField(
+                    "Theme",
+                    s.theme.name,
+                    ThemeChoice.entries.map { it.name },
+                    { store.preferences(theme = ThemeChoice.entries[it]) },
+                )
+                Text(
+                    L("Appearance preferences are saved on this device."),
+                    Modifier.padding(top = 8.dp),
+                    fontSize = 11.sp,
+                    color = Muted,
+                )
+            }
+        }
+        item {
+            Panel {
+                Action("Log out", logout, primary = false)
+            }
+        }
+    }
+}
+
+@Composable
+private fun UserProfilePanel(
+    user: SettingsUserDto,
+    settings: SettingsState,
+    settingsVm: SettingsViewModel,
+) {
+    var fullName by remember(user) { mutableStateOf(user.fullName) }
+    var email by remember(user) { mutableStateOf(user.email) }
+    var username by remember(user) { mutableStateOf(user.username) }
+    var phone by remember(user) { mutableStateOf(user.phoneNumber) }
+    var validationError by remember(user) { mutableStateOf<String?>(null) }
+
+    Panel {
+        SectionLabel("Account profile")
+        Field("Full name", fullName, { fullName = it })
+        Spacer(Modifier.height(12.dp))
+        Field("Email", email, { email = it })
+        Spacer(Modifier.height(12.dp))
+        Field("Username", username, { username = it })
+        Spacer(Modifier.height(12.dp))
+        Field("Phone", phone, { phone = it })
+        Spacer(Modifier.height(14.dp))
+        ErrorText(validationError ?: settings.userError)
+        Action(
+            "Save profile",
+            {
+                if (fullName.isBlank() || !email.contains('@') || username.isBlank()) {
+                    validationError = "Enter your name, a valid email, and username."
+                } else {
+                    validationError = null
+                    settingsVm.saveUser(
+                        UpdateUserProfileRequest(
+                            fullName = fullName.trim(),
+                            email = email.trim(),
+                            username = username.trim(),
+                            phoneNumber = phone.trim(),
+                        )
+                    )
+                }
+            },
+            enabled = !settings.userSaving,
+        )
+    }
+}
+
+@Composable
+private fun CompanyProfilePanel(
+    company: CompanyProfileDto,
+    settings: SettingsState,
+    settingsVm: SettingsViewModel,
+) {
+    var name by remember(company) { mutableStateOf(company.companyName) }
+    var email by remember(company) { mutableStateOf(company.email.orEmpty()) }
+    var phone by remember(company) { mutableStateOf(company.phoneNumber.orEmpty()) }
+    var address by remember(company) { mutableStateOf(company.address.orEmpty()) }
+    var footer by remember(company) { mutableStateOf(company.invoiceFooter.orEmpty()) }
+    var validationError by remember(company) { mutableStateOf<String?>(null) }
+
+    Panel {
+        SectionLabel("Company profile")
+        Field("Company name", name, { name = it })
+        Spacer(Modifier.height(12.dp))
+        Field("Email", email, { email = it })
+        Spacer(Modifier.height(12.dp))
+        Field("Phone", phone, { phone = it })
+        Spacer(Modifier.height(12.dp))
+        Field("Address", address, { address = it })
+        Spacer(Modifier.height(12.dp))
+        Field("Invoice footer", footer, { footer = it }, single = false)
+        Spacer(Modifier.height(14.dp))
+        ErrorText(validationError ?: settings.companyError)
+        Action(
+            "Save company",
+            {
+                if (name.isBlank()) {
+                    validationError = "Enter your company name."
+                } else {
+                    validationError = null
+                    settingsVm.saveCompany(
+                        UpdateCompanyProfileRequest(
+                            companyName = name.trim(),
+                            email = email.trim().takeIf(String::isNotEmpty),
+                            phoneNumber = phone.trim().takeIf(String::isNotEmpty),
+                            address = address.trim().takeIf(String::isNotEmpty),
+                            invoiceFooter = footer.trim().takeIf(String::isNotEmpty),
+                        )
+                    )
+                }
+            },
+            enabled = !settings.companySaving,
+        )
+    }
+}
+
+@Composable
+private fun FinanceSettingsPanel(
+    finance: FinanceSettingsDto,
+    settings: SettingsState,
+    settingsVm: SettingsViewModel,
+) {
+    val currencies = (finance.supportedCurrencies ?: listOf("USD", "LBP"))
+        .filter { it in setOf("USD", "LBP") }
+        .ifEmpty { listOf("USD", "LBP") }
+    var baseCurrency by remember(finance) {
+        mutableStateOf(finance.baseCurrency?.takeIf { it in currencies } ?: currencies.first())
+    }
+    var invoiceCurrency by remember(finance) {
+        mutableStateOf(finance.defaultInvoiceCurrency?.takeIf { it in currencies } ?: currencies.first())
+    }
+    var timezone by remember(finance) { mutableStateOf(finance.timezone.orEmpty()) }
+    var locale by remember(finance) { mutableStateOf(finance.locale.orEmpty()) }
+    var allowNegativeStock by remember(finance) {
+        mutableStateOf(finance.allowNegativeStock ?: false)
+    }
+
+    Panel {
+        SectionLabel("Financial settings")
+        SelectField(
+            "Base currency",
+            baseCurrency,
+            currencies,
+            { baseCurrency = currencies[it] },
+        )
+        Spacer(Modifier.height(12.dp))
+        SelectField(
+            "Default invoice currency",
+            invoiceCurrency,
+            currencies,
+            { invoiceCurrency = currencies[it] },
+        )
+        Spacer(Modifier.height(12.dp))
+        Field("Timezone", timezone, { timezone = it })
+        Spacer(Modifier.height(12.dp))
+        Field("Locale", locale, { locale = it })
+        Spacer(Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                L("Allow negative stock"),
+                Modifier.weight(1f),
+                fontSize = 12.sp,
+            )
+            Switch(allowNegativeStock, { allowNegativeStock = it })
+        }
+        Spacer(Modifier.height(8.dp))
+        ErrorText(settings.financeError)
+        Action(
+            "Save financial settings",
+            {
+                settingsVm.saveFinance(
+                    UpdateFinanceSettingsRequest(
+                        baseCurrency = baseCurrency,
+                        defaultInvoiceCurrency = invoiceCurrency,
+                        timezone = timezone.trim(),
+                        locale = locale.trim(),
+                        allowNegativeStock = allowNegativeStock,
+                    )
+                )
+            },
+            enabled = !settings.financeSaving && timezone.isNotBlank() && locale.isNotBlank(),
+        )
     }
 }

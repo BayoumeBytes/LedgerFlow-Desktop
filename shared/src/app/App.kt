@@ -49,10 +49,14 @@ import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsViewModel
 import org.bayoumebytes.ledgerflow.features.expenses.data.ExpenseRepository
 import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesViewModel
+import org.bayoumebytes.ledgerflow.features.settings.data.SettingsRepository
+import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsViewModel
+
 
 @Composable
 @DevelopmentEntryPoint
 fun App() {
+
     val authRepository = remember { AuthRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
     val registrationRepository = remember { RegistrationRepository(ApiClient.httpClient, ApiConfig.BASE_URL, authRepository) }
     val authViewModel: LoginViewModel = viewModel { LoginViewModel(authRepository) }
@@ -110,6 +114,10 @@ fun App() {
         DashboardMetricsViewModel(reportsRepository, CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val metricsState by metricsVm.state.collectAsStateWithLifecycle()
+    val settingsVm: SettingsViewModel = viewModel(key = "settings:${identityKey ?: "signed-out"}") {
+        SettingsViewModel(SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
+    val settingsState by settingsVm.state.collectAsStateWithLifecycle()
 
     val invoiceState by invoiceVm.state.collectAsStateWithLifecycle()
     val stockState by stockVm.state.collectAsStateWithLifecycle()
@@ -168,6 +176,8 @@ fun App() {
                             session = current.session,
                             logout = authViewModel::signOut,
                             reconnect = authViewModel::reconnect,
+                            settingsState = settingsState,
+                            settingsVm = settingsVm,
                             invoiceState = invoiceState,
                             invoiceVm = invoiceVm,
                             invoiceBrowserState = invoiceBrowserState,
