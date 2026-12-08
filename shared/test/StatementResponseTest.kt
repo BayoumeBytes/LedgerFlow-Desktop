@@ -4,6 +4,7 @@ import kotlinx.serialization.json.Json
 import kotlin.test.*
 import org.bayoumebytes.ledgerflow.core.ui.detailValue
 import org.bayoumebytes.ledgerflow.core.ui.moneyOrMissing
+import org.bayoumebytes.ledgerflow.features.statements.presentation.remote.statementEntryTypeLabel
 
 class StatementResponseTest {
     @Test
@@ -48,5 +49,11 @@ class StatementResponseTest {
         assertEquals("—", entry.date.detailValue())
         assertEquals("3,000,000LBP", moneyOrMissing(entry.debit, report.accountingCurrency))
         assertNull(report.summary)
+    }
+
+    @Test
+    fun advanceReceiptsAreIdentifiedAsAdvancePayments() {
+        assertEquals("Advance payment", statementEntryTypeLabel("PAYMENT", "Advance payment"))
+        assertEquals("Payment", statementEntryTypeLabel("PAYMENT", "Invoice payment"))
     }
 }

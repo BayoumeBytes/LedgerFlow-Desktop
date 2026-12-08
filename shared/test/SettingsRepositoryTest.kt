@@ -18,6 +18,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateCompanyProfileRequest
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateCompanyLogoRequest
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateFinanceSettingsRequest
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateUserProfileRequest
 
@@ -118,6 +119,24 @@ class SettingsRepositoryTest {
         assertTrue(body.contains("\"companyName\":\"Acme Ltd\""))
         assertTrue(body.contains("\"email\":null"))
         assertTrue(body.contains("\"address\":null"))
+    }
+
+    @Test
+    fun companyLogoUsesOnlyTheDocumentedProfilePatchLogoField() = runBlocking {
+        var captured: CapturedRequest? = null
+        val http = client { request ->
+            captured = request
+            """{"id":"company-1","companyName":"Acme Ltd","logo":"/api/v1/companies/company-1/logo"}"""
+        }
+        val dataUri = "data:image/png;base64,iVBORw0KGgo="
+        http.use {
+            SettingsRepository(it, "https://example.test/api/v1").updateCompanyLogo("company-1", dataUri)
+        }
+
+        val request = assertNotNull(captured)
+        assertEquals(HttpMethod.Patch, request.method)
+        assertEquals("/api/v1/companies/company-1", request.path)
+        assertEquals("""{"logo":"$dataUri"}""", request.body)
     }
 
     @Test

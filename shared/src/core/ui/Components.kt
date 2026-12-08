@@ -163,6 +163,15 @@ fun Glyph(
                 for (x in listOf(.1f, .9f)) line(x, .5f, if (x < .5f) .2f else .8f, .5f)
             }
 
+            "Upload" -> {
+                line(.5f, .65f, .5f, .12f)
+                line(.28f, .34f, .5f, .12f)
+                line(.72f, .34f, .5f, .12f)
+                line(.18f, .63f, .18f, .87f)
+                line(.18f, .87f, .82f, .87f)
+                line(.82f, .87f, .82f, .63f)
+            }
+
             "Edit" -> {
                 line(.2f, .8f, .3f, .55f)
                 line(.3f, .55f, .7f, .15f)

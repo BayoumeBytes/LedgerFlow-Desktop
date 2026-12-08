@@ -18,6 +18,7 @@ import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 
 @Composable
 fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, initialCustomer: CustomerDto? = null) {
@@ -26,7 +27,9 @@ fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, in
         CreateInvoicePresenter(
             InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
-            ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope, initialCustomer,
+            ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
+            PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
+            scope, initialCustomer,
         )
     }
     val state by presenter.state.collectAsStateWithLifecycle()
@@ -111,11 +114,11 @@ private fun CreateInvoiceForm(
     InvoiceInput("Notes", state.notes, { update(state.copy(notes = it)) }, !state.locked, singleLine = false)
     ErrorText(state.error)
     if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
-    if (state.draftSaved) Text(L("Draft saved. If posting failed, retry Post invoice or keep it as a draft."), color = Muted)
+    if (state.draftSaved && !state.posted) Text(L("Draft saved. If posting failed, retry Post invoice or keep it as a draft."), color = Muted)
     if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
     Action("Save locally", saveLocal, primary = false, enabled = !state.saving && !state.locked)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Action("Save draft", { submit(false) }, primary = false, enabled = !state.saving && connection.validated)
+        Action("Save draft", { submit(false) }, primary = false, enabled = !state.saving && !state.posted && connection.validated)
         Action("Post invoice", { submit(true) }, enabled = !state.saving && connection.validated)
     }
 }

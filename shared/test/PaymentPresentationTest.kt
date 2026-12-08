@@ -30,6 +30,16 @@ class PaymentPresentationTest {
         assertNotNull(form.copy(invoice = null).validationError())
         assertNotNull(form.copy(invoice = invoice(due = "49.99")).validationError())
         assertNull(form.copy(invoice = invoice(due = "50.00")).validationError())
+    }
+
+    @Test
+    fun advanceReceiptMayRemainUnallocatedWithoutAnInvoice() {
+        val form = PaymentRecordState(amount = "40.00", unallocatedOnly = true)
+        assertNull(form.validationError())
+        assertNull(form.copy(tenderCurrency = "LBP", amount = "4000000").validationError())
+        assertNotNull(form.copy(amount = "0").validationError())
+        assertNotNull(form.copy(tenderCurrency = "LBP", amount = "4000000.50").validationError())
+        assertNotNull(PaymentRecordState(amount = "40.00").validationError())
         assertNull(form.copy(invoice = invoice(due = "80000000000000.00")).validationError())
     }
 

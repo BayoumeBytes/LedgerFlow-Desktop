@@ -8,6 +8,7 @@ import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoicePageDto
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.*
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
 
 class PaymentRepository(private val client: HttpClient, private val baseUrl: String) {
     private val root = baseUrl.trimEnd('/')
@@ -66,6 +67,61 @@ class PaymentRepository(private val client: HttpClient, private val baseUrl: Str
         response.requireApiSuccess("Could not allocate payment: HTTP ${response.status.value}")
         return response.body<PaymentDetailDto>()
     }
+
+    suspend fun allocateAvailableCreditsToInvoice(
+        customerId: String,
+        invoiceId: String,
+        currency: String,
+        amountDue: String,
+        idempotencyKey: (paymentId: String) -> String,
+    ) {
+        require(customerId.isNotBlank() && invoiceId.isNotBlank())
+        var dueUnits = paymentUnits(amountDue, currency, enforceReceiptMaximum = false)
+            ?: error("Could not read the invoice balance due.")
+        if (dueUnits <= 0) return
+
+        val credits = mutableListOf<PaymentListItemDto>()
+        var page = 1
+        while (true) {
+            val response = client.get("$root/payments") {
+                parameter("page", page)
+                parameter("pageSize", 100)
+                parameter("customerId", customerId)
+                parameter("currency", currency)
+                parameter("status", "POSTED")
+            }
+            response.requireApiSuccess("Could not load available customer credits: HTTP ${response.status.value}")
+            val result = response.body<PaymentPageDto>()
+            credits += result.data
+            if (!result.pagination.hasNextPage) break
+            check(page < 100_000 && page < result.pagination.totalPages)
+            page++
+        }
+
+        for (credit in credits) {
+            if (dueUnits <= 0) break
+            if (credit.status != "POSTED" || credit.currency != currency) continue
+            val summarizedUnits = paymentUnits(credit.unallocatedAmount, currency, enforceReceiptMaximum = false)
+                ?: error("Could not read the available amount for payment ${credit.id}.")
+            if (summarizedUnits <= 0) continue
+            val payment = detail(credit.id)
+            if (payment.status != "POSTED" || payment.currency != currency) continue
+            val availableUnits = paymentUnits(payment.unallocatedAmount, currency, enforceReceiptMaximum = false)
+                ?: error("Could not read the available amount for payment ${payment.id}.")
+            if (availableUnits <= 0) continue
+            val appliedUnits = minOf(availableUnits, dueUnits)
+            allocate(
+                payment.id,
+                AllocatePaymentRequest(
+                    version = payment.version,
+                    allocations = listOf(PaymentAllocationInput(invoiceId, amountFromUnits(appliedUnits, currency))),
+                ),
+                idempotencyKey(payment.id),
+            )
+            dueUnits -= appliedUnits
+        }
+    }
+
     suspend fun reverse(payment: PaymentDetailDto, allocationId: String?, reason: String, reasonCode: String, key: String) {
         val path = if (allocationId == null) "$root/payments/${payment.id}/reverse" else "$root/payments/${payment.id}/allocations/$allocationId/reverse"
         val response = client.post(path) {
@@ -96,4 +152,8 @@ class PaymentRepository(private val client: HttpClient, private val baseUrl: Str
         }
         return records.distinctBy { it.id }
     }
+
+    private fun amountFromUnits(units: Long, currency: String): String =
+        if (currency == "LBP") units.toString()
+        else "${units / 100}.${(units % 100).toString().padStart(2, '0')}"
 }

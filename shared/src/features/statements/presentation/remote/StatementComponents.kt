@@ -54,13 +54,7 @@ internal fun CustomerStatementContent(
                         listOf(
                             (entry.date ?: entry.effectiveAt?.substringBefore('T')).detailValue(),
                             (entry.reference?.takeIf { it.isNotBlank() } ?: entry.sourceId).detailValue(),
-                            when (entry.type) {
-                                "INVOICE" -> "Invoice"
-                                "PAYMENT" -> "Payment"
-                                "OPENING_BALANCE" -> "Opening balance"
-                                "REVERSAL" -> "Reversal"
-                                else -> entry.type.detailValue()
-                            }, moneyOrMissing(entry.debit, currency),
+                            L(statementEntryTypeLabel(entry.type, entry.reference)), moneyOrMissing(entry.debit, currency),
                             moneyOrMissing(entry.credit, currency), balanceOrZero(entry.balance, currency),
                         )
                     }, null,
@@ -72,7 +66,17 @@ internal fun CustomerStatementContent(
                     TextButton(nextPage, enabled = report.pagination?.hasNextPage == true && state.page < 100_000) { Text(L("Next")) }
                 }
             }
+
             else -> Text(L("Select a customer to view their statement."), color = Muted)
         }
     }
+}
+
+internal fun statementEntryTypeLabel(type: String?, reference: String?): String = when {
+    type == "PAYMENT" && reference == "Advance payment" -> "Advance payment"
+    type == "INVOICE" -> "Invoice"
+    type == "PAYMENT" -> "Payment"
+    type == "OPENING_BALANCE" -> "Opening balance"
+    type == "REVERSAL" -> "Reversal"
+    else -> type.detailValue()
 }

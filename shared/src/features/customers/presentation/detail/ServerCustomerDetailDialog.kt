@@ -17,7 +17,7 @@ import org.bayoumebytes.ledgerflow.features.payments.presentation.record.Payment
 import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
 import org.bayoumebytes.ledgerflow.features.statements.presentation.remote.CustomerStatementRoute
 
-private enum class CustomerDialogMode { Details, Statement, Edit, Payment }
+private enum class CustomerDialogMode { Details, Statement, Edit, Payment, Advance }
 
 @Composable
 fun ServerCustomerDetailDialog(
@@ -51,10 +51,17 @@ fun ServerCustomerDetailDialog(
             close = { mode = CustomerDialogMode.Details },
             onSaved = { mode = CustomerDialogMode.Details; presenter.load(customerId); onPaymentSaved() },
         )
+        mode == CustomerDialogMode.Advance && customer != null -> PaymentRecordDialog(
+            initialCustomer = customer,
+            unallocatedOnly = true,
+            close = { mode = CustomerDialogMode.Details },
+            onSaved = { mode = CustomerDialogMode.Details; presenter.load(customerId); onPaymentSaved() },
+        )
         else -> CustomerDetailDialog(
             state, retry = { presenter.load(customerId) },
             viewStatement = { mode = CustomerDialogMode.Statement },
             editCustomer = { mode = CustomerDialogMode.Edit },
+            addBalance = { mode = CustomerDialogMode.Advance },
             recordPayment = { mode = CustomerDialogMode.Payment }, close = close,
         )
     }
@@ -72,7 +79,7 @@ private fun EditCustomerDialog(customer: CustomerDto, close: () -> Unit, onSaved
 @Composable
 private fun CustomerDetailDialog(
     state: CustomerDetailState, retry: () -> Unit, viewStatement: () -> Unit,
-    editCustomer: () -> Unit, recordPayment: () -> Unit, close: () -> Unit,
+    editCustomer: () -> Unit, addBalance: () -> Unit, recordPayment: () -> Unit, close: () -> Unit,
 ) {
     FormDialog("Customer", close) {
         DetailSection(state.profile, retry) { customer ->
@@ -88,13 +95,14 @@ private fun CustomerDetailDialog(
         }
         Panel(Modifier.fillMaxWidth()) {
             DetailSection(state.balance, retry) { balance ->
+                InfoRow("Balance", balanceOrZero(balance.summary?.unallocatedCredits, balance.accountingCurrency), true)
                 InfoRow("Opening balance", balanceOrZero(balance.summary?.importedOpeningNet, balance.accountingCurrency))
                 InfoRow("Current balance · الرصيد الحالي", balanceOrZero(balance.summary?.netBalance, balance.accountingCurrency), true)
             }
         }
         // Profile actions use the loaded server customer, never the local demo editor IDs.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Action("Add balance", {}, enabled = false)
+            Action("Add balance", addBalance, enabled = state.profile.data != null && !state.profile.loading)
             Action("Record payment", recordPayment, false, enabled = state.profile.data != null && !state.profile.loading)
             Action("View statement", viewStatement, false)
         }

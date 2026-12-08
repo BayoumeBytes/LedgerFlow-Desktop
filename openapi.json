@@ -1689,6 +1689,7 @@
       "post": {
         "tags": ["Payments"],
         "summary": "Record a receipt. Allocate it to one or more invoices or leave it available as customer credit.",
+        "description": "Record money actually received from a customer. To record an advance before an invoice exists, omit allocations; the receipt remains unallocated customer credit. After issuing an eligible invoice for the same customer, allocate some or all of that receipt using POST /api/v1/payments/{paymentId}/allocations. The response includes the payment id, version, and unallocatedAmount. This records a real receipt, not an arbitrary balance adjustment.",
         "parameters": [
           {
             "in": "header",
@@ -1704,6 +1705,18 @@
           "required": true,
           "content": {
             "application/json": {
+              "examples": {
+                "advancePayment": {
+                  "summary": "Record customer payment before invoice exists",
+                  "value": {
+                    "customerId": "123e4567-e89b-12d3-a456-426614174000",
+                    "currency": "USD",
+                    "amount": "40.00",
+                    "paymentMethod": "CASH",
+                    "reference": "Advance payment"
+                  }
+                }
+              },
               "schema": {
                 "type": "object",
                 "properties": {
@@ -1838,6 +1851,7 @@
       "post": {
         "tags": ["Payments"],
         "summary": "Apply available funds from this receipt to eligible invoices.",
+        "description": "Allocate previously unallocated payment credit, including an advance payment recorded before invoice creation. Invoice must be issued through the versioned flow and belong to the same customer as the payment. Use the payment version returned by the latest payment read or mutation; allocation cannot exceed available payment credit or invoice balance due.",
         "parameters": [
           {
             "in": "path",
@@ -1861,6 +1875,20 @@
           "required": true,
           "content": {
             "application/json": {
+              "examples": {
+                "applyAdvancePayment": {
+                  "summary": "Apply advance payment after invoice issuance",
+                  "value": {
+                    "version": 1,
+                    "allocations": [
+                      {
+                        "invoiceId": "123e4567-e89b-12d3-a456-426614174001",
+                        "paymentAmount": "40.00"
+                      }
+                    ]
+                  }
+                }
+              },
               "schema": {
                 "type": "object",
                 "properties": {

@@ -6,8 +6,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.rememberWindowState
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
+import io.github.vinceglb.filekit.FileKit
 
 fun main() = application {
+    FileKit.init(appId = "org.bayoumebytes.ledgerflow")
     Window(onCloseRequest = ::exitApplication, title = AppName, state = rememberWindowState(width = 1360.dp, height = 900.dp)) {
         App()
     }

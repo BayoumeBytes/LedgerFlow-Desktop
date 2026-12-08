@@ -8,6 +8,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+import io.github.vinceglb.filekit.name
+import io.github.vinceglb.filekit.readBytes
+import io.github.vinceglb.filekit.size
+import io.github.vinceglb.filekit.dialogs.FileKitType
+import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.demo.DemoStore
 import org.bayoumebytes.ledgerflow.core.model.DemoState
@@ -15,6 +23,7 @@ import org.bayoumebytes.ledgerflow.core.model.ThemeChoice
 import org.bayoumebytes.ledgerflow.core.ui.Action
 import org.bayoumebytes.ledgerflow.core.ui.ErrorText
 import org.bayoumebytes.ledgerflow.core.ui.Field
+import org.bayoumebytes.ledgerflow.core.ui.Glyph
 import org.bayoumebytes.ledgerflow.core.ui.Heading
 import org.bayoumebytes.ledgerflow.core.ui.LocalCompact
 import org.bayoumebytes.ledgerflow.core.ui.Muted
@@ -179,9 +188,63 @@ private fun CompanyProfilePanel(
     var address by remember(company) { mutableStateOf(company.address.orEmpty()) }
     var footer by remember(company) { mutableStateOf(company.invoiceFooter.orEmpty()) }
     var validationError by remember(company) { mutableStateOf<String?>(null) }
+    var pickerError by remember(company.id) { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val logoPicker = rememberFilePickerLauncher(
+        type = FileKitType.File(listOf("png", "jpg", "jpeg", "webp")),
+        onError = { error -> pickerError = "Could not open image picker: ${error.message}" },
+        onResult = { file ->
+            if (file != null) {
+                pickerError = null
+                scope.launch {
+                    try {
+                        require(file.size() <= 2L * 1024 * 1024) {
+                            "Logo image must be 2 MB or smaller."
+                        }
+                        settingsVm.uploadCompanyLogo(companyLogoDataUri(file.name, file.readBytes()))
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (error: Exception) {
+                        pickerError = error.message ?: "Could not read the selected logo."
+                    }
+                }
+            }
+        },
+    )
 
     Panel {
         SectionLabel("Company profile")
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(Modifier.weight(1f)) {
+                SectionLabel("Company logo")
+                Text(
+                    L(if (company.logo.isNullOrBlank()) "No company logo uploaded." else "Company logo uploaded."),
+                    color = Muted,
+                    fontSize = 12.sp,
+                )
+            }
+            OutlinedButton(
+                onClick = {
+                    pickerError = null
+                    logoPicker.launch()
+                },
+                enabled = !settings.logoUploading,
+            ) {
+                if (settings.logoUploading) {
+                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                } else {
+                    Glyph("Upload")
+                }
+                Spacer(Modifier.width(8.dp))
+                Text(L(if (settings.logoUploading) "Uploading…" else "Upload logo"))
+            }
+        }
+        ErrorText(pickerError ?: settings.logoError)
+        Spacer(Modifier.height(12.dp))
         Field("Company name", name, { name = it })
         Spacer(Modifier.height(12.dp))
         Field("Email", email, { email = it })

@@ -20,21 +20,50 @@ import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodL
 fun PaymentRecordDialog(
     close: () -> Unit, onSaved: (List<PaymentDetailDto>) -> Unit,
     initialCustomer: CustomerDto? = null, initialInvoice: PayableInvoice? = null,
+    unallocatedOnly: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
-    val presenter = remember(scope, initialCustomer?.id, initialInvoice?.id) {
+    val presenter = remember(scope, initialCustomer?.id, initialInvoice?.id, unallocatedOnly) {
         PaymentRecordPresenter(
             PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
-            scope, initialCustomer, initialInvoice,
+            scope, initialCustomer, initialInvoice, unallocatedOnly,
         )
     }
     val state by presenter.state.collectAsStateWithLifecycle()
     val picker by presenter.picker.state.collectAsStateWithLifecycle()
     LaunchedEffect(presenter) { presenter.start() }
 
-    FormDialog("Record payment", close, dismissEnabled = !state.saving) {
-        if (initialInvoice != null || state.locked) {
+    FormDialog(if (unallocatedOnly) "Add balance" else "Record payment", close, dismissEnabled = !state.saving) {
+        if (unallocatedOnly) {
+            InfoRow("Customer", picker.selected?.name.detailValue())
+            SectionLabel("Advance payment")
+            if (!state.locked) {
+                val currencies = listOf("USD", "LBP")
+                SelectField("Payment currency", state.currency, currencies, { index ->
+                    presenter.update { it.copy(tenderCurrency = currencies[index], amount = "") }
+                })
+            } else {
+                InfoRow("Payment currency", state.currency)
+            }
+            TenderAmount(state.currency, state.amount, state.amountError, !state.locked) { value ->
+                presenter.update { it.copy(amount = value) }
+            }
+            InfoRow("Reference", L("Advance payment"))
+            if (!state.locked) {
+                val methods = listOf("CASH", "BANK_TRANSFER", "CARD", "OTHER")
+                SelectField("Method", paymentMethodLabel(state.method), methods.map(::paymentMethodLabel), {
+                    presenter.update { current -> current.copy(method = methods[it]) }
+                })
+                OutlinedTextField(
+                    state.notes, { value -> presenter.update { it.copy(notes = value) } },
+                    label = { Text(L("Notes")) }, modifier = Modifier.fillMaxWidth(),
+                )
+            } else {
+                InfoRow("Method", L(paymentMethodLabel(state.method)))
+                InfoRow("Notes", state.notes.detailValue())
+            }
+        } else if (initialInvoice != null || state.locked) {
             InfoRow("Customer", picker.selected?.name.detailValue())
             InfoRow("Invoice", state.invoice?.number.detailValue())
         } else {
@@ -100,7 +129,11 @@ fun PaymentRecordDialog(
         ErrorText(state.error)
         if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
         if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
-        Action("Record payment", { presenter.save(onSaved) }, enabled = !state.saving && state.amountError == null && state.secondAmountError == null)
+        Action(
+            if (unallocatedOnly) "Add balance" else "Record payment",
+            { presenter.save(onSaved) },
+            enabled = !state.saving && state.amountError == null && state.secondAmountError == null,
+        )
     }
 }
 

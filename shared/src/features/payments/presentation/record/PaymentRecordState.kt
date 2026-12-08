@@ -27,17 +27,18 @@ data class PaymentRecordState(
     val invoicesLoading: Boolean = false, val invoiceError: String? = null,
     val tenderCurrency: String? = null,
     val secondAmount: String? = null,
+    val unallocatedOnly: Boolean = false,
     val saving: Boolean = false, val locked: Boolean = false, val error: String? = null,
 ) {
     val currency: String get() = tenderCurrency ?: invoice?.currency ?: "USD"
     val secondCurrency: String get() = if (currency == "USD") "LBP" else "USD"
-    val amountError: String? get() = if (invoice == null) "Select an invoice." else validateAmount(amount, currency)
+    val amountError: String? get() = if (invoice == null && !unallocatedOnly) "Select an invoice." else validateAmount(amount, currency)
     val secondAmountError: String? get() = secondAmount?.let { validateAmount(it, secondCurrency) }
 
     private fun validateAmount(value: String, currency: String): String? {
         val units = paymentUnits(value, currency)
         if (units == null || units <= 0) return "Enter a positive payment amount in the selected currency."
-        val selected = invoice ?: return "Select an invoice."
+        val selected = invoice ?: return if (unallocatedOnly) null else "Select an invoice."
         if (selected.currency == currency) {
             val due = paymentUnits(selected.amountDue, currency, enforceReceiptMaximum = false)
             if (due == null || units > due) return "Payment cannot exceed the remaining invoice balance."

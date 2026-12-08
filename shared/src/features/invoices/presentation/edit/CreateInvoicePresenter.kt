@@ -15,6 +15,7 @@ import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.CreateInvoiceRequest
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceMutationReceipt
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import kotlin.random.Random
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -28,6 +29,7 @@ class CreateInvoicePresenter(
     private val invoices: InvoiceRepository,
     customers: CustomerRepository,
     products: ProductRepository,
+    private val payments: PaymentRepository,
     private val scope: CoroutineScope,
     initialCustomer: CustomerDto? = null,
 ) {
@@ -37,7 +39,9 @@ class CreateInvoicePresenter(
     val state = mutableState.asStateFlow()
     private var createKey = newKey()
     private val issueKey = newKey()
+    private val allocationKeys = mutableMapOf<String, String>()
     private var completed = false
+    private var issued = false
     private var created: InvoiceMutationReceipt? = null
 
     fun update(form: CreateInvoiceState) {
@@ -81,7 +85,24 @@ class CreateInvoicePresenter(
             try {
                 val receipt = created ?: invoices.createInvoice(body, createKey).also { created = it }
                 mutableState.value = mutableState.value.copy(draftSaved = true)
-                if (post) invoices.issueInvoice(receipt, issueKey)
+                if (post) {
+                    if (!issued) {
+                        invoices.issueInvoice(receipt, issueKey)
+                        issued = true
+                        mutableState.value = mutableState.value.copy(posted = true)
+                    }
+                    val issuedInvoice = invoices.getInvoiceById(receipt.id)
+                    val due = checkNotNull(issuedInvoice.totals.amountDue) {
+                        "Invoice was posted, but its balance due could not be read."
+                    }
+                    payments.allocateAvailableCreditsToInvoice(
+                        customerId = body.customerId,
+                        invoiceId = receipt.id,
+                        currency = issuedInvoice.currency,
+                        amountDue = due,
+                        idempotencyKey = { paymentId -> allocationKeys.getOrPut(paymentId, ::newKey) },
+                    )
+                }
                 mutableState.value = mutableState.value.copy(saving = false)
                 completed = true
                 onSuccess(post)
@@ -93,7 +114,12 @@ class CreateInvoicePresenter(
                 if (editable) createKey = newKey()
                 mutableState.value = mutableState.value.copy(
                     saving = false, locked = !editable,
-                    error = (e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Could not save invoice.",
+                    error = if (issued) {
+                        "Invoice was posted, but customer balance could not be applied: " +
+                            ((e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Unknown error.")
+                    } else {
+                        (e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Could not save invoice."
+                    },
                 )
             }
         }

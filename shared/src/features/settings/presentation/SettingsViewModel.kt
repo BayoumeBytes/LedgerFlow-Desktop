@@ -104,6 +104,30 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
         }
     }
 
+    fun uploadCompanyLogo(dataUri: String) {
+        val current = mutableState.value
+        val companyId = current.companyId ?: return
+        if (current.logoUploading) return
+        mutableState.value = current.copy(logoUploading = true, logoError = null, message = null)
+        viewModelScope.launch {
+            try {
+                val company = repository.updateCompanyLogo(companyId, dataUri)
+                mutableState.value = mutableState.value.copy(
+                    company = company,
+                    logoUploading = false,
+                    message = "Company logo updated.",
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                mutableState.value = mutableState.value.copy(
+                    logoUploading = false,
+                    logoError = "Could not upload company logo: ${e.detail()}",
+                )
+            }
+        }
+    }
+
     fun saveFinance(request: UpdateFinanceSettingsRequest) {
         val current = mutableState.value
         val companyId = current.companyId ?: return

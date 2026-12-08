@@ -15,15 +15,24 @@ import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentDetailDto
 class PaymentRecordPresenter(
     private val payments: PaymentRepository, customers: CustomerRepository, private val scope: CoroutineScope,
     initialCustomer: CustomerDto? = null, private val initialInvoice: PayableInvoice? = null,
+    private val unallocatedOnly: Boolean = false,
 ) {
     val picker = CustomerPicker(customers, scope).apply { initialCustomer?.let(::select) }
-    private val mutableState = MutableStateFlow(PaymentRecordState(invoice = initialInvoice))
+    private val mutableState = MutableStateFlow(
+        PaymentRecordState(
+            invoice = initialInvoice,
+            unallocatedOnly = unallocatedOnly,
+            reference = if (unallocatedOnly) "Advance payment" else "",
+        ),
+    )
     val state = mutableState.asStateFlow()
     private var customerJob: Job? = null
     private var key = newIdempotencyKey()
     private var completed = false
 
-    fun start() { if (initialInvoice == null && picker.state.value.selected != null) reloadInvoices() }
+    fun start() {
+        if (!unallocatedOnly && initialInvoice == null && picker.state.value.selected != null) reloadInvoices()
+    }
 
     fun update(change: (PaymentRecordState) -> PaymentRecordState) {
         mutableState.update { current ->
@@ -71,12 +80,45 @@ class PaymentRecordPresenter(
         val form = state.value
         if (form.saving || completed) return
         val customer = picker.state.value.selected ?: return
-        val invoice = form.invoice ?: return
         val error = form.validationError()
         if (error != null) {
             mutableState.update { it.copy(error = error) }
             return
         }
+        if (unallocatedOnly) {
+            val request = org.bayoumebytes.ledgerflow.features.payments.data.dto.CreatePaymentRequest(
+                customerId = customer.id,
+                currency = form.currency,
+                amount = form.amount.trim(),
+                paymentMethod = form.method,
+                reference = "Advance payment",
+                notes = form.notes.trim().takeIf { it.isNotEmpty() },
+            )
+            mutableState.update { it.copy(saving = true, locked = true, error = null) }
+            scope.launch {
+                try {
+                    val payment = payments.create(request, key)
+                    completed = true
+                    mutableState.update { it.copy(saving = false) }
+                    onSaved(listOf(payment))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    val rejected = e is ApiHttpException && e.statusCode in 400..499 && e.statusCode != 429
+                    if (rejected) key = newIdempotencyKey()
+                    val problem = (e as? ApiHttpException)?.problem
+                    mutableState.update {
+                        it.copy(
+                            saving = false,
+                            locked = !rejected,
+                            error = problem?.detail ?: e.message ?: "Could not record payment.",
+                        )
+                    }
+                }
+            }
+            return
+        }
+        val invoice = form.invoice ?: return
         val request = form.toRequest()
         mutableState.update { it.copy(saving = true, locked = true, error = null) }
         scope.launch {

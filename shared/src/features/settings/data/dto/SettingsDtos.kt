@@ -45,6 +45,9 @@ data class UpdateCompanyProfileRequest(
 )
 
 @Serializable
+data class UpdateCompanyLogoRequest(val logo: String)
+
+@Serializable
 data class FinanceSettingsDto(
     val baseCurrency: String? = null,
     val defaultInvoiceCurrency: String? = null,

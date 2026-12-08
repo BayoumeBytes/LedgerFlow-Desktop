@@ -13,6 +13,7 @@ import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.quantityFromUnits
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.quantityUnits
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteDetailDialog
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.invoicePaymentLabel
@@ -25,7 +26,11 @@ import org.bayoumebytes.ledgerflow.features.payments.presentation.record.Payment
 fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}, onIssued: () -> Unit = {}, onCreditChanged: () -> Unit = {}, onDraftChanged: (Boolean) -> Unit = {}, onPaymentSaved: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
     val presenter = remember(invoiceId, scope) {
-        InvoiceDetailPresenter(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope)
+        InvoiceDetailPresenter(
+            InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
+            PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
+            scope,
+        )
     }
     val history = remember(invoiceId, scope) {
         InvoiceCreditNotesPresenter(CorrectionRepository(ApiClient.httpClient, ApiConfig.BASE_URL), invoiceId, scope)
@@ -81,6 +86,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         editDraft = { draftAction = "edit" }, deleteDraft = { draftAction = "delete" },
         beginIssue = presenter::beginIssue, cancelIssue = presenter::cancelIssue,
         confirmIssue = { presenter.confirmIssue { history.load(); onIssued() } }, createCredit = { creditOpen = true },
+        retryBalanceApplication = presenter::retryBalanceApplication,
         creditNotes = historyState, selectCreditNote = { selectedCreditNote = it },
         creditedQuantities = historyState.creditedQuantities,
         quantityHistoryLoading = historyState.quantityLoading,
@@ -97,6 +103,7 @@ private fun InvoiceDetailDialog(
     recordPayment: (() -> Unit)?,
     editDraft: () -> Unit, deleteDraft: () -> Unit,
     beginIssue: () -> Unit, cancelIssue: () -> Unit, confirmIssue: () -> Unit, createCredit: () -> Unit,
+    retryBalanceApplication: () -> Unit,
     creditNotes: InvoiceCreditNotesState, selectCreditNote: (String) -> Unit,
     creditedQuantities: Map<String, String>, quantityHistoryLoading: Boolean, quantityHistoryError: String?,
     retryCreditNotes: () -> Unit, previousCreditNotes: () -> Unit, nextCreditNotes: () -> Unit,
@@ -159,6 +166,7 @@ private fun InvoiceDetailDialog(
                     }
                 }
                 ErrorText(state.issueError)
+                if (state.balanceApplicationFailed) TextButton(retryBalanceApplication) { Text(L("Retry")) }
                 if (state.issueBlocked) TextButton(retry) { Text(L("Reload invoice details")) }
                 if (invoice.status == "ISSUED" && !state.voidConfirming)
                     Action("Create credit note", createCredit, false)

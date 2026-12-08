@@ -26,6 +26,7 @@ data class CreateInvoiceState(
     val saving: Boolean = false,
     val locked: Boolean = false,
     val draftSaved: Boolean = false,
+    val posted: Boolean = false,
     val error: String? = null,
 ) {
     internal val previewTotals: InvoiceTotalsPreview?

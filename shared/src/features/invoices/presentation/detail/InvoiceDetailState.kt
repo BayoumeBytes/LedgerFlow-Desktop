@@ -18,6 +18,7 @@ data class InvoiceDetailState(
     val issueLocked: Boolean = false,
     val issueBlocked: Boolean = false,
     val issueError: String? = null,
+    val balanceApplicationFailed: Boolean = false,
 ) {
     val canIssue: Boolean get() = invoice?.let { it.status == "DRAFT" && it.version > 0 } == true && !issueBlocked
     val canVoid: Boolean get() = !voidBlocked && !voided && invoice?.isVoidEligible() == true

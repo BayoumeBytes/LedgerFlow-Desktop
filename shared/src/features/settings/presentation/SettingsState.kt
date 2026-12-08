@@ -13,9 +13,11 @@ data class SettingsState(
     val error: String? = null,
     val userError: String? = null,
     val companyError: String? = null,
+    val logoError: String? = null,
     val financeError: String? = null,
     val userSaving: Boolean = false,
     val companySaving: Boolean = false,
+    val logoUploading: Boolean = false,
     val financeSaving: Boolean = false,
     val message: String? = null,
 )

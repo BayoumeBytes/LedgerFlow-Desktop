@@ -12,6 +12,7 @@ import org.bayoumebytes.ledgerflow.features.settings.data.dto.CompanyProfileDto
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.FinanceSettingsDto
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.SettingsUserDto
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateCompanyProfileRequest
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateCompanyLogoRequest
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateFinanceSettingsRequest
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateUserProfileRequest
 
@@ -50,6 +51,17 @@ class SettingsRepository(private val client: HttpClient, private val baseUrl: St
             setBody(request)
         }
         response.requireApiSuccess("Could not update company settings: HTTP ${response.status.value}")
+        return response.body()
+    }
+
+    suspend fun updateCompanyLogo(companyId: String, dataUri: String): CompanyProfileDto {
+        require(companyId.isNotBlank())
+        require(dataUri.startsWith("data:image/"))
+        val response = client.patch("$apiUrl/companies/$companyId") {
+            contentType(ContentType.Application.Json)
+            setBody(UpdateCompanyLogoRequest(dataUri))
+        }
+        response.requireApiSuccess("Could not upload company logo: HTTP ${response.status.value}")
         return response.body()
     }
 
