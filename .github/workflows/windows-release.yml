@@ -15,14 +15,14 @@ jobs:
           java-version: "25"
           architecture: x64
 
-      - name: Install WiX Toolset
-        run: choco install wixtoolset --version=3.14.1 --no-progress --yes
-
-      - name: Add WiX to PATH
+      - name: Set up WiX Toolset
         shell: pwsh
         run: |
           $wixBin = Join-Path ${env:ProgramFiles(x86)} "WiX Toolset v3.14\bin"
-          if (-not (Test-Path $wixBin)) {
+          if (-not (Test-Path (Join-Path $wixBin "candle.exe"))) {
+            choco install wixtoolset --version=3.14.1 --no-progress --yes
+          }
+          if (-not (Test-Path (Join-Path $wixBin "candle.exe"))) {
             throw "WiX Toolset 3.14 was not installed at $wixBin"
           }
           Add-Content -Path $env:GITHUB_PATH -Value $wixBin
