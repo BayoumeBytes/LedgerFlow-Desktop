@@ -4,6 +4,7 @@ import kotlinx.serialization.json.Json
 import kotlin.test.*
 import org.bayoumebytes.ledgerflow.core.ui.MissingFieldValue
 import org.bayoumebytes.ledgerflow.core.ui.moneyOrMissing
+import org.bayoumebytes.ledgerflow.features.customers.presentation.displayUnpaidBalance
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentPageDto
 import org.bayoumebytes.ledgerflow.features.statements.data.dto.CustomerStatementDto
 import org.bayoumebytes.ledgerflow.core.model.validDateRange
@@ -26,6 +27,18 @@ class CustomerFinancialReadsTest {
         assertEquals("3,000,000LBP", moneyOrMissing("3000000.00", "LBP"))
         assertEquals(MissingFieldValue, moneyOrMissing(null, "USD"))
         assertEquals("0.00", moneyOrMissing("0.00", null))
+    }
+
+    @Test
+    fun customerDetailCurrentBalanceShowsUnpaidReceivablesWithoutSubtractingCredits() {
+        val balance = json.decodeFromString<CustomerBalanceDto>("""
+            {
+              "customerId":"customer-1","accountingCurrency":"USD",
+              "summary":{"outstandingReceivables":"150.00","unallocatedCredits":"200.00","netBalance":"-50.00"}
+            }
+        """.trimIndent())
+
+        assertEquals("$150.00", balance.displayUnpaidBalance())
     }
 
     @Test

@@ -12,6 +12,7 @@ import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.displayUnpaidBalance
 import org.bayoumebytes.ledgerflow.features.customers.presentation.edit.EditCustomerRoute
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
@@ -97,7 +98,7 @@ private fun CustomerDetailDialog(
             DetailSection(state.balance, retry) { balance ->
                 InfoRow("Balance", balanceOrZero(balance.summary?.unallocatedCredits, balance.accountingCurrency), true)
                 InfoRow("Opening balance", balanceOrZero(balance.summary?.importedOpeningNet, balance.accountingCurrency))
-                InfoRow("Current balance · الرصيد الحالي", balanceOrZero(balance.summary?.netBalance, balance.accountingCurrency), true)
+                InfoRow("Current balance · الرصيد الحالي", balance.displayUnpaidBalance(), true)
             }
         }
         // Profile actions use the loaded server customer, never the local demo editor IDs.
