@@ -1,6 +1,6 @@
 package org.bayoumebytes.ledgerflow.core.network
 
-/** Platform-protected persistence for the cookie jar. Implementations must not log its contents. */
+/** Platform-specific persistence for the cookie jar. Implementations must not log its contents. */
 interface SessionStore {
     suspend fun read(): String?
     suspend fun write(value: String)
@@ -10,4 +10,4 @@ interface SessionStore {
 internal expect fun createSessionStore(namespace: String): SessionStore
 
 internal class SessionStorageException(cause: Exception) :
-    Exception("Could not access secure session storage", cause)
+    Exception("Could not access session storage", cause)

@@ -1,7 +1,10 @@
 package org.bayoumebytes.ledgerflow.core.preferences
 
-/** Small cross-platform store for preferences that must survive auth/view-model recreation. */
+import com.russhwolf.settings.Settings
+
+/** Non-secret, cross-platform preferences. Session credentials belong in the platform SessionStore. */
 expect object LocalAppPreferences {
+    val settings: Settings
     fun isArabic(): Boolean
     fun setArabic(value: Boolean)
     fun theme(): String?

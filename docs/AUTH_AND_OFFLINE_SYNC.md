@@ -49,19 +49,29 @@ is shown. Language and theme preferences are device-wide and persist across sign
 role/expense/report state remains separately scoped so local edits do not carry across accounts.
 
 `core/offline/OfflineDatabase.kt` persists its versioned JSON snapshot as one SQLite value before
-publishing its in-memory revision. The SQLite database also stores app language and theme
-preferences. The snapshot holds active cache partitions, bootstrap stages, local invoice drafts, and
-the operation journal. Snapshot serialization runs outside the main dispatcher. A failed write does
-not advance the in-memory cursor. Unsupported/corrupt storage is reported rather than silently
+publishing its in-memory revision. `multiplatform-settings` stores ordinary app preferences such as
+theme and language. The snapshot holds active cache partitions, bootstrap stages, local invoice
+drafts, and the operation journal. Use `LocalAppPreferences.settings` for additional non-secret
+typed preferences such as window dimensions, last-selected company, and UI choices; never store
+tokens or credentials there. Snapshot serialization runs outside the main dispatcher. A failed write
+does not advance the in-memory cursor. Unsupported/corrupt storage is reported rather than silently
 deleting financial requests whose results may be uncertain. Existing platform cache files and
 language/theme preferences are migrated on first access.
 
+The settings library uses Android `SharedPreferences`, iOS `NSUserDefaults`, and JVM Java
+Preferences for ordinary values. These settings are not a secure store.
+
 Android stores the bulk cache in SQLite under `noBackupFilesDir`; the serialized snapshot is
 encrypted with the existing device-bound Keystore AES-GCM key. iOS stores it in an Application
-Support SQLite database protected until first unlock and excluded from backup. Desktop cookies remain
-in the OS keyring; the SQLite database and parent directory have owner-only permissions. Desktop
-bulk cache is not encrypted by this implementation. Do not manually delete a cache with ambiguous
-writes without reviewing those operations against the server first.
+Support SQLite database protected until first unlock and excluded from backup. Session cookies use
+native secure storage: Linux Secret Service over D-Bus (including compatible KWallet
+implementations), Windows Credential Manager, and macOS Keychain. Android uses Keystore-backed
+AES-GCM encryption; iOS uses Keychain.
+The JVM implementation migrates any session value written by the intermediate `PreferencesSettings`
+implementation into the native keyring and removes the plaintext copy after a successful migration.
+The SQLite database and parent directory have owner-only permissions. Desktop bulk cache is not
+encrypted by this implementation. Do not manually delete a cache with ambiguous writes without
+reviewing those operations against the server first.
 
 ## Pull synchronization
 
