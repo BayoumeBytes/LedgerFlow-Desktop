@@ -1,31 +1,60 @@
 package org.bayoumebytes.ledgerflow.core.network
 
+import com.github.javakeyring.BackendNotSupportedException
 import com.github.javakeyring.Keyring
-import com.github.javakeyring.PasswordAccessException
+import com.github.javakeyring.KeyringStorageType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-internal actual fun createSessionStore(namespace: String): SessionStore = object : SessionStore {
-    private val service = "org.example.ktckmp.session"
+private fun createKeyring(): Keyring {
+    if (!System.getProperty("os.name").startsWith("Linux", ignoreCase = true)) {
+        return Keyring.create()
+    }
 
-    override suspend fun read(): String? = withContext(Dispatchers.IO) {
-        Keyring.create().use { keyring ->
-            try {
-                keyring.getPassword(service, namespace)
-            } catch (_: PasswordAccessException) {
-                // This library also uses PasswordAccessException for a missing item.
-                // Writes still report failures; never fall back to a plaintext file.
-                null
-            }
+    val failures = mutableListOf<BackendNotSupportedException>()
+    for (backend in listOf(KeyringStorageType.GNOME_KEYRING, KeyringStorageType.KWALLET)) {
+        try {
+            return Keyring.create(backend)
+        } catch (e: BackendNotSupportedException) {
+            failures += e
         }
     }
 
-    override suspend fun write(value: String): Unit = withContext(Dispatchers.IO) {
-        Keyring.create().use { it.setPassword(service, namespace, value) }
+    val details = failures.joinToString("; ") { failure ->
+        generateSequence<Throwable>(failure) { it.cause }
+            .take(8)
+            .joinToString(" <- ") { cause ->
+                "${cause::class.simpleName}: ${cause.message.orEmpty()}"
+            }
     }
-
-    override suspend fun clear(): Unit = withContext(Dispatchers.IO) {
-        // An empty jar also handles backends that throw when deleting an absent item.
-        Keyring.create().use { it.setPassword(service, namespace, "[]") }
-    }
+    throw BackendNotSupportedException("No available Linux keyring backend found: $details", failures.first())
+        .also { error -> failures.drop(1).forEach(error::addSuppressed) }
 }
+
+internal actual fun createSessionStore(namespace: String): SessionStore =
+    object : SessionStore {
+
+        private val service = "org.bayoumebytes.ledgerflow.session"
+
+        override suspend fun read(): String? = withContext(Dispatchers.IO) {
+            createKeyring().use { keyring ->
+                try {
+                    keyring.getPassword(service, namespace)
+                } catch (e: Exception) {
+                    throw SessionStorageException(e)
+                }
+            }
+        }
+
+        override suspend fun write(value: String) = withContext(Dispatchers.IO) {
+            createKeyring().use { keyring ->
+                keyring.setPassword(service, namespace, value)
+            }
+        }
+
+        override suspend fun clear() = withContext(Dispatchers.IO) {
+            createKeyring().use { keyring ->
+                keyring.setPassword(service, namespace, "[]")
+            }
+        }
+    }
