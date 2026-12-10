@@ -41,7 +41,7 @@ fun CustomersScreen(
                 val records = state.visibleCustomers
                 DataTable(
                     listOf("Customer", "Contact", "Location", "Current balance"),
-                    records.map { listOf(it.name.detailValue(), it.email.detailValue(), it.displayAddress().takeUnless { address -> address == "—" }.detailValue(), it.displayUnpaidBalance()) },
+                    records.map { listOf(it.name.detailValue(), it.email.detailValue(), it.displayAddress().takeUnless { address -> address == "—" }.detailValue(), it.displayCurrentBalance()) },
                     { detail(records[it]) },
                 )
             }

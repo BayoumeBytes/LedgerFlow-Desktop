@@ -96,9 +96,9 @@ private fun CustomerDetailDialog(
         }
         Panel(Modifier.fillMaxWidth()) {
             DetailSection(state.balance, retry) { balance ->
-                InfoRow("Balance", balanceOrZero(balance.summary?.unallocatedCredits, balance.accountingCurrency), true)
+                InfoRow("Unallocated balance", balanceOrZero(balance.summary?.unallocatedCredits, balance.accountingCurrency), true)
                 InfoRow("Opening balance", balanceOrZero(balance.summary?.importedOpeningNet, balance.accountingCurrency))
-                InfoRow("Current balance · الرصيد الحالي", balance.displayUnpaidBalance(), true)
+                InfoRow("Outstanding receivables · الذمم المستحقة", balance.displayUnpaidBalance(), true)
             }
         }
         // Profile actions use the loaded server customer.
