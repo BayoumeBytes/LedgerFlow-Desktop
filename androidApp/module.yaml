@@ -11,3 +11,4 @@ settings:
   android:
     applicationId: org.bayoumebytes.ledgerflow
     namespace: org.bayoumebytes.ledgerflow
+    minSdk: 30

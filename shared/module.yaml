@@ -42,6 +42,7 @@ dependencies@ios:
 settings:
   android:
     namespace: org.bayoumebytes.ledgerflow.shared
+    minSdk: 30
   kotlin:
     serialization: enabled
     compileIncrementally: true
