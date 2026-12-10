@@ -1,4 +1,4 @@
-/build/
+**/build/
 .idea/
 **/module.xcodeproj/*
 !**/module.xcodeproj/project.pbxproj
@@ -7,5 +7,4 @@
 **/xcshareddata/WorkspaceSettings.xcsettings
 xcuserdata
 /.codex/config.toml
-
 /.gradle/

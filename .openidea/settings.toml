@@ -1,2 +1,5 @@
 [vcs.github]
 account = ""
+
+[languages.java]
+jdk = "/usr/lib/jvm/java-25-openjdk"
