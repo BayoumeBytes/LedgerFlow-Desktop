@@ -7,6 +7,7 @@ import io.ktor.client.plugins.cookies.CookiesStorage
 import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import androidx.compose.ui.text.AnnotationType.Url
 
 internal fun createHttpClient(cookieStorage: CookiesStorage): HttpClient = HttpClient(platformEngine()) {
     followRedirects = false
