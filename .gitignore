@@ -7,3 +7,5 @@
 **/xcshareddata/WorkspaceSettings.xcsettings
 xcuserdata
 /.codex/config.toml
+
+/.gradle/
