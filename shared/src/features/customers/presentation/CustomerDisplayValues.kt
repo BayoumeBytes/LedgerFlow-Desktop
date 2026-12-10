@@ -12,5 +12,5 @@ internal fun CustomerDto.displayAddress(): String =
 
 internal fun CustomerDto.displayCurrentBalance(): String = balanceOrZero(currentBalance?.amount, currentBalance?.currency)
 
-internal fun CustomerBalanceDto.displayUnpaidBalance(): String =
+internal fun CustomerBalanceDto.displayUnpaidBalance(): String = 
     balanceOrZero(summary?.outstandingReceivables, accountingCurrency)
