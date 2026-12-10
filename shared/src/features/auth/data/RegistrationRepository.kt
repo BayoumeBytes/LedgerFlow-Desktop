@@ -10,7 +10,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.bayoumebytes.ledgerflow.core.network.*
-import org.bayoumebytes.ledgerflow.core.offline.CompanySetupRequest
 import org.bayoumebytes.ledgerflow.features.auth.data.dto.*
 
 interface RegistrationGateway {
@@ -58,7 +57,6 @@ class RegistrationRepository(
         store.write(json.encodeToString(CompanySetupAttempt()))
         // Keep the marker even on cancellation or timeout.
         val response = client.post("${baseUrl.trimEnd('/')}/companies") {
-            attributes.put(CompanySetupRequest, true)
             contentType(ContentType.Application.Json); setBody(request)
         }
         if (!response.status.isSuccess()) {

@@ -1,6 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
-import org.bayoumebytes.ledgerflow.core.model.DemoDate
+import org.bayoumebytes.ledgerflow.core.model.validDateRange
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.CreateInvoiceItem
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
@@ -47,7 +47,7 @@ internal fun validInvoicePercent(value: String): Boolean {
 internal fun CreateInvoiceState.validationError(customerSelected: Boolean): String? = when {
     !customerSelected -> "Select a customer."
     lines.isEmpty() -> "Add at least one product."
-    !DemoDate.valid(issueDate) || !DemoDate.valid(dueDate) || dueDate < issueDate -> "Enter a valid date range."
+    !validDateRange(issueDate, dueDate) -> "Enter a valid date range."
     notes.length > 2000 -> "Notes must be 2000 characters or fewer."
     lines.any { !validInvoiceQuantity(it.quantity) || !validInvoicePercent(it.discountPercent) || !validInvoicePercent(it.taxPercent) } -> "Check item quantities, discounts and tax percentages."
     lines.any { it.currency != currency } -> "Products must use the invoice currency."

@@ -74,7 +74,7 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
         }
         response.requireApiSuccess("Could not update server draft. Review any version conflict.")
         // PATCH response envelopes can differ from detail; fetch the authoritative detail after success.
-        val detail = client.get("${baseUrl.trimEnd('/')}/invoices/$id") { attributes.put(org.bayoumebytes.ledgerflow.core.offline.AuthoritativeRead, true) }
+        val detail = client.get("${baseUrl.trimEnd('/')}/invoices/$id")
         detail.requireApiSuccess("Draft saved but updated details could not load.")
         return detail.body()
     }

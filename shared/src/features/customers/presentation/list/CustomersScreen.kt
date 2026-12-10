@@ -21,7 +21,6 @@ fun CustomersScreen(
     previousPage: () -> Unit,
     nextPage: () -> Unit,
     retry: () -> Unit,
-    offline: Boolean = false,
 ) {
     val filters = remember { RecordListState().apply { search = state.search } }
     LaunchedEffect(filters.search) { setSearch(filters.search) }
@@ -42,7 +41,7 @@ fun CustomersScreen(
                 val records = state.visibleCustomers
                 DataTable(
                     listOf("Customer", "Contact", "Location", "Current balance"),
-                    records.map { listOf(it.name.detailValue(), it.email.detailValue(), it.displayAddress().takeUnless { address -> address == "—" }.detailValue(), if (offline && it.currentBalance?.amount == null) "—" else it.displayCurrentBalance()) },
+                    records.map { listOf(it.name.detailValue(), it.email.detailValue(), it.displayAddress().takeUnless { address -> address == "—" }.detailValue(), it.displayCurrentBalance()) },
                     { detail(records[it]) },
                 )
             }

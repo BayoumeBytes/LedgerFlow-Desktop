@@ -17,9 +17,8 @@ import io.github.vinceglb.filekit.size
 import io.github.vinceglb.filekit.dialogs.FileKitType
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import org.bayoumebytes.ledgerflow.app.L
-import org.bayoumebytes.ledgerflow.core.demo.DemoStore
-import org.bayoumebytes.ledgerflow.core.model.DemoState
-import org.bayoumebytes.ledgerflow.core.model.ThemeChoice
+import org.bayoumebytes.ledgerflow.core.preferences.AppAppearance
+import org.bayoumebytes.ledgerflow.core.preferences.ThemeChoice
 import org.bayoumebytes.ledgerflow.core.ui.Action
 import org.bayoumebytes.ledgerflow.core.ui.ErrorText
 import org.bayoumebytes.ledgerflow.core.ui.Field
@@ -39,8 +38,9 @@ import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateUserProfileR
 
 @Composable
 fun SettingsScreen(
-    s: DemoState,
-    store: DemoStore,
+    appearance: AppAppearance,
+    setArabic: (Boolean) -> Unit,
+    setTheme: (ThemeChoice) -> Unit,
     settings: SettingsState,
     settingsVm: SettingsViewModel,
     logout: () -> Unit,
@@ -103,16 +103,16 @@ fun SettingsScreen(
                     SectionLabel("Appearance & language")
                     SelectField(
                         "Language",
-                        if (s.arabic) "العربية" else "English",
+                        if (appearance.arabic) "العربية" else "English",
                         listOf("English", "العربية"),
-                        { store.preferences(arabic = it == 1) },
+                        { setArabic(it == 1) },
                     )
                     Spacer(Modifier.height(12.dp))
                     SelectField(
                         "Theme",
-                        s.theme.name,
+                        appearance.theme.name,
                         ThemeChoice.entries.map { it.name },
-                        { store.preferences(theme = ThemeChoice.entries[it]) },
+                        { setTheme(ThemeChoice.entries[it]) },
                     )
                     Text(
                         L("Appearance preferences are saved on this device."),

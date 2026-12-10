@@ -4,42 +4,47 @@
   "jarPaths": [
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-swing/1.11.0/kotlinx-coroutines-swing-1.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/ch/qos/logback/logback-classic/1.6.2/logback-classic-1.6.2.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.1/ui-tooling-preview-desktop-1.12.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.2/ui-tooling-preview-desktop-1.12.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/ch/qos/logback/logback-core/1.6.2/logback-core-1.6.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-jvm/0.17.1/filekit-dialogs-compose-jvm-0.17.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.2/runtime-desktop-1.12.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/components/components-resources-desktop/1.12.1/components-resources-desktop-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/desktop/desktop-jvm/1.12.1/desktop-jvm-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.11.0/annotation-jvm-1.11.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-jvm/0.17.1/filekit-dialogs-jvm-0.17.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.1/foundation-desktop-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-desktop/1.12.1/material-desktop-1.12.1.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.1/ui-desktop-1.12.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.2/ui-desktop-1.12.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-jvm/0.17.1/filekit-core-jvm-0.17.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-annotation-jvm/1.12.1/runtime-annotation-jvm-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/collection/collection-jvm/1.5.0/collection-jvm-1.5.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.1/animation-desktop-1.12.1.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.1/skiko-awt-0.150.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.1/animation-core-desktop-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-desktop/1.12.1/material-ripple-desktop-1.12.1.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.1/ui-text-desktop-1.12.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.2/ui-text-desktop-1.12.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-retain-desktop/1.12.1/runtime-retain-desktop-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-compose-desktop/1.4.0/savedstate-compose-desktop-1.4.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose-desktop/2.11.0/lifecycle-runtime-compose-desktop-2.11.0.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.1/ui-geometry-desktop-1.12.1.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.1/ui-graphics-desktop-1.12.1.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.1/ui-unit-desktop-1.12.1.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.1/ui-util-desktop-1.12.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.2/runtime-saveable-desktop-1.12.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.2/ui-geometry-desktop-1.12.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.2/ui-graphics-desktop-1.12.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.2/ui-unit-desktop-1.12.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.2/ui-util-desktop-1.12.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.1/foundation-layout-desktop-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-desktop/1.4.0/savedstate-desktop-1.4.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-compose-desktop/2.11.0/lifecycle-runtime-compose-desktop-2.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-runtime-desktop/2.11.0/lifecycle-runtime-desktop-2.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/savedstate/savedstate-compose-desktop/1.3.6/savedstate-compose-desktop-1.3.6.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-runtime-desktop/2.11.0/lifecycle-runtime-desktop-2.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-common-jvm/2.11.0/lifecycle-common-jvm-2.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
@@ -47,26 +52,30 @@
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/xerial/sqlite-jdbc/3.54.1.0/sqlite-jdbc-3.54.1.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/javakeyring/java-keyring/1.0.4/java-keyring-1.0.4.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/3.0.0-alpha/secret-service-3.0.0-alpha.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-compose-desktop/2.9.2/navigation-compose-desktop-2.9.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.2/foundation-desktop-1.12.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material3/material3-desktop/1.12.0-alpha03/material3-desktop-1.12.0-alpha03.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-jvm/1.2.0/hot-reload-runtime-api-jvm-1.2.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-compose-desktop/2.11.0/lifecycle-viewmodel-compose-desktop-2.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-core-jvm/3.4.3/ktor-client-core-jvm-3.4.3.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-content-negotiation-jvm/3.4.3/ktor-client-content-negotiation-jvm-3.4.3.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-json-jvm/3.4.3/ktor-serialization-kotlinx-json-jvm-3.4.3.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-jvm/1.3.0/multiplatform-settings-jvm-1.3.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-client-okhttp-jvm/3.4.3/ktor-client-okhttp-jvm-3.4.3.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/1.8.1-jdk17/secret-service-1.8.1-jdk17.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.19.1/jna-platform-5.19.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/pt/davidafsilva/apple/jkeychain/1.1.0/jkeychain-1.1.0.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/4.2.1/dbus-java-core-4.2.1.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/4.2.1/dbus-java-transport-native-unixsocket-4.2.1.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/2.0.0/hkdf-2.0.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/5.2.2/dbus-java-core-5.2.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/5.2.2/dbus-java-transport-native-unixsocket-5.2.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-common-desktop/2.9.2/navigation-common-desktop-2.9.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-runtime-desktop/2.9.2/navigation-runtime-desktop-2.9.2.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.2/animation-desktop-1.12.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-desktop/1.1.0/graphics-shapes-desktop-1.1.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.2/foundation-layout-desktop-1.12.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/material/material-ripple-desktop/1.12.0-beta01/material-ripple-desktop-1.12.0-beta01.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-jvm/1.2.0/hot-reload-annotations-jvm-1.2.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-compose-desktop/2.11.0/lifecycle-viewmodel-compose-desktop-2.11.0.jar",
@@ -79,17 +88,16 @@
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-sse-jvm/3.4.3/ktor-sse-jvm-3.4.3.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-jvm/3.4.3/ktor-serialization-jvm-3.4.3.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-serialization-kotlinx-jvm/3.4.3/ktor-serialization-kotlinx-jvm-3.4.3.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.13.0/kotlinx-serialization-json-io-jvm-1.13.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okhttp3/okhttp-jvm/5.3.2/okhttp-jvm-5.3.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.2/animation-core-desktop-1.12.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-desktop/2.11.0/lifecycle-viewmodel-desktop-2.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-savedstate-desktop/2.11.0/lifecycle-viewmodel-savedstate-desktop-2.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-utils-jvm/3.4.3/ktor-utils-jvm-3.4.3.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-network-jvm/3.4.3/ktor-network-jvm-3.4.3.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-io-jvm/3.4.3/ktor-io-jvm-3.4.3.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websockets-jvm/3.4.3/ktor-websockets-jvm-3.4.3.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test-junit5/2.4.20/kotlin-test-junit5-2.4.20.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-test/2.4.20/kotlin-test-2.4.20.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-test-jvm/1.11.0/kotlinx-coroutines-test-jvm-1.11.0.jar",
@@ -181,16 +189,37 @@
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window-core-android/1.5.0/window-core-android-1.5.0/classes.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1/classes.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/material/material-ripple-android/1.12.0-beta01/material-ripple-android-1.12.0-beta01/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.4.20/kotlin-stdlib-jdk7-2.4.20.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.4.20/kotlin-stdlib-jdk8-2.4.20.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.jar",
     "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
     "/home/byomi/projects/ktc-kmp/build/tasks/_androidApp_prepareAndroidDebug/gradle-project/build/_androidApp/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
-    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar"
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.2/runtime-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.2/foundation-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.2/ui-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.2/ui-tooling-preview-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-android/0.17.1/filekit-dialogs-compose-android-0.17.1/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-android/1.3.0/multiplatform-settings-android-1.3.0/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.2/ui-tooling-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.2/animation-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.2/runtime-saveable-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.2/foundation-layout-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.2/ui-text-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.2/ui-geometry-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.2/ui-graphics-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.2/ui-unit-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.2/ui-util-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-android/0.17.1/filekit-dialogs-android-0.17.1/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.2/ui-tooling-data-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.2/animation-core-android-1.12.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.1.1/navigationevent-compose-android-1.1.1/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-android/0.17.1/filekit-core-android-0.17.1/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.1.1/navigationevent-android-1.1.1/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/exifinterface/exifinterface/1.4.2/exifinterface-1.4.2/classes.jar",
+    "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/documentfile/documentfile/1.1.0/documentfile-1.1.0/classes.jar"
   ],
   "modules": [
     {
@@ -220,13 +249,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.1/ui-tooling-preview-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.2/ui-tooling-preview-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -244,13 +273,19 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-jvm/0.17.1/filekit-dialogs-compose-jvm-0.17.1.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.2/runtime-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -274,7 +309,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.11.0/annotation-jvm-1.11.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-jvm/0.17.1/filekit-dialogs-jvm-0.17.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -298,7 +339,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.1/ui-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.2/ui-desktop-1.12.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-jvm/0.17.1/filekit-core-jvm-0.17.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -322,7 +369,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.1/skiko-awt-0.150.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -340,7 +387,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.1/ui-text-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.2/ui-text-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -364,31 +411,37 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.2/runtime-saveable-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.1/ui-geometry-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.2/ui-geometry-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.1/ui-graphics-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.2/ui-graphics-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.1/ui-unit-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.2/ui-unit-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.1/ui-util-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.2/ui-util-desktop-1.12.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -430,7 +483,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -519,7 +578,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/3.0.0-alpha/secret-service-3.0.0-alpha.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -531,13 +596,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.2/runtime-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.1/foundation-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.2/foundation-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -549,7 +614,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.1/ui-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.2/ui-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -561,13 +626,19 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.1/ui-tooling-preview-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.2/ui-tooling-preview-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-jvm/1.2.0/hot-reload-runtime-api-jvm-1.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-jvm/0.17.1/filekit-dialogs-compose-jvm-0.17.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -603,7 +674,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-jvm/1.3.0/multiplatform-settings-jvm-1.3.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -615,19 +692,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/1.8.1-jdk17/secret-service-1.8.1-jdk17.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.19.1/jna-platform-5.19.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -645,37 +716,37 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/2.0.0/hkdf-2.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/5.2.2/dbus-java-core-5.2.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/5.2.2/dbus-java-transport-native-unixsocket-5.2.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/4.2.1/dbus-java-core-4.2.1.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/4.2.1/dbus-java-transport-native-unixsocket-4.2.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -693,13 +764,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.1/animation-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.2/animation-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.2/runtime-saveable-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -717,7 +788,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.1/skiko-awt-0.150.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -729,7 +800,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.1/foundation-layout-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.2/foundation-layout-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -741,13 +812,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.1/ui-text-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.2/ui-text-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.11.0/annotation-jvm-1.11.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -765,31 +836,37 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.1/ui-geometry-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.2/ui-geometry-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.1/ui-graphics-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.2/ui-graphics-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.1/ui-unit-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.2/ui-unit-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.1/ui-util-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.2/ui-util-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-jvm/1.2.0/hot-reload-annotations-jvm-1.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-jvm/0.17.1/filekit-dialogs-jvm-0.17.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -873,7 +950,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.13.0/kotlinx-serialization-json-io-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -891,7 +968,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.1/animation-core-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.2/animation-core-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -916,6 +993,12 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-desktop/1.4.0/savedstate-desktop-1.4.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-jvm/0.17.1/filekit-core-jvm-0.17.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -981,13 +1064,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         }
@@ -1094,7 +1177,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/3.0.0-alpha/secret-service-3.0.0-alpha.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1118,13 +1207,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.2/runtime-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.1/foundation-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.2/foundation-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1136,7 +1225,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.1/ui-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.2/ui-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1148,13 +1237,19 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.1/ui-tooling-preview-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.2/ui-tooling-preview-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-jvm/1.2.0/hot-reload-runtime-api-jvm-1.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-jvm/0.17.1/filekit-dialogs-compose-jvm-0.17.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1190,7 +1285,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-jvm/1.3.0/multiplatform-settings-jvm-1.3.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1208,19 +1309,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/1.8.1-jdk17/secret-service-1.8.1-jdk17.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.19.1/jna-platform-5.19.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1238,6 +1333,24 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/2.0.0/hkdf-2.0.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/5.2.2/dbus-java-core-5.2.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/5.2.2/dbus-java-transport-native-unixsocket-5.2.2.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
           "scope": "compile",
           "isExported": false
@@ -1250,31 +1363,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/4.2.1/dbus-java-core-4.2.1.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/4.2.1/dbus-java-transport-native-unixsocket-4.2.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1310,13 +1405,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.1/animation-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.2/animation-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.2/runtime-saveable-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1334,7 +1429,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.1/skiko-awt-0.150.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1346,7 +1441,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.1/foundation-layout-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.2/foundation-layout-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1358,13 +1453,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.1/ui-text-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.2/ui-text-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.11.0/annotation-jvm-1.11.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1382,31 +1477,37 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.1/ui-geometry-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.2/ui-geometry-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.1/ui-graphics-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.2/ui-graphics-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.1/ui-unit-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.2/ui-unit-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.1/ui-util-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.2/ui-util-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-jvm/1.2.0/hot-reload-annotations-jvm-1.2.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-jvm/0.17.1/filekit-dialogs-jvm-0.17.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1490,7 +1591,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.13.0/kotlinx-serialization-json-io-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1508,7 +1609,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.1/animation-core-desktop-1.12.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.2/animation-core-desktop-1.12.2.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1533,6 +1634,12 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-desktop/1.4.0/savedstate-desktop-1.4.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-jvm/0.17.1/filekit-core-jvm-0.17.1.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -1598,13 +1705,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2291,13 +2398,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.2/runtime-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.2/foundation-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2309,7 +2416,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.2/ui-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2321,13 +2428,19 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.2/ui-tooling-preview-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-android/1.2.0/hot-reload-runtime-api-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-android/0.17.1/filekit-dialogs-compose-android-0.17.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2345,7 +2458,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-android/1.3.0/multiplatform-settings-android-1.3.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.2/ui-tooling-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2357,13 +2476,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.2/animation-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.2/runtime-saveable-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2375,7 +2494,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2435,7 +2554,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.2/foundation-layout-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2447,7 +2566,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.2/ui-text-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2471,25 +2590,25 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.2/ui-geometry-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.2/ui-graphics-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.2/ui-unit-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.2/ui-util-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2502,6 +2621,12 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-android/1.2.0/hot-reload-annotations-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-android/0.17.1/filekit-dialogs-android-0.17.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2525,7 +2650,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.2/ui-tooling-data-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2537,7 +2662,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.13.0/activity-1.13.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.18.0/core-ktx-1.18.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2561,7 +2692,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.13.0/activity-ktx-1.13.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2573,25 +2704,31 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.2/animation-core-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.18.0/core-1.18.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.1.1/navigationevent-compose-android-1.1.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2609,7 +2746,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2669,7 +2806,25 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-android/0.17.1/filekit-core-android-0.17.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.1.1/navigationevent-android-1.1.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2682,18 +2837,6 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-livedata-core/2.11.0/lifecycle-livedata-core-2.11.0/classes.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2730,6 +2873,12 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window/1.5.0/window-1.5.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/exifinterface/exifinterface/1.4.2/exifinterface-1.4.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2777,7 +2926,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/documentfile/documentfile/1.1.0/documentfile-1.1.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2813,7 +2968,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2831,7 +2986,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2849,7 +3004,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.11.0/annotation-jvm-1.11.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2915,7 +3070,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.13.0/kotlinx-serialization-json-io-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -2963,19 +3118,25 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3032,13 +3193,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.1/runtime-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.2/runtime-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.1/foundation-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.2/foundation-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3050,7 +3211,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.1/ui-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.2/ui-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3062,13 +3223,19 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.1/ui-tooling-preview-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.2/ui-tooling-preview-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-runtime-api-android/1.2.0/hot-reload-runtime-api-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-android/0.17.1/filekit-dialogs-compose-android-0.17.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3086,7 +3253,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.1/ui-tooling-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-android/1.3.0/multiplatform-settings-android-1.3.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.2/ui-tooling-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3098,13 +3271,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.1/animation-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.2/animation-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.1/runtime-saveable-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.2/runtime-saveable-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3116,7 +3289,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3176,7 +3349,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.1/foundation-layout-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.2/foundation-layout-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3188,7 +3361,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.1/ui-text-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.2/ui-text-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3212,25 +3385,25 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.1/ui-geometry-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.2/ui-geometry-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.1/ui-graphics-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.2/ui-graphics-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.1/ui-unit-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.2/ui-unit-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.1/ui-util-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.2/ui-util-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3243,6 +3416,12 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/hot-reload/hot-reload-annotations-android/1.2.0/hot-reload-annotations-android-1.2.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-android/0.17.1/filekit-dialogs-android-0.17.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3266,7 +3445,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.2/ui-tooling-data-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3278,7 +3457,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.13.0/activity-1.13.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.18.0/core-ktx-1.18.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3302,7 +3487,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.13.0/activity-ktx-1.13.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3314,25 +3499,31 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.1/animation-core-android-1.12.1/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.2/animation-core-android-1.12.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.18.0/core-1.18.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-viewmodel-android/2.11.0/lifecycle-viewmodel-android-2.11.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.1.1/navigationevent-compose-android-1.1.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3350,7 +3541,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3410,7 +3601,25 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-android/0.17.1/filekit-core-android-0.17.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/compose/ui/ui-tooling-data-android/1.12.1/ui-tooling-data-android-1.12.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.1.1/navigationevent-android-1.1.1/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3423,18 +3632,6 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/lifecycle/lifecycle-livedata-core/2.11.0/lifecycle-livedata-core-2.11.0/classes.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0/classes.jar",
-          "scope": "compile",
-          "isExported": false
-        },
-        {
-          "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3471,6 +3668,12 @@
         {
           "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/window/window/1.5.0/window-1.5.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/exifinterface/exifinterface/1.4.2/exifinterface-1.4.2/classes.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3518,7 +3721,13 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/documentfile/documentfile/1.1.0/documentfile-1.1.0/classes.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3566,7 +3775,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3596,7 +3805,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3632,7 +3841,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.11.0/annotation-jvm-1.11.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3698,7 +3907,7 @@
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.13.0/kotlinx-serialization-json-io-jvm-1.13.0.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3746,19 +3955,25 @@
         },
         {
           "type": "library",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/google/guava/listenablefuture/1.0/listenablefuture-1.0.jar",
+          "scope": "compile",
+          "isExported": false
+        },
+        {
+          "type": "library",
           "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         },
         {
           "type": "library",
-          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
+          "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.jar",
           "scope": "compile",
           "isExported": false
         },
@@ -3829,17 +4044,17 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
         },
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20-sources.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21-sources.jar",
           "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
@@ -3847,18 +4062,13 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.1/ui-tooling-preview-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.2/ui-tooling-preview-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.1/ui-tooling-preview-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.2/ui-tooling-preview-desktop-1.12.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-desktop/1.12.1/ui-tooling-preview-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -3901,6 +4111,19 @@
       "excludedRoots": []
     },
     {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-jvm/0.17.1/filekit-dialogs-compose-jvm-0.17.1.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-jvm/0.17.1/filekit-dialogs-compose-jvm-0.17.1.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
       "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/annotations/23.0.0/annotations-23.0.0.jar",
       "level": "project",
       "type": "java-imported",
@@ -3919,18 +4142,13 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.2/runtime-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.2/runtime-desktop-1.12.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-desktop/1.12.1/runtime-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -3991,18 +4209,26 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.11.0/annotation-jvm-1.11.0.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.11.0/annotation-jvm-1.11.0.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
-        },
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-jvm/0.17.1/filekit-dialogs-jvm-0.17.1.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1-sources.jar",
-          "type": "SOURCES",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-jvm/0.17.1/filekit-dialogs-jvm-0.17.1.jar",
+          "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4063,18 +4289,26 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.1/ui-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.2/ui-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.1/ui-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.2/ui-desktop-1.12.2.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
-        },
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-jvm/0.17.1/filekit-core-jvm-0.17.1.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-desktop/1.12.1/ui-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-jvm/0.17.1/filekit-core-jvm-0.17.1.jar",
+          "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4135,18 +4369,13 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.1/skiko-awt-0.150.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.1/skiko-awt-0.150.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/skiko/skiko-awt/0.150.1/skiko-awt-0.150.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4189,18 +4418,13 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.1/ui-text-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.2/ui-text-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.1/ui-text-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.2/ui-text-desktop-1.12.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-desktop/1.12.1/ui-text-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4261,90 +4485,78 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.2/runtime-saveable-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.2/runtime-saveable-desktop-1.12.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-desktop/1.12.1/runtime-saveable-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.1/ui-geometry-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.2/ui-geometry-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.1/ui-geometry-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.2/ui-geometry-desktop-1.12.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-desktop/1.12.1/ui-geometry-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.1/ui-graphics-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.2/ui-graphics-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.1/ui-graphics-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.2/ui-graphics-desktop-1.12.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-desktop/1.12.1/ui-graphics-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.1/ui-unit-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.2/ui-unit-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.1/ui-unit-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.2/ui-unit-desktop-1.12.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-desktop/1.12.1/ui-unit-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.1/ui-util-desktop-1.12.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.2/ui-util-desktop-1.12.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.1/ui-util-desktop-1.12.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.2/ui-util-desktop-1.12.2.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
-        },
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-desktop/1.12.1/ui-util-desktop-1.12.1-sources.jar",
-          "type": "SOURCES",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.9.3/kotlinx-io-core-jvm-0.9.3.jar",
+          "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4459,18 +4671,26 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.9.3/kotlinx-io-bytestring-jvm-0.9.3.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
-        },
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0-sources.jar",
-          "type": "SOURCES",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.13.0/kotlinx-serialization-core-jvm-1.13.0.jar",
+          "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4598,6 +4818,19 @@
       "excludedRoots": []
     },
     {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/3.0.0-alpha/secret-service-3.0.0-alpha.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/3.0.0-alpha/secret-service-3.0.0-alpha.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
       "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-compose-desktop/2.9.2/navigation-compose-desktop-2.9.2.jar",
       "level": "project",
       "type": "java-imported",
@@ -4610,6 +4843,19 @@
         {
           "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/androidx/navigation/navigation-compose-desktop/2.9.2/navigation-compose-desktop-2.9.2-sources.jar",
           "type": "SOURCES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.2/foundation-desktop-1.12.2.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-desktop/1.12.2/foundation-desktop-1.12.2.jar",
+          "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4724,18 +4970,26 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.13.0/kotlinx-serialization-json-jvm-1.13.0.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
-        },
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-jvm/1.3.0/multiplatform-settings-jvm-1.3.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0-sources.jar",
-          "type": "SOURCES",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-jvm/1.3.0/multiplatform-settings-jvm-1.3.0.jar",
+          "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4760,54 +5014,26 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/1.8.1-jdk17/secret-service-1.8.1-jdk17.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/1.8.1-jdk17/secret-service-1.8.1-jdk17.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/de/swiesend/secret-service/1.8.1-jdk17/secret-service-1.8.1-jdk17-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.19.1/jna-platform-5.19.1.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.13.0/jna-5.13.0.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.19.1/jna-platform-5.19.1.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna/5.13.0/jna-5.13.0-sources.jar",
-          "type": "SOURCES",
-          "inclusionOptions": "root_itself"
-        }
-      ],
-      "excludedRoots": []
-    },
-    {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0.jar",
-      "level": "project",
-      "type": "java-imported",
-      "roots": [
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0.jar",
-          "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/net/java/dev/jna/jna-platform/5.13.0/jna-platform-5.13.0-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4850,54 +5076,39 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/2.0.0/hkdf-2.0.0.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/2.0.0/hkdf-2.0.0.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/at/favre/lib/hkdf/1.1.0/hkdf-1.1.0-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/4.2.1/dbus-java-core-4.2.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/5.2.2/dbus-java-core-5.2.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/4.2.1/dbus-java-core-4.2.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/5.2.2/dbus-java-core-5.2.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-core/4.2.1/dbus-java-core-4.2.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/4.2.1/dbus-java-transport-native-unixsocket-4.2.1.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/5.2.2/dbus-java-transport-native-unixsocket-5.2.2.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/4.2.1/dbus-java-transport-native-unixsocket-4.2.1.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/5.2.2/dbus-java-transport-native-unixsocket-5.2.2.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/github/hypfvieh/dbus-java-transport-native-unixsocket/4.2.1/dbus-java-transport-native-unixsocket-4.2.1-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -4940,6 +5151,19 @@
       "excludedRoots": []
     },
     {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.2/animation-desktop-1.12.2.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-desktop/1.12.2/animation-desktop-1.12.2.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
       "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-desktop/1.1.0/graphics-shapes-desktop-1.1.0.jar",
       "level": "project",
       "type": "java-imported",
@@ -4952,6 +5176,19 @@
         {
           "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/graphics/graphics-shapes-desktop/1.1.0/graphics-shapes-desktop-1.1.0-sources.jar",
           "type": "SOURCES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.2/foundation-layout-desktop-1.12.2.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-desktop/1.12.2/foundation-layout-desktop-1.12.2.jar",
+          "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -5174,18 +5411,13 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.13.0/kotlinx-serialization-json-io-jvm-1.13.0.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.13.0/kotlinx-serialization-json-io-jvm-1.13.0.jar",
           "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/kotlinx-serialization-json-io-jvm-1.11.0-sources.jar",
-          "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -5222,6 +5454,19 @@
         {
           "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/squareup/okio/okio-jvm/3.16.4/okio-jvm-3.16.4-sources.jar",
           "type": "SOURCES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.2/animation-core-desktop-1.12.2.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-desktop/1.12.2/animation-core-desktop-1.12.2.jar",
+          "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
       ],
@@ -5329,42 +5574,6 @@
         },
         {
           "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/ktor/ktor-websockets-jvm/3.4.3/ktor-websockets-jvm-3.4.3-sources.jar",
-          "type": "SOURCES",
-          "inclusionOptions": "root_itself"
-        }
-      ],
-      "excludedRoots": []
-    },
-    {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
-      "level": "project",
-      "type": "java-imported",
-      "roots": [
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2.jar",
-          "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-core-jvm/0.8.2/kotlinx-io-core-jvm-0.8.2-sources.jar",
-          "type": "SOURCES",
-          "inclusionOptions": "root_itself"
-        }
-      ],
-      "excludedRoots": []
-    },
-    {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
-      "level": "project",
-      "type": "java-imported",
-      "roots": [
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2.jar",
-          "type": "CLASSES",
-          "inclusionOptions": "root_itself"
-        },
-        {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-io-bytestring-jvm/0.8.2/kotlinx-io-bytestring-jvm-0.8.2-sources.jar",
           "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
@@ -6585,6 +6794,24 @@
       "excludedRoots": []
     },
     {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        },
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20-sources.jar",
+          "type": "SOURCES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
       "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.4.20/kotlin-stdlib-jdk7-2.4.20.jar",
       "level": "project",
       "type": "java-imported",
@@ -6614,6 +6841,24 @@
         },
         {
           "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.4.20/kotlin-stdlib-jdk8-2.4.20-sources.jar",
+          "type": "SOURCES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        },
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1-sources.jar",
           "type": "SOURCES",
           "inclusionOptions": "root_itself"
         }
@@ -6657,6 +6902,24 @@
       "excludedRoots": []
     },
     {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        },
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.11.0/kotlinx-serialization-core-jvm-1.11.0-sources.jar",
+          "type": "SOURCES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
       "name": "/home/byomi/projects/ktc-kmp/build/tasks/_androidApp_prepareAndroidDebug/gradle-project/build/_androidApp/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar",
       "level": "project",
       "type": "java-imported",
@@ -6670,12 +6933,12 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.2/runtime-android-1.12.2/classes.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-compose/1.8.2/activity-compose-1.8.2/classes.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-android/1.12.2/runtime-android-1.12.2/classes.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
@@ -6683,12 +6946,12 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.2/foundation-android-1.12.2/classes.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity-ktx/1.8.2/activity-ktx-1.8.2/classes.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-android/1.12.2/foundation-android-1.12.2/classes.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
@@ -6696,12 +6959,12 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.2/ui-android-1.12.2/classes.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core-ktx/1.16.0/core-ktx-1.16.0/classes.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-android/1.12.2/ui-android-1.12.2/classes.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
@@ -6709,12 +6972,12 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.2/ui-tooling-preview-android-1.12.2/classes.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/activity/activity/1.8.2/activity-1.8.2/classes.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-preview-android/1.12.2/ui-tooling-preview-android-1.12.2/classes.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }
@@ -6722,12 +6985,246 @@
       "excludedRoots": []
     },
     {
-      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-android/0.17.1/filekit-dialogs-compose-android-0.17.1/classes.jar",
       "level": "project",
       "type": "java-imported",
       "roots": [
         {
-          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/core/core/1.16.0/core-1.16.0/classes.jar",
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-compose-android/0.17.1/filekit-dialogs-compose-android-0.17.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-android/1.3.0/multiplatform-settings-android-1.3.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/com/russhwolf/multiplatform-settings-android/1.3.0/multiplatform-settings-android-1.3.0/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.2/ui-tooling-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-android/1.12.2/ui-tooling-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.2/animation-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-android/1.12.2/animation-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.2/runtime-saveable-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/runtime/runtime-saveable-android/1.12.2/runtime-saveable-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.2/foundation-layout-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/foundation/foundation-layout-android/1.12.2/foundation-layout-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.2/ui-text-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-text-android/1.12.2/ui-text-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.2/ui-geometry-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-geometry-android/1.12.2/ui-geometry-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.2/ui-graphics-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-graphics-android/1.12.2/ui-graphics-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.2/ui-unit-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-unit-android/1.12.2/ui-unit-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.2/ui-util-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-util-android/1.12.2/ui-util-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-android/0.17.1/filekit-dialogs-android-0.17.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-dialogs-android/0.17.1/filekit-dialogs-android-0.17.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.2/ui-tooling-data-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/ui/ui-tooling-data-android/1.12.2/ui-tooling-data-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.2/animation-core-android-1.12.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/org/jetbrains/compose/animation/animation-core-android/1.12.2/animation-core-android-1.12.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.1.1/navigationevent-compose-android-1.1.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-compose-android/1.1.1/navigationevent-compose-android-1.1.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-android/0.17.1/filekit-core-android-0.17.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/io/github/vinceglb/filekit-core-android/0.17.1/filekit-core-android-0.17.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.1.1/navigationevent-android-1.1.1/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/navigationevent/navigationevent-android/1.1.1/navigationevent-android-1.1.1/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/exifinterface/exifinterface/1.4.2/exifinterface-1.4.2/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/exifinterface/exifinterface/1.4.2/exifinterface-1.4.2/classes.jar",
+          "type": "CLASSES",
+          "inclusionOptions": "root_itself"
+        }
+      ],
+      "excludedRoots": []
+    },
+    {
+      "name": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/documentfile/documentfile/1.1.0/documentfile-1.1.0/classes.jar",
+      "level": "project",
+      "type": "java-imported",
+      "roots": [
+        {
+          "path": "/home/byomi/.cache/JetBrains/Kotlin/.m2.cache/androidx/documentfile/documentfile/1.1.0/documentfile-1.1.0/classes.jar",
           "type": "CLASSES",
           "inclusionOptions": "root_itself"
         }

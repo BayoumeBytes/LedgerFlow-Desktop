@@ -15,9 +15,7 @@ actual object LocalAppPreferences {
     actual val settings: Settings by lazy { NSUserDefaultsSettings(defaults) }
 
     actual fun isArabic(): Boolean = settings.getBooleanOrNull(LANGUAGE_KEY) ?: run {
-        val value = LocalSqliteStore.read(LANGUAGE_KEY)?.toBooleanStrictOrNull()
-            ?: (defaults.objectForKey(LEGACY_LANGUAGE_KEY) as? NSNumber)?.boolValue
-            ?: false
+        val value = (defaults.objectForKey(LEGACY_LANGUAGE_KEY) as? NSNumber)?.boolValue ?: false
         settings.putBoolean(LANGUAGE_KEY, value)
         value
     }
@@ -27,7 +25,7 @@ actual object LocalAppPreferences {
     }
 
     actual fun theme(): String? = settings.getStringOrNull(THEME_KEY) ?: run {
-        val value = LocalSqliteStore.read(THEME_KEY) ?: defaults.stringForKey(LEGACY_THEME_KEY)
+        val value = defaults.stringForKey(LEGACY_THEME_KEY)
         value?.also { settings.putString(THEME_KEY, it) }
     }
 

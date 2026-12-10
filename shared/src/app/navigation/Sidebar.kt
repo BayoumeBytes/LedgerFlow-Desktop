@@ -13,14 +13,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.navigation.compose.*
 import org.bayoumebytes.ledgerflow.app.*
-import org.bayoumebytes.ledgerflow.core.demo.*
-import org.bayoumebytes.ledgerflow.core.model.*
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
 
 @Composable
 internal fun Sidebar(
-    state: DemoState,
     page: String,
     pages: List<String>,
     navigate: (String) -> Unit,

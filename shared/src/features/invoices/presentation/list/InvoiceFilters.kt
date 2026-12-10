@@ -8,7 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import org.bayoumebytes.ledgerflow.app.L
-import org.bayoumebytes.ledgerflow.core.model.DemoDate
+import org.bayoumebytes.ledgerflow.core.model.isValidDate
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceListQuery
 
@@ -40,7 +40,7 @@ internal fun InvoiceFilters(query: InvoiceListQuery, update: (InvoiceListQuery) 
         SectionLabel("Date range")
         Field("From · YYYY-MM-DD", from, { from = it })
         Field("To · YYYY-MM-DD", to, { to = it })
-        val valid = (from.isBlank() || DemoDate.valid(from)) && (to.isBlank() || DemoDate.valid(to)) &&
+        val valid = (from.isBlank() || isValidDate(from)) && (to.isBlank() || isValidDate(to)) &&
             (from.isBlank() || to.isBlank() || from <= to)
         ErrorText(if (valid) null else "Enter a valid date range.")
         OutlinedButton(

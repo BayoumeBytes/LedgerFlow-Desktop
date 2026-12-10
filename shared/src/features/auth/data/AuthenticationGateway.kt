@@ -7,8 +7,5 @@ interface AuthenticationGateway {
     suspend fun login(identifier: String, password: String): LoginResponse
     suspend fun me(): LoginResponse?
     suspend fun logout()
-    suspend fun cachedIdentity(): LoginResponse?
-    suspend fun saveIdentity(identity: LoginResponse)
-    suspend fun forgetIdentity()
     suspend fun clearSession()
 }

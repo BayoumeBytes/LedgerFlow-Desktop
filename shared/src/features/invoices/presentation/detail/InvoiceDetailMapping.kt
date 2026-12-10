@@ -40,7 +40,7 @@ internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {
     )
 }
 
-/** Map only known fields; totals are never converted to demo cents or recomputed. */
+/** Map only known fields; server totals are never recomputed. */
 internal fun InvoiceListItemDto.toDocumentState(companyName: String = "—") = InvoiceDocumentState(
     companyName = companyName,
     number = invoiceNumber ?: "—",

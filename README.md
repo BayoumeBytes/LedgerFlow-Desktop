@@ -23,11 +23,11 @@ Run each module from the command line:
 - Desktop app: `./kotlin run -m desktopApp`
 - iOS app: `./kotlin run -m iosApp`
 
-### Authentication and offline use
+### Server connection
 
-Persistent cookie authentication, scoped caching, local invoice drafts and pending write review are
-implemented in the shared frontend. See [Authentication and offline synchronization](docs/AUTH_AND_OFFLINE_SYNC.md)
-for architecture, platform storage, UI behavior, verification status and current limitations.
+Business records are loaded from and saved to the configured API. The application requires an online
+server session and does not provide offline records, local drafts, or an offline cache. Session cookies
+are persisted securely by the platform; appearance preferences remain local to the device.
 
 ### Testing
 

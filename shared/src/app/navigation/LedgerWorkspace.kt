@@ -32,11 +32,10 @@ import org.bayoumebytes.ledgerflow.features.dashboard.presentation.Dashboard
 import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsScreen
 import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsState
 import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsViewModel
-import org.bayoumebytes.ledgerflow.features.statements.presentation.statementCustomer
 import org.bayoumebytes.ledgerflow.app.*
-import org.bayoumebytes.ledgerflow.core.demo.*
-import org.bayoumebytes.ledgerflow.core.model.*
 import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.core.preferences.AppAppearance
+import org.bayoumebytes.ledgerflow.core.preferences.ThemeChoice
 import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.dashboard.presentation.DashboardMetricsState
@@ -75,11 +74,11 @@ import org.bayoumebytes.ledgerflow.features.reports.presentation.ReportsViewMode
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LedgerWorkspace(
-    state: DemoState,
-    store: DemoStore,
     session: LoginResponse,
     logout: () -> Unit,
-    reconnect: suspend () -> Unit,
+    appearance: AppAppearance,
+    setArabic: (Boolean) -> Unit,
+    setTheme: (ThemeChoice) -> Unit,
     settingsState: SettingsState,
     settingsVm: SettingsViewModel,
     invoiceState: InvoiceListState, invoiceVm: InvoiceListViewModel,
@@ -104,7 +103,6 @@ fun LedgerWorkspace(
     selectPeriod: (Int) -> Unit,
     retryMetrics: () -> Unit,
 ) {
-    val connection by org.bayoumebytes.ledgerflow.core.offline.OfflineServices.runtime.state.collectAsStateWithLifecycle()
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
     val page = backStack?.destination?.route ?: "Dashboard"
@@ -117,7 +115,6 @@ fun LedgerWorkspace(
     }
 
     var editor by remember { mutableStateOf<Editor?>(null) }
-    var detail by remember { mutableStateOf<Editor?>(null) }
     var selectedApiInvoice by remember {
         mutableStateOf<InvoiceListItemDto?>(null)
     }
@@ -162,13 +159,12 @@ fun LedgerWorkspace(
 
     val statementState by statementsVm.statement.state.collectAsStateWithLifecycle()
     var correctionRefresh by remember { mutableIntStateOf(0) }
-    var reconnecting by remember { mutableStateOf(false) }
     val refreshable = page in allowed && when (page) {
         "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Expenses", "Reports", "Credit notes", "Refunds" -> true
         "Statements" -> statementState.customerId != null
         else -> false
     }
-    val loadingPage = reconnecting || when (page) {
+    val loadingPage = when (page) {
         "Dashboard" -> invoiceState.loading || metricsState.loading || stockState.loading
         "Invoices" -> invoiceBrowserState.result.loading
         "Customers" -> customerState.loading
@@ -183,11 +179,6 @@ fun LedgerWorkspace(
 
     suspend fun refreshPage(manual: Boolean) {
         if (!refreshable || loadingPage) return
-        if (connection.offline) {
-            reconnecting = true
-            try { reconnect() } finally { reconnecting = false }
-            if (nav.currentDestination?.route != page) return
-        }
         when (page) {
             "Dashboard" -> {
                 invoiceVm.loadInvoices()
@@ -234,7 +225,7 @@ fun LedgerWorkspace(
         val compact = maxWidth < 850.dp
         CompositionLocalProvider(LocalCompact provides compact) {
             Row(Modifier.fillMaxSize()) {
-                if (!compact) Sidebar(state, page, allowed, ::navigate, session)
+                if (!compact) Sidebar(page, allowed, ::navigate, session)
                 Scaffold(
                     containerColor = MaterialTheme.colorScheme.background,
                     snackbarHost = { SnackbarHost(snack) },
@@ -259,17 +250,6 @@ fun LedgerWorkspace(
                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f),
                                 )
-                                Surface(
-                                    color = Teal.copy(alpha = .08f),
-                                    shape = RoundedCornerShape(20.dp),
-                                ) {
-                                    Text(
-                                        L(connection.message),
-                                        Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                        fontSize = 11.sp,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
                                 if (refreshable) {
                                     TextButton(
                                         onClick = ::requestRefresh,
@@ -331,8 +311,7 @@ fun LedgerWorkspace(
                                     }
                                 }
                             }
-                            if (session.activeCompany == null) Text(L("No active company. Company synchronization is paused."), Modifier.padding(horizontal = 20.dp))
-                            else if (connection.offline) Text(L("Offline · cached data. Local drafts only; posting requires a verified connection."), Modifier.padding(horizontal = 20.dp))
+                            if (session.activeCompany == null) Text(L("No active company."), Modifier.padding(horizontal = 20.dp))
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     },
@@ -386,10 +365,8 @@ fun LedgerWorkspace(
                                             "Dashboard" -> {
                                                 LaunchedEffect(Unit) { invoiceVm.loadInvoices(); retryStock(); retryMetrics() }
                                                 Dashboard(
-                                                    state,
                                                     { editor = it },
                                                     { navigate(it) },
-                                                    { detail = it },
                                                     invoiceState = invoiceState,
                                                     retryInvoices = invoiceVm::loadInvoices,
                                                     onInvoiceClick = { selectedApiInvoice = it },
@@ -425,7 +402,6 @@ fun LedgerWorkspace(
                                                     previousPage = customerVm::previousPage,
                                                     nextPage = customerVm::nextPage,
                                                     retry = customerVm::retry,
-                                                    offline = connection.offline,
                                                 )
                                             }
 
@@ -473,8 +449,9 @@ fun LedgerWorkspace(
                                                     session.activeCompany?.id?.let(settingsVm::ensureLoaded)
                                                 }
                                                 SettingsScreen(
-                                                    s = state,
-                                                    store = store,
+                                                    appearance = appearance,
+                                                    setArabic = setArabic,
+                                                    setTheme = setTheme,
                                                     settings = settingsState,
                                                     settingsVm = settingsVm,
                                                     logout = logout,
@@ -512,15 +489,11 @@ fun LedgerWorkspace(
                                             else ->
                                                 RecordDestination(
                                                     route,
-                                                    state,
                                                     expensesState,
                                                     expensesVm,
                                                     reportsState,
                                                     reportsVm,
                                                     { editor = Editor("Expense") },
-                                                    !connection.offline,
-                                                    { editor = it },
-                                                    { detail = it },
                                                 )
                                         }
                                     }
@@ -529,24 +502,6 @@ fun LedgerWorkspace(
                         }
                     }
                 }
-            }
-            detail?.let { value ->
-                DetailDialog(
-                    value,
-                    state,
-                    { detail = null },
-                    {
-                        detail = null
-                        editor = it
-                    },
-                    {
-                        detail = null
-                        navigate("Statements")
-                        statementCustomer.value = it
-                    },
-                    store,
-                    { notify(it) },
-                )
             }
             selectedApiInvoice?.let { invoice ->
                 ServerInvoiceDetailDialog(
@@ -610,7 +565,7 @@ fun LedgerWorkspace(
                         selectedApiPaymentId = receipts.singleOrNull()?.id
                         notify("Payment recorded.")
                     },
-                ) else key(value) { EditorDialog(value, state, store, { editor = null }, { notify(it) }, expensesVm = expensesVm, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
+                ) else key(value) { EditorDialog(value, { editor = null }, { notify(it) }, expensesVm = expensesVm, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
                     customerVm.refreshAfterCreate()
                     retryMetrics()
                 }) }

@@ -15,4 +15,4 @@ val Pages =
         "Reports",
     )
 
-data class Editor(val kind: String, val id: Int = 0, val customerId: Int = 0)
+data class Editor(val kind: String)

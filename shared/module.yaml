@@ -30,7 +30,6 @@ dependencies@android:
 dependencies@jvm:
   - $libs.ktor.client.okhttp
   - $libs.kotlinx.coroutines.swing
-  - $libs.sqlite.jdbc
   - com.github.javakeyring:java-keyring:1.0.4
   - de.swiesend:secret-service:3.0.0-alpha
 

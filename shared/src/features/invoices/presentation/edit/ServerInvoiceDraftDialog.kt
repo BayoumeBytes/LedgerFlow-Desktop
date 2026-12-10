@@ -9,11 +9,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.*
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.network.*
-import org.bayoumebytes.ledgerflow.core.offline.LocalInvoiceDraft
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.*
-import org.bayoumebytes.ledgerflow.features.offline.presentation.LocalInvoiceDraftDialog
 
 private data class DraftActionState(val busy: Boolean = false, val error: String? = null, val completed: Boolean = false)
 private class ServerDraftPresenter(private val repository: InvoiceRepository, private val invoice: InvoiceDetailDto, private val scope: CoroutineScope) {
@@ -28,7 +26,7 @@ private class ServerDraftPresenter(private val repository: InvoiceRepository, pr
         if (state.value.busy || state.value.completed) return
         mutable.value = DraftActionState(busy = true)
         scope.launch {
-            try { block(); mutable.value = DraftActionState(completed = true); onSaved(deleted) } catch (e: CancellationException) { throw e } catch (_: Exception) { mutable.value = DraftActionState(error = "Draft update was not confirmed. Close and review Pending operations before trying again.") }
+            try { block(); mutable.value = DraftActionState(completed = true); onSaved(deleted) } catch (e: CancellationException) { throw e } catch (_: Exception) { mutable.value = DraftActionState(error = "Draft update was not confirmed. Refresh the invoice and review its status before trying again.") }
         }
     }
 }
@@ -59,8 +57,7 @@ fun ServerInvoiceDraftDialog(invoice: InvoiceDetailDto, deleting: Boolean, close
                     item.taxPercent?.let { put("taxPercent", it) }
                 } }))
             } }
-            LocalInvoiceDraftDialog(LocalInvoiceDraft(invoice.id, body, "", "server-draft"), close,
-                save = { presenter.save(it, onSaved) }, serverDraft = true)
+            ServerInvoiceDraftForm(body, close, save = { presenter.save(it, onSaved) })
         }
     }
 }

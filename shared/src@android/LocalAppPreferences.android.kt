@@ -17,9 +17,7 @@ actual object LocalAppPreferences {
     }
 
     actual fun isArabic(): Boolean = settings.getBooleanOrNull(LANGUAGE_KEY) ?: run {
-        val value = LocalSqliteStore.read(LANGUAGE_KEY)?.toBooleanStrictOrNull()
-            ?: legacy?.getBoolean("arabic", false)
-            ?: false
+        val value = legacy?.getBoolean("arabic", false) ?: false
         settings.putBoolean(LANGUAGE_KEY, value)
         value
     }
@@ -29,7 +27,7 @@ actual object LocalAppPreferences {
     }
 
     actual fun theme(): String? = settings.getStringOrNull(THEME_KEY) ?: run {
-        val value = LocalSqliteStore.read(THEME_KEY) ?: legacy?.getString("theme", null)
+        val value = legacy?.getString("theme", null)
         value?.also { settings.putString(THEME_KEY, it) }
     }
 

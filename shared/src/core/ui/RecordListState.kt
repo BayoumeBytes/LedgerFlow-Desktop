@@ -3,15 +3,16 @@ package org.bayoumebytes.ledgerflow.core.ui
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
-import org.bayoumebytes.ledgerflow.core.model.DemoDate
+import org.bayoumebytes.ledgerflow.core.model.currentDateUtc
 
 class RecordListState {
+    private val today = currentDateUtc()
     var search by mutableStateOf("")
     var filter by mutableStateOf(0)
     var paymentFilter by mutableStateOf(0)
     var customerFilter by mutableStateOf(0)
-    var from by mutableStateOf("2026-01-01")
-    var to by mutableStateOf(DemoDate.Today)
+    var from by mutableStateOf(today.take(4) + "-01-01")
+    var to by mutableStateOf(today)
 }
 
 @Composable

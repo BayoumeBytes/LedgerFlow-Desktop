@@ -101,7 +101,7 @@ private fun CustomerDetailDialog(
                 InfoRow("Current balance · الرصيد الحالي", balance.displayUnpaidBalance(), true)
             }
         }
-        // Profile actions use the loaded server customer, never the local demo editor IDs.
+        // Profile actions use the loaded server customer.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Action("Add balance", addBalance, enabled = state.profile.data != null && !state.profile.loading)
             Action("Record payment", recordPayment, false, enabled = state.profile.data != null && !state.profile.loading)

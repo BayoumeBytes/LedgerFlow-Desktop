@@ -14,7 +14,6 @@ fun ExpensesScreen(
     state: ExpensesListState,
     viewModel: ExpensesViewModel,
     create: () -> Unit,
-    online: Boolean,
 ) {
     val filters = rememberRecordListState()
     var category by remember(state.category) { mutableStateOf(state.category) }
@@ -31,7 +30,6 @@ fun ExpensesScreen(
         filters = filters,
         action = "Add expense",
         onAction = create,
-        actionEnabled = online,
         filterBar = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SelectField(

@@ -39,7 +39,7 @@ fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, in
     DisposableEffect(Unit) { onDispose { onBusy(false) } }
     CreateInvoiceForm(
         state = state, update = presenter::update, updateLine = presenter::updateLine,
-        submit = { presenter.submit(it, onSaved) }, saveLocal = { presenter.saveLocally(onSaved) },
+        submit = { presenter.submit(it, onSaved) },
         customerSelector = {
             CustomerSelector(
                 enabled = !state.locked, state = customers,
@@ -69,12 +69,9 @@ private fun CreateInvoiceForm(
     update: (CreateInvoiceState) -> Unit,
     updateLine: (String, (ServerInvoiceLine) -> ServerInvoiceLine) -> Unit,
     submit: (Boolean) -> Unit,
-    saveLocal: () -> Unit,
     customerSelector: @Composable () -> Unit,
     productSelector: @Composable () -> Unit,
 ) {
-    val connection by org.bayoumebytes.ledgerflow.core.offline.OfflineServices.runtime.state.collectAsStateWithLifecycle()
-    Text(L("Save locally keeps an offline draft. Server posting requires a verified connection."), color = Muted)
     customerSelector()
     if (state.locked) InfoRow("Currency", state.currency)
     else SelectField("Currency", state.currency, listOf("USD", "LBP"), {
@@ -116,10 +113,9 @@ private fun CreateInvoiceForm(
     if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
     if (state.draftSaved && !state.posted) Text(L("Draft saved. If posting failed, retry Post invoice or keep it as a draft."), color = Muted)
     if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
-    Action("Save locally", saveLocal, primary = false, enabled = !state.saving && !state.locked)
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Action("Save draft", { submit(false) }, primary = false, enabled = !state.saving && !state.posted && connection.validated)
-        Action("Post invoice", { submit(true) }, enabled = !state.saving && connection.validated)
+        Action("Save draft", { submit(false) }, primary = false, enabled = !state.saving && !state.posted)
+        Action("Post invoice", { submit(true) }, enabled = !state.saving)
     }
 }
 

@@ -10,13 +10,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.bayoumebytes.ledgerflow.core.offline.OfflineServices
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.*
 import org.bayoumebytes.ledgerflow.app.navigation.*
 import org.bayoumebytes.ledgerflow.app.presentation.LedgerViewModel
-import org.bayoumebytes.ledgerflow.core.demo.*
-import org.bayoumebytes.ledgerflow.core.model.*
 import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.network.ApiClient
 import org.bayoumebytes.ledgerflow.core.ui.*
@@ -66,10 +63,8 @@ fun App() {
     val authState by authViewModel.state.collectAsStateWithLifecycle()
     val signedIn = authState as? AuthState.SignedIn
     val identityKey = signedIn?.let { "${ApiConfig.BASE_URL}:${it.session.user.id}:${it.session.activeCompany?.id}:${it.session.activeCompany?.role}" }
-    // Existing demo-only settings/expenses must not carry one user's local edits into another account.
-    val vm: LedgerViewModel = viewModel(key = "presentation:${identityKey ?: "signed-out"}") { LedgerViewModel() }
-    val state by vm.state.collectAsStateWithLifecycle()
-    val store = vm.store
+    val appearanceVm: LedgerViewModel = viewModel { LedgerViewModel() }
+    val appearance by appearanceVm.state.collectAsStateWithLifecycle()
 
     val invoiceVm: InvoiceListViewModel = viewModel {
         InvoiceListViewModel(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
@@ -122,7 +117,6 @@ fun App() {
     val invoiceState by invoiceVm.state.collectAsStateWithLifecycle()
     val stockState by stockVm.state.collectAsStateWithLifecycle()
 
-    val connection by OfflineServices.runtime.state.collectAsStateWithLifecycle()
     var boundIdentity by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(identityKey) {
         // Hide the workspace until every previous-account presentation holder has been cleared.
@@ -130,11 +124,11 @@ fun App() {
         customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear(); expensesVm.clear(); reportsVm.clear()
         boundIdentity = identityKey
     }
-    LedgerTheme(state.theme) {
+    LedgerTheme(appearance.theme) {
         CompositionLocalProvider(
-            LocalArabic provides state.arabic,
+            LocalArabic provides appearance.arabic,
             LocalLayoutDirection provides
-                    if (state.arabic) LayoutDirection.Rtl else LayoutDirection.Ltr,
+                    if (appearance.arabic) LayoutDirection.Rtl else LayoutDirection.Ltr,
         ) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 if (registrationOpen) {
@@ -146,7 +140,7 @@ fun App() {
                             registrationVm.reset(); registrationOpen = false
                             if (mayHaveSession) authViewModel.signOut()
                         },
-                        arabic = state.arabic, language = { store.preferences(arabic = !state.arabic) },
+                        arabic = appearance.arabic, language = { appearanceVm.preferences(arabic = !appearance.arabic) },
                     )
                 } else when (val current = authState) {
                     AuthState.CheckingSession -> {
@@ -164,18 +158,17 @@ fun App() {
                                 setupState, setupVm,
                                 submit = { setupVm.submit { authViewModel.finishRegistration() } },
                                 leave = { setupVm.reset(); authViewModel.signOut() },
-                                arabic = state.arabic, language = { store.preferences(arabic = !state.arabic) },
+                                arabic = appearance.arabic, language = { appearanceVm.preferences(arabic = !appearance.arabic) },
                                 existingAccount = true,
                             )
-                        } else if (boundIdentity != identityKey ||
-                            (connection.scope?.userId != current.session.user.id || connection.scope?.companyId != current.session.activeCompany.id)) {
+                        } else if (boundIdentity != identityKey) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                         } else key(identityKey) { LedgerWorkspace(
-                            state = state,
-                            store = store,
                             session = current.session,
                             logout = authViewModel::signOut,
-                            reconnect = authViewModel::reconnect,
+                            appearance = appearance,
+                            setArabic = { appearanceVm.preferences(arabic = it) },
+                            setTheme = { appearanceVm.preferences(theme = it) },
                             settingsState = settingsState,
                             settingsVm = settingsVm,
                             invoiceState = invoiceState,
@@ -214,9 +207,9 @@ fun App() {
                                 is AuthState.Error -> current.message
                                 else -> null
                             },
-                            arabic = state.arabic,
+                            arabic = appearance.arabic,
                             language = {
-                                store.preferences(arabic = !state.arabic)
+                                appearanceVm.preferences(arabic = !appearance.arabic)
                             },
                         )
                     }

@@ -6,6 +6,6 @@ sealed interface AuthState {
     data object CheckingSession : AuthState
     data object SignedOut : AuthState
     data object SigningIn : AuthState
-    data class SignedIn(val session: LoginResponse, val offline: Boolean = false) : AuthState
+    data class SignedIn(val session: LoginResponse) : AuthState
     data class Error(val message: String) : AuthState
 }

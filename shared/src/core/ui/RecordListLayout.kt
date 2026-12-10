@@ -20,7 +20,7 @@ fun RecordListLayout(
     options: List<String> = emptyList(),
     dates: Boolean = false,
     panelContent: Boolean = true,
-    footerLabel: String = "Local demo · USD only · changes reset on restart",
+    footerLabel: String = "",
     filterBar: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -68,16 +68,12 @@ fun RecordListLayout(
                         Field("From · YYYY-MM-DD", filters.from, { filters.from = it }, Modifier.weight(1f))
                         Field("To · YYYY-MM-DD", filters.to, { filters.to = it }, Modifier.weight(1f))
                     }
-                    ErrorText(
-                        if (!DemoDate.valid(filters.from) || !DemoDate.valid(filters.to) || filters.from > filters.to)
-                            "Enter a valid date range."
-                        else null
-                    )
+                    ErrorText(if (!validDateRange(filters.from, filters.to)) "Enter a valid date range." else null)
                 }
             }
         item { if (panelContent) Panel(Modifier.fillMaxWidth(), content = content) else Column(content = content) }
 
-        item {
+        if (footerLabel.isNotBlank()) item {
             Text(
                 L(footerLabel),
                 fontSize = 10.sp,

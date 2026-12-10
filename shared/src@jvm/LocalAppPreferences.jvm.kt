@@ -14,8 +14,7 @@ actual object LocalAppPreferences {
     actual val settings: Settings by lazy { PreferencesSettings(legacy) }
 
     actual fun isArabic(): Boolean = settings.getBooleanOrNull(LANGUAGE_KEY) ?: run {
-        val value = LocalSqliteStore.read(LANGUAGE_KEY)?.toBooleanStrictOrNull()
-            ?: legacy.getBoolean("arabic", false)
+        val value = legacy.getBoolean("arabic", false)
         settings.putBoolean(LANGUAGE_KEY, value)
         value
     }
@@ -25,7 +24,7 @@ actual object LocalAppPreferences {
     }
 
     actual fun theme(): String? = settings.getStringOrNull(THEME_KEY) ?: run {
-        val value = LocalSqliteStore.read(THEME_KEY) ?: legacy.get("theme", null)
+        val value = legacy.get("theme", null)
         value?.also { settings.putString(THEME_KEY, it) }
     }
 

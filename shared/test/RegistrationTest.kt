@@ -15,7 +15,6 @@ import kotlinx.coroutines.test.*
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import org.bayoumebytes.ledgerflow.core.network.*
-import org.bayoumebytes.ledgerflow.core.offline.*
 import org.bayoumebytes.ledgerflow.features.auth.data.*
 import org.bayoumebytes.ledgerflow.features.auth.data.dto.*
 import org.bayoumebytes.ledgerflow.features.auth.presentation.registration.*
@@ -109,9 +108,6 @@ class RegistrationTest {
         override suspend fun login(identifier: String, password: String) = identity!!
         override suspend fun me() = identity
         override suspend fun logout() {}
-        override suspend fun cachedIdentity() = identity
-        override suspend fun saveIdentity(identity: LoginResponse) { this.identity = identity }
-        override suspend fun forgetIdentity() { identity = null }
         override suspend fun clearSession() { identity = null }
     }
     private class Engine(val action: suspend (HttpRequestData) -> Pair<Int, String>) : HttpClientEngineBase("registration-test") {
@@ -123,8 +119,7 @@ class RegistrationTest {
     }
     private val base = "https://example.test/api/v1/"
     private fun client(action: suspend (HttpRequestData) -> Pair<Int, String>): HttpClient {
-        val database = OfflineDatabase(Store())
-        return HttpClient(OfflineHttpEngine(Engine(action), database, OfflineRuntime(), WriteJournal(database), Url(base))) {
+        return HttpClient(Engine(action)) {
             install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
         }
     }
@@ -196,13 +191,6 @@ class RegistrationTest {
         var completed = false
         model.submit { completed = true }; runCurrent()
         assertTrue(completed)
-    }
-    @Test fun companySetupAttributeCannotBypassFinancialScopeChecks() = runTest {
-        client { error("must not reach server") }.use { client ->
-            assertFailsWith<IllegalArgumentException> {
-                client.post("${base}invoices") { attributes.put(CompanySetupRequest, true) }
-            }
-        }
     }
     @Test fun onboardingCannotCreateCompanyForAnotherSignedInAccount() = runTest {
         client { error("must not send") }.use { client ->

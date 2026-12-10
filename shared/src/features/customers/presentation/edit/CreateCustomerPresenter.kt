@@ -8,7 +8,7 @@ import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 
-/** Form-scoped state; cancelled or failed forms do not mutate the demo store. */
+/** Form-scoped state; cancelled or failed requests leave server records unchanged. */
 class CreateCustomerPresenter(private val repository: CustomerRepository, private val scope: CoroutineScope) {
     private val mutableState = MutableStateFlow(CreateCustomerState())
     val state = mutableState.asStateFlow()

@@ -8,10 +8,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.app.LedgerTheme
-import org.bayoumebytes.ledgerflow.core.model.ThemeChoice
+import org.bayoumebytes.ledgerflow.core.preferences.ThemeChoice
 import org.bayoumebytes.ledgerflow.core.ui.*
 
-/** Display values only. Missing server fields stay unknown instead of becoming demo data. */
+/** Display values only. Missing server fields stay unknown. */
 internal data class InvoiceDocumentState(
     val companyName: String = "—",
     val companyAddress: String = "—",

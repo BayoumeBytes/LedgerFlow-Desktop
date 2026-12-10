@@ -5,7 +5,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.unit.*
-import org.bayoumebytes.ledgerflow.core.model.DemoDate
+import org.bayoumebytes.ledgerflow.core.model.currentDateUtc
+import org.bayoumebytes.ledgerflow.core.model.isValidDate
 import org.bayoumebytes.ledgerflow.core.model.parseMoney
 import org.bayoumebytes.ledgerflow.core.model.moneyInput
 import org.bayoumebytes.ledgerflow.core.ui.*
@@ -20,7 +21,7 @@ internal fun ColumnScope.ExpenseForm(
 ) {
     var category by remember { mutableStateOf("") }
     var amount by remember { mutableStateOf("") }
-    var date by remember { mutableStateOf(DemoDate.Today) }
+    var date by remember { mutableStateOf(currentDateUtc()) }
     var method by remember { mutableStateOf("Cash") }
     var reference by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
@@ -38,7 +39,7 @@ internal fun ColumnScope.ExpenseForm(
     ErrorText(error ?: validationError)
     Action("Save expense", {
         val cents = parseMoney(amount)
-        if (category.isBlank() || cents == null || cents <= 0 || !DemoDate.valid(date) || date > DemoDate.Today) {
+        if (category.isBlank() || cents == null || cents <= 0 || !isValidDate(date) || date > currentDateUtc()) {
             validationError = "Enter a category, positive amount and valid date."
             return@Action
         }
