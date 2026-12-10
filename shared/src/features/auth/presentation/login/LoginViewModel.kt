@@ -37,12 +37,11 @@ class LoginViewModel(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            val diagnostic = logAuthFailure("session validation", e)
             mutableState.value = AuthState.Error(
                 if (e is ApiHttpException && e.statusCode in listOf(401, 403)) {
                     "Session or permissions changed. Sign in again."
                 } else {
-                    "Could not verify your session. Connect to the server and try again.\nDiagnostic: $diagnostic"
+                    "Could not verify your session. Connect to the server and try again."
                 }
             )
         }
@@ -69,32 +68,12 @@ class LoginViewModel(
                 throw e
             } catch (_: InvalidCredentialsException) {
                 mutableState.value = AuthState.Error("Incorrect username/email or password.")
-            } catch (e: Exception) {
-                val diagnostic = logAuthFailure("sign-in", e)
+            } catch (_: Exception) {
                 mutableState.value = AuthState.Error(
-                    "Could not sign in. Check your connection and try again.\nDiagnostic: $diagnostic"
+                    "Could not sign in. Check your connection and try again."
                 )
             }
         }
-    }
-
-    private fun logAuthFailure(stage: String, error: Throwable): String {
-        val details = mutableListOf<String>()
-        var cause: Throwable? = error
-        while (cause != null && details.size < 8) {
-            val message = cause.message
-                ?.replace(Regex("(?i)(password|authorization|cookie|set-cookie|token)\\s*[:=]\\s*[^\\r\\n,;]+"), "$1=[redacted]")
-                ?.take(240)
-            details += if (message.isNullOrBlank()) {
-                cause::class.simpleName ?: "Exception"
-            } else {
-                "${cause::class.simpleName ?: "Exception"}: $message"
-            }
-            cause = cause.cause
-        }
-        val diagnostic = details.joinToString(" <- ")
-        println("Auth diagnostic [$stage]: $diagnostic")
-        return diagnostic
     }
 
     fun finishRegistration() = checkSession()
