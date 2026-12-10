@@ -1,0 +1,9 @@
+org.bayoumebytes.ledgerflow.androidApp-pngs-0 /home/byomi/projects/ktc-kmp/androidApp/build/generated/res/pngs/debug
+org.bayoumebytes.ledgerflow.androidApp-updated_navigation_xml-1 /home/byomi/projects/ktc-kmp/androidApp/build/generated/updated_navigation_xml/debug
+org.bayoumebytes.ledgerflow.androidApp-packageDebugResources-2 /home/byomi/projects/ktc-kmp/androidApp/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+org.bayoumebytes.ledgerflow.androidApp-packageDebugResources-3 /home/byomi/projects/ktc-kmp/androidApp/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+org.bayoumebytes.ledgerflow.androidApp-debug-4 /home/byomi/projects/ktc-kmp/androidApp/build/intermediates/merged_res/debug/mergeDebugResources
+org.bayoumebytes.ledgerflow.androidApp-androidApp-5 /home/byomi/projects/ktc-kmp/androidApp/res
+org.bayoumebytes.ledgerflow.androidApp-debug-6 /home/byomi/projects/ktc-kmp/androidApp/src/debug/res
+org.bayoumebytes.ledgerflow.androidApp-main-7 /home/byomi/projects/ktc-kmp/androidApp/src/main/res
+gradleHome-0 /home/byomi/.gradle

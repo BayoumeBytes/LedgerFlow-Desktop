@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "org.bayoumebytes.ledgerflow.androidApp-mergeDebugResources-47:/values-v34/values-v34.xml",
+            "map": [
+                {
+                    "source": "/home/byomi/.gradle/caches/9.7.0/transforms/4bb4ac43a56c7a7e73df6cdbff9993be/transformed/material3/res/values-v34/values-v34.xml",
+                    "from": {
+                        "startLines": "2,47",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,4020",
+                        "endLines": "46,91",
+                        "endColumns": "12,12",
+                        "endOffsets": "4015,8006"
+                    }
+                }
+            ]
+        }
+    ]
+}

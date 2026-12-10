@@ -1,0 +1,292 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="org.bayoumebytes.ledgerflow"
+4    android:versionCode="1"
+5    android:versionName="unspecified" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="30"
+8-->INJECTED
+9        android:targetSdkVersion="37" />
+9-->INJECTED
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:3:5-66
+11-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:3:22-64
+12
+13    <permission
+13-->[androidx.core:core:1.19.0] /home/byomi/.gradle/caches/9.7.0/transforms/8eac041d4f5fd3e70c2c1a647cfe4ac7/transformed/core-1.19.0/AndroidManifest.xml:22:5-24:47
+14        android:name="org.bayoumebytes.ledgerflow.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+14-->[androidx.core:core:1.19.0] /home/byomi/.gradle/caches/9.7.0/transforms/8eac041d4f5fd3e70c2c1a647cfe4ac7/transformed/core-1.19.0/AndroidManifest.xml:23:9-81
+15        android:protectionLevel="signature" />
+15-->[androidx.core:core:1.19.0] /home/byomi/.gradle/caches/9.7.0/transforms/8eac041d4f5fd3e70c2c1a647cfe4ac7/transformed/core-1.19.0/AndroidManifest.xml:24:9-44
+16
+17    <uses-permission android:name="org.bayoumebytes.ledgerflow.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+17-->[androidx.core:core:1.19.0] /home/byomi/.gradle/caches/9.7.0/transforms/8eac041d4f5fd3e70c2c1a647cfe4ac7/transformed/core-1.19.0/AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.19.0] /home/byomi/.gradle/caches/9.7.0/transforms/8eac041d4f5fd3e70c2c1a647cfe4ac7/transformed/core-1.19.0/AndroidManifest.xml:26:22-94
+18
+19    <application
+19-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:5:5-22:19
+20        android:name="org.bayoumebytes.ledgerflow.LedgerApplication"
+20-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:6:13-46
+21        android:allowBackup="true"
+21-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:7:13-39
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.19.0] /home/byomi/.gradle/caches/9.7.0/transforms/8eac041d4f5fd3e70c2c1a647cfe4ac7/transformed/core-1.19.0/AndroidManifest.xml:28:18-86
+23        android:debuggable="true"
+24        android:extractNativeLibs="false"
+24-->INJECTED
+25        android:icon="@mipmap/ic_launcher"
+25-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:8:13-47
+26        android:label="@string/app_name"
+26-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:9:13-45
+27        android:roundIcon="@mipmap/ic_launcher_round"
+27-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:10:13-58
+28        android:supportsRtl="true"
+28-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:11:13-39
+29        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+29-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:12:13-76
+30        android:usesCleartextTraffic="true" >
+30-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:13:13-48
+31        <activity
+31-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:15:9-21:20
+32            android:name="org.bayoumebytes.ledgerflow.MainActivity"
+32-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:15:43-71
+33            android:exported="true" >
+33-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:15:19-42
+34            <intent-filter>
+34-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:16:13-20:29
+35                <action android:name="android.intent.action.MAIN" />
+35-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:17:17-68
+35-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:17:25-66
+36
+37                <category android:name="android.intent.category.LAUNCHER" />
+37-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:19:17-76
+37-->/home/byomi/projects/ktc-kmp/androidApp/src/AndroidManifest.xml:19:27-74
+38            </intent-filter>
+39        </activity>
+40
+41        <provider
+41-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:9:9-17:20
+42            android:name="io.github.vinceglb.filekit.dialogs.fileprovider.FileKitFileProvider"
+42-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:10:13-95
+43            android:authorities="org.bayoumebytes.ledgerflow.FileKitFileProvider"
+43-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:11:13-71
+44            android:exported="false"
+44-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:12:13-37
+45            android:grantUriPermissions="true" >
+45-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:13:13-47
+46            <meta-data
+46-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:14:13-16:62
+47                android:name="android.support.FILE_PROVIDER_PATHS"
+47-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:15:17-67
+48                android:resource="@xml/filekit_file_paths" />
+48-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:16:17-59
+49        </provider> <!-- Trigger Google Play services to install the backported photo picker module. -->
+50        <service
+50-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:20:9-32:19
+51            android:name="com.google.android.gms.metadata.ModuleDependencies"
+51-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:21:13-78
+52            android:enabled="false"
+52-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:22:13-36
+53            android:exported="false" >
+53-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:23:13-37
+54            <intent-filter>
+54-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:25:13-27:29
+55                <action android:name="com.google.android.gms.metadata.MODULE_DEPENDENCIES" />
+55-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:26:17-94
+55-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:26:25-91
+56            </intent-filter>
+57
+58            <meta-data
+58-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:29:13-31:36
+59                android:name="photopicker_activity:0:required"
+59-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:30:17-63
+60                android:value="" />
+60-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:31:17-33
+61        </service>
+62        <!--
+63          AndroidX App Startup initializer that captures the application
+64          Context so the renderer (which runs in a coroutine, not a
+65          Composable) can resolve the cache directory without the caller
+66          having to wire anything up by hand. The authority must match
+67          the canonical androidx.startup authority so this contribution
+68          merges with the provider declaration that the consumer app's
+69          merged manifest already carries.
+70        -->
+71        <provider
+71-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:19:9-27:20
+72            android:name="androidx.startup.InitializationProvider"
+72-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:20:13-67
+73            android:authorities="org.bayoumebytes.ledgerflow.androidx-startup"
+73-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:21:13-68
+74            android:exported="false" >
+74-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:22:13-37
+75            <meta-data
+75-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:24:13-26:52
+76                android:name="com.conamobile.pdfkmp.viewer.internal.ViewerContextInitializer"
+76-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:25:17-94
+77                android:value="androidx.startup" />
+77-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:26:17-49
+78            <meta-data
+78-->[androidx.emoji2:emoji2:1.7.0] /home/byomi/.gradle/caches/9.7.0/transforms/17998b22c18df4e68aba9551eb7d5f56/transformed/emoji2-1.7.0/AndroidManifest.xml:29:13-31:52
+79                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+79-->[androidx.emoji2:emoji2:1.7.0] /home/byomi/.gradle/caches/9.7.0/transforms/17998b22c18df4e68aba9551eb7d5f56/transformed/emoji2-1.7.0/AndroidManifest.xml:30:17-75
+80                android:value="androidx.startup" />
+80-->[androidx.emoji2:emoji2:1.7.0] /home/byomi/.gradle/caches/9.7.0/transforms/17998b22c18df4e68aba9551eb7d5f56/transformed/emoji2-1.7.0/AndroidManifest.xml:31:17-49
+81            <meta-data
+81-->[androidx.lifecycle:lifecycle-process:2.11.0] /home/byomi/.gradle/caches/9.7.0/transforms/10ec928500ca4ac17eb543805c2847d7/transformed/lifecycle-process-2.11.0/AndroidManifest.xml:29:13-31:52
+82                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+82-->[androidx.lifecycle:lifecycle-process:2.11.0] /home/byomi/.gradle/caches/9.7.0/transforms/10ec928500ca4ac17eb543805c2847d7/transformed/lifecycle-process-2.11.0/AndroidManifest.xml:30:17-78
+83                android:value="androidx.startup" />
+83-->[androidx.lifecycle:lifecycle-process:2.11.0] /home/byomi/.gradle/caches/9.7.0/transforms/10ec928500ca4ac17eb543805c2847d7/transformed/lifecycle-process-2.11.0/AndroidManifest.xml:31:17-49
+84            <meta-data
+84-->[io.github.vinceglb:filekit-core-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/73c8938d3cccc9bad85345191738e0a3/transformed/filekit-core/AndroidManifest.xml:14:13-16:52
+85                android:name="io.github.vinceglb.filekit.initializer.FileKitInitializer"
+85-->[io.github.vinceglb:filekit-core-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/73c8938d3cccc9bad85345191738e0a3/transformed/filekit-core/AndroidManifest.xml:15:17-89
+86                android:value="androidx.startup" />
+86-->[io.github.vinceglb:filekit-core-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/73c8938d3cccc9bad85345191738e0a3/transformed/filekit-core/AndroidManifest.xml:16:17-49
+87            <meta-data
+87-->[io.github.conamobiledev:pdfkmp-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/40dbfd7ce28fa74cc46315836c932754/transformed/pdfkmp/AndroidManifest.xml:14:13-16:52
+88                android:name="com.conamobile.pdfkmp.platform.AndroidContextInitializer"
+88-->[io.github.conamobiledev:pdfkmp-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/40dbfd7ce28fa74cc46315836c932754/transformed/pdfkmp/AndroidManifest.xml:15:17-88
+89                android:value="androidx.startup" />
+89-->[io.github.conamobiledev:pdfkmp-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/40dbfd7ce28fa74cc46315836c932754/transformed/pdfkmp/AndroidManifest.xml:16:17-49
+90            <meta-data
+90-->[com.squareup.okhttp3:okhttp-android:5.3.2] /home/byomi/.gradle/caches/9.7.0/transforms/7cea9c0e9242b0ac47c4f2b01bdf07c6/transformed/okhttp-release/AndroidManifest.xml:16:13-18:52
+91                android:name="okhttp3.internal.platform.PlatformInitializer"
+91-->[com.squareup.okhttp3:okhttp-android:5.3.2] /home/byomi/.gradle/caches/9.7.0/transforms/7cea9c0e9242b0ac47c4f2b01bdf07c6/transformed/okhttp-release/AndroidManifest.xml:17:17-77
+92                android:value="androidx.startup" />
+92-->[com.squareup.okhttp3:okhttp-android:5.3.2] /home/byomi/.gradle/caches/9.7.0/transforms/7cea9c0e9242b0ac47c4f2b01bdf07c6/transformed/okhttp-release/AndroidManifest.xml:18:17-49
+93            <meta-data
+93-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:29:13-31:52
+94                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+94-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:30:17-85
+95                android:value="androidx.startup" />
+95-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:31:17-49
+96        </provider>
+97        <!--
+98          Per-app FileProvider used by the built-in share sheet of the
+99          PdfViewer composable. The authority is suffixed with the
+100          consumer app's package name so two apps that both depend on
+101          `pdfkmp-viewer` cannot collide. The path mapping lives in
+102          res/xml/pdfkmp_viewer_file_paths.xml.
+103
+104          IMPORTANT: a dedicated subclass of `FileProvider` is used as
+105          `android:name` instead of `androidx.core.content.FileProvider`
+106          so the Android manifest merger does not collapse this entry
+107          into the host app's own FileProvider declaration (merger uses
+108          `android:name` as the merge key for `<provider>`). Without
+109          this, the host's higher-priority manifest would win and the
+110          library's authority + path meta-data would silently disappear
+111          from the merged manifest, breaking the share sheet at runtime.
+112        -->
+113        <provider
+113-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:45:9-53:20
+114            android:name="com.conamobile.pdfkmp.viewer.internal.PdfKmpViewerFileProvider"
+114-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:46:13-90
+115            android:authorities="org.bayoumebytes.ledgerflow.pdfkmp.viewer.fileprovider"
+115-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:47:13-78
+116            android:exported="false"
+116-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:48:13-37
+117            android:grantUriPermissions="true" >
+117-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:49:13-47
+118            <meta-data
+118-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:14:13-16:62
+119                android:name="android.support.FILE_PROVIDER_PATHS"
+119-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:15:17-67
+120                android:resource="@xml/pdfkmp_viewer_file_paths" />
+120-->[io.github.vinceglb:filekit-dialogs-android:0.17.1] /home/byomi/.gradle/caches/9.7.0/transforms/df25c04ab3bf0672dc4b1c439d83ad78/transformed/filekit-dialogs/AndroidManifest.xml:16:17-59
+121        </provider>
+122        <!--
+123          Hosted full-screen Activity that backs `KmpPdfLauncher.open(...)`.
+124          Inherits the consumer app's theme via `@android:style/Theme.Material.NoActionBar`
+125          so the system status bar still renders the host's accent and
+126          status-bar icon colour scheme. `exported="false"` so external
+127          apps can't bind to the activity directly — entry is through
+128          `KmpPdfLauncher` only.
+129        -->
+130        <activity
+130-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:63:9-67:79
+131            android:name="com.conamobile.pdfkmp.viewer.KmpPdfViewerHostActivity"
+131-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:64:13-81
+132            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|locale|layoutDirection|smallestScreenSize|screenLayout|uiMode"
+132-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:65:13-145
+133            android:exported="false"
+133-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:66:13-37
+134            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+134-->[io.github.conamobiledev:pdfkmp-viewer-android:1.3.1] /home/byomi/.gradle/caches/9.7.0/transforms/85ee5680fa345dd0a04af4715317b9ce/transformed/pdfkmp-viewer/AndroidManifest.xml:67:13-76
+135
+136        <provider
+136-->[org.jetbrains.compose.components:components-resources-android:1.13.0] /home/byomi/.gradle/caches/9.7.0/transforms/08d9d0f01e9f9a0452c82f74a6921693/transformed/library/AndroidManifest.xml:8:9-13:20
+137            android:name="org.jetbrains.compose.resources.AndroidContextProvider"
+137-->[org.jetbrains.compose.components:components-resources-android:1.13.0] /home/byomi/.gradle/caches/9.7.0/transforms/08d9d0f01e9f9a0452c82f74a6921693/transformed/library/AndroidManifest.xml:9:13-82
+138            android:authorities="org.bayoumebytes.ledgerflow.resources.AndroidContextProvider"
+138-->[org.jetbrains.compose.components:components-resources-android:1.13.0] /home/byomi/.gradle/caches/9.7.0/transforms/08d9d0f01e9f9a0452c82f74a6921693/transformed/library/AndroidManifest.xml:10:13-84
+139            android:enabled="true"
+139-->[org.jetbrains.compose.components:components-resources-android:1.13.0] /home/byomi/.gradle/caches/9.7.0/transforms/08d9d0f01e9f9a0452c82f74a6921693/transformed/library/AndroidManifest.xml:11:13-35
+140            android:exported="false" >
+140-->[org.jetbrains.compose.components:components-resources-android:1.13.0] /home/byomi/.gradle/caches/9.7.0/transforms/08d9d0f01e9f9a0452c82f74a6921693/transformed/library/AndroidManifest.xml:12:13-37
+141        </provider>
+142
+143        <uses-library
+143-->[androidx.window:window:1.5.0] /home/byomi/.gradle/caches/9.7.0/transforms/b2603f89ebfb03cd1f2a69d3fac64966/transformed/window-1.5.0/AndroidManifest.xml:23:9-25:40
+144            android:name="androidx.window.extensions"
+144-->[androidx.window:window:1.5.0] /home/byomi/.gradle/caches/9.7.0/transforms/b2603f89ebfb03cd1f2a69d3fac64966/transformed/window-1.5.0/AndroidManifest.xml:24:13-54
+145            android:required="false" />
+145-->[androidx.window:window:1.5.0] /home/byomi/.gradle/caches/9.7.0/transforms/b2603f89ebfb03cd1f2a69d3fac64966/transformed/window-1.5.0/AndroidManifest.xml:25:13-37
+146        <uses-library
+146-->[androidx.window:window:1.5.0] /home/byomi/.gradle/caches/9.7.0/transforms/b2603f89ebfb03cd1f2a69d3fac64966/transformed/window-1.5.0/AndroidManifest.xml:26:9-28:40
+147            android:name="androidx.window.sidecar"
+147-->[androidx.window:window:1.5.0] /home/byomi/.gradle/caches/9.7.0/transforms/b2603f89ebfb03cd1f2a69d3fac64966/transformed/window-1.5.0/AndroidManifest.xml:27:13-51
+148            android:required="false" />
+148-->[androidx.window:window:1.5.0] /home/byomi/.gradle/caches/9.7.0/transforms/b2603f89ebfb03cd1f2a69d3fac64966/transformed/window-1.5.0/AndroidManifest.xml:28:13-37
+149
+150        <activity
+150-->[androidx.compose.ui:ui-tooling-android:1.13.0] /home/byomi/.gradle/caches/9.7.0/transforms/f9f8b1fc47ab24f6eaeef414ca9f9ec8/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+151            android:name="androidx.compose.ui.tooling.PreviewActivity"
+151-->[androidx.compose.ui:ui-tooling-android:1.13.0] /home/byomi/.gradle/caches/9.7.0/transforms/f9f8b1fc47ab24f6eaeef414ca9f9ec8/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+152            android:exported="true" />
+152-->[androidx.compose.ui:ui-tooling-android:1.13.0] /home/byomi/.gradle/caches/9.7.0/transforms/f9f8b1fc47ab24f6eaeef414ca9f9ec8/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+153
+154        <receiver
+154-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:34:9-52:20
+155            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+155-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:35:13-76
+156            android:directBootAware="false"
+156-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:36:13-44
+157            android:enabled="true"
+157-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:37:13-35
+158            android:exported="true"
+158-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:38:13-36
+159            android:permission="android.permission.DUMP" >
+159-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:39:13-57
+160            <intent-filter>
+160-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:40:13-42:29
+161                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+161-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:17-91
+161-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:41:25-88
+162            </intent-filter>
+163            <intent-filter>
+163-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:43:13-45:29
+164                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+164-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:17-85
+164-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:44:25-82
+165            </intent-filter>
+166            <intent-filter>
+166-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:46:13-48:29
+167                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+167-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:17-88
+167-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:47:25-85
+168            </intent-filter>
+169            <intent-filter>
+169-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:49:13-51:29
+170                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+170-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:17-95
+170-->[androidx.profileinstaller:profileinstaller:1.4.1] /home/byomi/.gradle/caches/9.7.0/transforms/2890f2ec43969b66af335dda23e49b88/transformed/profileinstaller-1.4.1/AndroidManifest.xml:50:25-92
+171            </intent-filter>
+172        </receiver>
+173    </application>
+174
+175</manifest>

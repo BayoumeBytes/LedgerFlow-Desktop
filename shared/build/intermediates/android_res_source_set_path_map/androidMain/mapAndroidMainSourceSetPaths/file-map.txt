@@ -1,0 +1,5 @@
+org.bayoumebytes.ledgerflow.shared-androidMain-0 /home/byomi/projects/ktc-kmp/shared/build/generated/updated_navigation_xml/androidMain/res
+org.bayoumebytes.ledgerflow.shared-packageAndroidMainResources-1 /home/byomi/projects/ktc-kmp/shared/build/intermediates/incremental/androidMain/packageAndroidMainResources/merged.dir
+org.bayoumebytes.ledgerflow.shared-packageAndroidMainResources-2 /home/byomi/projects/ktc-kmp/shared/build/intermediates/incremental/androidMain/packageAndroidMainResources/stripped.dir
+org.bayoumebytes.ledgerflow.shared-packageAndroidMainResources-3 /home/byomi/projects/ktc-kmp/shared/build/intermediates/packaged_res/androidMain/packageAndroidMainResources/res
+gradleHome-0 /home/byomi/.gradle
