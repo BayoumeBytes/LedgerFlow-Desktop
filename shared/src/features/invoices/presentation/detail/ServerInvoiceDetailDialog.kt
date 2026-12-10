@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.network.ApiClient
 import org.bayoumebytes.ledgerflow.core.network.ApiConfig
@@ -14,6 +15,9 @@ import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.quantityUnits
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
+import org.bayoumebytes.ledgerflow.features.printing.GeneratedPdf
+import org.bayoumebytes.ledgerflow.features.printing.PdfPreviewDialog
+import org.bayoumebytes.ledgerflow.features.printing.buildInvoicePdf
 import org.bayoumebytes.ledgerflow.features.corrections.data.CorrectionRepository
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.creditnote.CreditNoteDetailDialog
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.invoicePaymentLabel
@@ -35,6 +39,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
     val history = remember(invoiceId, scope) {
         InvoiceCreditNotesPresenter(CorrectionRepository(ApiClient.httpClient, ApiConfig.BASE_URL), invoiceId, scope)
     }
+    val printPayments = remember { PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
     val state by presenter.state.collectAsStateWithLifecycle()
     val historyState by history.state.collectAsStateWithLifecycle()
     LaunchedEffect(history) { history.load() }
@@ -45,6 +50,9 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
     var draftAction by remember(invoiceId) { mutableStateOf<String?>(null) }
     var creditOpen by remember(invoiceId) { mutableStateOf(false) }
     var paymentOpen by remember(invoiceId) { mutableStateOf(false) }
+    var printLoading by remember(invoiceId) { mutableStateOf(false) }
+    var printError by remember(invoiceId) { mutableStateOf<String?>(null) }
+    var previewPdf by remember(invoiceId) { mutableStateOf<GeneratedPdf?>(null) }
     val invoice = state.invoice
     val payableInvoice = invoice?.let { PayableInvoice.from(it) }
     val customerId = invoice?.customer?.id
@@ -81,6 +89,10 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         )
         return
     }
+    previewPdf?.let { document ->
+        PdfPreviewDialog(document) { previewPdf = null }
+        return
+    }
     InvoiceDetailDialog(
         recordPayment = { paymentOpen = true }.takeIf { payableInvoice != null && customerId != null },
         editDraft = { draftAction = "edit" }, deleteDraft = { draftAction = "delete" },
@@ -93,6 +105,22 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         quantityHistoryError = historyState.quantityError,
         retryCreditNotes = history::retry, previousCreditNotes = history::previous, nextCreditNotes = history::next,
         state = state, retry = { presenter.load(invoiceId) }, close = close,
+        printInvoice = {
+            val current = state.invoice ?: return@InvoiceDetailDialog
+            if (!printLoading) scope.launch {
+                printLoading = true
+                printError = null
+                try {
+                    previewPdf = buildInvoicePdf(current, printPayments, ApiClient.httpClient)
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    printError = "Could not prepare or print the invoice."
+                } finally {
+                    printLoading = false
+                }
+            }
+        }, printLoading = printLoading, printError = printError,
         beginVoid = presenter::beginVoid, changeReason = presenter::changeReason,
         cancelVoid = presenter::cancelVoid, confirmVoid = { presenter.confirmVoid { history.load(); onVoided() } },
     )
@@ -108,6 +136,7 @@ private fun InvoiceDetailDialog(
     creditedQuantities: Map<String, String>, quantityHistoryLoading: Boolean, quantityHistoryError: String?,
     retryCreditNotes: () -> Unit, previousCreditNotes: () -> Unit, nextCreditNotes: () -> Unit,
     state: InvoiceDetailState, retry: () -> Unit, close: () -> Unit,
+    printInvoice: () -> Unit, printLoading: Boolean, printError: String?,
     beginVoid: () -> Unit, changeReason: (String) -> Unit, cancelVoid: () -> Unit, confirmVoid: () -> Unit,
 ) {
     FormDialog("Invoice", close, dismissEnabled = !state.voidSubmitting && !state.issueSubmitting) {
@@ -125,6 +154,11 @@ private fun InvoiceDetailDialog(
                     if (invoice.isOverdue) Badge("Overdue")
                 }
                 val document = invoice.toDocumentState()
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(printInvoice, enabled = !printLoading) { Text(L(if (printLoading) "Preparing…" else "Preview / print")) }
+                    if (printLoading) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                }
+                printError?.let { ErrorText(it) }
                 InvoiceDocument(document)
                 InvoiceBalanceSummary(document)
                 if (creditedQuantities.isNotEmpty() || quantityHistoryLoading || quantityHistoryError != null) {
