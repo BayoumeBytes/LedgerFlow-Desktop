@@ -1,0 +1,42 @@
+
+name: iOS Build
+
+on:
+  push:
+    branches: [main, migration/gradle]
+  pull_request:
+    branches: [main, migration/gradle]
+  workflow_dispatch:
+
+jobs:
+  ios:
+    name: Build iOS frameworks
+    runs-on: macos-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Set up Java
+      uses: actions/setup-java@v4
+      with:
+          distribution: temurin
+          java-version: '25'
+
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v4
+
+    - name: Check Xcode
+      run: xcodebuild -version
+
+    - name: Compile iOS Simulator
+      run: ./gradlew :shared:compileKotlinIosSimulatorArm64
+
+    - name: Build iOS Simulator framework
+      run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64
+
+    - name: Compile iOS device
+      run: ./gradlew :shared:compileKotlinIosArm64
+
+    - name: Build iOS device framework
+      run: ./gradlew :shared:linkDebugFrameworkIosArm64
