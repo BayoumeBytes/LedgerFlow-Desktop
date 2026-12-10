@@ -2,9 +2,15 @@ package org.bayoumebytes.ledgerflow.features.printing
 
 import com.conamobile.pdfkmp.pdf
 import com.conamobile.pdfkmp.style.PdfColor
+import com.conamobile.pdfkmp.style.TableColumn
+import com.conamobile.pdfkmp.style.TableBorder
+import com.conamobile.pdfkmp.geometry.PageSize
+import com.conamobile.pdfkmp.geometry.Padding
 import com.conamobile.pdfkmp.unit.dp
 import com.conamobile.pdfkmp.unit.sp
 import com.conamobile.pdfkmp.layout.PageBreakStrategy
+import com.conamobile.pdfkmp.layout.*
+import com.conamobile.pdfkmp.dsl.*
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -21,6 +27,7 @@ data class GeneratedPdf(val bytes: ByteArray, val title: String, val fileName: S
 private val Ink = PdfColor.fromRgb(0x24364B)
 private val MutedInk = PdfColor.fromRgb(0x65758B)
 private val PaleBlue = PdfColor.fromRgb(0xEDF3F8)
+private val Rule = PdfColor.fromRgb(0xD9DEE3)
 
 private fun money(amount: String?, currency: String?): String =
     listOfNotNull(currency?.takeIf(String::isNotBlank), amount?.takeIf(String::isNotBlank)).joinToString(" ").ifBlank { "—" }
@@ -57,54 +64,108 @@ suspend fun buildInvoicePdf(
     val document = pdf {
         defaultPageBreakStrategy = PageBreakStrategy.Slice
         metadata { title = "Invoice ${invoice.invoiceNumber ?: invoice.id}" }
-        page {
-            column {
-                if (logoBytes != null) image(bytes = logoBytes, width = 96.dp, height = 48.dp)
-                row {
-                    column {
-                        text(invoice.company?.name ?: "") { fontSize = 22.sp; bold = true; color = Ink }
-                        invoice.company?.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 10.sp; color = MutedInk } }
-                        invoice.company?.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 10.sp; color = MutedInk } }
-                        invoice.company?.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 10.sp; color = MutedInk } }
+        page(size = PageSize.A4) {
+            padding = Padding.symmetric(horizontal = 32.dp, vertical = 32.dp)
+            column(spacing = 10.dp) {
+                row(
+                    spacing = 12.dp,
+                    horizontalArrangement = HorizontalArrangement.SpaceBetween,
+                    verticalAlignment = VerticalAlignment.Center,
+                ) {
+                    weighted(1f) {
+                        if (logoBytes != null) image(bytes = logoBytes, width = 112.dp, height = 64.dp)
                     }
-                    column {
-                        text("INVOICE") { fontSize = 24.sp; bold = true; color = Ink }
-                        text("# ${invoice.invoiceNumber ?: "—"}") { fontSize = 13.sp; bold = true }
-                        text("Date: ${invoice.dates?.issueDate ?: "—"}") { fontSize = 10.sp; color = MutedInk }
-                        text("Due: ${invoice.dates?.dueDate ?: "—"}") { fontSize = 10.sp; color = MutedInk }
+                    weighted(1f) {
+                        column(horizontalAlignment = HorizontalAlignment.End) {
+                            text("INVOICE") { fontSize = 16.sp; color = MutedInk }
+                            text(invoice.company?.name ?: "") { fontSize = 10.sp; bold = true; color = Ink }
+                            invoice.company?.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
+                            invoice.company?.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
+                            invoice.company?.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
+                        }
                     }
                 }
-                divider(color = PaleBlue, thickness = 1.dp)
-                text("BILL TO") { fontSize = 9.sp; bold = true; color = MutedInk }
-                text(invoice.customer?.name ?: "—") { fontSize = 15.sp; bold = true; color = Ink }
-                invoice.customer?.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 10.sp } }
-                invoice.customer?.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 10.sp } }
-                invoice.customer?.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 10.sp } }
+                divider(color = Rule, thickness = 0.7.dp)
 
-                text("ITEM                                      QTY      PRICE                  AMOUNT") {
-                    fontSize = 9.sp; bold = true; color = Ink
-                }
-                invoice.items.sortedBy { it.position ?: Int.MAX_VALUE }.forEach { item ->
-                    text("${item.description ?: "—"}  ·  ${item.quantity ?: "—"} × ${money(item.unitPrice, invoice.currency)}  =  ${money(item.amount ?: item.subtotal ?: item.total, invoice.currency)}") {
-                        fontSize = 10.sp
+                table(
+                    columns = listOf(TableColumn.Weight(1f), TableColumn.Weight(1f)),
+                    border = TableBorder.None,
+                    cellPadding = Padding.all(8.dp),
+                ) {
+                    row(background = PaleBlue) {
+                        cell {
+                            text("BILL TO") { fontSize = 10.sp; bold = true; color = Ink }
+                            text(invoice.customer?.name ?: "—") { fontSize = 12.sp; color = Ink }
+                            invoice.customer?.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
+                            invoice.customer?.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
+                            invoice.customer?.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
+                        }
+                        cell {
+                            row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
+                                column(horizontalAlignment = HorizontalAlignment.End) {
+                                    text("Invoice #") { fontSize = 10.sp; bold = true }
+                                    text("Date") { fontSize = 10.sp; bold = true }
+                                }
+                                column(horizontalAlignment = HorizontalAlignment.End) {
+                                    text(invoice.invoiceNumber ?: "—") { fontSize = 10.sp }
+                                    text(invoice.dates?.issueDate ?: "—") { fontSize = 10.sp }
+                                }
+                            }
+                        }
                     }
                 }
-                column {
-                    text("Subtotal  ${money(invoice.totals.subtotal, invoice.currency)}") { fontSize = 10.sp }
-                    if (invoice.totals.discount != null) text("Discount  ${money(invoice.totals.discount, invoice.currency)}") { fontSize = 10.sp }
-                    if (invoice.totals.tax != null) text("Tax  ${money(invoice.totals.tax, invoice.currency)}") { fontSize = 10.sp }
-                    text("Total  ${money(invoice.totals.total, invoice.currency)}") { fontSize = 14.sp; bold = true; color = Ink }
-                    if (invoice.totals.credited != null) text("Credited  ${money(invoice.totals.credited, invoice.currency)}") { fontSize = 10.sp }
-                    text("Paid  ${money(invoice.totals.paid, invoice.currency)}") { fontSize = 10.sp }
-                    text("AMOUNT DUE  ${money(invoice.totals.amountDue, invoice.currency)}") { fontSize = 17.sp; bold = true; color = Ink }
+
+                table(
+                    columns = listOf(TableColumn.Weight(5f), TableColumn.Weight(1.5f), TableColumn.Weight(2f), TableColumn.Weight(2f)),
+                    border = TableBorder.None,
+                    cellPadding = Padding.symmetric(horizontal = 5.dp, vertical = 4.dp),
+                ) {
+                    header {
+                        cell("Item") { bold = true; color = Ink }
+                        cell("Qty", horizontalAlignment = HorizontalAlignment.End) { bold = true; color = Ink }
+                        cell("Price", horizontalAlignment = HorizontalAlignment.End) { bold = true; color = Ink }
+                        cell("Amount", horizontalAlignment = HorizontalAlignment.End) { bold = true; color = Ink }
+                    }
+                    invoice.items.sortedBy { it.position ?: Int.MAX_VALUE }.forEach { item ->
+                        row {
+                            cell {
+                                text(item.description?.takeIf(String::isNotBlank) ?: "—") { bold = true; fontSize = 9.sp }
+                                item.unit?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
+                            }
+                            cell(item.quantity ?: "—", horizontalAlignment = HorizontalAlignment.End) { fontSize = 9.sp }
+                            cell(money(item.unitPrice, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 9.sp }
+                            cell(money(item.amount ?: item.subtotal ?: item.total, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 9.sp }
+                        }
+                    }
                 }
-                if (allPayments.isNotEmpty()) {
-                    text("PAYMENT HISTORY") { fontSize = 11.sp; bold = true; color = Ink }
-                    text("Date  ·  Method  ·  Received  ·  Applied") { fontSize = 9.sp; bold = true; color = Ink }
-                    allPayments.forEach { receipt ->
-                        receipt.allocations.filter { it.invoiceId == invoice.id }.forEach { allocation ->
-                            text("${receipt.paidAt?.substringBefore('T') ?: "—"}  ·  ${receipt.paymentMethod ?: "—"}  ·  ${money(allocation.paymentAmount, receipt.currency)}  ·  ${money(allocation.invoiceAmount, allocation.invoiceCurrency)}") {
-                                fontSize = 9.sp
+
+                divider(color = Rule, thickness = 0.7.dp)
+                row(horizontalArrangement = HorizontalArrangement.End) {
+                    column {
+                        fun totalLine(label: String, value: String, strong: Boolean = false) {
+                            row(horizontalArrangement = HorizontalArrangement.SpaceBetween, spacing = 32.dp) {
+                                text(label) { fontSize = 10.sp; bold = strong }
+                                text(value) { fontSize = 10.sp; bold = strong }
+                            }
+                        }
+                        totalLine("Subtotal", money(invoice.totals.subtotal, invoice.currency))
+                        invoice.totals.discount?.let { totalLine("Discount", money(it, invoice.currency)) }
+                        invoice.totals.tax?.let { totalLine("Tax", money(it, invoice.currency)) }
+                        totalLine("Total", money(invoice.totals.total, invoice.currency), strong = true)
+                        if (allPayments.isNotEmpty()) {
+                            allPayments.forEach { receipt ->
+                                receipt.allocations.filter { it.invoiceId == invoice.id }.forEach { allocation ->
+                                    totalLine("Paid on ${receipt.paidAt?.substringBefore('T') ?: "—"}", money(allocation.invoiceAmount, allocation.invoiceCurrency))
+                                }
+                            }
+                        } else if (invoice.totals.paid != null) {
+                            totalLine("Paid", money(invoice.totals.paid, invoice.currency))
+                        }
+                        spacer(height = 8.dp)
+                        card(background = PaleBlue, cornerRadius = 0.dp, padding = Padding.all(12.dp)) {
+                            column(horizontalAlignment = HorizontalAlignment.End) {
+                                text("Amount Due") { fontSize = 10.sp; color = MutedInk }
+                                text(money(invoice.totals.amountDue, invoice.currency)) { fontSize = 18.sp; color = Ink }
                             }
                         }
                     }
