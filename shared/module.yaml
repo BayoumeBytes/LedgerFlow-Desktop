@@ -17,6 +17,7 @@ dependencies:
   - $libs.ktor.client.core
   - $libs.ktor.client.content.negotiation
   - $libs.ktor.serialization.kotlinx.json
+  - io.coil-kt.coil3:coil-compose:3.7.0
   - $kotlin.serialization.json
   - com.russhwolf:multiplatform-settings:1.3.0
 

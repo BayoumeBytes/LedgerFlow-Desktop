@@ -40,11 +40,15 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
                     val financeRequest = async { repository.getFinanceSettings(companyId) }
                     Triple(userRequest.await(), companyRequest.await(), financeRequest.await())
                 }
+                val logoBytes = company.logo?.takeIf(String::isNotBlank)?.let {
+                    runCatching { repository.getCompanyLogo(companyId) }.getOrNull()
+                }
                 mutableState.value = mutableState.value.copy(
                     loading = false,
                     user = user,
                     company = company,
                     finance = finance,
+                    logoBytes = logoBytes,
                 )
             } catch (e: CancellationException) {
                 throw e
@@ -90,6 +94,7 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
                 val company = repository.updateCompany(companyId, request)
                 mutableState.value = mutableState.value.copy(
                     company = company,
+                    logoBytes = company.logo?.let { runCatching { repository.getCompanyLogo(companyId) }.getOrNull() },
                     companySaving = false,
                     message = "Company profile updated.",
                 )

@@ -41,6 +41,12 @@ class SettingsRepository(private val client: HttpClient, private val baseUrl: St
         return response.body()
     }
 
+    suspend fun getCompanyLogo(companyId: String): ByteArray {
+        val response = client.get("$apiUrl/companies/$companyId/logo")
+        response.requireApiSuccess("Could not load company logo: HTTP ${response.status.value}")
+        return response.body()
+    }
+
     suspend fun updateCompany(
         companyId: String,
         request: UpdateCompanyProfileRequest,

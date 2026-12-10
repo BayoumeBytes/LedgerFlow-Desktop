@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
+import coil3.compose.AsyncImage
 import androidx.navigation.compose.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
@@ -273,12 +274,20 @@ fun LedgerWorkspace(
                                 Box {
                                     TextButton({ menu = true }) {
                                         Surface(color = Color(0xFFEDF0E7), shape = CircleShape) {
+                                            if (settingsState.logoBytes != null) {
+                                                AsyncImage(
+                                                    model = settingsState.logoBytes,
+                                                    contentDescription = "Company logo",
+                                                    modifier = Modifier.size(38.dp),
+                                                )
+                                            } else {
                                             Text(
                                                 userInitials,
                                                 Modifier.padding(9.dp),
                                                 color = Color(0xFF53604D),
                                                 fontSize = 11.sp,
                                             )
+                                            }
                                         }
                                         if (!compact) {
                                             Spacer(Modifier.width(9.dp))

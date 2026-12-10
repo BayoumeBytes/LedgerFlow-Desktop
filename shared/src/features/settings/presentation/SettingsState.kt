@@ -18,6 +18,7 @@ data class SettingsState(
     val userSaving: Boolean = false,
     val companySaving: Boolean = false,
     val logoUploading: Boolean = false,
+    val logoBytes: ByteArray? = null,
     val financeSaving: Boolean = false,
     val message: String? = null,
 )

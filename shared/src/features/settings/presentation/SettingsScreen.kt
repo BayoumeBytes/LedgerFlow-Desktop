@@ -3,6 +3,7 @@ package org.bayoumebytes.ledgerflow.features.settings.presentation
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
+import coil3.compose.AsyncImage
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -227,6 +228,13 @@ private fun CompanyProfilePanel(
                     fontSize = 12.sp,
                 )
             }
+            if (settings.logoBytes != null) {
+                AsyncImage(
+                    model = settings.logoBytes,
+                    contentDescription = "Company logo",
+                    modifier = Modifier.size(56.dp),
+                )
+            }
             OutlinedButton(
                 onClick = {
                     pickerError = null
@@ -237,10 +245,10 @@ private fun CompanyProfilePanel(
                 if (settings.logoUploading) {
                     CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Glyph("Upload")
+                    Glyph(if (settings.logoBytes != null) "Edit" else "Upload")
                 }
                 Spacer(Modifier.width(8.dp))
-                Text(L(if (settings.logoUploading) "Uploading…" else "Upload logo"))
+                Text(L(if (settings.logoUploading) "Uploading…" else if (settings.logoBytes != null) "Edit logo" else "Upload logo"))
             }
         }
         ErrorText(pickerError ?: settings.logoError)
