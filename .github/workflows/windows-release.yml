@@ -3,19 +3,17 @@ name: Package for Windows
 on: [pull_request, workflow_dispatch]
 
 jobs:
-  build-android:
+  build-desktop:
     runs-on: windows-latest
     steps:
+    - name: Enable Git long paths
+      run: git config --global core.longpaths true
+
     - uses: actions/checkout@v4
       with:
         repository: BayoumeBytes/LedgerFlow-Desktop
         token: ${{ secrets.GITHUB_TOKEN }}
-        # The repository contains generated build output with paths longer than
-        # Windows' default limit. Enable long paths before checkout writes them.
         lfs: false
-
-    - name: Enable Git long paths
-      run: git config --global core.longpaths true
 
     - name: Build for windows
       run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
