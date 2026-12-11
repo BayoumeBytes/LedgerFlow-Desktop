@@ -12,3 +12,8 @@ xcuserdata
 /shared/build/
 /desktopApp/build/
 /androidApp/build/
+.codegraph/
+.codex/
+.kotlin/
+.openidea/
+.zed/

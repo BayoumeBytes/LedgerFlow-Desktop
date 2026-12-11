@@ -2,8 +2,6 @@
 name: iOS Build
 
 on:
-  push:
-    branches: [main, migration/gradle]
   pull_request:
     branches: [main, migration/gradle]
   workflow_dispatch:
