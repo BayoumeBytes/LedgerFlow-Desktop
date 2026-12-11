@@ -16,6 +16,10 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The runner already has the Android SDK and command-line tools.
+          # setup-android defaults to installing the removed `tools` package.
+          packages: ''
 
       - name: Build for linux
         run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
