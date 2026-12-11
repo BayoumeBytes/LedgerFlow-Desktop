@@ -14,6 +14,11 @@ import org.bayoumebytes.ledgerflow.app.AppName
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.ui.ErrorText
 import org.bayoumebytes.ledgerflow.core.ui.Heading
+import io.github.vinceglb.filekit.name
+import io.github.vinceglb.filekit.readBytes
+import io.github.vinceglb.filekit.dialogs.FileKitType
+import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
+import org.bayoumebytes.ledgerflow.features.settings.presentation.companyLogoDataUri
 
 @Composable
 fun RegistrationScreen(
@@ -22,6 +27,24 @@ fun RegistrationScreen(
     existingAccount: Boolean = false,
 ) {
     var passwordVisible by remember { mutableStateOf(false) }
+    var selectedLogoName by remember { mutableStateOf<String?>(null) }
+    var logoError by remember { mutableStateOf<String?>(null) }
+    val logoPicker = rememberFilePickerLauncher(
+        type = FileKitType.File(listOf("png", "jpg", "jpeg", "webp")),
+    ) { file ->
+        if (file != null) {
+            try {
+                val dataUri = companyLogoDataUri(file.name, file.readBytes())
+                run {
+                    model.company(state.company.copy(logo = dataUri))
+                    selectedLogoName = file.name
+                    logoError = null
+                }
+            } catch (e: Exception) {
+                logoError = e.message ?: "Could not read the selected logo."
+            }
+        }
+    }
     val locked = state.busy || state.phase in setOf(RegistrationPhase.CHECK_COMPANY, RegistrationPhase.SIGN_IN_REQUIRED, RegistrationPhase.COMPLETE)
     Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.Center) {
         Column(
@@ -75,7 +98,10 @@ fun RegistrationScreen(
                 RegistrationField("Company email", form.email, !locked, KeyboardType.Email) { model.company(form.copy(email = it)) }
                 RegistrationField("Company phone", form.phone, !locked, KeyboardType.Phone) { model.company(form.copy(phone = it)) }
                 RegistrationField("Company address", form.address, !locked, singleLine = false) { model.company(form.copy(address = it)) }
-                RegistrationField("Logo URL", form.logo, !locked, KeyboardType.Uri) { model.company(form.copy(logo = it)) }
+                OutlinedButton(onClick = { logoPicker.launch() }, enabled = !locked, modifier = Modifier.fillMaxWidth()) {
+                    Text(selectedLogoName ?: if (form.logo.isBlank()) "Upload company logo" else "Change company logo")
+                }
+                ErrorText(logoError)
                 RegistrationField("Additional details", form.details, !locked, singleLine = false) { model.company(form.copy(details = it)) }
                 RegistrationField("Invoice footer", form.footer, !locked, singleLine = false) { model.company(form.copy(footer = it)) }
             }
