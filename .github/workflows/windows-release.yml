@@ -22,7 +22,7 @@ jobs:
         java-version: '25'
 
     - name: Build for windows
-      run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
+      run: ./gradlew :desktopApp:packageReleaseMsi
 
     - name: Upload artifact
       uses: actions/upload-artifact@v4

@@ -6,6 +6,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.*
@@ -29,19 +30,20 @@ fun RegistrationScreen(
     var passwordVisible by remember { mutableStateOf(false) }
     var selectedLogoName by remember { mutableStateOf<String?>(null) }
     var logoError by remember { mutableStateOf<String?>(null) }
+    val logoScope = rememberCoroutineScope()
     val logoPicker = rememberFilePickerLauncher(
         type = FileKitType.File(listOf("png", "jpg", "jpeg", "webp")),
     ) { file ->
         if (file != null) {
-            try {
-                val dataUri = companyLogoDataUri(file.name, file.readBytes())
-                run {
+            logoScope.launch {
+                try {
+                    val dataUri = companyLogoDataUri(file.name, file.readBytes())
                     model.company(state.company.copy(logo = dataUri))
                     selectedLogoName = file.name
                     logoError = null
+                } catch (e: Exception) {
+                    logoError = e.message ?: "Could not read the selected logo."
                 }
-            } catch (e: Exception) {
-                logoError = e.message ?: "Could not read the selected logo."
             }
         }
     }
