@@ -4,6 +4,10 @@ import android.content.Context
 import com.russhwolf.settings.Settings
 import com.russhwolf.settings.SharedPreferencesSettings
 
+fun initializeLocalAppPreferences(context: Context) {
+    AppPreferenceContext.context = context.applicationContext
+}
+
 actual object LocalAppPreferences {
     private const val LANGUAGE_KEY = "preferences:arabic"
     private const val THEME_KEY = "preferences:theme"
