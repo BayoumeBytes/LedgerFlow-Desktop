@@ -28,5 +28,5 @@ jobs:
       uses: actions/upload-artifact@v5
       with:
           name: desktopApp
-          path: desktopApp/build/compose/binaries/
+          path: desktopApp/build/compose/binaries/main-release/msi
 
