@@ -16,6 +16,7 @@ import kotlinx.coroutines.withTimeout
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.features.auth.data.AuthenticationGateway
 import org.bayoumebytes.ledgerflow.features.auth.data.InvalidCredentialsException
+import org.bayoumebytes.ledgerflow.features.auth.data.EmailNotVerifiedException
 import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
 
 class LoginViewModel(
@@ -24,6 +25,8 @@ class LoginViewModel(
     private val mutableState = MutableStateFlow<AuthState>(AuthState.CheckingSession)
     val state = mutableState.asStateFlow()
     private var authJob: Job? = null
+    private var pendingIdentifier = ""
+    private var pendingPassword = ""
     private val validation = Mutex()
 
     init {
@@ -68,10 +71,49 @@ class LoginViewModel(
                 throw e
             } catch (_: InvalidCredentialsException) {
                 mutableState.value = AuthState.Error("Incorrect username/email or password.")
+            } catch (e: EmailNotVerifiedException) {
+                pendingIdentifier = identifier.trim()
+                pendingPassword = password
+                mutableState.value = AuthState.EmailVerificationRequired(pendingIdentifier, e.maskedEmail)
             } catch (_: Exception) {
                 mutableState.value = AuthState.Error(
                     "Could not sign in. Check your connection and try again."
                 )
+            }
+        }
+    }
+
+    fun verifyEmail(email: String, code: String) {
+        val current = state.value as? AuthState.EmailVerificationRequired ?: return
+        if (!code.matches(Regex("\\d{6}"))) { mutableState.value = AuthState.Error("Enter the six-digit verification code."); return }
+        mutableState.value = AuthState.SigningIn
+        authJob = viewModelScope.launch {
+            try {
+                authApi.verifyEmail(email.trim(), code)
+                mutableState.value = AuthState.SignedIn(authApi.login(pendingIdentifier, pendingPassword))
+                pendingPassword = ""
+            } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                mutableState.value = AuthState.EmailVerificationRequired(current.email, current.maskedEmail, "The code could not be verified. Check it and try again.")
+            }
+        }
+    }
+
+    fun resendVerification() {
+        val current = state.value as? AuthState.EmailVerificationRequired ?: return
+        if (authJob?.isActive == true) return
+        authJob = viewModelScope.launch {
+            try { authApi.resendVerification(current.email) }
+            catch (_: Exception) { mutableState.value = current.copy(error = "Could not resend the code. Try again.") }
+        }
+    }
+
+    fun resendVerification(email: String) {
+        if (authJob?.isActive == true) return
+        authJob = viewModelScope.launch {
+            try { authApi.resendVerification(email.trim()) }
+            catch (_: Exception) {
+                val current = state.value as? AuthState.EmailVerificationRequired
+                if (current != null) mutableState.value = current.copy(error = "Could not resend the code. Try again.")
             }
         }
     }

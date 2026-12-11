@@ -5741,7 +5741,24 @@
             "$ref": "#/components/responses/Problem400"
           },
           "401": {
-            "$ref": "#/components/responses/Problem401"
+            "description": "Invalid credentials or email verification is required.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "emailNotVerified": {
+                    "value": {
+                      "status": 401,
+                      "code": "EMAIL_NOT_VERIFIED",
+                      "detail": "Verify your email before signing in",
+                      "maskedEmail": "u***@example.com"
+                    }
+                  }
+                }
+              }
+            }
           },
           "403": {
             "$ref": "#/components/responses/Problem403"
@@ -5757,6 +5774,74 @@
           }
         },
         "description": "Creates a PostgreSQL-backed session with a fixed 24-hour lifetime from sign-in. Persist and resend the session cookie. Server restarts retain valid sessions when the database and SESSION_SECRET are preserved."
+      }
+    },
+    "/api/v1/auth/email/verify": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Verify an email address using its one-time code and account email or username.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": { "email": { "type": "string", "format": "email" }, "code": { "type": "string", "pattern": "^\\d{6}$" } },
+                    "required": ["email", "code"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": { "username": { "type": "string", "maxLength": 255 }, "code": { "type": "string", "pattern": "^\\d{6}$" } },
+                    "required": ["username", "code"],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email verified.",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "verified": { "type": "boolean", "const": true } }, "required": ["verified"] } } }
+          },
+          "400": { "$ref": "#/components/responses/Problem400" },
+          "401": { "$ref": "#/components/responses/Problem401" }
+        }
+      }
+    },
+    "/api/v1/auth/email/resend": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Send or resend an email verification code using the account email or username.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "oneOf": [
+                  { "type": "object", "properties": { "email": { "type": "string", "format": "email" } }, "required": ["email"], "additionalProperties": false },
+                  { "type": "object", "properties": { "username": { "type": "string", "maxLength": 255 } }, "required": ["username"], "additionalProperties": false }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Request accepted. The response does not disclose whether the address exists.",
+            "content": { "application/json": { "schema": { "type": "object", "properties": { "accepted": { "type": "boolean", "const": true }, "alreadyVerified": { "type": "boolean" } }, "required": ["accepted"] } } }
+          },
+          "400": { "$ref": "#/components/responses/Problem400" },
+          "500": { "$ref": "#/components/responses/Problem500" }
+        }
       }
     },
     "/api/v1/auth/logout": {
@@ -6706,6 +6791,10 @@
           "action": {
             "type": "string"
           },
+          "maskedEmail": {
+            "type": "string",
+            "description": "Masked email destination for an EMAIL_NOT_VERIFIED login error."
+          },
           "errors": {
             "type": "array",
             "items": {
@@ -6735,6 +6824,10 @@
           "email": {
             "type": "string"
           },
+          "emailVerified": {
+            "type": "boolean",
+            "description": "Whether the user's email address has been verified."
+          },
           "username": {
             "type": "string"
           },
@@ -6754,6 +6847,7 @@
           "id",
           "fullName",
           "email",
+          "emailVerified",
           "username",
           "phoneNumber",
           "createdAt",

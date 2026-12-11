@@ -11,6 +11,19 @@ data class RegisterRequest(
 }
 
 @Serializable
+data class EmailVerificationRequest(
+    val code: String,
+    val email: String? = null,
+    val username: String? = null,
+)
+
+@Serializable
+data class EmailResendRequest(
+    val email: String? = null,
+    val username: String? = null,
+)
+
+@Serializable
 data class CreateCompanyRequest(
     val companyName: String,
     val email: String? = null,

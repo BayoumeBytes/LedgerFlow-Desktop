@@ -26,6 +26,7 @@ import org.bayoumebytes.ledgerflow.features.auth.presentation.registration.*
 import org.bayoumebytes.ledgerflow.features.auth.data.AuthRepository
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.AuthState
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginViewModel
+import org.bayoumebytes.ledgerflow.features.auth.presentation.login.EmailVerificationScreen
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginScreen
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsViewModel
@@ -49,6 +50,11 @@ import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesV
 import org.bayoumebytes.ledgerflow.features.settings.data.SettingsRepository
 import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsViewModel
 
+private data class EmailVerificationUiState(
+    val email: String,
+    val maskedEmail: String?,
+    val error: String?,
+)
 
 @Composable
 @DevelopmentEntryPoint
@@ -194,6 +200,31 @@ fun App() {
                             selectPeriod = metricsVm::selectPeriod,
                             retryMetrics = metricsVm::load,
                         ) }
+                    }
+
+                    is AuthState.EmailVerificationRequired, is AuthState.VerifyingEmail -> {
+                        val verification = when (val value = authState) {
+                            is AuthState.EmailVerificationRequired -> EmailVerificationUiState(
+                                email = value.email,
+                                maskedEmail = value.maskedEmail,
+                                error = value.error,
+                            )
+                            is AuthState.VerifyingEmail -> EmailVerificationUiState(
+                                email = value.email,
+                                maskedEmail = value.maskedEmail,
+                                error = null,
+                            )
+                            else -> error("Unreachable auth state")
+                        }
+                        EmailVerificationScreen(
+                            maskedEmail = verification.maskedEmail,
+                            initialEmail = verification.email,
+                            busy = authState is AuthState.VerifyingEmail,
+                            error = verification.error,
+                            verify = authViewModel::verifyEmail,
+                            resend = authViewModel::resendVerification,
+                            cancel = authViewModel::checkSession,
+                        )
                     }
 
                     AuthState.SignedOut,

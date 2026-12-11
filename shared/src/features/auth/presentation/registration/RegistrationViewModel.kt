@@ -40,11 +40,12 @@ data class CompanyForm(
     private fun String.optional() = trim().takeIf { it.isNotEmpty() }
 }
 
-enum class RegistrationPhase { EDITING, REGISTERING, SIGNING_IN, COMPANY, CHECK_COMPANY, SIGN_IN_REQUIRED, COMPLETE }
+enum class RegistrationPhase { EDITING, REGISTERING, VERIFY_EMAIL, SIGNING_IN, COMPANY, CHECK_COMPANY, SIGN_IN_REQUIRED, COMPLETE }
 data class RegistrationState(
     val account: AccountForm = AccountForm(), val company: CompanyForm = CompanyForm(),
     val companyStep: Boolean = false, val phase: RegistrationPhase = RegistrationPhase.EDITING,
     val userId: String? = null, val busy: Boolean = false, val error: String? = null,
+    val verificationCode: String = "", val maskedEmail: String? = null,
 )
 
 class RegistrationViewModel(private val api: RegistrationGateway, existingUserId: String? = null) : ViewModel() {
@@ -74,6 +75,15 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
         mutable.value = state.value.copy(companyStep = error == null, error = error)
     }
     fun back() { if (!state.value.busy && state.value.phase == RegistrationPhase.EDITING) mutable.value = state.value.copy(companyStep = false, error = null) }
+    fun verificationCode(value: String) { if (!state.value.busy) mutable.value = state.value.copy(verificationCode = value.filter(Char::isDigit).take(6), error = null) }
+    fun resendCode() {
+        val email = state.value.account.email.trim()
+        if (state.value.busy) return
+        mutable.value = state.value.copy(busy = true, error = null)
+        viewModelScope.launch { try { api.resendVerification(email); mutable.value = state.value.copy(error = "A new code was sent.") }
+            catch (e: CancellationException) { throw e } catch (_: Exception) { mutable.value = state.value.copy(error = "Could not resend the code. Try again.") }
+            finally { mutable.value = state.value.copy(busy = false) } }
+    }
     fun existingAccount(userId: String) {
         if (!state.value.busy && (state.value.userId != userId || state.value.phase == RegistrationPhase.COMPLETE)) {
             mutable.value = RegistrationState(companyStep = true, userId = userId, phase = RegistrationPhase.COMPANY, busy = true)
@@ -84,7 +94,7 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
     fun submit(complete: (LoginResponse) -> Unit) {
         val current = state.value
         if (current.busy || current.phase in setOf(RegistrationPhase.COMPLETE, RegistrationPhase.SIGN_IN_REQUIRED)) return
-        val error = if (current.phase == RegistrationPhase.EDITING) current.account.validationError() ?: current.company.validationError()
+        val error = if (current.phase == RegistrationPhase.EDITING) current.account.validationError()
             else if (current.phase != RegistrationPhase.CHECK_COMPANY) current.company.validationError() else null
         if (error != null) { mutable.value = current.copy(error = error); return }
         // Set busy synchronously, before launching: two taps cannot start two registrations.
@@ -94,17 +104,20 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
                 if (state.value.phase == RegistrationPhase.EDITING) {
                     mutable.value = state.value.copy(phase = RegistrationPhase.REGISTERING)
                     val user = api.register(current.account.request())
-                    mutable.value = state.value.copy(userId = user.id, phase = RegistrationPhase.SIGNING_IN)
-                    val identity = api.signIn(current.account.username.trim(), current.account.password)
-                    check(identity.user.id == user.id)
-                    mutable.value = state.value.copy(account = current.account.copy(password = "", confirmation = ""), phase = RegistrationPhase.COMPANY)
+                    mutable.value = state.value.copy(userId = user.id, phase = RegistrationPhase.VERIFY_EMAIL, busy = false)
+                    return@launch
                 }
+                if (state.value.phase == RegistrationPhase.VERIFY_EMAIL) return@launch
                 val identity = api.finishCompany(state.value.userId ?: error("Sign in again to finish company setup."), current.company.request())
                 check(identity.activeCompany != null) { "Your account is created. Check company status to finish setup." }
                 mutable.value = state.value.copy(busy = false, phase = RegistrationPhase.COMPLETE, account = AccountForm())
                 complete(identity)
             } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 val phase = state.value.phase
+                if (phase == RegistrationPhase.VERIFY_EMAIL) {
+                    mutable.value = state.value.copy(busy = false, error = e.message ?: "Could not create account. Try again.")
+                    return@launch
+                }
                 val definiteRegistrationRejection = phase == RegistrationPhase.REGISTERING && e is ApiHttpException && e.statusCode in setOf(400, 403, 422, 429)
                 val definiteCompanyRejection = phase in setOf(RegistrationPhase.COMPANY, RegistrationPhase.CHECK_COMPANY) && e is ApiHttpException && e.statusCode in setOf(400, 403, 404, 422, 429)
                 val signInRequired = phase == RegistrationPhase.SIGNING_IN || phase == RegistrationPhase.REGISTERING && !definiteRegistrationRejection || e is SetupSignInRequired || e is ApiHttpException && e.statusCode == 401
@@ -120,6 +133,26 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
                         else -> "Could not complete setup. Check your connection and try again."
                     },
                 )
+            }
+        }
+    }
+
+    fun verifyAndContinue(complete: (LoginResponse) -> Unit) {
+        val current = state.value
+        if (current.busy || !current.verificationCode.matches(Regex("\\d{6}"))) {
+            if (!current.busy) mutable.value = current.copy(error = "Enter the six-digit verification code.")
+            return
+        }
+        mutable.value = current.copy(busy = true, error = null)
+        viewModelScope.launch {
+            try {
+                api.verifyEmail(current.account.email.trim(), current.verificationCode)
+                mutable.value = state.value.copy(phase = RegistrationPhase.SIGNING_IN)
+                val identity = api.signIn(current.account.username.trim(), current.account.password)
+                check(identity.user.id == current.userId)
+                mutable.value = state.value.copy(account = current.account.copy(password = "", confirmation = ""), phase = RegistrationPhase.COMPANY, companyStep = true, busy = false)
+            } catch (e: CancellationException) { throw e } catch (_: Exception) {
+                mutable.value = state.value.copy(busy = false, phase = RegistrationPhase.VERIFY_EMAIL, error = "The code could not be verified. Check it and try again.")
             }
         }
     }

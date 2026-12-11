@@ -34,14 +34,21 @@ fun RegistrationScreen(
                 TextButton(language) { Text(if (arabic) "English" else "العربية") }
             }
             Heading(
-                if (state.companyStep) "Set up your company" else "Create your account",
-                if (state.companyStep) "A company is required to open your workspace. Only the company name is required."
-                else "Add your account details, then set up your company.",
+                when (state.phase) { RegistrationPhase.VERIFY_EMAIL -> "Verify your email"; else -> if (state.companyStep) "Set up your company" else "Create your account" },
+                when (state.phase) {
+                    RegistrationPhase.VERIFY_EMAIL -> "Enter the six-digit code sent to ${state.account.email}."
+                    else -> if (state.companyStep) "A company is required to open your workspace. Only the company name is required."
+                    else "Add your account details, then set up your company."
+                }
             )
             if (!existingAccount) {
                 Text(L(if (state.companyStep) "Step 2 of 2 · Company" else "Step 1 of 2 · Account"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             }
-            if (!state.companyStep) {
+            if (state.phase == RegistrationPhase.VERIFY_EMAIL) {
+                OutlinedTextField(state.verificationCode, model::verificationCode, label = { Text("Email verification code") }, singleLine = true,
+                    enabled = !state.busy, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+                TextButton(model::resendCode, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) { Text("Resend code") }
+            } else if (!state.companyStep) {
                 val form = state.account
                 RegistrationField("First name", form.firstName, !locked) { model.account(form.copy(firstName = it)) }
                 RegistrationField("Last name", form.lastName, !locked) { model.account(form.copy(lastName = it)) }
@@ -77,7 +84,7 @@ fun RegistrationScreen(
                 Button(leave, modifier = Modifier.fillMaxWidth()) { Text(L("Sign in to finish setup")) }
             } else {
                 Button(
-                    { if (state.companyStep) submit() else model.next() },
+                    { when (state.phase) { RegistrationPhase.VERIFY_EMAIL -> model.verifyAndContinue { }; else -> submit() } },
                     enabled = !state.busy && state.phase != RegistrationPhase.COMPLETE, modifier = Modifier.fillMaxWidth(),
                 ) {
                     if (state.busy) {
@@ -87,7 +94,9 @@ fun RegistrationScreen(
                     Text(L(when {
                         state.busy && state.phase == RegistrationPhase.REGISTERING -> "Creating account…"
                         state.busy && state.phase == RegistrationPhase.SIGNING_IN -> "Signing in…"
+                        state.busy && state.phase == RegistrationPhase.VERIFY_EMAIL -> "Verifying…"
                         state.busy -> "Setting up company…"
+                        state.phase == RegistrationPhase.VERIFY_EMAIL -> "Verify email"
                         state.phase == RegistrationPhase.CHECK_COMPANY -> "Check company status"
                         !state.companyStep -> "Next"
                         existingAccount -> "Create company"

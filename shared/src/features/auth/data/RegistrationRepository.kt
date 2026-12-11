@@ -14,6 +14,8 @@ import org.bayoumebytes.ledgerflow.features.auth.data.dto.*
 
 interface RegistrationGateway {
     suspend fun register(request: RegisterRequest): User
+    suspend fun verifyEmail(email: String, code: String) { error("Email verification is unavailable.") }
+    suspend fun resendVerification(email: String) { error("Email verification is unavailable.") }
     suspend fun signIn(identifier: String, password: String): LoginResponse
     suspend fun finishCompany(userId: String, request: CreateCompanyRequest): LoginResponse
     suspend fun hasCompanyAttempt(userId: String): Boolean = false
@@ -38,6 +40,18 @@ class RegistrationRepository(
         }
         response.requireApiSuccess("Account creation failed.")
         return response.body()
+    }
+    override suspend fun verifyEmail(email: String, code: String) {
+        val response = client.post("${baseUrl.trimEnd('/')}/auth/email/verify") {
+            contentType(ContentType.Application.Json); setBody(emailVerificationBody(email, code))
+        }
+        response.requireApiSuccess("Verification failed.")
+    }
+    override suspend fun resendVerification(email: String) {
+        val response = client.post("${baseUrl.trimEnd('/')}/auth/email/resend") {
+            contentType(ContentType.Application.Json); setBody(emailResendBody(email))
+        }
+        response.requireApiSuccess("Could not resend verification code.")
     }
     override suspend fun signIn(identifier: String, password: String) = auth.login(identifier, password)
     override suspend fun hasCompanyAttempt(userId: String) = storeForUser(userId).read()?.takeUnless { it == "[]" } != null
@@ -81,3 +95,11 @@ class RegistrationRepository(
         updated
     }
 }
+
+private fun emailVerificationBody(identifier: String, code: String): Map<String, String> =
+    if (identifier.contains('@')) mapOf("email" to identifier.trim(), "code" to code.trim())
+    else mapOf("username" to identifier.trim(), "code" to code.trim())
+
+private fun emailResendBody(identifier: String): Map<String, String> =
+    if (identifier.contains('@')) mapOf("email" to identifier.trim())
+    else mapOf("username" to identifier.trim())
