@@ -1,56 +1,19 @@
-name: package the app for desktop
+name: Package for Windows
 
 on: [pull_request, workflow_dispatch]
 
 jobs:
-  build-windows:
+  build-android:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+    - uses: actions/checkout@v4
 
-      - name: Set up JDK 25
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "25"
-          architecture: x64
+    - name: Build for linux
+      run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
 
-      - name: Set up WiX Toolset
-        shell: pwsh
-        run: |
-          $wixBin = Join-Path ${env:ProgramFiles(x86)} "WiX Toolset v3.14\bin"
-          if (-not (Test-Path (Join-Path $wixBin "candle.exe"))) {
-            choco install wixtoolset --version=3.14.1 --no-progress --yes
-          }
-          if (-not (Test-Path (Join-Path $wixBin "candle.exe"))) {
-            throw "WiX Toolset 3.14 was not installed at $wixBin"
-          }
-          Add-Content -Path $env:GITHUB_PATH -Value $wixBin
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+          name: linuxApp
+          path: desktopApp/build/compose/jars/
 
-      - name: Build
-        run: ./kotlin.bat package -m desktopApp -f executable-jar -v release
-
-      - name: Create Windows installer
-        shell: pwsh
-        run: |
-          $packageInput = Join-Path $env:RUNNER_TEMP "ledgerflow-input"
-          $packageOutput = Join-Path $env:GITHUB_WORKSPACE "build\distributions"
-          $jar = "build\tasks\_desktopApp_executableJarJvm\desktopApp-jvm-executable.jar"
-          if (-not (Test-Path $jar)) {
-            throw "Desktop executable JAR was not created: $jar"
-          }
-          New-Item -ItemType Directory -Force -Path $packageInput, $packageOutput | Out-Null
-          Copy-Item $jar -Destination $packageInput
-          jpackage `
-            --input $packageInput `
-            --name LedgerFlow `
-            --main-jar desktopApp-jvm-executable.jar `
-            --type exe `
-            --dest $packageOutput
-
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: LedgerFlow-windows-installer
-          path: build/distributions/*.exe
-          if-no-files-found: error
