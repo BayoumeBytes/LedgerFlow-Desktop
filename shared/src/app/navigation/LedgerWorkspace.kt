@@ -18,9 +18,6 @@ import androidx.compose.ui.unit.*
 import coil3.compose.AsyncImage
 import androidx.navigation.compose.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserState
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.list.InvoiceBrowserViewModel
@@ -199,14 +196,6 @@ fun LedgerWorkspace(
     }
 
     val refreshCurrentPage by rememberUpdatedState<suspend (Boolean) -> Unit> { refreshPage(it) }
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    LaunchedEffect(page, refreshable, lifecycle) {
-        if (refreshable) {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                refreshCurrentPage(false)
-            }
-        }
-    }
     fun requestRefresh() {
         scope.launch { refreshCurrentPage(true) }
     }
@@ -443,6 +432,15 @@ fun LedgerWorkspace(
                                                 PaymentsScreen(paymentsState, paymentsVm,
                                                     create = { editor = Editor("Payment") },
                                                     detail = { selectedApiPaymentId = it },
+                                                )
+                                            }
+
+                                            "Expenses" -> {
+                                                LaunchedEffect(Unit) { expensesVm.ensureLoaded() }
+                                                ExpensesScreen(
+                                                    expensesState,
+                                                    expensesVm,
+                                                    create = { editor = Editor("Expense") },
                                                 )
                                             }
 

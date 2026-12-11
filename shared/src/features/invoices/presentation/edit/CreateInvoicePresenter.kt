@@ -73,7 +73,9 @@ class CreateInvoicePresenter(
             mutableState.value = current.copy(error = error)
             return
         }
-        val body = CreateInvoiceRequest(customer!!.id, current.currency, current.issueDate.trim(), current.dueDate.trim(), current.notes.trim(), current.lines.map { it.toRequest() })
+        val body = CreateInvoiceRequest(customer!!.id, current.currency, current.issueDate.trim(), current.dueDate.trim(), current.notes.trim(), current.lines.map {
+            it.copy(discountPercent = current.discountPercent, taxPercent = current.taxPercent).toRequest()
+        })
         mutableState.value = current.copy(saving = true, locked = true, error = null)
         scope.launch {
             try {

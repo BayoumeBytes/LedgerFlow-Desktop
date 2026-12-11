@@ -22,6 +22,8 @@ data class CreateInvoiceState(
     val issueDate: String = Clock.System.now().toString().substringBefore('T'),
     val dueDate: String = (Clock.System.now() + 30.days).toString().substringBefore('T'),
     val notes: String = "",
+    val discountPercent: String = "0",
+    val taxPercent: String = "0",
     val lines: List<ServerInvoiceLine> = emptyList(),
     val saving: Boolean = false,
     val locked: Boolean = false,
@@ -30,7 +32,7 @@ data class CreateInvoiceState(
     val error: String? = null,
 ) {
     internal val previewTotals: InvoiceTotalsPreview?
-        get() = invoiceTotalsPreview(lines, currency)
+        get() = invoiceTotalsPreview(lines.map { it.copy(discountPercent = discountPercent, taxPercent = taxPercent) }, currency)
 }
 
 /** Validate decimal text without floating-point conversion or financial calculations. */
@@ -49,7 +51,7 @@ internal fun CreateInvoiceState.validationError(customerSelected: Boolean): Stri
     lines.isEmpty() -> "Add at least one product."
     !validDateRange(issueDate, dueDate) -> "Enter a valid date range."
     notes.length > 2000 -> "Notes must be 2000 characters or fewer."
-    lines.any { !validInvoiceQuantity(it.quantity) || !validInvoicePercent(it.discountPercent) || !validInvoicePercent(it.taxPercent) } -> "Check item quantities, discounts and tax percentages."
+        !validInvoicePercent(discountPercent) || !validInvoicePercent(taxPercent) -> "Check the invoice discount and tax percentages."
     lines.any { it.currency != currency } -> "Products must use the invoice currency."
     else -> null
 }

@@ -92,12 +92,12 @@ private fun CreateInvoiceForm(
                 }
                 InfoRow("Unit price", line.unitPrice.display(line.currency))
                 InvoiceInput("Quantity", line.quantity, { value -> updateLine(line.productId) { it.copy(quantity = value) } }, !state.locked)
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    InvoiceInput("Discount · %", line.discountPercent, { value -> updateLine(line.productId) { it.copy(discountPercent = value) } }, !state.locked, Modifier.weight(1f))
-                    InvoiceInput("Tax · %", line.taxPercent, { value -> updateLine(line.productId) { it.copy(taxPercent = value) } }, !state.locked, Modifier.weight(1f))
-                }
             }
         }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        InvoiceInput("Invoice discount · %", state.discountPercent, { update(state.copy(discountPercent = it)) }, !state.locked, Modifier.weight(1f))
+        InvoiceInput("Invoice tax · %", state.taxPercent, { update(state.copy(taxPercent = it)) }, !state.locked, Modifier.weight(1f))
     }
     val totals = state.previewTotals
     Panel(Modifier.fillMaxWidth()) {
