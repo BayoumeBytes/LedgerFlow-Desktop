@@ -1,4 +1,4 @@
-name: Package for android
+name: Package for linux
 
 on: [pull_request, workflow_dispatch]
 
@@ -9,10 +9,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build
-        run: ./kotlin build -p android -v release
-
+        run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
+        
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: androidApp
-          path: build/tasks
+          name: linuxApp
+          path: desktopApp/build/compose/jars/desktopApp-linux-x64-1.0.0-release.jar

@@ -1,13 +1,13 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest8867498689688226590.xml:2:13-83
-INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest8867498689688226590.xml:2:13-83
+ADDED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest2808199927034029933.xml:2:13-83
+INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest2808199927034029933.xml:2:13-83
 	package
-		INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest8867498689688226590.xml
+		INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest2808199927034029933.xml
 	xmlns:android
-		ADDED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest8867498689688226590.xml:2:23-81
+		ADDED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest2808199927034029933.xml:2:23-81
 uses-sdk
-INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest8867498689688226590.xml reason: use-sdk injection requested
-INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest8867498689688226590.xml
+INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest2808199927034029933.xml reason: use-sdk injection requested
+INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest2808199927034029933.xml
 	android:minSdkVersion
-		INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest8867498689688226590.xml
+		INJECTED from /home/byomi/projects/ktc-kmp/shared/build/intermediates/tmp/ProcessLibraryManifest/tempAndroidManifest2808199927034029933.xml
