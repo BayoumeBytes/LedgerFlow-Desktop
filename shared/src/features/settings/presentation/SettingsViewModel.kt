@@ -119,6 +119,7 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
                 val company = repository.updateCompanyLogo(companyId, dataUri)
                 mutableState.value = mutableState.value.copy(
                     company = company,
+                    logoBytes = runCatching { repository.getCompanyLogo(companyId) }.getOrNull(),
                     logoUploading = false,
                     message = "Company logo updated.",
                 )

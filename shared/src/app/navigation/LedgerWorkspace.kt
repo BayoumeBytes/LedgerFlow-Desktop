@@ -155,10 +155,14 @@ fun LedgerWorkspace(
 
     val allowed = Pages
 
+    LaunchedEffect(session.activeCompany?.id) {
+        session.activeCompany?.id?.let(settingsVm::ensureLoaded)
+    }
+
     val statementState by statementsVm.statement.state.collectAsStateWithLifecycle()
     var correctionRefresh by remember { mutableIntStateOf(0) }
     val refreshable = page in allowed && when (page) {
-        "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Expenses", "Reports", "Credit notes", "Refunds" -> true
+        "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Expenses", "Reports", "Credit notes", "Refunds", "Profile", "Settings" -> true
         "Statements" -> statementState.customerId != null
         else -> false
     }
@@ -172,6 +176,7 @@ fun LedgerWorkspace(
         "Expenses" -> expensesState.loading
         "Reports" -> reportsState.loading
         "Statements" -> statementState.loading
+        "Profile", "Settings" -> settingsState.loading
         else -> false
     }
 
@@ -191,6 +196,7 @@ fun LedgerWorkspace(
             "Expenses" -> expensesVm.refresh()
             "Reports" -> reportsVm.refresh()
             "Statements" -> statementsVm.statement.refresh()
+            "Profile", "Settings" -> settingsVm.retry()
             "Credit notes", "Refunds" -> correctionRefresh++
         }
     }
@@ -452,9 +458,6 @@ fun LedgerWorkspace(
                                             )
 
                                             "Profile", "Settings" -> {
-                                                LaunchedEffect(session.activeCompany?.id) {
-                                                    session.activeCompany?.id?.let(settingsVm::ensureLoaded)
-                                                }
                                                 SettingsScreen(
                                                     appearance = appearance,
                                                     setArabic = setArabic,
