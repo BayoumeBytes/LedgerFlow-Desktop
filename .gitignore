@@ -9,3 +9,6 @@ xcuserdata
 /.codex/config.toml
 /.gradle/
 /.kotlin/
+/shared/build/
+/desktopApp/build/
+/androidApp/build/
