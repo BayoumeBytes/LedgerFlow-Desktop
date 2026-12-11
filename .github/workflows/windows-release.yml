@@ -7,13 +7,22 @@ jobs:
     runs-on: windows-latest
     steps:
     - uses: actions/checkout@v4
+      with:
+        repository: BayoumeBytes/LedgerFlow-Desktop
+        token: ${{ secrets.GITHUB_TOKEN }}
+        # The repository contains generated build output with paths longer than
+        # Windows' default limit. Enable long paths before checkout writes them.
+        lfs: false
 
-    - name: Build for linux
+    - name: Enable Git long paths
+      run: git config --global core.longpaths true
+
+    - name: Build for windows
       run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
 
     - name: Upload artifact
       uses: actions/upload-artifact@v4
       with:
-          name: linuxApp
+          name: desktopApp
           path: desktopApp/build/compose/jars/
 
