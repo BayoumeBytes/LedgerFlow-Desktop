@@ -78,6 +78,11 @@ compose.desktop {
                 shortcut = true
                 menu = true
                 menuGroup = "LedgerFlow"
+                iconFile.set(project.file("resources/icons/ledgerflow.ico"))
+            }
+
+            linux {
+                iconFile.set(project.file("resources/icons/ledgerflow.png"))
             }
         }
     }
