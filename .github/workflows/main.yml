@@ -3,19 +3,29 @@ name: Package for linux & mobile
 on: [pull_request, workflow_dispatch]
 
 jobs:
-  build-android:
+  build-linux-and-android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '25'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Build for linux
         run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
-        
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: linuxApp
-          path: desktopApp/build/compose/jars/desktopApp-linux-x64-1.0.0-release.jar
+          path: desktopApp/build/compose/jars/*.jar
+          if-no-files-found: error
 
       - name: Build for mobile
         run: ./gradlew :androidApp:packageRelease
@@ -23,6 +33,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-            name: androidApp
-            path: androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk
+          name: androidApp
+          path: androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk
+          if-no-files-found: error
 
