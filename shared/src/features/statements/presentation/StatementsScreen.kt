@@ -10,6 +10,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.app.LocalArabic
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPickerState
@@ -29,6 +30,7 @@ fun StatementsScreen(viewModel: StatementsViewModel) {
     val statement by viewModel.statement.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val repository = remember { StatementRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
+    val isArabic = LocalArabic.current
     var printing by remember { mutableStateOf(false) }
     var printError by remember { mutableStateOf<String?>(null) }
     var previewPdf by remember { mutableStateOf<GeneratedPdf?>(null) }
@@ -48,7 +50,7 @@ fun StatementsScreen(viewModel: StatementsViewModel) {
                 printing = true
                 printError = null
                 try {
-                    previewPdf = buildCustomerStatementPdf(repository, statement.customerId!!, statement.from, statement.to)
+                    previewPdf = buildCustomerStatementPdf(repository, statement.customerId!!, statement.from, statement.to, isArabic)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {

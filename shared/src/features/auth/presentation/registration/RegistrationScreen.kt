@@ -47,7 +47,7 @@ fun RegistrationScreen(
             }
         }
     }
-    val locked = state.busy || state.phase in setOf(RegistrationPhase.CHECK_COMPANY, RegistrationPhase.SIGN_IN_REQUIRED, RegistrationPhase.COMPLETE)
+    val locked = state.busy || state.phase in setOf(RegistrationPhase.SIGN_IN_REQUIRED, RegistrationPhase.COMPLETE)
     Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.Center) {
         Column(
             Modifier.widthIn(max = 480.dp).fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -125,7 +125,7 @@ fun RegistrationScreen(
                         state.busy && state.phase == RegistrationPhase.VERIFY_EMAIL -> "Verifying…"
                         state.busy -> "Setting up company…"
                         state.phase == RegistrationPhase.VERIFY_EMAIL -> "Verify email"
-                        state.phase == RegistrationPhase.CHECK_COMPANY -> "Check company status"
+                        state.phase == RegistrationPhase.CHECK_COMPANY -> "Retry company setup"
                         !state.companyStep -> "Next"
                         existingAccount -> "Create company"
                         else -> "Create account and company"

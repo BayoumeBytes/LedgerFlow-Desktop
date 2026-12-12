@@ -49,7 +49,12 @@ class PersistentCookiesStorage(
         if (domain != backend.host.lowercase() && !backend.host.lowercase().endsWith(".$domain")) {
             return@withLock
         }
-        val path = cookie.path?.takeIf { it.startsWith('/') }
+        // Authentication cookies are shared by /auth/session and /companies.
+        // If the server omits Path, the browser default would scope the cookie
+        // to the login endpoint directory (for example /auth), which makes
+        // login appear successful but causes company creation to be unauthenticated.
+        val path = if (cookie.name in setOf("session", "__Host-session")) "/"
+        else cookie.path?.takeIf { it.startsWith('/') }
             ?: requestUrl.encodedPath.substringBeforeLast('/', "").ifEmpty { "/" }
         val normalized = cookie.copy(
             domain = domain,

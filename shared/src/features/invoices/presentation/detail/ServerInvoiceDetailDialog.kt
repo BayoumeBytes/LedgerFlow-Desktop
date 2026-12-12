@@ -24,6 +24,7 @@ import org.bayoumebytes.ledgerflow.features.invoices.presentation.invoicePayment
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PayableInvoice
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
+import org.bayoumebytes.ledgerflow.app.LocalArabic
 
 /** Fetch the detail contract independently from the list summary. */
 @Composable
@@ -40,6 +41,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         InvoiceCreditNotesPresenter(CorrectionRepository(ApiClient.httpClient, ApiConfig.BASE_URL), invoiceId, scope)
     }
     val printPayments = remember { PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
+    val isArabic = LocalArabic.current
     val state by presenter.state.collectAsStateWithLifecycle()
     val historyState by history.state.collectAsStateWithLifecycle()
     LaunchedEffect(history) { history.load() }
@@ -111,7 +113,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
                 printLoading = true
                 printError = null
                 try {
-                    previewPdf = buildInvoicePdf(current, printPayments, ApiClient.httpClient)
+                    previewPdf = buildInvoicePdf(current, printPayments, ApiClient.httpClient, isArabic)
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     throw e
                 } catch (_: Exception) {

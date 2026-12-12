@@ -64,8 +64,14 @@ class RegistrationRepository(
         val saved = store.read()?.takeUnless { it == "[]" }
         if (saved != null) {
             // An earlier POST may have committed, including if the app was killed before reading its response.
-            // GET /auth/session is authoritative for active membership; never repeat an uncertain POST.
-            throw CompanySetupUnconfirmed()
+            // Confirm through the authoritative company list before deciding whether a retry is safe.
+            val existing = listCompanies().firstOrNull()
+            if (existing != null) {
+                store.clear()
+                return@withLock confirmedIdentity(identity, existing)
+            }
+            // No company exists, so the previous POST did not commit. The form may safely retry.
+            store.clear()
         }
         require(request.companyName.isNotBlank())
         store.write(json.encodeToString(CompanySetupAttempt()))
@@ -74,6 +80,13 @@ class RegistrationRepository(
             contentType(ContentType.Application.Json); setBody(request)
         }
         if (!response.status.isSuccess()) {
+            if (response.status == HttpStatusCode.Conflict) {
+                val existing = listCompanies().firstOrNull()
+                if (existing != null) {
+                    store.clear()
+                    return@withLock confirmedIdentity(identity, existing)
+                }
+            }
             // Definite validation/auth/rate-limit rejections have not created a company.
             if (response.status.value in setOf(400, 401, 403, 404, 422, 429)) store.clear()
             response.requireApiSuccess("Company creation failed.")
@@ -89,11 +102,25 @@ class RegistrationRepository(
         if (companyId != null) store.write(json.encodeToString(CompanySetupAttempt(companyId)))
         val updated = auth.me() ?: throw SetupSignInRequired()
         if (updated.user.id != userId) throw SetupSignInRequired()
-        val activeCompany = updated.activeCompany ?: throw CompanySetupUnconfirmed()
+        val activeCompany = updated.activeCompany ?: listCompanies().firstOrNull()?.let { existing ->
+            store.clear()
+            return@withLock confirmedIdentity(updated, existing)
+        } ?: throw CompanySetupUnconfirmed()
         if (companyId != null && activeCompany.id != companyId) throw CompanySetupUnconfirmed()
         store.clear()
         updated
     }
+
+    private suspend fun listCompanies(): List<RegisteredCompany> {
+        val response = client.get("${baseUrl.trimEnd('/')}/companies")
+        response.requireApiSuccess("Could not confirm company setup.")
+        return response.body<CompanyListResponse>().data
+    }
+
+    private fun confirmedIdentity(identity: LoginResponse, company: RegisteredCompany): LoginResponse =
+        identity.copy(
+            activeCompany = identity.activeCompany ?: ActiveCompanyDto(company.id, company.companyName, "OWNER"),
+        )
 }
 
 private fun emailVerificationBody(identifier: String, code: String): Map<String, String> =

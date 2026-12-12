@@ -9,6 +9,7 @@ class PersistentCookiesStorageTest {
     private val backend = Url("https://api.example.com")
     private val login = Url("https://api.example.com/auth/login")
     private val me = Url("https://api.example.com/auth/me")
+    private val companies = Url("https://api.example.com/companies")
     private class MemoryStore : SessionStore {
         var saved: String? = null
         override suspend fun read() = saved
@@ -40,12 +41,11 @@ class PersistentCookiesStorageTest {
         assertTrue(PersistentCookiesStorage(backend, store).get(me).isEmpty())
     }
 
-    @Test fun respectsPathSecureFlagAndBackendOrigin() = runBlocking {
+    @Test fun sessionCookieIsAvailableAcrossAuthenticatedEndpoints() = runBlocking {
         val jar = PersistentCookiesStorage(backend, MemoryStore())
         jar.addCookie(login, Cookie("session", "secret", maxAge = 60, path = "/auth", secure = true))
         assertEquals(1, jar.get(me).size)
-        assertTrue(jar.get(Url("https://api.example.com/dashboard")).isEmpty())
-        assertTrue(jar.get(Url("https://api.example.com/authentication")).isEmpty())
+        assertEquals(1, jar.get(companies).size)
         assertTrue(jar.get(Url("http://api.example.com/auth/me")).isEmpty())
         assertTrue(jar.get(Url("https://other.example.com/auth/me")).isEmpty())
         assertTrue(jar.get(Url("https://api.example.com:8443/auth/me")).isEmpty())
@@ -71,13 +71,13 @@ class PersistentCookiesStorageTest {
         assertTrue(PersistentCookiesStorage(backend, store).get(me).isEmpty())
     }
 
-    @Test fun unrelatedDomainCannotSetCookieAndDefaultPathIsDirectory() = runBlocking {
+    @Test fun unrelatedDomainCannotSetCookieAndSessionDefaultPathIsRoot() = runBlocking {
         val jar = PersistentCookiesStorage(backend, MemoryStore())
         jar.addCookie(login, Cookie("bad", "secret", domain = "attacker.example"))
         assertTrue(jar.get(me).isEmpty())
         jar.addCookie(login, Cookie("session", "secret", maxAge = 60))
-        assertEquals("/auth", jar.get(me).single().path)
-        assertTrue(jar.get(Url("https://api.example.com/invoices")).isEmpty())
+        assertEquals("/", jar.get(me).single().path)
+        assertEquals(1, jar.get(companies).size)
     }
 
     @Test fun corruptedSavedDataRequiresFreshLogin() = runBlocking {

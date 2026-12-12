@@ -70,7 +70,7 @@ class LoginViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: InvalidCredentialsException) {
-                mutableState.value = AuthState.Error("Incorrect username/email or password.")
+                mutableState.value = AuthState.Error("Invalid email/username or password")
             } catch (e: EmailNotVerifiedException) {
                 pendingIdentifier = identifier.trim()
                 pendingPassword = password

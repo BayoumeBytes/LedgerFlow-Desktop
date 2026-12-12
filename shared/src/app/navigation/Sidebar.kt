@@ -8,13 +8,17 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.navigation.compose.*
+import org.jetbrains.compose.resources.painterResource
 import org.bayoumebytes.ledgerflow.app.*
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.auth.data.dto.LoginResponse
+import org.bayoumebytes.ledgerflow.resources.*
 
 @Composable
 internal fun Sidebar(
@@ -35,13 +39,14 @@ internal fun Sidebar(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(vertical = 12.dp),
         ) {
-            Surface(shape = RoundedCornerShape(8.dp), color = Teal) {
-                Glyph(
-                    "Invoices", Modifier
-                        .padding(7.dp)
-                        .size(22.dp), Color.White
-                )
-            }
+            androidx.compose.foundation.Image(
+                painter = painterResource(Res.drawable.app_logo),
+                contentDescription = AppName,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(RoundedCornerShape(8.dp)),
+            )
             Text(
                 AppName,
                 Modifier.padding(start = 9.dp),

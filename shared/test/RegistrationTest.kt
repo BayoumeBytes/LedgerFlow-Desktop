@@ -124,17 +124,21 @@ class RegistrationTest {
         }
     }
     @Test fun uncertainCompanyPostIsNotRepeatedAfterProcessRestartAndRecoveryRechecksMembership() = runTest {
-        val store = Store(); val auth = Auth(); var posts = 0
-        client { posts++; error("timeout after commit") }.use { client ->
+        val store = Store(); val auth = Auth(); var posts = 0; var firstPost = true
+        client { data ->
+            if (data.method == HttpMethod.Post) {
+                posts++
+                if (firstPost) { firstPost = false; error("timeout after commit") }
+            }
+            200 to if (data.method == HttpMethod.Get) """{"data":[{"id":"company-a","companyName":"Jane Trading"}]}""" else "{}"
+        }.use { client ->
             val repository = RegistrationRepository(client, base, auth) { store }
             assertFailsWith<IllegalStateException> { repository.finishCompany(user.id, CreateCompanyRequest("Jane Trading")) }
             assertNotNull(store.saved)
             assertFalse(store.saved!!.contains("secret"))
             val restarted = RegistrationRepository(client, base, auth) { store }
-            assertFailsWith<CompanySetupUnconfirmed> { restarted.finishCompany(user.id, CreateCompanyRequest("Jane Trading")) }
-            assertEquals(1, posts)
-            auth.identity = LoginResponse(user, company)
             assertEquals(company.id, restarted.finishCompany(user.id, CreateCompanyRequest("Jane Trading")).activeCompany?.id)
+            assertEquals(1, posts)
             assertNull(store.saved)
             assertEquals(1, posts)
         }
@@ -167,13 +171,17 @@ class RegistrationTest {
             assertNull(store.saved)
         }
     }
-    @Test fun successfulCompanyPostWithoutActiveMembershipDoesNotFinishOrPostAgain() = runTest {
+    @Test fun missingCompanyConfirmationAllowsRetryWhenCompanyListIsEmpty() = runTest {
         val auth = Auth(); val store = Store(); var posts = 0
-        client { posts++; 201 to """{"id":"company-a","companyName":"Jane Trading"}""" }.use { client ->
+        client { data ->
+            if (data.method == HttpMethod.Post) posts++
+            if (data.method == HttpMethod.Get) 200 to """{"data":[]}"""
+            else 201 to """{"id":"company-a","companyName":"Jane Trading"}"""
+        }.use { client ->
             val repository = RegistrationRepository(client, base, auth) { store }
             assertFailsWith<CompanySetupUnconfirmed> { repository.finishCompany(user.id, CreateCompanyRequest("Jane Trading")) }
             assertFailsWith<CompanySetupUnconfirmed> { repository.finishCompany(user.id, CreateCompanyRequest("Jane Trading")) }
-            assertEquals(1, posts)
+            assertEquals(2, posts)
         }
     }
     @Test fun pendingCompanySetupRestoresStatusCheckWithoutPasswordOrCompanyForm() = runTest {

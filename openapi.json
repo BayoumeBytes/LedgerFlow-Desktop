@@ -33,12 +33,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": [
-                    "companyId",
-                    "data",
-                    "nextCursor",
-                    "hasMore"
-                  ],
+                  "required": ["companyId", "data", "nextCursor", "hasMore"],
                   "properties": {
                     "companyId": {
                       "type": "string"
@@ -111,9 +106,7 @@
             }
           }
         },
-        "tags": [
-          "Synchronization"
-        ]
+        "tags": ["Synchronization"]
       }
     },
     "/api/v1/sync/bootstrap": {
@@ -211,9 +204,7 @@
             }
           }
         },
-        "tags": [
-          "Synchronization"
-        ]
+        "tags": ["Synchronization"]
       }
     },
     "/api/v1/sync/bootstrap/{resource}": {
@@ -256,12 +247,7 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": [
-                    "companyId",
-                    "data",
-                    "nextCursor",
-                    "hasMore"
-                  ],
+                  "required": ["companyId", "data", "nextCursor", "hasMore"],
                   "properties": {
                     "companyId": {
                       "type": "string"
@@ -270,9 +256,7 @@
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "required": [
-                          "id"
-                        ],
+                        "required": ["id"],
                         "properties": {
                           "id": {
                             "type": "string"
@@ -324,9 +308,7 @@
             }
           }
         },
-        "tags": [
-          "Synchronization"
-        ]
+        "tags": ["Synchronization"]
       }
     },
     "/api/v1/sync/status": {
@@ -407,16 +389,12 @@
             }
           }
         },
-        "tags": [
-          "Synchronization"
-        ]
+        "tags": ["Synchronization"]
       }
     },
     "/api/v1/invoices": {
       "get": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "List invoices with filters for status, payment status, customer, currency, dates, and overdue status.",
         "parameters": [
           {
@@ -544,10 +522,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -573,9 +548,7 @@
         }
       },
       "post": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "Create a multi-item draft. Issuance assigns the official invoice number.",
         "parameters": [
           {
@@ -600,10 +573,7 @@
                   },
                   "currency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "issueDate": {
                     "type": "string",
@@ -649,19 +619,12 @@
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                         }
                       },
-                      "required": [
-                        "quantity"
-                      ],
+                      "required": ["quantity"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "customerId",
-                  "currency",
-                  "dueDate",
-                  "items"
-                ],
+                "required": ["customerId", "currency", "dueDate", "items"],
                 "additionalProperties": false
               }
             }
@@ -701,9 +664,7 @@
     },
     "/api/v1/invoices/preview": {
       "post": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "Calculate line and invoice totals without saving.",
         "requestBody": {
           "required": true,
@@ -714,10 +675,7 @@
                 "properties": {
                   "currency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "items": {
                     "type": "array",
@@ -746,17 +704,12 @@
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                         }
                       },
-                      "required": [
-                        "quantity"
-                      ],
+                      "required": ["quantity"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "currency",
-                  "items"
-                ],
+                "required": ["currency", "items"],
                 "additionalProperties": false
               }
             }
@@ -796,9 +749,7 @@
     },
     "/api/v1/invoices/{invoiceId}": {
       "get": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "Read an invoice, its lines, settlement totals, and snapshots. Supports private ETag revalidation.",
         "parameters": [
           {
@@ -814,20 +765,14 @@
             "name": "displayCurrency",
             "schema": {
               "type": "string",
-              "enum": [
-                "USD",
-                "LBP"
-              ]
+              "enum": ["USD", "LBP"]
             }
           },
           {
             "in": "query",
             "name": "rateMode",
             "schema": {
-              "enum": [
-                "AT_ISSUE",
-                "CURRENT"
-              ]
+              "enum": ["AT_ISSUE", "CURRENT"]
             }
           },
           {
@@ -873,9 +818,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "Update an eligible draft using its current version in the body.",
         "parameters": [
           {
@@ -899,10 +842,7 @@
                   },
                   "currency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "issueDate": {
                     "type": "string",
@@ -948,9 +888,7 @@
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                         }
                       },
-                      "required": [
-                        "quantity"
-                      ],
+                      "required": ["quantity"],
                       "additionalProperties": false
                     }
                   },
@@ -959,9 +897,7 @@
                     "minimum": 1
                   }
                 },
-                "required": [
-                  "version"
-                ],
+                "required": ["version"],
                 "additionalProperties": false
               }
             }
@@ -999,9 +935,7 @@
         }
       },
       "delete": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "Delete an eligible draft. Replace `1` with its current version.",
         "parameters": [
           {
@@ -1048,9 +982,7 @@
     },
     "/api/v1/invoices/{invoiceId}/issue": {
       "post": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "Issue the draft. Send its current version in the body.",
         "parameters": [
           {
@@ -1083,9 +1015,7 @@
                     "minimum": 1
                   }
                 },
-                "required": [
-                  "version"
-                ],
+                "required": ["version"],
                 "additionalProperties": false
               },
               "example": {
@@ -1128,9 +1058,7 @@
     },
     "/api/v1/invoices/{invoiceId}/void": {
       "post": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "Void an eligible issued invoice without conflicting settlements or credit notes. Invoice stock movements are reversed; send the current version and a reason.",
         "parameters": [
           {
@@ -1166,10 +1094,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "version",
-                  "reason"
-                ],
+                "required": ["version", "reason"],
                 "additionalProperties": false
               }
             }
@@ -1209,9 +1134,7 @@
     },
     "/api/v1/invoices/{invoiceId}/payments": {
       "get": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "List receipts and their active allocations to this invoice.",
         "parameters": [
           {
@@ -1325,9 +1248,7 @@
                           },
                           {
                             "type": "object",
-                            "required": [
-                              "allocations"
-                            ],
+                            "required": ["allocations"],
                             "properties": {
                               "allocations": {
                                 "type": "array",
@@ -1345,10 +1266,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -1374,9 +1292,7 @@
         }
       },
       "post": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "Record one or two currencies against an issued invoice.",
         "description": "Posts all tenders atomically and fully applies them to the invoice using the effective company rate. Combined overpayments are rejected. Retrying the same request with the same Idempotency-Key returns the original receipts.",
         "parameters": [
@@ -1416,10 +1332,7 @@
                       "properties": {
                         "currency": {
                           "type": "string",
-                          "enum": [
-                            "USD",
-                            "LBP"
-                          ]
+                          "enum": ["USD", "LBP"]
                         },
                         "amount": {
                           "type": "string",
@@ -1428,38 +1341,21 @@
                           "description": "Positive amount in the tender currency. USD supports two decimal places and LBP uses whole pounds."
                         },
                         "paymentMethod": {
-                          "enum": [
-                            "CASH",
-                            "BANK_TRANSFER",
-                            "CARD",
-                            "OTHER"
-                          ]
+                          "enum": ["CASH", "BANK_TRANSFER", "CARD", "OTHER"]
                         },
                         "reference": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
+                          "type": ["string", "null"]
                         },
                         "notes": {
-                          "type": [
-                            "string",
-                            "null"
-                          ]
+                          "type": ["string", "null"]
                         }
                       },
-                      "required": [
-                        "currency",
-                        "amount",
-                        "paymentMethod"
-                      ],
+                      "required": ["currency", "amount", "paymentMethod"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "tenders"
-                ],
+                "required": ["tenders"],
                 "additionalProperties": false
               },
               "example": {
@@ -1496,9 +1392,7 @@
                       }
                     }
                   },
-                  "required": [
-                    "payments"
-                  ]
+                  "required": ["payments"]
                 }
               }
             }
@@ -1526,9 +1420,7 @@
     },
     "/api/v1/invoices/{invoiceId}/credit-notes": {
       "get": {
-        "tags": [
-          "Invoices"
-        ],
+        "tags": ["Invoices"],
         "summary": "List credit notes for this invoice.",
         "parameters": [
           {
@@ -1634,10 +1526,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -1665,9 +1554,7 @@
     },
     "/api/v1/payments": {
       "get": {
-        "tags": [
-          "Payments"
-        ],
+        "tags": ["Payments"],
         "summary": "List and filter company payments.",
         "parameters": [
           {
@@ -1774,10 +1661,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -1803,9 +1687,7 @@
         }
       },
       "post": {
-        "tags": [
-          "Payments"
-        ],
+        "tags": ["Payments"],
         "summary": "Record a receipt. Allocate it to one or more invoices or leave it available as customer credit.",
         "description": "Record money actually received from a customer. To record an advance before an invoice exists, omit allocations; the receipt remains unallocated customer credit. After issuing an eligible invoice for the same customer, allocate some or all of that receipt using POST /api/v1/payments/{paymentId}/allocations. The response includes the payment id, version, and unallocatedAmount. This records a real receipt, not an arbitrary balance adjustment.",
         "parameters": [
@@ -1843,34 +1725,20 @@
                   },
                   "currency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "amount": {
                     "type": "string",
                     "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                   },
                   "paymentMethod": {
-                    "enum": [
-                      "CASH",
-                      "BANK_TRANSFER",
-                      "CARD",
-                      "OTHER"
-                    ]
+                    "enum": ["CASH", "BANK_TRANSFER", "CARD", "OTHER"]
                   },
                   "reference": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "notes": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "allocations": {
                     "type": "array",
@@ -1885,10 +1753,7 @@
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                         }
                       },
-                      "required": [
-                        "invoiceId",
-                        "paymentAmount"
-                      ],
+                      "required": ["invoiceId", "paymentAmount"],
                       "additionalProperties": false
                     }
                   }
@@ -1938,9 +1803,7 @@
     },
     "/api/v1/payments/{paymentId}": {
       "get": {
-        "tags": [
-          "Payments"
-        ],
+        "tags": ["Payments"],
         "summary": "Read the receipt, its allocations, and its available balance.",
         "parameters": [
           {
@@ -1986,9 +1849,7 @@
     },
     "/api/v1/payments/{paymentId}/allocations": {
       "post": {
-        "tags": [
-          "Payments"
-        ],
+        "tags": ["Payments"],
         "summary": "Apply available funds from this receipt to eligible invoices.",
         "description": "Allocate previously unallocated payment credit, including an advance payment recorded before invoice creation. Invoice must be issued through the versioned flow and belong to the same customer as the payment. Use the payment version returned by the latest payment read or mutation; allocation cannot exceed available payment credit or invoice balance due.",
         "parameters": [
@@ -2048,18 +1909,12 @@
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                         }
                       },
-                      "required": [
-                        "invoiceId",
-                        "paymentAmount"
-                      ],
+                      "required": ["invoiceId", "paymentAmount"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "version",
-                  "allocations"
-                ],
+                "required": ["version", "allocations"],
                 "additionalProperties": false
               }
             }
@@ -2099,9 +1954,7 @@
     },
     "/api/v1/payments/{paymentId}/allocations/{allocationId}/reverse": {
       "post": {
-        "tags": [
-          "Payments"
-        ],
+        "tags": ["Payments"],
         "summary": "Reverse an eligible allocation in full and restore available credit.",
         "parameters": [
           {
@@ -2145,10 +1998,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "version",
-                  "reason"
-                ],
+                "required": ["version", "reason"],
                 "additionalProperties": false
               }
             }
@@ -2188,9 +2038,7 @@
     },
     "/api/v1/payments/{paymentId}/reverse": {
       "post": {
-        "tags": [
-          "Payments"
-        ],
+        "tags": ["Payments"],
         "summary": "Reverse an eligible erroneous receipt in full.",
         "parameters": [
           {
@@ -2229,11 +2077,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "version",
-                  "reason",
-                  "reasonCode"
-                ],
+                "required": ["version", "reason", "reasonCode"],
                 "additionalProperties": false
               }
             }
@@ -2273,9 +2117,7 @@
     },
     "/api/v1/payments/{paymentId}/corrections": {
       "get": {
-        "tags": [
-          "Payments"
-        ],
+        "tags": ["Payments"],
         "summary": "Read refund and reversal history for the payment.",
         "parameters": [
           {
@@ -2374,10 +2216,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -2405,9 +2244,7 @@
     },
     "/api/v1/credit-notes": {
       "get": {
-        "tags": [
-          "Credit Notes"
-        ],
+        "tags": ["Credit Notes"],
         "summary": "List credit notes.",
         "parameters": [
           {
@@ -2505,10 +2342,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -2534,9 +2368,7 @@
         }
       },
       "post": {
-        "tags": [
-          "Credit Notes"
-        ],
+        "tags": ["Credit Notes"],
         "summary": "Create a credit note draft against original invoice lines.",
         "parameters": [
           {
@@ -2588,10 +2420,7 @@
                           "description": "Positive quantity with up to 6 decimal places."
                         }
                       },
-                      "required": [
-                        "invoiceItemId",
-                        "quantity"
-                      ],
+                      "required": ["invoiceItemId", "quantity"],
                       "additionalProperties": false
                     }
                   },
@@ -2600,12 +2429,7 @@
                     "description": "Requires PRODUCT_RETURN when true. Sellable stock returns are applied when the note is issued. Item quantity is the quantity being credited."
                   }
                 },
-                "required": [
-                  "invoiceId",
-                  "reasonCode",
-                  "reason",
-                  "items"
-                ],
+                "required": ["invoiceId", "reasonCode", "reason", "items"],
                 "additionalProperties": false
               },
               "example": {
@@ -2657,9 +2481,7 @@
     },
     "/api/v1/credit-notes/{creditNoteId}": {
       "get": {
-        "tags": [
-          "Credit Notes"
-        ],
+        "tags": ["Credit Notes"],
         "summary": "Read a credit note and its lines.",
         "parameters": [
           {
@@ -2703,9 +2525,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "Credit Notes"
-        ],
+        "tags": ["Credit Notes"],
         "summary": "Update a draft credit note using its current version.",
         "parameters": [
           {
@@ -2756,10 +2576,7 @@
                           "description": "Positive quantity with up to 6 decimal places."
                         }
                       },
-                      "required": [
-                        "invoiceItemId",
-                        "quantity"
-                      ],
+                      "required": ["invoiceItemId", "quantity"],
                       "additionalProperties": false
                     }
                   },
@@ -2816,9 +2633,7 @@
         }
       },
       "delete": {
-        "tags": [
-          "Credit Notes"
-        ],
+        "tags": ["Credit Notes"],
         "summary": "Delete a draft credit note using its current version.",
         "parameters": [
           {
@@ -2865,9 +2680,7 @@
     },
     "/api/v1/credit-notes/{creditNoteId}/issue": {
       "post": {
-        "tags": [
-          "Credit Notes"
-        ],
+        "tags": ["Credit Notes"],
         "summary": "Issue the credit note. A draft with `restock: true` can also record an eligible sellable return.",
         "parameters": [
           {
@@ -2900,9 +2713,7 @@
                     "minimum": 1
                   }
                 },
-                "required": [
-                  "version"
-                ],
+                "required": ["version"],
                 "additionalProperties": false
               },
               "example": {
@@ -2945,9 +2756,7 @@
     },
     "/api/v1/refunds": {
       "get": {
-        "tags": [
-          "Refunds"
-        ],
+        "tags": ["Refunds"],
         "summary": "List posted refunds.",
         "parameters": [
           {
@@ -3038,10 +2847,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -3067,9 +2873,7 @@
         }
       },
       "post": {
-        "tags": [
-          "Refunds"
-        ],
+        "tags": ["Refunds"],
         "summary": "Record funds already returned from an eligible payment's available credit.",
         "parameters": [
           {
@@ -3094,28 +2898,17 @@
                   },
                   "currency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "amount": {
                     "type": "string",
                     "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                   },
                   "paymentMethod": {
-                    "enum": [
-                      "CASH",
-                      "BANK_TRANSFER",
-                      "CARD",
-                      "OTHER"
-                    ]
+                    "enum": ["CASH", "BANK_TRANSFER", "CARD", "OTHER"]
                   },
                   "reference": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "paymentId": {
                     "type": "string"
@@ -3175,9 +2968,7 @@
     },
     "/api/v1/refunds/{refundId}": {
       "get": {
-        "tags": [
-          "Refunds"
-        ],
+        "tags": ["Refunds"],
         "summary": "Read refund details.",
         "parameters": [
           {
@@ -3223,9 +3014,7 @@
     },
     "/api/v1/customers": {
       "post": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "Create a customer, with an optional opening balance where allowed by ledger state.",
         "requestBody": {
           "required": true,
@@ -3238,25 +3027,16 @@
                     "type": "string"
                   },
                   "email": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "phone": {
                     "type": "string"
                   },
                   "addressLine": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "city": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "openingBalance": {
                     "type": "object",
@@ -3274,45 +3054,27 @@
                       },
                       "currency": {
                         "type": "string",
-                        "enum": [
-                          "USD",
-                          "LBP"
-                        ]
+                        "enum": ["USD", "LBP"]
                       },
                       "direction": {
-                        "enum": [
-                          "DEBIT",
-                          "CREDIT"
-                        ]
+                        "enum": ["DEBIT", "CREDIT"]
                       },
                       "effectiveDate": {
                         "type": "string",
                         "format": "date"
                       },
                       "reference": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       },
                       "notes": {
-                        "type": [
-                          "string",
-                          "null"
-                        ]
+                        "type": ["string", "null"]
                       }
                     },
-                    "required": [
-                      "amount",
-                      "currency"
-                    ],
+                    "required": ["amount", "currency"],
                     "additionalProperties": false
                   }
                 },
-                "required": [
-                  "name",
-                  "phone"
-                ],
+                "required": ["name", "phone"],
                 "additionalProperties": false
               },
               "example": {
@@ -3355,9 +3117,7 @@
         }
       },
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "List customers.",
         "parameters": [
           {
@@ -3397,10 +3157,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -3428,9 +3185,7 @@
     },
     "/api/v1/customers/{customerId}": {
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "Read a customer profile.",
         "parameters": [
           {
@@ -3474,9 +3229,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "Update customer profile fields. Existing historical document snapshots stay fixed.",
         "parameters": [
           {
@@ -3499,25 +3252,16 @@
                     "type": "string"
                   },
                   "email": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "phone": {
                     "type": "string"
                   },
                   "addressLine": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "city": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -3559,9 +3303,7 @@
     },
     "/api/v1/customers/{customerId}/invoices": {
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "List invoices for this customer using the authoritative invoice query.",
         "parameters": [
           {
@@ -3690,10 +3432,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -3721,9 +3460,7 @@
     },
     "/api/v1/customers/{customerId}/balance": {
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "Read net accounting balance, outstanding receivables, and available credits.",
         "parameters": [
           {
@@ -3769,9 +3506,7 @@
     },
     "/api/v1/customers/{customerId}/statement": {
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "Read period activity with opening, closing, and running balances.",
         "parameters": [
           {
@@ -3862,9 +3597,7 @@
     },
     "/api/v1/customers/{customerId}/ledger": {
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "Read detailed accounting postings and source references.",
         "parameters": [
           {
@@ -3972,9 +3705,7 @@
     },
     "/api/v1/customers/{customerId}/receivables": {
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "List the customer's outstanding invoice obligations.",
         "parameters": [
           {
@@ -4029,10 +3760,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -4060,9 +3788,7 @@
     },
     "/api/v1/customers/{customerId}/credits": {
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "List the customer's available unallocated payment funds.",
         "parameters": [
           {
@@ -4126,9 +3852,7 @@
     },
     "/api/v1/customers/{customerId}/payments": {
       "get": {
-        "tags": [
-          "Customers"
-        ],
+        "tags": ["Customers"],
         "summary": "List payments for this customer.",
         "parameters": [
           {
@@ -4236,10 +3960,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -4267,9 +3988,7 @@
     },
     "/api/v1/products": {
       "post": {
-        "tags": [
-          "Products"
-        ],
+        "tags": ["Products"],
         "summary": "Create a product with catalog prices, category, and an optional low-stock threshold.",
         "requestBody": {
           "required": true,
@@ -4321,32 +4040,19 @@
                   },
                   "currency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "category": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "isActive": {
                     "type": "boolean"
                   },
                   "lowStockThreshold": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
+                    "type": ["integer", "null"]
                   }
                 },
-                "required": [
-                  "name",
-                  "unitPrice",
-                  "currency"
-                ],
+                "required": ["name", "unitPrice", "currency"],
                 "additionalProperties": false
               }
             }
@@ -4384,9 +4090,7 @@
         }
       },
       "get": {
-        "tags": [
-          "Products"
-        ],
+        "tags": ["Products"],
         "summary": "List the product catalog.",
         "parameters": [
           {
@@ -4433,10 +4137,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -4464,9 +4165,7 @@
     },
     "/api/v1/products/{productId}": {
       "get": {
-        "tags": [
-          "Products"
-        ],
+        "tags": ["Products"],
         "summary": "Read product details.",
         "parameters": [
           {
@@ -4510,9 +4209,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "Products"
-        ],
+        "tags": ["Products"],
         "summary": "Update catalog fields.",
         "parameters": [
           {
@@ -4574,25 +4271,16 @@
                   },
                   "currency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "category": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "isActive": {
                     "type": "boolean"
                   },
                   "lowStockThreshold": {
-                    "type": [
-                      "integer",
-                      "null"
-                    ]
+                    "type": ["integer", "null"]
                   }
                 },
                 "additionalProperties": false
@@ -4634,9 +4322,7 @@
     },
     "/api/v1/products/{productId}/archive": {
       "post": {
-        "tags": [
-          "Products"
-        ],
+        "tags": ["Products"],
         "summary": "Archive a product and preserve historical references. Returns 204.",
         "parameters": [
           {
@@ -4675,9 +4361,7 @@
     },
     "/api/v1/products/{productId}/stock-policy": {
       "patch": {
-        "tags": [
-          "Products"
-        ],
+        "tags": ["Products"],
         "summary": "Configure whether the product tracks physical stock.",
         "parameters": [
           {
@@ -4700,9 +4384,7 @@
                     "type": "boolean"
                   }
                 },
-                "required": [
-                  "tracksStock"
-                ],
+                "required": ["tracksStock"],
                 "additionalProperties": false
               }
             }
@@ -4742,9 +4424,7 @@
     },
     "/api/v1/inventory": {
       "get": {
-        "tags": [
-          "Inventory"
-        ],
+        "tags": ["Inventory"],
         "summary": "List current stock by product.",
         "parameters": [
           {
@@ -4791,10 +4471,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -4822,9 +4499,7 @@
     },
     "/api/v1/inventory/reasons": {
       "get": {
-        "tags": [
-          "Inventory"
-        ],
+        "tags": ["Inventory"],
         "summary": "List supported inventory adjustment reasons.",
         "responses": {
           "200": {
@@ -4860,9 +4535,7 @@
     },
     "/api/v1/inventory/products/{productId}": {
       "get": {
-        "tags": [
-          "Inventory"
-        ],
+        "tags": ["Inventory"],
         "summary": "Read the current stock balance for a product.",
         "parameters": [
           {
@@ -4908,9 +4581,7 @@
     },
     "/api/v1/inventory/products/{productId}/movements": {
       "get": {
-        "tags": [
-          "Inventory"
-        ],
+        "tags": ["Inventory"],
         "summary": "Read the product's stock movement history.",
         "parameters": [
           {
@@ -4958,10 +4629,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -4989,9 +4657,7 @@
     },
     "/api/v1/inventory/adjustments": {
       "post": {
-        "tags": [
-          "Inventory"
-        ],
+        "tags": ["Inventory"],
         "summary": "Record an inventory adjustment.",
         "parameters": [
           {
@@ -5018,30 +4684,23 @@
                     "type": "number",
                     "minimum": -9007199254740991,
                     "maximum": 9007199254740991,
-                    "multipleOf": 1e-06,
+                    "multipleOf": 1e-6,
                     "description": "Signed quantity change with up to 6 decimal places."
                   },
                   "reason": {
                     "type": "string"
                   },
                   "notes": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "expectedQuantity": {
                     "type": "number",
                     "minimum": 0,
                     "maximum": 9007199254740991,
-                    "multipleOf": 1e-06
+                    "multipleOf": 1e-6
                   }
                 },
-                "required": [
-                  "productId",
-                  "quantityChange",
-                  "reason"
-                ],
+                "required": ["productId", "quantityChange", "reason"],
                 "additionalProperties": false
               }
             }
@@ -5081,9 +4740,7 @@
     },
     "/api/v1/inventory/movements/{movementId}/reverse": {
       "post": {
-        "tags": [
-          "Inventory"
-        ],
+        "tags": ["Inventory"],
         "summary": "Reverse an eligible stock movement.",
         "parameters": [
           {
@@ -5118,12 +4775,10 @@
                     "type": "number",
                     "minimum": 0,
                     "maximum": 9007199254740991,
-                    "multipleOf": 1e-06
+                    "multipleOf": 1e-6
                   }
                 },
-                "required": [
-                  "notes"
-                ],
+                "required": ["notes"],
                 "additionalProperties": false
               }
             }
@@ -5163,9 +4818,7 @@
     },
     "/api/v1/expenses": {
       "post": {
-        "tags": [
-          "Expenses"
-        ],
+        "tags": ["Expenses"],
         "summary": "Record an expense with a category, amount, payment method, and date.",
         "parameters": [
           {
@@ -5201,10 +4854,7 @@
                   },
                   "currency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "date": {
                     "type": "string",
@@ -5214,16 +4864,10 @@
                     "type": "string"
                   },
                   "reference": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "notes": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   }
                 },
                 "required": [
@@ -5270,9 +4914,7 @@
         }
       },
       "get": {
-        "tags": [
-          "Expenses"
-        ],
+        "tags": ["Expenses"],
         "summary": "List expenses with filters such as dates, category, currency, and payment method.",
         "parameters": [
           {
@@ -5349,10 +4991,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -5380,9 +5019,7 @@
     },
     "/api/v1/expenses/{expenseId}": {
       "get": {
-        "tags": [
-          "Expenses"
-        ],
+        "tags": ["Expenses"],
         "summary": "Read an expense.",
         "parameters": [
           {
@@ -5428,9 +5065,7 @@
     },
     "/api/v1/reports": {
       "get": {
-        "tags": [
-          "Reports"
-        ],
+        "tags": ["Reports"],
         "summary": "Get gross invoiced sales, gross collections, expenses by category, and current inventory valuation. This operational summary preserves the existing gross reporting policy.",
         "parameters": [
           {
@@ -5486,9 +5121,7 @@
     },
     "/api/v1/reports/receivables": {
       "get": {
-        "tags": [
-          "Reports"
-        ],
+        "tags": ["Reports"],
         "summary": "Get company-wide outstanding receivables, credits, and overdue figures.",
         "responses": {
           "200": {
@@ -5524,9 +5157,7 @@
     },
     "/api/v1/reports/receivables/aging": {
       "get": {
-        "tags": [
-          "Reports"
-        ],
+        "tags": ["Reports"],
         "summary": "Group open receivables by days past due as of the current UTC date.",
         "parameters": [
           {
@@ -5572,9 +5203,7 @@
     },
     "/api/v1/auth/register": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "Register an account.",
         "security": [],
         "requestBody": {
@@ -5640,7 +5269,37 @@
             "$ref": "#/components/responses/Problem404"
           },
           "409": {
-            "$ref": "#/components/responses/Problem409"
+            "description": "Account already exists.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                },
+                "examples": {
+                  "emailExists": {
+                    "value": {
+                      "status": 409,
+                      "code": "CONFLICT",
+                      "detail": "An account with this email already exists"
+                    }
+                  },
+                  "usernameExists": {
+                    "value": {
+                      "status": 409,
+                      "code": "CONFLICT",
+                      "detail": "An account with this username already exists"
+                    }
+                  },
+                  "detailsExist": {
+                    "value": {
+                      "status": 409,
+                      "code": "CONFLICT",
+                      "detail": "An account with these details already exists"
+                    }
+                  }
+                }
+              }
+            }
           },
           "500": {
             "$ref": "#/components/responses/Problem500"
@@ -5650,9 +5309,7 @@
     },
     "/api/v1/auth/login": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "Start a session.",
         "security": [],
         "requestBody": {
@@ -5671,10 +5328,7 @@
                         "type": "string"
                       }
                     },
-                    "required": [
-                      "identifier",
-                      "password"
-                    ],
+                    "required": ["identifier", "password"],
                     "additionalProperties": false
                   },
                   {
@@ -5687,10 +5341,7 @@
                         "type": "string"
                       }
                     },
-                    "required": [
-                      "email",
-                      "password"
-                    ],
+                    "required": ["email", "password"],
                     "additionalProperties": false
                   },
                   {
@@ -5703,10 +5354,7 @@
                         "type": "string"
                       }
                     },
-                    "required": [
-                      "username",
-                      "password"
-                    ],
+                    "required": ["username", "password"],
                     "additionalProperties": false
                   }
                 ]
@@ -5779,7 +5427,7 @@
     "/api/v1/auth/email/verify": {
       "post": {
         "tags": ["Auth"],
-        "summary": "Verify an email address using its one-time code and account email or username.",
+        "summary": "Verify an email address using its one-time code or 24-hour verification link.",
         "security": [],
         "requestBody": {
           "required": true,
@@ -5790,13 +5438,23 @@
                 "oneOf": [
                   {
                     "type": "object",
-                    "properties": { "email": { "type": "string", "format": "email" }, "code": { "type": "string", "pattern": "^\\d{6}$" } },
+                    "properties": {
+                      "email": { "type": "string", "format": "email" },
+                      "code": { "type": "string", "pattern": "^\\d{6}$" },
+                      "token": {
+                        "type": "string",
+                        "description": "Single-use 24-hour link token; send instead of code and account identifier."
+                      }
+                    },
                     "required": ["email", "code"],
                     "additionalProperties": false
                   },
                   {
                     "type": "object",
-                    "properties": { "username": { "type": "string", "maxLength": 255 }, "code": { "type": "string", "pattern": "^\\d{6}$" } },
+                    "properties": {
+                      "username": { "type": "string", "maxLength": 255 },
+                      "code": { "type": "string", "pattern": "^\\d{6}$" }
+                    },
                     "required": ["username", "code"],
                     "additionalProperties": false
                   }
@@ -5808,7 +5466,17 @@
         "responses": {
           "200": {
             "description": "Email verified.",
-            "content": { "application/json": { "schema": { "type": "object", "properties": { "verified": { "type": "boolean", "const": true } }, "required": ["verified"] } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "verified": { "type": "boolean", "const": true }
+                  },
+                  "required": ["verified"]
+                }
+              }
+            }
           },
           "400": { "$ref": "#/components/responses/Problem400" },
           "401": { "$ref": "#/components/responses/Problem401" }
@@ -5827,8 +5495,22 @@
               "schema": {
                 "type": "object",
                 "oneOf": [
-                  { "type": "object", "properties": { "email": { "type": "string", "format": "email" } }, "required": ["email"], "additionalProperties": false },
-                  { "type": "object", "properties": { "username": { "type": "string", "maxLength": 255 } }, "required": ["username"], "additionalProperties": false }
+                  {
+                    "type": "object",
+                    "properties": {
+                      "email": { "type": "string", "format": "email" }
+                    },
+                    "required": ["email"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "username": { "type": "string", "maxLength": 255 }
+                    },
+                    "required": ["username"],
+                    "additionalProperties": false
+                  }
                 ]
               }
             }
@@ -5836,8 +5518,19 @@
         },
         "responses": {
           "202": {
-            "description": "Request accepted. The response does not disclose whether the address exists.",
-            "content": { "application/json": { "schema": { "type": "object", "properties": { "accepted": { "type": "boolean", "const": true }, "alreadyVerified": { "type": "boolean" } }, "required": ["accepted"] } } }
+            "description": "Request accepted. When an account is found, the verification email uses the Resend email-verification template with email, username, digits_code, and verify_link variables. The response does not disclose whether the address exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accepted": { "type": "boolean", "const": true },
+                    "alreadyVerified": { "type": "boolean" }
+                  },
+                  "required": ["accepted"]
+                }
+              }
+            }
           },
           "400": { "$ref": "#/components/responses/Problem400" },
           "500": { "$ref": "#/components/responses/Problem500" }
@@ -5846,9 +5539,7 @@
     },
     "/api/v1/auth/logout": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "Destroy the current session and clear its cookie. Returns 204.",
         "responses": {
           "204": {
@@ -5877,9 +5568,7 @@
     },
     "/api/v1/auth/session": {
       "get": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "Read the current user and active membership summary.",
         "responses": {
           "200": {
@@ -5915,9 +5604,7 @@
     },
     "/api/v1/companies": {
       "post": {
-        "tags": [
-          "Companies"
-        ],
+        "tags": ["Companies"],
         "summary": "Create a company and establish the caller's owner membership.",
         "requestBody": {
           "required": true,
@@ -5947,42 +5634,25 @@
                     ]
                   },
                   "additionalDetails": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "email": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "phoneNumber": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "address": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "invoiceFooter": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "companyName": {
                     "type": "string"
                   }
                 },
-                "required": [
-                  "companyName"
-                ],
+                "required": ["companyName"],
                 "additionalProperties": false
               }
             }
@@ -6020,9 +5690,7 @@
         }
       },
       "get": {
-        "tags": [
-          "Companies"
-        ],
+        "tags": ["Companies"],
         "summary": "List the company accessible through the active membership.",
         "responses": {
           "200": {
@@ -6042,10 +5710,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -6073,9 +5738,7 @@
     },
     "/api/v1/users/me": {
       "get": {
-        "tags": [
-          "Users"
-        ],
+        "tags": ["Users"],
         "summary": "Read the signed-in user's profile.",
         "responses": {
           "200": {
@@ -6109,9 +5772,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "Users"
-        ],
+        "tags": ["Users"],
         "summary": "Update the signed-in user's profile.",
         "requestBody": {
           "required": true,
@@ -6175,9 +5836,7 @@
     },
     "/api/v1/companies/{companyId}": {
       "get": {
-        "tags": [
-          "Companies"
-        ],
+        "tags": ["Companies"],
         "summary": "Read the active company's profile and invoice footer.",
         "parameters": [
           {
@@ -6221,9 +5880,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "Companies"
-        ],
+        "tags": ["Companies"],
         "summary": "Update company profile and invoice presentation settings.",
         "parameters": [
           {
@@ -6263,28 +5920,16 @@
                     ]
                   },
                   "email": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "phoneNumber": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "address": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "invoiceFooter": {
-                    "type": [
-                      "string",
-                      "null"
-                    ]
+                    "type": ["string", "null"]
                   },
                   "companyName": {
                     "type": "string"
@@ -6329,9 +5974,7 @@
     },
     "/api/v1/companies/{companyId}/financial-settings": {
       "get": {
-        "tags": [
-          "Companies"
-        ],
+        "tags": ["Companies"],
         "summary": "Read the company's accounting and display currency settings.",
         "parameters": [
           {
@@ -6375,9 +6018,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "Companies"
-        ],
+        "tags": ["Companies"],
         "summary": "Update eligible financial settings.",
         "parameters": [
           {
@@ -6398,26 +6039,17 @@
                 "properties": {
                   "baseCurrency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "defaultInvoiceCurrency": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "secondaryDisplayCurrency": {
                     "oneOf": [
                       {
                         "type": "string",
-                        "enum": [
-                          "USD",
-                          "LBP"
-                        ]
+                        "enum": ["USD", "LBP"]
                       },
                       {
                         "type": "null"
@@ -6428,10 +6060,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "USD",
-                        "LBP"
-                      ]
+                      "enum": ["USD", "LBP"]
                     }
                   },
                   "timezone": {
@@ -6483,9 +6112,7 @@
     },
     "/api/v1/exchange-rates": {
       "get": {
-        "tags": [
-          "Exchange Rates"
-        ],
+        "tags": ["Exchange Rates"],
         "summary": "Get the current rate or the rate effective at `?at=<timestamp>`.",
         "parameters": [
           {
@@ -6529,9 +6156,7 @@
         }
       },
       "post": {
-        "tags": [
-          "Exchange Rates"
-        ],
+        "tags": ["Exchange Rates"],
         "summary": "Record a dated exchange rate.",
         "requestBody": {
           "required": true,
@@ -6542,17 +6167,11 @@
                 "properties": {
                   "base": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "quote": {
                     "type": "string",
-                    "enum": [
-                      "USD",
-                      "LBP"
-                    ]
+                    "enum": ["USD", "LBP"]
                   },
                   "rate": {
                     "type": "string",
@@ -6563,11 +6182,7 @@
                     "format": "date-time"
                   }
                 },
-                "required": [
-                  "base",
-                  "quote",
-                  "rate"
-                ],
+                "required": ["base", "quote", "rate"],
                 "additionalProperties": false
               }
             }
@@ -6607,9 +6222,7 @@
     },
     "/api/v1/companies/{companyId}/logo": {
       "get": {
-        "tags": [
-          "Companies"
-        ],
+        "tags": ["Companies"],
         "summary": "Get the authenticated company logo",
         "description": "Returns the image uploaded for the company in the authenticated active company. Requires active company membership.",
         "parameters": [
@@ -6685,9 +6298,7 @@
         "type": "string",
         "pattern": "^(0|[1-9][0-9]{0,18})$",
         "description": "Opaque decimal string no larger than 9223372036854775807.",
-        "examples": [
-          "1542"
-        ]
+        "examples": ["1542"]
       },
       "Event": {
         "type": "object",
@@ -6715,9 +6326,7 @@
           },
           "type": {
             "type": "string",
-            "examples": [
-              "invoice.issued"
-            ]
+            "examples": ["invoice.issued"]
           },
           "resourceType": {
             "type": "string",
@@ -6740,10 +6349,7 @@
             "type": "string"
           },
           "resourceVersion": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": ["integer", "null"]
           },
           "version": {
             "type": "integer",
@@ -6751,12 +6357,7 @@
           },
           "operation": {
             "type": "string",
-            "enum": [
-              "UPSERT",
-              "INVALIDATE",
-              "DELETE",
-              "ARCHIVE"
-            ]
+            "enum": ["UPSERT", "INVALIDATE", "DELETE", "ARCHIVE"]
           },
           "occurredAt": {
             "type": "string",
@@ -6790,10 +6391,6 @@
           },
           "action": {
             "type": "string"
-          },
-          "maskedEmail": {
-            "type": "string",
-            "description": "Masked email destination for an EMAIL_NOT_VERIFIED login error."
           },
           "errors": {
             "type": "array",
@@ -6875,11 +6472,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "id",
-                  "companyName",
-                  "role"
-                ]
+                "required": ["id", "companyName", "role"]
               },
               {
                 "type": "null"
@@ -6887,49 +6480,28 @@
             ]
           }
         },
-        "required": [
-          "user",
-          "activeCompany"
-        ]
+        "required": ["user", "activeCompany"]
       },
       "Company": {
         "type": "object",
         "properties": {
           "logo": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "additionalDetails": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "email": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "phoneNumber": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "address": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "invoiceFooter": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "companyName": {
             "type": "string"
@@ -6946,10 +6518,7 @@
             "format": "date-time"
           }
         },
-        "required": [
-          "id",
-          "companyName"
-        ]
+        "required": ["id", "companyName"]
       },
       "Customer": {
         "type": "object",
@@ -6958,40 +6527,25 @@
             "type": "string"
           },
           "email": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "phone": {
             "type": "string"
           },
           "addressLine": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "city": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "id": {
             "type": "string"
           },
           "taxId": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "createdAt": {
             "type": "string",
@@ -7002,10 +6556,7 @@
             "format": "date-time"
           }
         },
-        "required": [
-          "id",
-          "name"
-        ]
+        "required": ["id", "name"]
       },
       "Product": {
         "type": "object",
@@ -7039,25 +6590,16 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "category": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "isActive": {
             "type": "boolean"
           },
           "lowStockThreshold": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": ["integer", "null"]
           },
           "id": {
             "type": "string"
@@ -7066,7 +6608,7 @@
             "type": "number",
             "minimum": 0,
             "maximum": 9007199254740991,
-            "multipleOf": 1e-06
+            "multipleOf": 1e-6
           },
           "isLowStock": {
             "type": "boolean"
@@ -7086,12 +6628,7 @@
             "format": "date-time"
           }
         },
-        "required": [
-          "id",
-          "name",
-          "unitPrice",
-          "currency"
-        ]
+        "required": ["id", "name", "unitPrice", "currency"]
       },
       "Expense": {
         "type": "object",
@@ -7105,10 +6642,7 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "date": {
             "type": "string",
@@ -7118,16 +6652,10 @@
             "type": "string"
           },
           "reference": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "id": {
             "type": "string"
@@ -7141,37 +6669,24 @@
             "format": "date-time"
           }
         },
-        "required": [
-          "id",
-          "amount",
-          "currency"
-        ]
+        "required": ["id", "amount", "currency"]
       },
       "FinanceSettings": {
         "type": "object",
         "properties": {
           "baseCurrency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "defaultInvoiceCurrency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "secondaryDisplayCurrency": {
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "USD",
-                  "LBP"
-                ]
+                "enum": ["USD", "LBP"]
               },
               {
                 "type": "null"
@@ -7182,10 +6697,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "enum": [
-                "USD",
-                "LBP"
-              ]
+              "enum": ["USD", "LBP"]
             }
           },
           "timezone": {
@@ -7206,56 +6718,32 @@
             "type": "string"
           },
           "invoiceNumber": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "status": {
             "type": "string",
-            "enum": [
-              "DRAFT",
-              "ISSUED",
-              "VOIDED"
-            ]
+            "enum": ["DRAFT", "ISSUED", "VOIDED"]
           },
           "paymentStatus": {
             "type": "string",
-            "enum": [
-              "UNPAID",
-              "PARTIALLY_PAID",
-              "PAID",
-              "CREDITED"
-            ]
+            "enum": ["UNPAID", "PARTIALLY_PAID", "PAID", "CREDITED"]
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "exchangeRate": {
-            "type": [
-              "object",
-              "null"
-            ]
+            "type": ["object", "null"]
           },
           "dates": {
             "type": "object",
             "properties": {
               "issueDate": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "format": "date"
               },
               "issuedAt": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "dueDate": {
                 "type": "string",
@@ -7274,23 +6762,14 @@
             "properties": {
               "accountingCurrency": {
                 "type": "string",
-                "enum": [
-                  "USD",
-                  "LBP"
-                ]
+                "enum": ["USD", "LBP"]
               },
               "previousBalanceAtIssue": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
               },
               "balanceAfterIssue": {
-                "type": [
-                  "string",
-                  "null"
-                ],
+                "type": ["string", "null"],
                 "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
               },
               "currentBalance": {
@@ -7305,10 +6784,7 @@
               "type": "object",
               "properties": {
                 "productId": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
+                  "type": ["string", "null"]
                 },
                 "description": {
                   "type": "string"
@@ -7326,10 +6802,7 @@
                   "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                 },
                 "discountPercent": {
-                  "type": [
-                    "string",
-                    "null"
-                  ],
+                  "type": ["string", "null"],
                   "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                 },
                 "taxPercent": {
@@ -7415,10 +6888,7 @@
                 "type": "boolean"
               }
             },
-            "required": [
-              "creditNoteCount",
-              "hasReturns"
-            ]
+            "required": ["creditNoteCount", "hasReturns"]
           },
           "version": {
             "type": "integer"
@@ -7431,17 +6901,11 @@
             "type": "string"
           },
           "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "snapshotSource": {
             "type": "string",
-            "enum": [
-              "AT_ISSUE",
-              "UNAVAILABLE"
-            ]
+            "enum": ["AT_ISSUE", "UNAVAILABLE"]
           },
           "financialSnapshot": {
             "type": "object"
@@ -7458,14 +6922,7 @@
             "format": "date-time"
           }
         },
-        "required": [
-          "id",
-          "currency",
-          "items",
-          "totals",
-          "version",
-          "canVoid"
-        ]
+        "required": ["id", "currency", "items", "totals", "version", "canVoid"]
       },
       "Payment": {
         "type": "object",
@@ -7478,10 +6935,7 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "status": {
             "type": "string"
@@ -7519,16 +6973,10 @@
             "type": "integer"
           },
           "reference": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "notes": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "paidAt": {
             "type": "string",
@@ -7539,27 +6987,18 @@
             "format": "date-time"
           },
           "accounting": {
-            "type": [
-              "object",
-              "null"
-            ],
+            "type": ["object", "null"],
             "properties": {
               "currency": {
                 "type": "string",
-                "enum": [
-                  "USD",
-                  "LBP"
-                ]
+                "enum": ["USD", "LBP"]
               },
               "amount": {
                 "type": "string",
                 "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
               },
               "exchangeRate": {
-                "type": [
-                  "object",
-                  "null"
-                ]
+                "type": ["object", "null"]
               }
             }
           }
@@ -7603,19 +7042,10 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "page",
-          "pageSize",
-          "total",
-          "totalPages",
-          "hasNextPage"
-        ]
+        "required": ["page", "pageSize", "total", "totalPages", "hasNextPage"]
       },
       "CurrentBalance": {
-        "type": [
-          "object",
-          "null"
-        ],
+        "type": ["object", "null"],
         "properties": {
           "amount": {
             "type": "string",
@@ -7623,16 +7053,10 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           }
         },
-        "required": [
-          "amount",
-          "currency"
-        ],
+        "required": ["amount", "currency"],
         "description": "Signed net ledger balance in company accounting currency. Null before ledger cutover. Zero is returned for a settled account."
       },
       "CustomerListItem": {
@@ -7647,9 +7071,7 @@
                 "$ref": "#/components/schemas/CurrentBalance"
               }
             },
-            "required": [
-              "currentBalance"
-            ]
+            "required": ["currentBalance"]
           }
         ]
       },
@@ -7666,27 +7088,18 @@
             "type": "string"
           },
           "creditNoteNumber": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "customerId": {
             "type": "string"
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "status": {
             "type": "string",
-            "enum": [
-              "DRAFT",
-              "ISSUED"
-            ]
+            "enum": ["DRAFT", "ISSUED"]
           },
           "reasonCode": {
             "type": "string"
@@ -7695,10 +7108,7 @@
             "type": "string"
           },
           "issuedAt": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "format": "date-time"
           },
           "version": {
@@ -7708,10 +7118,7 @@
             "type": "boolean"
           },
           "totals": {
-            "type": [
-              "object",
-              "null"
-            ],
+            "type": ["object", "null"],
             "properties": {
               "subtotal": {
                 "type": "string",
@@ -7801,34 +7208,22 @@
             "type": "string"
           },
           "creditNoteNumber": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "customerId": {
             "type": "string"
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "kind": {
             "type": "string",
-            "enum": [
-              "CREDIT_NOTE",
-              "INVOICE_VOID"
-            ]
+            "enum": ["CREDIT_NOTE", "INVOICE_VOID"]
           },
           "status": {
             "type": "string",
-            "enum": [
-              "DRAFT",
-              "ISSUED"
-            ]
+            "enum": ["DRAFT", "ISSUED"]
           },
           "amount": {
             "type": "string",
@@ -7878,10 +7273,7 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "status": {
             "type": "string"
@@ -7910,10 +7302,7 @@
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           },
           "reference": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "paidAt": {
             "type": "string",
@@ -7946,34 +7335,19 @@
             "type": "string"
           },
           "invoiceNumber": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "status": {
             "type": "string",
-            "enum": [
-              "DRAFT",
-              "ISSUED",
-              "VOIDED"
-            ]
+            "enum": ["DRAFT", "ISSUED", "VOIDED"]
           },
           "paymentStatus": {
             "type": "string",
-            "enum": [
-              "UNPAID",
-              "PARTIALLY_PAID",
-              "PAID",
-              "CREDITED"
-            ]
+            "enum": ["UNPAID", "PARTIALLY_PAID", "PAID", "CREDITED"]
           },
           "isOverdue": {
             "type": "boolean"
@@ -7982,10 +7356,7 @@
             "type": "string"
           },
           "issueDate": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "format": "date"
           },
           "dueDate": {
@@ -8051,51 +7422,29 @@
           },
           "invoiceCurrency": {
             "type": "string",
-            "enum": [
-              "USD",
-              "LBP"
-            ]
+            "enum": ["USD", "LBP"]
           },
           "invoiceAmount": {
             "type": "string",
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           },
           "exchangeRate": {
-            "type": [
-              "object",
-              "null"
-            ]
+            "type": ["object", "null"]
           },
           "accountingCurrency": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "enum": [
-              "USD",
-              "LBP",
-              null
-            ]
+            "type": ["string", "null"],
+            "enum": ["USD", "LBP", null]
           },
           "tenderCarryingAmount": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           },
           "receivableCarryingAmount": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           },
           "realizedFxDifference": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": ["string", "null"],
             "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
           }
         }

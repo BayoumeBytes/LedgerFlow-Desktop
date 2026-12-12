@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.app.L
+import org.bayoumebytes.ledgerflow.app.LocalArabic
 import org.bayoumebytes.ledgerflow.core.network.ApiClient
 import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.ErrorText
@@ -31,6 +32,7 @@ fun CustomerStatementRoute(customerId: String, close: () -> Unit) {
     }
     val state by presenter.state.collectAsStateWithLifecycle()
     val repository = remember { StatementRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
+    val isArabic = LocalArabic.current
     var printing by remember(customerId) { mutableStateOf(false) }
     var printError by remember(customerId) { mutableStateOf<String?>(null) }
     var previewPdf by remember(customerId) { mutableStateOf<GeneratedPdf?>(null) }
@@ -48,7 +50,7 @@ fun CustomerStatementRoute(customerId: String, close: () -> Unit) {
                         printing = true
                         printError = null
                         try {
-                            previewPdf = buildCustomerStatementPdf(repository, customerId, state.from, state.to)
+                            previewPdf = buildCustomerStatementPdf(repository, customerId, state.from, state.to, isArabic)
                         } catch (e: CancellationException) {
                             throw e
                         } catch (_: Exception) {

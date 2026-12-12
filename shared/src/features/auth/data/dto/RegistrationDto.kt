@@ -38,4 +38,7 @@ data class CreateCompanyRequest(
 data class RegisteredCompany(val id: String, val companyName: String)
 
 @Serializable
+data class CompanyListResponse(val data: List<RegisteredCompany> = emptyList())
+
+@Serializable
 internal data class CompanySetupAttempt(val companyId: String? = null)

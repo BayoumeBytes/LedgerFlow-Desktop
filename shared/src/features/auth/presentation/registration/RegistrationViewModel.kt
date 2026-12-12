@@ -7,6 +7,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
+import org.bayoumebytes.ledgerflow.core.network.userMessage
 import org.bayoumebytes.ledgerflow.features.auth.data.*
 import org.bayoumebytes.ledgerflow.features.auth.data.dto.*
 
@@ -69,7 +70,11 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
         }
     }
     fun account(value: AccountForm) { if (!state.value.busy && state.value.phase == RegistrationPhase.EDITING) mutable.value = state.value.copy(account = value, error = null) }
-    fun company(value: CompanyForm) { if (!state.value.busy && state.value.phase !in setOf(RegistrationPhase.CHECK_COMPANY, RegistrationPhase.SIGN_IN_REQUIRED)) mutable.value = state.value.copy(company = value, error = null) }
+    fun company(value: CompanyForm) {
+        if (!state.value.busy && state.value.phase !in setOf(RegistrationPhase.SIGN_IN_REQUIRED, RegistrationPhase.COMPLETE)) {
+            mutable.value = state.value.copy(company = value, error = null, phase = RegistrationPhase.COMPANY)
+        }
+    }
     fun next() {
         val error = state.value.account.validationError()
         mutable.value = state.value.copy(companyStep = error == null, error = error)
@@ -104,7 +109,12 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
                 if (state.value.phase == RegistrationPhase.EDITING) {
                     mutable.value = state.value.copy(phase = RegistrationPhase.REGISTERING)
                     val user = api.register(current.account.request())
-                    mutable.value = state.value.copy(userId = user.id, phase = RegistrationPhase.VERIFY_EMAIL, busy = false)
+                    mutable.value = state.value.copy(
+                        userId = user.id,
+                        phase = RegistrationPhase.VERIFY_EMAIL,
+                        busy = false,
+                        error = null,
+                    )
                     return@launch
                 }
                 if (state.value.phase == RegistrationPhase.VERIFY_EMAIL) return@launch
@@ -118,8 +128,8 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
                     mutable.value = state.value.copy(busy = false, error = e.message ?: "Could not create account. Try again.")
                     return@launch
                 }
-                val definiteRegistrationRejection = phase == RegistrationPhase.REGISTERING && e is ApiHttpException && e.statusCode in setOf(400, 403, 422, 429)
-                val definiteCompanyRejection = phase in setOf(RegistrationPhase.COMPANY, RegistrationPhase.CHECK_COMPANY) && e is ApiHttpException && e.statusCode in setOf(400, 403, 404, 422, 429)
+                val definiteRegistrationRejection = phase == RegistrationPhase.REGISTERING && e is ApiHttpException && e.statusCode in setOf(400, 403, 409, 422, 429)
+                val definiteCompanyRejection = phase in setOf(RegistrationPhase.COMPANY, RegistrationPhase.CHECK_COMPANY) && e is ApiHttpException && e.statusCode in setOf(400, 403, 404, 409, 422, 429)
                 val signInRequired = phase == RegistrationPhase.SIGNING_IN || phase == RegistrationPhase.REGISTERING && !definiteRegistrationRejection || e is SetupSignInRequired || e is ApiHttpException && e.statusCode == 401
                 mutable.value = state.value.copy(
                     busy = false,
@@ -127,9 +137,14 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
                     companyStep = !definiteRegistrationRejection,
                     account = state.value.account.copy(password = "", confirmation = ""),
                     error = when {
+                        phase == RegistrationPhase.REGISTERING && e is ApiHttpException && e.statusCode == 409 -> when {
+                            e.problem?.userMessage()?.contains("email", ignoreCase = true) == true -> "Email already registered"
+                            e.problem?.userMessage()?.contains("username", ignoreCase = true) == true -> "Username taken"
+                            else -> "Account with these details exists"
+                        }
                         signInRequired -> "Your account may already be created. Sign in to finish company setup."
                         e is CompanySetupUnconfirmed -> e.message
-                        e is ApiHttpException -> e.problem?.detail ?: "Could not complete setup. Check your connection and try again."
+                        e is ApiHttpException -> e.problem?.userMessage() ?: "Could not complete setup. Check your connection and try again."
                         else -> "Could not complete setup. Check your connection and try again."
                     },
                 )
@@ -148,11 +163,16 @@ class RegistrationViewModel(private val api: RegistrationGateway, existingUserId
             try {
                 api.verifyEmail(current.account.email.trim(), current.verificationCode)
                 mutable.value = state.value.copy(phase = RegistrationPhase.SIGNING_IN)
-                val identity = api.signIn(current.account.username.trim(), current.account.password)
+                val identity = api.signIn(current.account.email.trim(), current.account.password)
                 check(identity.user.id == current.userId)
                 mutable.value = state.value.copy(account = current.account.copy(password = "", confirmation = ""), phase = RegistrationPhase.COMPANY, companyStep = true, busy = false)
-            } catch (e: CancellationException) { throw e } catch (_: Exception) {
-                mutable.value = state.value.copy(busy = false, phase = RegistrationPhase.VERIFY_EMAIL, error = "The code could not be verified. Check it and try again.")
+            } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                mutable.value = state.value.copy(
+                    busy = false,
+                    phase = RegistrationPhase.VERIFY_EMAIL,
+                    error = if (e is ApiHttpException) e.problem?.userMessage() ?: "The code could not be verified. Check it and try again."
+                    else "The code could not be verified. Check it and try again.",
+                )
             }
         }
     }

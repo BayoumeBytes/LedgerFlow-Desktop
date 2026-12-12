@@ -10,12 +10,16 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.unit.*
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.app.AppName
 import org.bayoumebytes.ledgerflow.core.ui.*
+import org.jetbrains.compose.resources.painterResource
+import org.bayoumebytes.ledgerflow.resources.*
 
 @Composable
 fun LoginScreen(
@@ -44,16 +48,14 @@ fun LoginScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Surface(
-                    color = Teal,
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
-                ) {
-                    Glyph(
-                        "Invoices",
-                        Modifier.padding(10.dp).size(26.dp),
-                        androidx.compose.ui.graphics.Color.White
-                    )
-                }; Text(
+                androidx.compose.foundation.Image(
+                    painter = painterResource(Res.drawable.app_logo),
+                    contentDescription = AppName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(46.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)),
+                ); Text(
                 AppName,
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold
