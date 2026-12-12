@@ -6,6 +6,8 @@ import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
 import org.bayoumebytes.ledgerflow.features.statements.data.dto.CustomerStatementDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerBalanceDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoicePageDto
 
 class StatementRepository(private val client: HttpClient, private val baseUrl: String) {
     suspend fun getStatement(customerId: String, from: String, to: String, page: Int = 1, cutoff: String? = null): CustomerStatementDto {
@@ -20,5 +22,21 @@ class StatementRepository(private val client: HttpClient, private val baseUrl: S
         }
         response.requireApiSuccess("Could not load customer statement: HTTP ${response.status.value}")
         return response.body<CustomerStatementDto>()
+    }
+
+    suspend fun getCustomerBalance(customerId: String): CustomerBalanceDto {
+        val response = client.get("${baseUrl.trimEnd('/')}/customers/$customerId/balance")
+        response.requireApiSuccess("Could not load customer balance: HTTP ${response.status.value}")
+        return response.body<CustomerBalanceDto>()
+    }
+
+    suspend fun getCustomerInvoices(customerId: String, page: Int = 1): InvoicePageDto {
+        require(page in 1..100_000)
+        val response = client.get("${baseUrl.trimEnd('/')}/customers/$customerId/invoices") {
+            parameter("page", page)
+            parameter("pageSize", 100)
+        }
+        response.requireApiSuccess("Could not load customer invoices: HTTP ${response.status.value}")
+        return response.body<InvoicePageDto>()
     }
 }

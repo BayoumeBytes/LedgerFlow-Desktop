@@ -28,6 +28,8 @@ private val Ink = PdfColor.fromRgb(0x24364B)
 private val MutedInk = PdfColor.fromRgb(0x65758B)
 private val PaleBlue = PdfColor.fromRgb(0xEDF3F8)
 private val Rule = PdfColor.fromRgb(0xD9DEE3)
+private val StatementGreen = PdfColor.fromRgb(0x10352F)
+private val StatementStripe = PdfColor.fromRgb(0xF1F5F3)
 
 private fun money(amount: String?, currency: String?): String =
     listOfNotNull(currency?.takeIf(String::isNotBlank), amount?.takeIf(String::isNotBlank)).joinToString(" ").ifBlank { "—" }
@@ -209,28 +211,141 @@ suspend fun buildCustomerStatementPdf(
         entries += next.entries
         pagination = next.pagination
     }
+    val balanceSnapshot = repository.getCustomerBalance(customerId)
+    val invoices = mutableListOf<org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto>()
+    var invoicePage = 1
+    while (true) {
+        coroutineContext.ensureActive()
+        val result = repository.getCustomerInvoices(customerId, invoicePage)
+        invoices += result.data
+        if (!result.pagination.hasNextPage) break
+        check(invoicePage < 100_000 && invoicePage < result.pagination.totalPages) { "Customer has too many invoices to print." }
+        invoicePage++
+    }
 
+    val customerName = first.customer?.name?.takeIf(String::isNotBlank) ?: customerId
+    val periodFrom = first.period?.from ?: from
+    val periodTo = first.period?.to ?: to
+    val closing = balanceSnapshot.summary?.netBalance
+        ?: first.summary?.closingBalance ?: entries.lastOrNull()?.balance.orEmpty()
+    val totalUnpaid = balanceSnapshot.summary?.outstandingReceivables
+        ?: first.summary?.closingBalance ?: entries.lastOrNull()?.balance.orEmpty()
+    val unallocatedCredit = balanceSnapshot.summary?.unallocatedCredits ?: "0"
     val document = pdf {
-        defaultPageBreakStrategy = PageBreakStrategy.Slice
-        metadata { title = "${label("Customer statement", "كشف حساب العميل", isArabic)} ${first.customer?.name ?: customerId}" }
-        page {
-            column {
-                text(label("CUSTOMER STATEMENT", "كشف حساب العميل", isArabic)) { fontSize = 22.sp; bold = true; color = Ink }
-                text(first.customer?.name ?: "—") { fontSize = 16.sp; bold = true; color = Ink }
-                text("${label("Period", "الفترة", isArabic)}: ${first.period?.from ?: from} – ${first.period?.to ?: to}  ·  ${first.period?.timezone ?: "UTC"}") {
-                    fontSize = 10.sp; color = MutedInk
-                }
-                text("${label("Opening balance", "الرصيد الافتتاحي", isArabic)}  ${money(first.summary?.openingBalance, first.accountingCurrency)}") { fontSize = 11.sp }
-                text("${label("Total debits", "إجمالي المدين", isArabic)}  ${money(first.summary?.totalDebits, first.accountingCurrency)}") { fontSize = 11.sp }
-                text("${label("Total credits", "إجمالي الدائن", isArabic)}  ${money(first.summary?.totalCredits, first.accountingCurrency)}") { fontSize = 11.sp }
-                text(label("DATE  ·  REFERENCE / TYPE  ·  DEBIT  ·  CREDIT  ·  BALANCE", "التاريخ  ·  المرجع / النوع  ·  المدين  ·  الدائن  ·  الرصيد", isArabic)) { fontSize = 9.sp; bold = true; color = Ink }
-                entries.forEach { entry ->
-                    text("${entry.date ?: entry.effectiveAt?.substringBefore('T') ?: "—"}  ·  ${entry.reference?.takeIf(String::isNotBlank) ?: entry.description ?: entry.sourceType ?: entry.type ?: "—"}  ·  ${money(entry.debit, first.accountingCurrency)}  ·  ${money(entry.credit, first.accountingCurrency)}  ·  ${money(entry.balance, first.accountingCurrency)}") {
-                        fontSize = 9.sp
+        metadata { title = "Statement of account — $customerName" }
+        page(size = PageSize.A4) {
+            padding = Padding.all(30.dp)
+            column(spacing = 12.dp) {
+                row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
+                    column(spacing = 11.dp) {
+                        row(spacing = 7.dp) {
+                            card(background = StatementGreen, cornerRadius = 3.dp, padding = Padding.symmetric(horizontal = 8.dp, vertical = 4.dp)) {
+                                text(customerName.take(1).uppercase()) { fontSize = 10.sp; bold = true; color = PdfColor.fromRgb(0xFFFFFF) }
+                            }
+                            text("LedgerFlow") { fontSize = 10.sp; bold = true; color = Ink }
+                        }
+                        text("STATEMENT OF") { fontSize = 27.sp; bold = true; color = StatementGreen }
+                        text("ACCOUNT") { fontSize = 27.sp; bold = true; color = StatementGreen }
+                    }
+                    column(horizontalAlignment = HorizontalAlignment.End, spacing = 6.dp) {
+                        row(spacing = 14.dp) {
+                            text("STATEMENT NO.") { fontSize = 8.sp; color = MutedInk }
+                            text(customerId.takeLast(8)) { fontSize = 8.sp; bold = true; color = Ink }
+                        }
+                        row(spacing = 14.dp) {
+                            text("AS OF") { fontSize = 8.sp; color = MutedInk }
+                            text(periodTo) { fontSize = 8.sp; bold = true; color = Ink }
+                        }
+                        row(spacing = 14.dp) {
+                            text("ACCOUNT") { fontSize = 8.sp; color = MutedInk }
+                            text(customerName) { fontSize = 8.sp; bold = true; color = Ink }
+                        }
                     }
                 }
-                text("${label("Closing balance", "الرصيد الختامي", isArabic)}  ${money(first.summary?.closingBalance, first.accountingCurrency)}") {
-                    fontSize = 15.sp; bold = true; color = Ink
+                divider(color = Rule, thickness = 0.6.dp)
+                row(spacing = 24.dp) {
+                    weighted(1f) { column(spacing = 4.dp) {
+                        text("FROM") { fontSize = 8.sp; color = MutedInk }
+                        text("LedgerFlow") { fontSize = 10.sp; bold = true; color = Ink }
+                    } }
+                    weighted(1f) { column(spacing = 4.dp) {
+                        text("ACCOUNT OF") { fontSize = 8.sp; color = MutedInk }
+                        text(customerName) { fontSize = 10.sp; bold = true; color = Ink }
+                        first.customer?.id?.let { text("ID $it") { fontSize = 8.sp; color = Ink } }
+                    } }
+                }
+                table(
+                    columns = listOf(
+                        TableColumn.Weight(1f), TableColumn.Fixed(58.dp), TableColumn.Fixed(72.dp),
+                        TableColumn.Fixed(70.dp), TableColumn.Fixed(72.dp), TableColumn.Fixed(72.dp),
+                    ),
+                    border = TableBorder(color = Rule, width = 0.5.dp),
+                    cellPadding = Padding.symmetric(horizontal = 6.dp, vertical = 7.dp),
+                ) {
+                    header {
+                        cell("INVOICE") { fontSize = 7.sp; color = MutedInk }
+                        cell("INVOICE DATE") { fontSize = 7.sp; color = MutedInk }
+                        cell("DUE DATE") { fontSize = 7.sp; color = MutedInk }
+                        cell("ORIGINAL", horizontalAlignment = HorizontalAlignment.End) { fontSize = 7.sp; color = MutedInk }
+                        cell("PAID", horizontalAlignment = HorizontalAlignment.End) { fontSize = 7.sp; color = MutedInk }
+                        cell("UNPAID", horizontalAlignment = HorizontalAlignment.End) { fontSize = 7.sp; color = MutedInk }
+                    }
+                    invoices.forEachIndexed { index, invoice ->
+                        val paid = ((invoice.netTotal.toDoubleOrNull() ?: 0.0) - (invoice.amountDue.toDoubleOrNull() ?: 0.0)).coerceAtLeast(0.0)
+                        row(background = if (index % 2 == 1) StatementStripe else PdfColor.fromRgb(0xFFFFFF)) {
+                            cell(invoice.invoiceNumber ?: invoice.id.takeLast(8)) { fontSize = 8.sp; color = Ink }
+                            cell(invoice.issueDate?.takeLast(5) ?: "—") { fontSize = 8.sp; color = Ink }
+                            cell(invoice.dueDate.takeLast(5)) { fontSize = 8.sp; color = Ink }
+                            cell(money(invoice.total, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
+                            cell("${"%.2f".format(paid)} ${invoice.currency}", horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
+                            cell(money(invoice.amountDue, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
+                        }
+                    }
+                    row {
+                        cell("TOTAL UNPAID") { fontSize = 7.sp; bold = true; color = MutedInk }
+                        cell("") {}
+                        cell("") {}
+                        cell("") {}
+                        cell("") {}
+                        cell(money(totalUnpaid, balanceSnapshot.accountingCurrency ?: first.accountingCurrency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; bold = true; color = Ink }
+                    }
+                }
+                spacer(height = 8.dp)
+                row(spacing = 24.dp, horizontalArrangement = HorizontalArrangement.SpaceBetween) {
+                    weighted(1f) { column(spacing = 6.dp) {
+                        text("UNALLOCATED CREDIT") { fontSize = 7.sp; color = MutedInk }
+                        text(money(unallocatedCredit, balanceSnapshot.accountingCurrency ?: first.accountingCurrency)) { fontSize = 9.sp; color = Ink }
+                    } }
+                    box(width = 225.dp) {
+                        column(spacing = 9.dp) {
+                            row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
+                                text("TOTAL UNPAID") { fontSize = 7.sp; color = MutedInk }
+                                text(money(totalUnpaid, balanceSnapshot.accountingCurrency ?: first.accountingCurrency)) { fontSize = 8.sp; bold = true; color = Ink }
+                            }
+                            row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
+                                text("UNALLOCATED CREDIT") { fontSize = 7.sp; color = MutedInk }
+                                text("−${money(unallocatedCredit, balanceSnapshot.accountingCurrency ?: first.accountingCurrency)}") { fontSize = 8.sp; color = Ink }
+                            }
+                            card(background = StatementGreen, cornerRadius = 3.dp, padding = Padding.all(14.dp)) {
+                                column(spacing = 6.dp) {
+                                    text("BALANCE DUE") { fontSize = 7.sp; color = PdfColor.fromRgb(0xB9D0C8) }
+                                    text(money(closing, balanceSnapshot.accountingCurrency ?: first.accountingCurrency)) { fontSize = 20.sp; bold = true; color = PdfColor.fromRgb(0xFFFFFF) }
+                                    divider(color = PdfColor.fromRgb(0x42665E), thickness = 0.5.dp)
+                                    row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
+                                        text("AS OF") { fontSize = 7.sp; color = PdfColor.fromRgb(0xB9D0C8) }
+                                        text(periodTo) { fontSize = 8.sp; color = PdfColor.fromRgb(0xFFFFFF) }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                spacer(height = 12.dp)
+                divider(color = Rule, thickness = 0.6.dp)
+                row(spacing = 24.dp) {
+                    weighted(1.5f) { column(spacing = 4.dp) { text("NOTES") { fontSize = 7.sp; bold = true; color = MutedInk }; text("—") { fontSize = 8.sp; color = MutedInk } } }
+                    weighted(1.2f) { column(spacing = 4.dp) { text("REMITTANCE · QUOTE") { fontSize = 7.sp; bold = true; color = MutedInk }; text(customerName) { fontSize = 8.sp; color = MutedInk } } }
+                    weighted(1f) { column(spacing = 4.dp) { text("CONTACT") { fontSize = 7.sp; bold = true; color = MutedInk }; text("—") { fontSize = 8.sp; color = MutedInk } } }
                 }
             }
         }
