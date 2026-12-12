@@ -212,6 +212,8 @@ suspend fun buildCustomerStatementPdf(
         pagination = next.pagination
     }
     val balanceSnapshot = repository.getCustomerBalance(customerId)
+    val customerProfile = repository.getCustomerProfile(customerId)
+    val company = repository.getCompanyProfile()
     val invoices = mutableListOf<org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto>()
     var invoicePage = 1
     while (true) {
@@ -222,10 +224,25 @@ suspend fun buildCustomerStatementPdf(
         check(invoicePage < 100_000 && invoicePage < result.pagination.totalPages) { "Customer has too many invoices to print." }
         invoicePage++
     }
+    val payments = mutableListOf<PaymentListItemDto>()
+    var paymentPage = 1
+    while (true) {
+        coroutineContext.ensureActive()
+        val result = repository.getCustomerPayments(customerId, paymentPage)
+        payments += result.data.filter { it.status == null || it.status == "POSTED" }
+        if (!result.pagination.hasNextPage) break
+        check(paymentPage < 100_000 && paymentPage < result.pagination.totalPages) { "Customer has too many payments to print." }
+        paymentPage++
+    }
 
-    val customerName = first.customer?.name?.takeIf(String::isNotBlank) ?: customerId
+    val customerName = customerProfile.name?.takeIf(String::isNotBlank)
+        ?: first.customer?.name?.takeIf(String::isNotBlank) ?: "—"
     val periodFrom = first.period?.from ?: from
     val periodTo = first.period?.to ?: to
+    val paymentsInPeriod = payments.filter { payment ->
+        val date = payment.paidAt?.substringBefore('T')
+        date == null || date in periodFrom..periodTo
+    }
     val closing = balanceSnapshot.summary?.netBalance
         ?: first.summary?.closingBalance ?: entries.lastOrNull()?.balance.orEmpty()
     val totalUnpaid = balanceSnapshot.summary?.outstandingReceivables
@@ -240,9 +257,9 @@ suspend fun buildCustomerStatementPdf(
                     column(spacing = 11.dp) {
                         row(spacing = 7.dp) {
                             card(background = StatementGreen, cornerRadius = 3.dp, padding = Padding.symmetric(horizontal = 8.dp, vertical = 4.dp)) {
-                                text(customerName.take(1).uppercase()) { fontSize = 10.sp; bold = true; color = PdfColor.fromRgb(0xFFFFFF) }
+                            text(company.companyName.take(1).uppercase()) { fontSize = 10.sp; bold = true; color = PdfColor.fromRgb(0xFFFFFF) }
                             }
-                            text("LedgerFlow") { fontSize = 10.sp; bold = true; color = Ink }
+                            text(company.companyName) { fontSize = 10.sp; bold = true; color = Ink }
                         }
                         text("STATEMENT OF") { fontSize = 27.sp; bold = true; color = StatementGreen }
                         text("ACCOUNT") { fontSize = 27.sp; bold = true; color = StatementGreen }
@@ -250,7 +267,7 @@ suspend fun buildCustomerStatementPdf(
                     column(horizontalAlignment = HorizontalAlignment.End, spacing = 6.dp) {
                         row(spacing = 14.dp) {
                             text("STATEMENT NO.") { fontSize = 8.sp; color = MutedInk }
-                            text(customerId.takeLast(8)) { fontSize = 8.sp; bold = true; color = Ink }
+                            text("ST-${periodTo.filter(Char::isDigit).takeLast(4)}") { fontSize = 8.sp; bold = true; color = Ink }
                         }
                         row(spacing = 14.dp) {
                             text("AS OF") { fontSize = 8.sp; color = MutedInk }
@@ -266,12 +283,18 @@ suspend fun buildCustomerStatementPdf(
                 row(spacing = 24.dp) {
                     weighted(1f) { column(spacing = 4.dp) {
                         text("FROM") { fontSize = 8.sp; color = MutedInk }
-                        text("LedgerFlow") { fontSize = 10.sp; bold = true; color = Ink }
+                        text(company.companyName) { fontSize = 10.sp; bold = true; color = Ink }
+                        company.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                        company.phoneNumber?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                        company.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
                     } }
                     weighted(1f) { column(spacing = 4.dp) {
                         text("ACCOUNT OF") { fontSize = 8.sp; color = MutedInk }
                         text(customerName) { fontSize = 10.sp; bold = true; color = Ink }
-                        first.customer?.id?.let { text("ID $it") { fontSize = 8.sp; color = Ink } }
+                        customerProfile.addressLine?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                        customerProfile.city?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                        customerProfile.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                        customerProfile.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
                     } }
                 }
                 table(
@@ -293,7 +316,7 @@ suspend fun buildCustomerStatementPdf(
                     invoices.forEachIndexed { index, invoice ->
                         val paid = ((invoice.netTotal.toDoubleOrNull() ?: 0.0) - (invoice.amountDue.toDoubleOrNull() ?: 0.0)).coerceAtLeast(0.0)
                         row(background = if (index % 2 == 1) StatementStripe else PdfColor.fromRgb(0xFFFFFF)) {
-                            cell(invoice.invoiceNumber ?: invoice.id.takeLast(8)) { fontSize = 8.sp; color = Ink }
+                            cell(invoice.invoiceNumber ?: "—") { fontSize = 8.sp; color = Ink }
                             cell(invoice.issueDate?.takeLast(5) ?: "—") { fontSize = 8.sp; color = Ink }
                             cell(invoice.dueDate.takeLast(5)) { fontSize = 8.sp; color = Ink }
                             cell(money(invoice.total, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
@@ -308,6 +331,25 @@ suspend fun buildCustomerStatementPdf(
                         cell("") {}
                         cell("") {}
                         cell(money(totalUnpaid, balanceSnapshot.accountingCurrency ?: first.accountingCurrency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; bold = true; color = Ink }
+                    }
+                }
+                text("PAYMENT ACTIVITY") { fontSize = 8.sp; bold = true; color = MutedInk }
+                table(
+                    columns = listOf(TableColumn.Fixed(75.dp), TableColumn.Weight(1f), TableColumn.Fixed(100.dp)),
+                    border = TableBorder(color = Rule, width = 0.5.dp),
+                    cellPadding = Padding.symmetric(horizontal = 6.dp, vertical = 6.dp),
+                ) {
+                    header {
+                        cell("DATE") { fontSize = 7.sp; color = MutedInk }
+                        cell("REFERENCE") { fontSize = 7.sp; color = MutedInk }
+                        cell("PAID", horizontalAlignment = HorizontalAlignment.End) { fontSize = 7.sp; color = MutedInk }
+                    }
+                    paymentsInPeriod.forEachIndexed { index, payment ->
+                        row(background = if (index % 2 == 1) StatementStripe else PdfColor.fromRgb(0xFFFFFF)) {
+                            cell(payment.paidAt?.substringBefore('T') ?: "—") { fontSize = 8.sp; color = Ink }
+                            cell(payment.reference?.takeIf(String::isNotBlank) ?: payment.paymentMethod ?: "Payment") { fontSize = 8.sp; color = Ink }
+                            cell(money(payment.amount, payment.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
+                        }
                     }
                 }
                 spacer(height = 8.dp)
@@ -343,9 +385,9 @@ suspend fun buildCustomerStatementPdf(
                 spacer(height = 12.dp)
                 divider(color = Rule, thickness = 0.6.dp)
                 row(spacing = 24.dp) {
-                    weighted(1.5f) { column(spacing = 4.dp) { text("NOTES") { fontSize = 7.sp; bold = true; color = MutedInk }; text("—") { fontSize = 8.sp; color = MutedInk } } }
+                    weighted(1.5f) { column(spacing = 4.dp) { text("NOTES") { fontSize = 7.sp; bold = true; color = MutedInk }; text(company.invoiceFooter?.takeIf(String::isNotBlank) ?: "—") { fontSize = 8.sp; color = MutedInk } } }
                     weighted(1.2f) { column(spacing = 4.dp) { text("REMITTANCE · QUOTE") { fontSize = 7.sp; bold = true; color = MutedInk }; text(customerName) { fontSize = 8.sp; color = MutedInk } } }
-                    weighted(1f) { column(spacing = 4.dp) { text("CONTACT") { fontSize = 7.sp; bold = true; color = MutedInk }; text("—") { fontSize = 8.sp; color = MutedInk } } }
+                    weighted(1f) { column(spacing = 4.dp) { text("CONTACT") { fontSize = 7.sp; bold = true; color = MutedInk }; text(company.email ?: company.phoneNumber ?: "—") { fontSize = 8.sp; color = MutedInk } } }
                 }
             }
         }
@@ -354,6 +396,6 @@ suspend fun buildCustomerStatementPdf(
     return GeneratedPdf(
         bytes = document.toByteArray(),
         title = title,
-        fileName = "statement-${safeFilePart(customerId)}-$from-$to.pdf",
+        fileName = "statement-${safeFilePart(customerName)}-$from-$to.pdf",
     )
 }

@@ -8,6 +8,10 @@ import org.bayoumebytes.ledgerflow.core.network.requireApiSuccess
 import org.bayoumebytes.ledgerflow.features.statements.data.dto.CustomerStatementDto
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerBalanceDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoicePageDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentPageDto
+import org.bayoumebytes.ledgerflow.features.settings.data.dto.CompanyProfileDto
+import kotlinx.serialization.Serializable
 
 class StatementRepository(private val client: HttpClient, private val baseUrl: String) {
     suspend fun getStatement(customerId: String, from: String, to: String, page: Int = 1, cutoff: String? = null): CustomerStatementDto {
@@ -39,4 +43,30 @@ class StatementRepository(private val client: HttpClient, private val baseUrl: S
         response.requireApiSuccess("Could not load customer invoices: HTTP ${response.status.value}")
         return response.body<InvoicePageDto>()
     }
+
+    suspend fun getCustomerProfile(customerId: String): CustomerDto {
+        val response = client.get("${baseUrl.trimEnd('/')}/customers/$customerId")
+        response.requireApiSuccess("Could not load customer details: HTTP ${response.status.value}")
+        return response.body<CustomerDto>()
+    }
+
+    suspend fun getCustomerPayments(customerId: String, page: Int = 1): PaymentPageDto {
+        require(page in 1..100_000)
+        val response = client.get("${baseUrl.trimEnd('/')}/customers/$customerId/payments") {
+            parameter("page", page)
+            parameter("pageSize", 100)
+        }
+        response.requireApiSuccess("Could not load customer payments: HTTP ${response.status.value}")
+        return response.body<PaymentPageDto>()
+    }
+
+    suspend fun getCompanyProfile(): CompanyProfileDto {
+        val response = client.get("${baseUrl.trimEnd('/')}/companies")
+        response.requireApiSuccess("Could not load company details: HTTP ${response.status.value}")
+        return response.body<CompanyProfilesResponse>().data.firstOrNull()
+            ?: error("No company profile is available for the active account.")
+    }
 }
+
+@Serializable
+private data class CompanyProfilesResponse(val data: List<CompanyProfileDto> = emptyList())
