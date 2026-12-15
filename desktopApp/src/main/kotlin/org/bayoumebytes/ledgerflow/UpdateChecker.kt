@@ -45,7 +45,7 @@ class UpdateChecker(
      * Opens [url] in the system's default browser.
      */
     fun openBrowser(url: String) {
-        if (Desktop.isDesktopSupported && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+        if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
             try {
                 Desktop.getDesktop().browse(URI(url))
             } catch (e: Exception) {

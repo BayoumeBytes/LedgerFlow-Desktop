@@ -16,10 +16,10 @@ fun main() = application {
     FileKit.init(appId = "org.bayoumebytes.ledgerflow")
 
     val checker = remember { UpdateChecker(checkUrl = "https://your-server.com/api/desktop/update") }
-    var updateInfo by remember { mutableStateOf<UpdateInfo?>(null) }
+    val updateInfoState = remember { mutableStateOf<UpdateInfo?>(null) }
 
     LaunchedEffect(Unit) {
-        updateInfo = checker.checkForUpdates()
+        updateInfoState.value = checker.checkForUpdates()
     }
 
     Window(
@@ -32,11 +32,12 @@ fun main() = application {
         ),
     ) {
         App()
+        val updateInfo = updateInfoState.value
         if (updateInfo != null) {
             UpdateDialog(
-                updateInfo = updateInfo!!,
-                onDismiss = { updateInfo = null },
-                onDownload = { checker.openBrowser(updateInfo!!.downloadUrl) }
+                updateInfo = updateInfo,
+                onDismiss = { updateInfoState.value = null },
+                onDownload = { checker.openBrowser(updateInfo.downloadUrl) }
             )
         }
     }

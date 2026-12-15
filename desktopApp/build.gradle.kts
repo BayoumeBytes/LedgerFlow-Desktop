@@ -51,7 +51,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.logback.classic)
     implementation(libs.filekit.dialogs.compose)
-    implementation("org.jetbrains.compose.ui:ui:1.13.0")
+    implementation(libs.compose.ui)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.foundation.layout)
     testImplementation(kotlin("test-junit5"))
 }
 
@@ -73,22 +75,6 @@ compose.desktop {
             targetFormats(TargetFormat.Rpm, TargetFormat.Msi, TargetFormat.Dmg,TargetFormat.Deb,TargetFormat.AppImage)
             packageName = "LedgerFlow"
             packageVersion = providers.gradleProperty("app.version").get()
-
-            jre {
-                modules = listOf(
-                    "java.base",
-                    "java.desktop",
-                    "java.logging",
-                    "java.management",
-                    "java.naming",
-                    "java.net.http",
-                    "java.security.jgss",
-                    "java.security.sasl",
-                    "java.sql",
-                    "java.transaction.xa",
-                    "java.xml",
-                )
-            }
 
             windows {
                 shortcut = true
