@@ -17,11 +17,14 @@ jobs:
       with:
           cache-provider: basic
 
-    - name: Build for Linux
+    - name: Install FUSE (required for AppImage)
+      run: sudo apt-get update && sudo apt-get install -y libfuse2
+
+    - name: Build for Linux (AppImage)
       run: ./gradlew :desktopApp:packageReleaseAppImage
 
     - uses: actions/upload-artifact@v7
       with:
           name: linuxApp
-          path: desktopApp/build/compose/jars/*.jar
+          path: desktopApp/build/compose/binaries/main/release/*.AppImage
           if-no-files-found: error
