@@ -18,7 +18,7 @@ jobs:
           cache-provider: basic
 
     - name: Build for Linux
-      run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
+      run: ./gradlew :desktopApp:packageReleaseAppImage
 
     - uses: actions/upload-artifact@v7
       with:
