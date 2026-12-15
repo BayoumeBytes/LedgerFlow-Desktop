@@ -72,11 +72,11 @@ kotlin {
             dependencies {
                 // Compose
                 implementation("org.jetbrains.compose.hot-reload:hot-reload-runtime-api:1.3.0")
-                 implementation("org.jetbrains.compose.runtime:runtime")
-implementation("org.jetbrains.compose.foundation:foundation")
-implementation("org.jetbrains.compose.material3:material3:1.13.0")
-implementation("org.jetbrains.compose.ui:ui")
-implementation("org.jetbrains.compose.components:components-resources:1.13.0")
+                implementation("org.jetbrains.compose.runtime:runtime")
+                implementation("org.jetbrains.compose.foundation:foundation")
+                implementation("org.jetbrains.compose.material3:material3:1.13.0")
+                implementation("org.jetbrains.compose.ui:ui")
+                implementation("org.jetbrains.compose.components:components-resources:1.13.0")
 // Navigation and lifecycle
                 implementation(libs.androidx.navigation.compose)
                 implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -121,6 +121,7 @@ implementation("org.jetbrains.compose.components:components-resources:1.13.0")
 
             dependencies {
                 implementation(libs.ktor.client.okhttp)
+                
             }
         }
 
@@ -136,6 +137,8 @@ implementation("org.jetbrains.compose.components:components-resources:1.13.0")
                 // Desktop keyring integration
                 implementation("com.github.javakeyring:java-keyring:1.0.4")
                 implementation("de.swiesend:secret-service:3.0.0-alpha")
+
+                
             }
         }
 
