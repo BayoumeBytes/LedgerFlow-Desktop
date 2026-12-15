@@ -1,6 +1,6 @@
 name: Package for Windows
 
-on: [ workflow_dispatch]
+on: [workflow_dispatch]
 
 jobs:
   build-desktop:
@@ -20,11 +20,19 @@ jobs:
       with:
           cache-provider: basic
 
-    - name: Build for Windows
-      run: ./gradlew :desktopApp:packageReleaseMsi
+    - name: Install Inno Setup
+      run: choco install innosetup -y
+
+    - name: Build distributable
+      run: ./gradlew :desktopApp:createReleaseDistributable
+
+    - name: Compile installer
+      run: |
+        New-Item -ItemType Directory -Force -Path installer/output
+        & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer/setup.iss
 
     - uses: actions/upload-artifact@v7
       with:
-          name: desktopApp
-          path: desktopApp/build/compose/binaries/main-release/msi
+          name: windowsApp
+          path: installer/output/LedgerFlow-Setup-*.exe
           if-no-files-found: error
