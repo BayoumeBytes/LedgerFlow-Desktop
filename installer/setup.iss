@@ -6,7 +6,7 @@ DefaultDirName={pf}\LedgerFlow
 DefaultGroupName=LedgerFlow
 AllowNoIcons=yes
 Uninstallable=yes
-OutputDir=installer/output
+OutputDir=output
 OutputBaseFilename=LedgerFlow-Setup-1.0.2
 
 [Files]
