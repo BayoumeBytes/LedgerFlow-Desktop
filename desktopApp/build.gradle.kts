@@ -53,6 +53,11 @@ dependencies {
     implementation(libs.filekit.dialogs.compose)
     implementation("org.jetbrains.compose.ui:ui:1.13.0")
     testImplementation(kotlin("test-junit5"))
+
+    implementation("com.pavi2410.kmp-app-updater:core:0.1.0")
+    implementation("com.pavi2410.kmp-app-updater:compose-ui:0.1.0")
+
+    implementation("com.github.gerduree:bsdiff-kotlin:1.0.0")
 }
 
 tasks.test {

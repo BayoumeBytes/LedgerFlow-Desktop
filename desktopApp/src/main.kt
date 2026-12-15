@@ -1,13 +1,13 @@
 package org.bayoumebytes.ledgerflow
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.WindowPlacement
+import androidx.compose.ui.window.application
+import androidx.compose.ui.window.rememberWindowState
+import io.github.vinceglb.filekit.FileKit
 import org.bayoumebytes.ledgerflow.app.App
 import org.bayoumebytes.ledgerflow.app.AppName
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.WindowPlacement
-import androidx.compose.ui.window.rememberWindowState
-import androidx.compose.ui.window.Window
-import androidx.compose.ui.window.application
-import io.github.vinceglb.filekit.FileKit
 
 fun main() = application {
     FileKit.init(appId = "org.bayoumebytes.ledgerflow")
