@@ -74,6 +74,22 @@ compose.desktop {
             packageName = "LedgerFlow"
             packageVersion = providers.gradleProperty("app.version").get()
 
+            jre {
+                modules = listOf(
+                    "java.base",
+                    "java.desktop",
+                    "java.logging",
+                    "java.management",
+                    "java.naming",
+                    "java.net.http",
+                    "java.security.jgss",
+                    "java.security.sasl",
+                    "java.sql",
+                    "java.transaction.xa",
+                    "java.xml",
+                )
+            }
+
             windows {
                 shortcut = true
                 menu = true
