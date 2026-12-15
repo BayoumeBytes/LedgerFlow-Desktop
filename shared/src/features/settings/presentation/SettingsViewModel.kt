@@ -14,7 +14,11 @@ import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateCompanyProfi
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateFinanceSettingsRequest
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.UpdateUserProfileRequest
 
-class SettingsViewModel(private val repository: SettingsRepository) : ViewModel() {
+class SettingsViewModel(
+    private val repository: SettingsRepository,
+    private val updateChecker: UpdateChecker,
+    private val currentVersion: String,
+) : ViewModel() {
     private val mutableState = MutableStateFlow(SettingsState())
     val state = mutableState.asStateFlow()
     private var initializedCompany: String? = null
@@ -156,6 +160,43 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
                 )
             }
         }
+    }
+
+    fun checkForUpdates() {
+        val current = mutableState.value
+        if (current.updateChecking) return
+        mutableState.value = current.copy(updateChecking = true, updateError = null, updateInfo = null)
+        viewModelScope.launch {
+            try {
+                val info = updateChecker.checkForUpdates()
+                if (info != null) {
+                    mutableState.value = mutableState.value.copy(
+                        updateChecking = false,
+                        updateInfo = info,
+                    )
+                } else {
+                    mutableState.value = mutableState.value.copy(updateChecking = false)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                mutableState.value = mutableState.value.copy(
+                    updateChecking = false,
+                    updateError = "Could not check for updates: ${e.detail()}",
+                )
+            }
+        }
+    }
+
+    fun openDownload() {
+        val url = mutableState.value.updateInfo?.downloadUrl
+        if (url != null) {
+            updateChecker.openBrowser(url)
+        }
+    }
+
+    fun dismissUpdate() {
+        mutableState.value = mutableState.value.copy(updateInfo = null, updateError = null)
     }
 }
 

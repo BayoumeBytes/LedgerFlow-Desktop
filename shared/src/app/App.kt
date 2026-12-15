@@ -49,6 +49,7 @@ import org.bayoumebytes.ledgerflow.features.expenses.data.ExpenseRepository
 import org.bayoumebytes.ledgerflow.features.expenses.presentation.list.ExpensesViewModel
 import org.bayoumebytes.ledgerflow.features.settings.data.SettingsRepository
 import org.bayoumebytes.ledgerflow.features.settings.presentation.SettingsViewModel
+import org.bayoumebytes.ledgerflow.features.settings.presentation.createUpdateChecker
 
 private data class EmailVerificationUiState(
     val email: String,
@@ -116,7 +117,11 @@ fun App() {
     }
     val metricsState by metricsVm.state.collectAsStateWithLifecycle()
     val settingsVm: SettingsViewModel = viewModel(key = "settings:${identityKey ?: "signed-out"}") {
-        SettingsViewModel(SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+        SettingsViewModel(
+            SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
+            createUpdateChecker("https://api.example.com/updates", "1.0.0"),
+            "1.0.0",
+        )
     }
     val settingsState by settingsVm.state.collectAsStateWithLifecycle()
 

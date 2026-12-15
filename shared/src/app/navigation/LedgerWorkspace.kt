@@ -466,6 +466,7 @@ fun LedgerWorkspace(
                                                     settings = settingsState,
                                                     settingsVm = settingsVm,
                                                     logout = logout,
+                                                    currentVersion = "1.0.0",
                                                     profile = route == "Profile",
                                                 )
                                             }

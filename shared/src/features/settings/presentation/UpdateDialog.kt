@@ -1,16 +1,17 @@
-package updater
+package org.bayoumebytes.ledgerflow.features.settings.presentation
 
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import jdk.internal.org.commonmark.node.Text
-import org.bayoumebytes.ledgerflow.updater.UpdateInfo
 
 @Composable
 fun UpdateDialog(
     updateInfo: UpdateInfo,
+    currentVersion: String,
     onDismiss: () -> Unit,
     onDownload: () -> Unit
 ) {
-    
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = "Update available") },

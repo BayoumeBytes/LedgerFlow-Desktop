@@ -21,4 +21,7 @@ data class SettingsState(
     val logoBytes: ByteArray? = null,
     val financeSaving: Boolean = false,
     val message: String? = null,
+    val updateInfo: UpdateInfo? = null,
+    val updateChecking: Boolean = false,
+    val updateError: String? = null,
 )

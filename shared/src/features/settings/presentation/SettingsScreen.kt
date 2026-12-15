@@ -45,89 +45,121 @@ fun SettingsScreen(
     settings: SettingsState,
     settingsVm: SettingsViewModel,
     logout: () -> Unit,
+    currentVersion: String = "1.0.0",
     profile: Boolean = false,
 ) {
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(if (LocalCompact.current) 18.dp else 30.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp),
-    ) {
-        item {
-            if (profile) Heading("Profile", "Your account details.")
-            else Heading("Settings", "Company and financial preferences.")
-        }
-        settings.message?.let { message ->
+    var showUpdateDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(settings.updateInfo) {
+        showUpdateDialog = settings.updateInfo != null
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        LazyColumn(
+            Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(if (LocalCompact.current) 18.dp else 30.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
             item {
-                Text(L(message), color = MaterialTheme.colorScheme.primary, fontSize = 12.sp)
+                if (profile) Heading("Profile", "Your account details.")
+                else Heading("Settings", "Company and financial preferences.")
             }
-        }
-        if (settings.loading && settings.user == null && settings.company == null) {
-            item {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    CircularProgressIndicator()
-                    Spacer(Modifier.width(12.dp))
-                    Text(L("Loading settings…"), color = Muted, fontSize = 12.sp)
-                }
-            }
-        }
-        settings.error?.let { error ->
-            item {
-                Panel {
-                    ErrorText(error)
-                    Action("Retry", settingsVm::retry, primary = false)
-                }
-            }
-        }
-        if (profile) {
-            settings.user?.let { user ->
+            settings.message?.let { message ->
                 item {
-                    UserProfilePanel(user, settings, settingsVm)
+                    Text(L(message), color = MaterialTheme.colorScheme.primary, fontSize = 12.sp)
                 }
             }
-        } else {
-            settings.company?.let { company ->
+            if (settings.loading && settings.user == null && settings.company == null) {
                 item {
-                    CompanyProfilePanel(company, settings, settingsVm)
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        CircularProgressIndicator()
+                        Spacer(Modifier.width(12.dp))
+                        Text(L("Loading settings…"), color = Muted, fontSize = 12.sp)
+                    }
                 }
             }
-            settings.finance?.let { finance ->
+            settings.error?.let { error ->
                 item {
-                    FinanceSettingsPanel(finance, settings, settingsVm)
+                    Panel {
+                        ErrorText(error)
+                        Action("Retry", settingsVm::retry, primary = false)
+                    }
                 }
             }
-            item {
-                Panel {
-                    SectionLabel("Appearance & language")
-                    SelectField(
-                        "Language",
-                        if (appearance.arabic) "العربية" else "English",
-                        listOf("English", "العربية"),
-                        { setArabic(it == 1) },
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    SelectField(
-                        "Theme",
-                        appearance.theme.name,
-                        ThemeChoice.entries.map { it.name },
-                        { setTheme(ThemeChoice.entries[it]) },
-                    )
-                    Text(
-                        L("Appearance preferences are saved on this device."),
-                        Modifier.padding(top = 8.dp),
-                        fontSize = 11.sp,
-                        color = Muted,
-                    )
+            if (profile) {
+                settings.user?.let { user ->
+                    item {
+                        UserProfilePanel(user, settings, settingsVm)
+                    }
+                }
+            } else {
+                settings.company?.let { company ->
+                    item {
+                        CompanyProfilePanel(company, settings, settingsVm)
+                    }
+                }
+                settings.finance?.let { finance ->
+                    item {
+                        FinanceSettingsPanel(finance, settings, settingsVm)
+                    }
+                }
+                item {
+                    Panel {
+                        SectionLabel("Appearance & language")
+                        SelectField(
+                            "Language",
+                            if (appearance.arabic) "العربية" else "English",
+                            listOf("English", "العربية"),
+                            { setArabic(it == 1) },
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        SelectField(
+                            "Theme",
+                            appearance.theme.name,
+                            ThemeChoice.entries.map { it.name },
+                            { setTheme(ThemeChoice.entries[it]) },
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        Action("Check for updates", { settingsVm.checkForUpdates() }, enabled = !settings.updateChecking)
+                        settings.updateError?.let { error ->
+                            Spacer(Modifier.height(8.dp))
+                            ErrorText(error)
+                        }
+                        settings.updateInfo?.let { info ->
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                "Version ${info.version} available. You're on $currentVersion.",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        Text(
+                            L("Appearance preferences are saved on this device."),
+                            Modifier.padding(top = 8.dp),
+                            fontSize = 11.sp,
+                            color = Muted,
+                        )
+                    }
+                }
+                item {
+                    Panel {
+                        Action("Log out", logout, primary = false)
+                    }
                 }
             }
-            item {
-                Panel {
-                    Action("Log out", logout, primary = false)
-                }
-            }
+        }
+
+        if (showUpdateDialog && settings.updateInfo != null) {
+            UpdateDialog(
+                updateInfo = settings.updateInfo,
+                currentVersion = currentVersion,
+                onDismiss = { showUpdateDialog = false; settingsVm.dismissUpdate() },
+                onDownload = { showUpdateDialog = false; settingsVm.openDownload() },
+            )
         }
     }
 }
