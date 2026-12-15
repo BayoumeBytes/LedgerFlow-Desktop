@@ -1,6 +1,5 @@
 package org.bayoumebytes.ledgerflow
 
-import java.awt.Desktop
 import java.net.URI
 import java.net.URL
 import kotlinx.coroutines.Dispatchers
@@ -42,15 +41,20 @@ class UpdateChecker(
     }
 
     /**
-     * Opens [url] in the system's default browser.
+     * Opens [url] in the system's default browser using a platform command.
+     * Avoids java.awt.Desktop so no extra JRE modules are required.
      */
     fun openBrowser(url: String) {
-        if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
-            try {
-                Desktop.getDesktop().browse(URI(url))
-            } catch (e: Exception) {
-                // Best effort; ignore if browser can't be launched
+        try {
+            val os = System.getProperty("os.name").lowercase()
+            val command = when {
+                os.contains("win") -> arrayOf("rundll32", "url.dll,FileProtocolHandler", url)
+                os.contains("mac") -> arrayOf("open", url)
+                else -> arrayOf("xdg-open", url)
             }
+            Runtime.getRuntime().exec(command)
+        } catch (e: Exception) {
+            // Best effort; ignore if browser can't be launched
         }
     }
 

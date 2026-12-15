@@ -13,8 +13,8 @@ OutputBaseFilename=LedgerFlow-Setup-1.0.2
 Source: "..\desktopApp\build\compose\binaries\main-release\app\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\LedgerFlow"; Filename: "{app}\LedgerFlow.exe"
+Name: "{group}\LedgerFlow"; Filename: "{app}\Ledgerflow\LedgerFlow.exe"
 Name: "{group}\Uninstall LedgerFlow"; Filename: "{uninstallexe}"
 
 [Run]
-Filename: "{app}\LedgerFlow.exe"; Description: "Launch LedgerFlow"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Ledgerflow\LedgerFlow.exe"; Description: "Launch LedgerFlow"; Flags: nowait postinstall skipifsilent
