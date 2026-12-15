@@ -1,6 +1,6 @@
 name: Package for Linux
 
-on: [pull_request, workflow_dispatch]
+on: [ workflow_dispatch]
 
 jobs:
   build-linux:

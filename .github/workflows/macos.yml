@@ -1,6 +1,6 @@
 name: Package for iOS
 
-on: [pull_request, workflow_dispatch]
+on: [ workflow_dispatch]
 
 jobs:
   build-ios:
