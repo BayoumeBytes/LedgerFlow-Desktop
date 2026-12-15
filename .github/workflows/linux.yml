@@ -1,9 +1,9 @@
-name: Package for Linux and Android
+name: Package for Linux
 
 on: [pull_request, workflow_dispatch]
 
 jobs:
-  build-linux-and-android:
+  build-linux:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
@@ -12,10 +12,6 @@ jobs:
       with:
           distribution: microsoft
           java-version: '25'
-
-    - uses: android-actions/setup-android@v4
-      with:
-          packages: ''
 
     - uses: gradle/actions/setup-gradle@v6
       with:
@@ -28,13 +24,4 @@ jobs:
       with:
           name: linuxApp
           path: desktopApp/build/compose/jars/*.jar
-          if-no-files-found: error
-
-    - name: Build for Android
-      run: ./gradlew :androidApp:packageRelease
-
-    - uses: actions/upload-artifact@v7
-      with:
-          name: androidApp
-          path: androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk
           if-no-files-found: error
