@@ -56,8 +56,6 @@ dependencies {
 
     implementation("com.pavi2410.kmp-app-updater:core:0.1.0")
     implementation("com.pavi2410.kmp-app-updater:compose-ui:0.1.0")
-
-    implementation("com.github.gerduree:bsdiff-kotlin:1.0.0")
 }
 
 tasks.test {
