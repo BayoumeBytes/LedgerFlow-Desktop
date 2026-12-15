@@ -1,5 +1,5 @@
 [Setup]
-AppId={8e05bf1d-941a-40d7-adf3-f7aba3850915}
+AppId={{8e05bf1d-941a-40d7-adf3-f7aba3850915}}
 AppName=LedgerFlow
 AppVersion=1.0.2
 DefaultDirName={pf}\LedgerFlow
