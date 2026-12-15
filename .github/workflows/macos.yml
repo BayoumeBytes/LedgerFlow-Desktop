@@ -1,4 +1,4 @@
-name: Package for ios
+name: Package for iOS
 
 on: [pull_request, workflow_dispatch]
 
@@ -6,27 +6,39 @@ jobs:
   build-ios:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
-      - name: Build unsigned iOS app
-        run: |
-          xcodebuild \
-            -project iosApp/module.xcodeproj \
-            -scheme app \
-            -configuration Debug \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath build/ios-derived \
-            CODE_SIGNING_ALLOWED=NO \
-            build
+    - uses: actions/setup-java@v6
+      with:
+          distribution: temurin
+          java-version: '25'
 
-      - name: Create unsigned IPA
-        run: |
-          mkdir -p build/ipa/Payload
-          ditto build/ios-derived/Build/Products/Debug-iphoneos/LedgerFlow.app build/ipa/Payload/LedgerFlow.app
-          (cd build/ipa && zip -r ../LedgerFlow-unsigned.ipa Payload)
+    - uses: gradle/actions/setup-gradle@v6
+      with:
+        cache-provider: basic
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
+    - name: Build unsigned iOS app
+      run: |
+        chmod +x gradlew
+        xcodebuild \
+        -project iosApp/module.xcodeproj \
+        -scheme app \
+        -configuration Debug \
+        -destination 'generic/platform=iOS' \
+        -derivedDataPath build/ios-derived \
+        CODE_SIGNING_ALLOWED=NO \
+        build
+
+    - name: Create unsigned IPA
+      run: |
+        APP=$(find build/ios-derived/Build/Products/Debug-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
+        test -n "$APP"
+        mkdir -p build/ipa/Payload
+        ditto "$APP" "build/ipa/Payload/$(basename "$APP")"
+        (cd build/ipa && zip -ry ../LedgerFlow-unsigned.ipa Payload)
+
+    - uses: actions/upload-artifact@v7
+      with:
           name: iosApp-unsigned-ipa
           path: build/LedgerFlow-unsigned.ipa
+          if-no-files-found: error

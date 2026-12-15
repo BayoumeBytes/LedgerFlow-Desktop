@@ -72,7 +72,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Rpm, TargetFormat.Msi, TargetFormat.Dmg,TargetFormat.Deb,TargetFormat.AppImage)
             packageName = "LedgerFlow"
-            packageVersion = "1.0"
+            packageVersion = providers.gradleProperty("app.version").get()
 
             windows {
                 shortcut = true
