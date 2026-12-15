@@ -79,6 +79,11 @@ compose.desktop {
                 menu = true
                 menuGroup = "LedgerFlow"
                 iconFile.set(project.file("resources/icons/ledgerflow.ico"))
+                upgradeCode = "8e05bf1d-941a-40d7-adf3-f7aba3850915"
+                productCode = "ae214607-2f54-4a01-916b-55449c2d1aa3"
+                majorUpgrade {
+                    allowSameVersionUpgrades = true
+                }
             }
 
             linux {
