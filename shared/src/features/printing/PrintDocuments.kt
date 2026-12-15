@@ -21,6 +21,8 @@ import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentListItemDto
 import org.bayoumebytes.ledgerflow.features.statements.data.StatementRepository
 import kotlinx.coroutines.ensureActive
 import kotlin.coroutines.coroutineContext
+import kotlin.math.roundToLong
+import kotlin.math.abs
 
 data class GeneratedPdf(val bytes: ByteArray, val title: String, val fileName: String)
 
@@ -31,6 +33,13 @@ private val Rule = PdfColor.fromRgb(0xD9DEE3)
 private val StatementGreen = PdfColor.fromRgb(0x10352F)
 private val StatementStripe = PdfColor.fromRgb(0xF1F5F3)
 
+
+fun Double.format2(): String {
+    val cents = (this * 100).roundToLong()
+    val sign = if (cents < 0) "-" else ""
+    val absCents = abs(cents)
+    return "$sign${absCents / 100}.${(absCents % 100).toString().padStart(2, '0')}"
+}
 private fun money(amount: String?, currency: String?): String =
     listOfNotNull(currency?.takeIf(String::isNotBlank), amount?.takeIf(String::isNotBlank)).joinToString(" ").ifBlank { "—" }
 
@@ -190,6 +199,8 @@ suspend fun buildInvoicePdf(
     )
 }
 
+
+
 suspend fun buildCustomerStatementPdf(
     repository: StatementRepository,
     customerId: String,
@@ -320,7 +331,7 @@ suspend fun buildCustomerStatementPdf(
                             cell(invoice.issueDate?.takeLast(5) ?: "—") { fontSize = 8.sp; color = Ink }
                             cell(invoice.dueDate.takeLast(5)) { fontSize = 8.sp; color = Ink }
                             cell(money(invoice.total, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
-                            cell("${"%.2f".format(paid)} ${invoice.currency}", horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
+                            cell("${paid.format2()} ${invoice.currency}", horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
                             cell(money(invoice.amountDue, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
                         }
                     }

@@ -9,24 +9,22 @@ jobs:
     - name: Enable Git long paths
       run: git config --global core.longpaths true
 
-    - uses: actions/checkout@v6
-      with:
-        repository: BayoumeBytes/LedgerFlow-Desktop
-        token: ${{ secrets.GITHUB_TOKEN }}
-        lfs: false
+    - uses: actions/checkout@v7
 
-    - name: Set up JDK 25
-      uses: actions/setup-java@v5
+    - uses: actions/setup-java@v6
       with:
-        distribution: 'microsoft'
-        java-version: '25'
+          distribution: microsoft
+          java-version: '25'
 
-    - name: Build for windows
+    - uses: gradle/actions/setup-gradle@v6
+      with:
+          cache-provider: basic
+
+    - name: Build for Windows
       run: ./gradlew :desktopApp:packageReleaseMsi
 
-    - name: Upload artifact
-      uses: actions/upload-artifact@v6
+    - uses: actions/upload-artifact@v7
       with:
           name: desktopApp
           path: desktopApp/build/compose/binaries/main-release/msi
-
+          if-no-files-found: error

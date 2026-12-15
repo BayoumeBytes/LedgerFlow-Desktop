@@ -20,8 +20,8 @@ android {
         applicationId = "org.bayoumebytes.ledgerflow"
         minSdk = 30
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = providers.gradleProperty("app.versionCode").get().toInt()
+        versionName = providers.gradleProperty("app.version").get()
     }
     compileOptions {
         sourceCompatibility = JavaVersion.toVersion("17")

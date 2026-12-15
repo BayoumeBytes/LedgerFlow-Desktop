@@ -100,8 +100,8 @@ implementation("org.jetbrains.compose.components:components-resources:1.13.0")
                 implementation("com.russhwolf:multiplatform-settings:1.3.0")
 
                 // PDF
-                implementation("io.github.conamobiledev:pdfkmp:1.3.1")
-                implementation("io.github.conamobiledev:pdfkmp-viewer:1.3.1")
+                implementation(libs.pdfkmp)
+                implementation(libs.pdfkmp.viewer)
             }
         }
 
