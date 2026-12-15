@@ -4,17 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "960684d49e58761e",
+        "id": "e506f3eb7d978ba3",
         "type": "tabs",
         "children": [
           {
-            "id": "4986e467c8d5e8f5",
+            "id": "fcc67364bfe7e623",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
                 "file": "sincloud/README.md",
-                "mode": "preview",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
@@ -188,13 +188,13 @@
       "bases:Create new base": false
     }
   },
-  "active": "4986e467c8d5e8f5",
+  "active": "fcc67364bfe7e623",
   "lastOpenFiles": [
+    "sincloud/README.md",
+    "CORRECTIONS.md",
     "docs-obsidian/03 - Statement workflow.md",
     "docs-obsidian/02 - Functionalities.md",
     "docs-obsidian/01 - Application overview.md",
-    "docs-obsidian/Home.md",
-    "sincloud/README.md",
-    "CORRECTIONS.md"
+    "docs-obsidian/Home.md"
   ]
 }

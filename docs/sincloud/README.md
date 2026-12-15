@@ -8,9 +8,9 @@ The public product page was also reviewed: [sincloud.app/pos](https://sincloud.a
 
 ## Executive summary
 
-SinCloud is a café-oriented point-of-sale system with an owner back office. For this project, the reusable reference is the general business flow: select a register, build a bill from catalogue items, save or complete it, accept payment, and track open/closed/voided sales. Café-specific workflows are intentionally excluded below. The reusable areas are catalogue, stock, cash-control, contacts, accounting, staff, printers, settings, language, and theme.
+SinCloud is a café-oriented point-of-sale system with an owner back office. For this project, only the reusable back-office concepts are relevant. Café-specific and till-operation workflows are intentionally excluded below. The reusable areas are catalogue, stock, cash-control, contacts, accounting, staff, printers, settings, language, and theme.
 
-The current application is stronger in accounting-style business records: invoices, invoice payments, customer balances/statements, expenses, products, inventory adjustments, reports, corrections, PDF printing, authentication, and company settings. It does not currently expose a comparable POS/till workflow, cash-box/safe controls, or the SinCloud operational back-office sections.
+The current application is stronger in accounting-style business records: invoices, invoice payments, customer balances/statements, expenses, products, inventory adjustments, reports, corrections, PDF printing, authentication, and company settings. The remaining comparison focuses on back-office capabilities that could apply to retail, wholesale, supermarkets, and trade businesses.
 
 ## What was observed in SinCloud
 
@@ -24,17 +24,10 @@ The current application is stronger in accounting-style business records: invoic
 
 ### Point of sale
 
-- Counter ordering and register selection.
-- Product grid with category filters, four pages of products, and item prices.
-- Categories observed: Shisha, Coal, Hot Drinks, Tea, Soft Drinks, Water, Juices, Chocolates, Desserts, Ice Cream, Snacks, Sandwiches, and Cigarettes.
-- Bill summary with subtotal, tax, total, and USD conversion.
-- Save an open bill or complete a bill; the demo showed unpaid open bills and closed cash/card sales.
+- The demo contains café product categories and register-oriented screens, but these are outside the scope of the current application.
 
-### Sales and cash operations
+### Cash operations
 
-- Sales register with date range and tabs for All, Open, Closed, and Voided receipts.
-- Sales totals include orders, takings, tax collected, gross profit, and cost.
-- Receipt detail/actions are available from the sales list.
 - Back-office sections observed for Cash Boxes, Safe, and Expenses.
 
 ### Catalogue, stock, and contacts
@@ -53,12 +46,9 @@ The current application is stronger in accounting-style business records: invoic
 
 ### Additional capabilities advertised on the public POS page
 
-- Item pictures and selling by weight or a specified amount.
-- Lebanese pounds and dollars shown on every bill, with shift readings in both currencies.
+- Lebanese pounds and dollars shown in the product description as supported currencies.
 - Payment by cash, card, or customer account/tab, plus returns and refunds.
 - 58 mm and 80 mm receipt-printer support.
-- Recipe-based stock depletion, bundles/offers, low-stock warnings, supplier-delivery costing, counts, waste, and expiry tracking.
-- Cash-box-per-shift controls with automatic shortage detection, owner withdrawals, and X/Z shift readings.
 - More granular roles: owner, cashier, master cashier, and accountant.
 - Double-entry accounting, profit and loss, balance sheet, VAT report, item margin from real cost, and accountant export.
 - Offline selling when the internet drops, shop-local server deployment, multiple tills on one server, and an optional cloud copy.
@@ -84,11 +74,6 @@ Evidence in the code includes `shared/src/app/navigation/LedgerWorkspace.kt`, th
 | Capability                      | SinCloud                                                                                | Current application                                                                                | Status                        |
 | ------------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------- |
 | Owner/cashier roles             | Owner and cashier demo entry paths                                                      | Authenticated user/company roles exist; no cashier POS mode observed                               | Partial                       |
-| POS counter ordering            | Counter starts an order and builds a bill                                               | No POS/counter screen or order cart found                                                          | Missing                       |
-| Product/category selling grid   | Fast category-filtered product cards with paging                                        | Products and categories exist, but no POS selling grid                                             | Partial                       |
-| Save open bill                  | Save an order without completing payment                                                | Invoice drafts exist, but no POS open-bill flow                                                    | Partial                       |
-| Complete sale/payment           | Complete bill with cash/card-style payments                                             | Payments can be recorded against invoices                                                          | Partial                       |
-| Sales register                  | Date-filtered receipt list and open/closed/voided states                                | Invoice list and reports exist, but not receipt/till state tracking                                | Partial                       |
 | Cash boxes/registers            | Register selector and Cash Boxes section                                                | No cash-box/register feature found                                                                 | Missing                       |
 | Safe/cash movements             | Safe section in owner back office                                                       | Expenses/payments exist; no safe/cash movement ledger found                                        | Missing                       |
 | Expenses                        | Dedicated expense area                                                                  | Dedicated expense list/create flow exists                                                          | Implemented                   |
@@ -103,12 +88,9 @@ Evidence in the code includes `shared/src/app/navigation/LedgerWorkspace.kt`, th
 | Printers                        | Printers section                                                                        | PDF generation exists; no printer-management screen found                                          | Partial                       |
 | Language                        | English/Arabic and language settings                                                    | Arabic preference and localized UI exist                                                           | Implemented                   |
 | Theme                           | Theme switcher                                                                          | Theme preference exists                                                                            | Implemented                   |
-| Item images and weighted sales  | Item pictures and weight/amount sales (public-page claims)                              | No POS item picker or weighted-sale workflow found                                                  | Missing                       |
-| Dual-currency operations        | L.L. and USD on bills and shift readings (public-page claim)                            | Multi-currency accounting values exist, but no POS bill/shift display found                        | Partial                       |
+| Dual-currency operations        | L.L. and USD support (public-page claim)                                                | Multi-currency accounting values exist                                                       | Partial                       |
 | Customer tabs and refunds       | Cash/card/customer account, returns/refunds (public-page claims)                        | Invoice payments and corrections exist, but no POS tab/refund flow found                           | Partial                       |
-| Recipes and bundles             | Recipe stock depletion and bundled offers (public-page claims)                          | Product and stock features exist, but no recipe/bundle model found                                 | Missing                       |
-| Stock operations                | Low-stock warnings, counts, waste, expiry (public-page claims)                          | Inventory and adjustments exist; these specific workflows were not found                           | Partial                       |
-| Shift controls                  | Automatic cash shortage detection and X/Z readings (public-page claims)                 | No shift close/reconciliation workflow found                                                       | Missing                       |
+| Stock operations                | Low-stock warnings, counts, waste, expiry (public-page claims)                          | Inventory and adjustments exist; these specific workflows were not found                    | Partial                       |
 | Accounting depth                | Double-entry, P&L, balance sheet, VAT, margins, accountant export (public-page claims)  | Reports/statements exist; no chart/journal/P&L/VAT/export coverage found as a unified POS workflow | Partial                       |
 | Offline/multi-till deployment   | Offline selling, local server, multiple tills, optional cloud copy (public-page claims) | No offline queue, local-server, multi-till, or cloud-sync behavior found                           | Missing                       |
 
@@ -116,32 +98,27 @@ Evidence in the code includes `shared/src/app/navigation/LedgerWorkspace.kt`, th
 
 These are the clearest gaps relative to the owner experience observed:
 
-1. **POS/till workflow**: register selection, product selling grid, cart, bill saving, completion, and receipt lifecycle.
-2. **Cash control**: cash boxes/registers, safe, cash movements, opening/closing balances, and reconciliation.
-3. **Supplier management and delivery receiving**: the current app has products and inventory adjustments but no supplier screen or delivery workflow identified.
-4. **Chart of accounts and journal entries**: the current app has reports/statements but no corresponding navigation/screens in the inspected feature tree.
-5. **People/staff administration**: user authentication exists, but a people-management UI and cashier permissions workflow were not found.
-6. **Printer administration**: invoice/statement PDFs are generated, but printer setup/routing is not represented as a feature.
-7. **Receipt-specific statuses and actions**: open, closed, and voided receipt states are not represented by the current invoice navigation.
-8. **Advanced product selling**: item images, weighted/amount sales, recipes, bundles, and offers are not evidenced.
-9. **Lebanon-specific POS currency flow**: showing L.L. and USD together on bills and shift readings is not implemented as a POS feature.
-10. **Tabs and POS refunds**: customer-account tabs, returns, and POS-specific refunds are not evidenced, even though invoice payments and correction features exist.
-11. **Stock controls beyond adjustments**: recipe depletion, low-stock alerts, counts, waste, expiry, and delivery-based real-cost calculation are not fully evidenced.
-12. **Shift and deployment features**: X/Z readings, automatic shortage detection, offline selling, local-server operation, multiple tills, and optional cloud copy are not evidenced.
+1. **Cash control**: cash boxes/registers, safe, cash movements, opening/closing balances, and reconciliation.
+2. **Supplier management and delivery receiving**: the current app has products and inventory adjustments but no supplier screen or delivery workflow identified.
+3. **Chart of accounts and journal entries**: the current app has reports/statements but no corresponding navigation/screens in the inspected feature tree.
+4. **People/staff administration**: user authentication exists, but a people-management UI and cashier permissions workflow were not found.
+5. **Printer administration**: invoice/statement PDFs are generated, but printer setup/routing is not represented as a feature.
+6. **Lebanon-specific currency configuration**: multi-currency accounting exists, but Lebanon-specific currency configuration and reporting are not evidenced.
+7. **Offline deployment**: local-server operation and optional cloud copy are not evidenced.
 
 ## Prioritized implementation recommendation
 
-If the goal is to close the most important SinCloud gap, implement the operational POS slice first:
+If the goal is to reuse the relevant SinCloud back-office ideas, prioritize:
 
-1. Register/session model and role permissions.
-2. Register model with open orders.
-3. Fast product/category picker and cart.
-4. Save/open/complete bill states and payment methods.
-5. Receipt history with void actions and sales totals.
-6. Cash-box and safe movements/reconciliation.
+1. Supplier and delivery management.
+2. Cash-box and safe movements/reconciliation.
+3. Chart of accounts and journal entries.
+4. People and role administration.
+5. Printer configuration and document routing.
+6. Offline/local deployment only if it fits the intended business environment.
 
-The existing product, inventory, customer, payment, reporting, and printing repositories are useful foundations, but POS orders should be modeled separately from invoices until posting/completion rules are explicit.
+The existing product, inventory, customer, payment, reporting, and printing repositories are useful foundations for the business-management scope.
 
 ## Scope and limitations
 
-This is an observed-feature comparison, not a source-code audit of SinCloud. The demo was exercised in a fresh headless Chromium session through **Try as the owner**, then through Back office, the sales register, and a new Counter order. The public POS page was separately inspected for advertised capabilities. Public-page claims such as offline mode, printer widths, recipes, and X/Z readings should be validated in a real deployment before being treated as confirmed runtime behavior. CRUD edge cases, cashier restrictions, printer hardware behavior, and every settings form were not exhaustively tested.
+This is an observed-feature comparison, not a source-code audit of SinCloud. The demo was exercised in a fresh headless Chromium session through **Try as the owner** and Back office. The public POS page was separately inspected for advertised capabilities. Public-page claims such as offline mode and printer widths should be validated in a real deployment before being treated as confirmed runtime behavior. CRUD edge cases, cashier restrictions, printer hardware behavior, and every settings form were not exhaustively tested.
