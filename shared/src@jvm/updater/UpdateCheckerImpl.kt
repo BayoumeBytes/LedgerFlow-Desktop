@@ -61,10 +61,24 @@ actual fun createUpdateChecker(checkUrl: String, currentVersion: String): Update
         }
 
         private fun extractJsonValue(json: String, key: String): String {
-            val marker = "\"$key\":\""
-            val start = json.indexOf(marker)
-            if (start == -1) return ""
-            val valueStart = start + marker.length
+            val keyMarker = "\"$key\""
+            val keyStart = json.indexOf(keyMarker)
+            if (keyStart == -1) return ""
+
+            // Find the colon after the key
+            val colonStart = json.indexOf(':', keyStart + keyMarker.length)
+            if (colonStart == -1) return ""
+
+            // Skip whitespace and find the opening quote of the value
+            var valueStart = colonStart + 1
+            while (valueStart < json.length && json[valueStart].isWhitespace()) {
+                valueStart++
+            }
+
+            if (valueStart >= json.length || json[valueStart] != '"') return ""
+            valueStart++ // skip opening quote
+
+            // Find the closing quote
             val end = json.indexOf('"', valueStart)
             return if (end == -1) json.substring(valueStart) else json.substring(valueStart, end)
         }
