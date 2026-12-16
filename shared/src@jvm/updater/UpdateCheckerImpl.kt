@@ -2,8 +2,6 @@ package org.bayoumebytes.ledgerflow.features.settings.presentation
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.json.Json
 
 actual interface UpdateChecker {
     actual suspend fun checkForUpdates(): UpdateInfo?
@@ -12,33 +10,50 @@ actual interface UpdateChecker {
 
 actual fun createUpdateChecker(checkUrl: String, currentVersion: String): UpdateChecker =
     object : UpdateChecker {
-        private val client = java.net.http.HttpClient.newHttpClient()
 
         override suspend fun checkForUpdates(): UpdateInfo? = withContext(Dispatchers.Default) {
             try {
-                val request = java.net.http.HttpRequest.newBuilder()
-                    .uri(java.net.URI(checkUrl))
-                    .timeout(java.time.Duration.ofSeconds(10))
-                    .GET()
-                    .build()
-                val response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString())
-                if (response.statusCode() == 200) {
-                    val info = parseUpdateJson(response.body())
-                    if (isNewer(info.version, currentVersion)) info else null
-                } else null
+                val url = java.net.URL(checkUrl)
+                val json = url.openStream().bufferedReader().use { it.readText() }
+                val info = parseUpdateJson(json)
+                if (isNewer(info.version, currentVersion)) info else null
             } catch (e: Exception) {
                 null
             }
         }
 
         override fun openBrowser(url: String) {
-            if (java.awt.Desktop.isDesktopSupported() && java.awt.Desktop.getDesktop().isSupported(java.awt.Desktop.Action.BROWSE)) {
-                java.awt.Desktop.getDesktop().browse(java.net.URI(url))
+            try {
+                val os = System.getProperty("os.name").lowercase()
+                val command = when {
+                    os.contains("win") -> arrayOf("rundll32", "url.dll,FileProtocolHandler", url)
+                    os.contains("mac") -> arrayOf("open", url)
+                    else -> arrayOf("xdg-open", url)
+                }
+                Runtime.getRuntime().exec(command)
+            } catch (e: Exception) {
+                // Best effort; ignore if browser can't be launched
             }
         }
 
         private fun parseUpdateJson(json: String): UpdateInfo {
-            return Json.decodeFromString(json)
+            val version = extractJsonValue(json, "version")
+            val downloadUrl = extractJsonValue(json, "downloadUrl")
+            val releaseNotes = extractJsonValue(json, "releaseNotes")
+            return UpdateInfo(
+                version = version,
+                downloadUrl = downloadUrl,
+                releaseNotes = if (releaseNotes.isEmpty()) null else releaseNotes,
+            )
+        }
+
+        private fun extractJsonValue(json: String, key: String): String {
+            val marker = "\"$key\":\""
+            val start = json.indexOf(marker)
+            if (start == -1) return ""
+            val valueStart = start + marker.length
+            val end = json.indexOf('"', valueStart)
+            return if (end == -1) json.substring(valueStart) else json.substring(valueStart, end)
         }
 
         private fun isNewer(latest: String, current: String): Boolean {
