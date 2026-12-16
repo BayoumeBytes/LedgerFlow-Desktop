@@ -120,7 +120,7 @@ fun App() {
         SettingsViewModel(
             SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             createUpdateChecker(
-                "https://gist.githubusercontent.com/BayoumeBytes/603c5800da928771aedf79622c1264ff/raw/d2937fd55ffd50f813b9b4a25e0ae264fc381194/version.json",
+                "https://gist.githubusercontent.com/BayoumeBytes/603c5800da928771aedf79622c1264ff/raw/version.json",
                 "1.0.2",
             ),
             "1.0.2",
