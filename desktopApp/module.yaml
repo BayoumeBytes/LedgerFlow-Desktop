@@ -5,9 +5,6 @@ dependencies:
   - $libs.kotlinx.coroutines.swing
   - $libs.logback.classic
   - $libs.filekit.dialogs.compose
-  - $libs.compose.ui
-  - $libs.compose.material3
-  - $libs.compose.foundation-layout
 
 settings:
   jvm:

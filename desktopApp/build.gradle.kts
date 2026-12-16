@@ -51,9 +51,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.logback.classic)
     implementation(libs.filekit.dialogs.compose)
-    implementation(libs.compose.ui)
-    implementation(libs.compose.material3)
-    implementation(libs.compose.foundation.layout)
+    implementation("org.jetbrains.compose.ui:ui:1.13.0")
     testImplementation(kotlin("test-junit5"))
 }
 
