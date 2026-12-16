@@ -10,7 +10,7 @@ OutputDir=output
 OutputBaseFilename=LedgerFlow-Setup-1.0.2
 
 [Files]
-Source: "..\desktopApp\build\compose\binaries\main-release\app\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
+Source: "..\desktopApp\build\compose\binaries\main\app\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\LedgerFlow"; Filename: "{app}\Ledgerflow\LedgerFlow.exe"

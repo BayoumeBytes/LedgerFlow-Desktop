@@ -12,17 +12,28 @@ actual fun createUpdateChecker(checkUrl: String, currentVersion: String): Update
     object : UpdateChecker {
 
         override suspend fun checkForUpdates(): UpdateInfo? = withContext(Dispatchers.Default) {
+            println("=== UPDATE CHECK START ===")
+            println("URL: $checkUrl")
+            println("Current version: $currentVersion")
             try {
                 val url = java.net.URL(checkUrl)
                 val json = url.openStream().bufferedReader().use { it.readText() }
+                println("Response body: $json")
                 val info = parseUpdateJson(json)
-                if (isNewer(info.version, currentVersion)) info else null
+                println("Parsed: version=${info.version}, downloadUrl=${info.downloadUrl}, releaseNotes=${info.releaseNotes}")
+                val newer = isNewer(info.version, currentVersion)
+                println("Is newer? $newer (${info.version} > $currentVersion)")
+                if (newer) info else null
             } catch (e: Exception) {
+                println("=== UPDATE CHECK ERROR ===")
+                e.printStackTrace()
                 null
             }
         }
 
         override fun openBrowser(url: String) {
+            println("=== OPEN BROWSER ===")
+            println("URL: $url")
             try {
                 val os = System.getProperty("os.name").lowercase()
                 val command = when {
@@ -30,9 +41,11 @@ actual fun createUpdateChecker(checkUrl: String, currentVersion: String): Update
                     os.contains("mac") -> arrayOf("open", url)
                     else -> arrayOf("xdg-open", url)
                 }
+                println("Executing: ${command.joinToString(" ")}")
                 Runtime.getRuntime().exec(command)
             } catch (e: Exception) {
-                // Best effort; ignore if browser can't be launched
+                println("=== OPEN BROWSER ERROR ===")
+                e.printStackTrace()
             }
         }
 

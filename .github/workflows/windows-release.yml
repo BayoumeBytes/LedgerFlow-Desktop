@@ -24,7 +24,7 @@ jobs:
       run: choco install innosetup -y
 
     - name: Build distributable
-      run: ./gradlew :desktopApp:createReleaseDistributable
+      run: ./gradlew :desktopApp:createDistributable
 
     - name: Compile installer
       run: |
