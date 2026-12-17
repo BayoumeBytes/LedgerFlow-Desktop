@@ -2,8 +2,6 @@ package org.bayoumebytes.ledgerflow.features.settings.presentation
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.json.Json
 
 actual interface UpdateChecker {
     actual suspend fun checkForUpdates(): UpdateInfo?
@@ -12,33 +10,77 @@ actual interface UpdateChecker {
 
 actual fun createUpdateChecker(checkUrl: String, currentVersion: String): UpdateChecker =
     object : UpdateChecker {
-        private val client = java.net.http.HttpClient.newHttpClient()
 
         override suspend fun checkForUpdates(): UpdateInfo? = withContext(Dispatchers.Default) {
+            println("=== UPDATE CHECK START ===")
+            println("URL: $checkUrl")
+            println("Current version: $currentVersion")
             try {
-                val request = java.net.http.HttpRequest.newBuilder()
-                    .uri(java.net.URI(checkUrl))
-                    .timeout(java.time.Duration.ofSeconds(10))
-                    .GET()
-                    .build()
-                val response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString())
-                if (response.statusCode() == 200) {
-                    val info = parseUpdateJson(response.body())
-                    if (isNewer(info.version, currentVersion)) info else null
-                } else null
+                val url = java.net.URL(checkUrl)
+                val json = url.openStream().bufferedReader().use { it.readText() }
+                println("Response body: $json")
+                val info = parseUpdateJson(json)
+                println("Parsed: version=${info.version}, downloadUrl=${info.downloadUrl}, releaseNotes=${info.releaseNotes}")
+                val newer = isNewer(info.version, currentVersion)
+                println("Is newer? $newer (${info.version} > $currentVersion)")
+                if (newer) info else null
             } catch (e: Exception) {
+                println("=== UPDATE CHECK ERROR ===")
+                e.printStackTrace()
                 null
             }
         }
 
         override fun openBrowser(url: String) {
-            if (java.awt.Desktop.isDesktopSupported() && java.awt.Desktop.getDesktop().isSupported(java.awt.Desktop.Action.BROWSE)) {
-                java.awt.Desktop.getDesktop().browse(java.net.URI(url))
+            println("=== OPEN BROWSER ===")
+            println("URL: $url")
+            try {
+                val os = System.getProperty("os.name").lowercase()
+                val command = when {
+                    os.contains("win") -> arrayOf("rundll32", "url.dll,FileProtocolHandler", url)
+                    os.contains("mac") -> arrayOf("open", url)
+                    else -> arrayOf("xdg-open", url)
+                }
+                println("Executing: ${command.joinToString(" ")}")
+                Runtime.getRuntime().exec(command)
+            } catch (e: Exception) {
+                println("=== OPEN BROWSER ERROR ===")
+                e.printStackTrace()
             }
         }
 
         private fun parseUpdateJson(json: String): UpdateInfo {
-            return Json.decodeFromString(json)
+            val version = extractJsonValue(json, "version")
+            val downloadUrl = extractJsonValue(json, "downloadUrl")
+            val releaseNotes = extractJsonValue(json, "releaseNotes")
+            return UpdateInfo(
+                version = version,
+                downloadUrl = downloadUrl,
+                releaseNotes = if (releaseNotes.isEmpty()) null else releaseNotes,
+            )
+        }
+
+        private fun extractJsonValue(json: String, key: String): String {
+            val keyMarker = "\"$key\""
+            val keyStart = json.indexOf(keyMarker)
+            if (keyStart == -1) return ""
+
+            // Find the colon after the key
+            val colonStart = json.indexOf(':', keyStart + keyMarker.length)
+            if (colonStart == -1) return ""
+
+            // Skip whitespace and find the opening quote of the value
+            var valueStart = colonStart + 1
+            while (valueStart < json.length && json[valueStart].isWhitespace()) {
+                valueStart++
+            }
+
+            if (valueStart >= json.length || json[valueStart] != '"') return ""
+            valueStart++ // skip opening quote
+
+            // Find the closing quote
+            val end = json.indexOf('"', valueStart)
+            return if (end == -1) json.substring(valueStart) else json.substring(valueStart, end)
         }
 
         private fun isNewer(latest: String, current: String): Boolean {

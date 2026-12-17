@@ -119,8 +119,11 @@ fun App() {
     val settingsVm: SettingsViewModel = viewModel(key = "settings:${identityKey ?: "signed-out"}") {
         SettingsViewModel(
             SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
-            createUpdateChecker("https://api.example.com/updates", "1.0.0"),
-            "1.0.0",
+            createUpdateChecker(
+                "https://gist.githubusercontent.com/BayoumeBytes/603c5800da928771aedf79622c1264ff/raw/version.json",
+                "1.0.3",
+            ),
+            "1.0.3",
         )
     }
     val settingsState by settingsVm.state.collectAsStateWithLifecycle()

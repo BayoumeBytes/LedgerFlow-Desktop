@@ -1,6 +1,6 @@
 name: Package for Linux
 
-on: [ workflow_dispatch]
+on: [workflow_dispatch]
 
 jobs:
   build-linux:
@@ -17,11 +17,21 @@ jobs:
       with:
           cache-provider: basic
 
-    - name: Build for Linux
-      run: ./gradlew :desktopApp:packageReleaseUberJarForCurrentOS
+    - name: Install FUSE and appimagetool
+      run: |
+        sudo apt-get update && sudo apt-get install -y libfuse2
+        wget "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage" -O appimagetool
+        chmod +x appimagetool
+        echo "$PWD" >> $GITHUB_PATH
+
+    - name: Build for Linux (AppImage)
+      run: ./gradlew :desktopApp:packageReleaseAppImage
+
+    - name: List AppImage output
+      run: find desktopApp/build -name "*.AppImage" -o -type d -name "app" | head -20
 
     - uses: actions/upload-artifact@v7
       with:
           name: linuxApp
-          path: desktopApp/build/compose/jars/*.jar
+          path: desktopApp/build/compose/binaries/main-release/app/LedgerFlow
           if-no-files-found: error
