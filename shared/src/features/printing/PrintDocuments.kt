@@ -2,8 +2,11 @@ package org.bayoumebytes.ledgerflow.features.printing
 
 import com.conamobile.pdfkmp.pdf
 import com.conamobile.pdfkmp.style.PdfColor
+import com.conamobile.pdfkmp.style.PdfFont
 import com.conamobile.pdfkmp.style.TableColumn
 import com.conamobile.pdfkmp.style.TableBorder
+import com.conamobile.pdfkmp.style.TextAlign
+import com.conamobile.pdfkmp.style.TextStyle
 import com.conamobile.pdfkmp.geometry.PageSize
 import com.conamobile.pdfkmp.geometry.Padding
 import com.conamobile.pdfkmp.unit.dp
@@ -19,6 +22,7 @@ import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentListItemDto
 import org.bayoumebytes.ledgerflow.features.statements.data.StatementRepository
+import org.bayoumebytes.ledgerflow.resources.Res
 import kotlinx.coroutines.ensureActive
 import kotlin.coroutines.coroutineContext
 import kotlin.math.roundToLong
@@ -33,6 +37,30 @@ private val Rule = PdfColor.fromRgb(0xD9DEE3)
 private val StatementGreen = PdfColor.fromRgb(0x10352F)
 private val StatementStripe = PdfColor.fromRgb(0xF1F5F3)
 
+private class Fonts(val regular: PdfFont, val bold: PdfFont)
+
+@OptIn(org.jetbrains.compose.resources.ExperimentalResourceApi::class)
+private suspend fun loadFonts() = Fonts(
+    regular = PdfFont.Custom(name = "Amiri", bytes = Res.readBytes("font/Amiri-Regular.ttf")),
+    bold = PdfFont.Custom(name = "Amiri-Bold", bytes = Res.readBytes("font/Amiri-Bold.ttf")),
+)
+
+private fun ContainerScope.pairLine(label: String, value: String, isArabic: Boolean, textFont: PdfFont) {
+    row(spacing = 12.dp) {
+        weighted(1f) {
+            text(if (isArabic) value else label) { font = textFont; fontSize = 10.sp }
+        }
+        weighted(1f) {
+            text(if (isArabic) label else value) {
+                font = textFont; fontSize = 10.sp
+                if (!isArabic) align = TextAlign.End
+            }
+        }
+    }
+}
+
+private fun rightAlign(value: String): TextAlign =
+    if (value.any { it in '\u0600'..'\u06FF' }) TextAlign.Start else TextAlign.End
 
 fun Double.format2(): String {
     val cents = (this * 100).roundToLong()
@@ -40,14 +68,25 @@ fun Double.format2(): String {
     val absCents = abs(cents)
     return "$sign${absCents / 100}.${(absCents % 100).toString().padStart(2, '0')}"
 }
+
 private fun money(amount: String?, currency: String?): String =
-    listOfNotNull(currency?.takeIf(String::isNotBlank), amount?.takeIf(String::isNotBlank)).joinToString(" ").ifBlank { "—" }
+    listOfNotNull(currency?.takeIf(String::isNotBlank), amount?.takeIf(String::isNotBlank)).joinToString(" ")
+        .ifBlank { "—" }
 
 private fun safeFilePart(value: String): String =
     value.map { if (it.isLetterOrDigit() || it == '-' || it == '_') it else '_' }.joinToString("")
 
 private fun label(english: String, arabic: String, isArabic: Boolean): String =
     if (isArabic) arabic else english
+
+private fun endAlignment(isArabic: Boolean): HorizontalAlignment =
+    if (isArabic) HorizontalAlignment.Start else HorizontalAlignment.End
+
+private fun spaceBetweenArrangement(isArabic: Boolean): HorizontalArrangement =
+    HorizontalArrangement.SpaceBetween // Same for both
+
+private fun endArrangement(isArabic: Boolean): HorizontalArrangement =
+    if (isArabic) HorizontalArrangement.Start else HorizontalArrangement.End
 
 suspend fun buildInvoicePdf(
     invoice: InvoiceDetailDto,
@@ -69,14 +108,15 @@ suspend fun buildInvoicePdf(
     val logoBytes = invoice.company?.logoUrl?.takeIf(String::isNotBlank)?.let { url ->
         val resolvedUrl = when {
             url.startsWith("http://") || url.startsWith("https://") -> url
-            url.startsWith("/api/v1/") -> ApiConfig.BASE_URL.substringBefore("/api/v1") + url
             url.startsWith('/') -> ApiConfig.BASE_URL.substringBefore("/api/v1") + url
             else -> ApiConfig.BASE_URL.trimEnd('/') + "/" + url
         }
         client.get(resolvedUrl).body<ByteArray>()
     }
+    val fonts = loadFonts()
 
     val document = pdf {
+        defaultTextStyle = TextStyle.Default.copy(font = fonts.regular)
         defaultPageBreakStrategy = PageBreakStrategy.Slice
         metadata { title = "${label("Invoice", "فاتورة", isArabic)} ${invoice.invoiceNumber ?: invoice.id}" }
         page(size = PageSize.A4) {
@@ -84,19 +124,22 @@ suspend fun buildInvoicePdf(
             column(spacing = 10.dp) {
                 row(
                     spacing = 12.dp,
-                    horizontalArrangement = HorizontalArrangement.SpaceBetween,
+                    horizontalArrangement = spaceBetweenArrangement(isArabic),
                     verticalAlignment = VerticalAlignment.Center,
                 ) {
                     weighted(1f) {
                         if (logoBytes != null) image(bytes = logoBytes, width = 112.dp, height = 64.dp)
                     }
                     weighted(1f) {
-                        column(horizontalAlignment = HorizontalAlignment.End) {
+                        column(horizontalAlignment = endAlignment(isArabic)) {
                             text(label("INVOICE", "فاتورة", isArabic)) { fontSize = 16.sp; color = MutedInk }
-                            text(invoice.company?.name ?: "") { fontSize = 10.sp; bold = true; color = Ink }
-                            invoice.company?.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
-                            invoice.company?.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
-                            invoice.company?.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
+                            text(invoice.company?.name ?: "") { fontSize = 10.sp; font = fonts.bold; color = Ink }
+                            invoice.company?.address?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
+                            invoice.company?.phone?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
+                            invoice.company?.email?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
                         }
                     }
                 }
@@ -109,68 +152,136 @@ suspend fun buildInvoicePdf(
                 ) {
                     row(background = PaleBlue) {
                         cell {
-                            text(label("BILL TO", "إلى", isArabic)) { fontSize = 10.sp; bold = true; color = Ink }
+                            text(label("BILL TO", "إلى", isArabic)) {
+                                fontSize = 10.sp; color = Ink; font = fonts.bold
+                            }
                             text(invoice.customer?.name ?: "—") { fontSize = 12.sp; color = Ink }
                             invoice.customer?.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
                             invoice.customer?.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
                             invoice.customer?.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
                         }
                         cell {
-                            row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
-                                column(horizontalAlignment = HorizontalAlignment.End) {
-                                    text(label("Invoice #", "رقم الفاتورة", isArabic)) { fontSize = 10.sp; bold = true }
-                                    text(label("Date", "التاريخ", isArabic)) { fontSize = 10.sp; bold = true }
-                                }
-                                column(horizontalAlignment = HorizontalAlignment.End) {
-                                    text(invoice.invoiceNumber ?: "—") { fontSize = 10.sp }
-                                    text(invoice.dates?.issueDate ?: "—") { fontSize = 10.sp }
-                                }
-                            }
+                            pairLine(
+                                label("Invoice #", "رقم الفاتورة", isArabic),
+                                invoice.invoiceNumber ?: "—",
+                                isArabic,
+                                fonts.bold
+                            )
+                            pairLine(
+                                label("Date", "التاريخ", isArabic),
+                                invoice.dates?.issueDate ?: "—",
+                                isArabic,
+                                fonts.regular
+                            )
                         }
                     }
                 }
 
+                val itemColumns = listOf(
+                    TableColumn.Weight(5f),
+                    TableColumn.Weight(1.5f),
+                    TableColumn.Weight(2f),
+                    TableColumn.Weight(2f),
+                )
                 table(
-                    columns = listOf(TableColumn.Weight(5f), TableColumn.Weight(1.5f), TableColumn.Weight(2f), TableColumn.Weight(2f)),
+                    columns = if (isArabic) itemColumns.reversed() else itemColumns,
                     border = TableBorder.None,
                     cellPadding = Padding.symmetric(horizontal = 5.dp, vertical = 4.dp),
                 ) {
                     header {
-                        cell(label("Item", "الصنف", isArabic)) { bold = true; color = Ink }
-                        cell(label("Qty", "الكمية", isArabic), horizontalAlignment = HorizontalAlignment.End) { bold = true; color = Ink }
-                        cell(label("Price", "السعر", isArabic), horizontalAlignment = HorizontalAlignment.End) { bold = true; color = Ink }
-                        cell(label("Amount", "المبلغ", isArabic), horizontalAlignment = HorizontalAlignment.End) { bold = true; color = Ink }
+                        val cells = listOf<() -> Unit>(
+                            { cell(label("Item", "الصنف", isArabic)) { font = fonts.bold; color = Ink } },
+                            {
+                                cell(
+                                    label("Qty", "الكمية", isArabic),
+                                    horizontalAlignment = endAlignment(isArabic)
+                                ) { font = fonts.bold; color = Ink }
+                            },
+                            {
+                                cell(
+                                    label("Price", "السعر", isArabic),
+                                    horizontalAlignment = endAlignment(isArabic)
+                                ) { font = fonts.bold; color = Ink }
+                            },
+                            {
+                                cell(
+                                    label("Amount", "المبلغ", isArabic),
+                                    horizontalAlignment = endAlignment(isArabic)
+                                ) { font = fonts.bold; color = Ink }
+                            },
+                        )
+                        (if (isArabic) cells.reversed() else cells).forEach { it() }
                     }
                     invoice.items.sortedBy { it.position ?: Int.MAX_VALUE }.forEach { item ->
                         row {
-                            cell {
-                                text(item.description?.takeIf(String::isNotBlank) ?: "—") { bold = true; fontSize = 9.sp }
-                                item.unit?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = MutedInk } }
+                            val description = item.description?.takeIf(String::isNotBlank) ?: "—"
+                            val numbers = listOf(
+                                item.quantity ?: "—",
+                                money(item.unitPrice, invoice.currency),
+                                money(item.amount ?: item.subtotal ?: item.total, invoice.currency),
+                            )
+                            val cells = listOf<() -> Unit>(
+                                {
+                                    cell {
+                                        text(description) {
+                                            font = fonts.bold; fontSize = 9.sp
+                                            if (isArabic) align = rightAlign(description)
+                                        }
+                                        item.unit?.takeIf(String::isNotBlank)?.let { unit ->
+                                            text(unit) {
+                                                fontSize = 8.sp; color = MutedInk
+                                                if (isArabic) align = rightAlign(unit)
+                                            }
+                                        }
+                                    }
+                                },
+                            ) + numbers.map { value ->
+                                {
+                                    cell(value, horizontalAlignment = endAlignment(isArabic)) {
+                                        fontSize = 9.sp
+                                        if (isArabic) align = TextAlign.End
+                                    }
+                                }
                             }
-                            cell(item.quantity ?: "—", horizontalAlignment = HorizontalAlignment.End) { fontSize = 9.sp }
-                            cell(money(item.unitPrice, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 9.sp }
-                            cell(money(item.amount ?: item.subtotal ?: item.total, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 9.sp }
+                            (if (isArabic) cells.reversed() else cells).forEach { it() }
                         }
                     }
                 }
 
                 divider(color = Rule, thickness = 0.7.dp)
-                row(horizontalArrangement = HorizontalArrangement.End) {
+                row(horizontalArrangement = endArrangement(isArabic)) {
                     column {
                         fun totalLine(label: String, value: String, strong: Boolean = false) {
-                            row(horizontalArrangement = HorizontalArrangement.SpaceBetween, spacing = 32.dp) {
-                                text(label) { fontSize = 10.sp; bold = strong }
-                                text(value) { fontSize = 10.sp; bold = strong }
-                            }
+                            pairLine(label, value, isArabic, if (strong) fonts.bold else fonts.regular)
                         }
-                        totalLine(label("Subtotal", "الإجمالي الفرعي", isArabic), money(invoice.totals.subtotal, invoice.currency))
-                        invoice.totals.discount?.let { totalLine(label("Discount", "الخصم", isArabic), money(it, invoice.currency)) }
-                        invoice.totals.tax?.let { totalLine(label("Tax", "الضريبة", isArabic), money(it, invoice.currency)) }
-                        totalLine(label("Total", "الإجمالي", isArabic), money(invoice.totals.total, invoice.currency), strong = true)
+                        totalLine(
+                            label("Subtotal", "الإجمالي الفرعي", isArabic),
+                            money(invoice.totals.subtotal, invoice.currency)
+                        )
+                        invoice.totals.discount?.let {
+                            totalLine(label("Discount", "الخصم", isArabic), money(it, invoice.currency))
+                        }
+                        invoice.totals.tax?.let {
+                            totalLine(label("Tax", "الضريبة", isArabic), money(it, invoice.currency))
+                        }
+                        totalLine(
+                            label("Total", "الإجمالي", isArabic),
+                            money(invoice.totals.total, invoice.currency),
+                            strong = true
+                        )
                         if (allPayments.isNotEmpty()) {
                             allPayments.forEach { receipt ->
                                 receipt.allocations.filter { it.invoiceId == invoice.id }.forEach { allocation ->
-                                    totalLine("${label("Paid on", "مدفوع بتاريخ", isArabic)} ${receipt.paidAt?.substringBefore('T') ?: "—"}", money(allocation.invoiceAmount, allocation.invoiceCurrency))
+                                    totalLine(
+                                        "${
+                                            label(
+                                                "Paid on",
+                                                "مدفوع بتاريخ",
+                                                isArabic
+                                            )
+                                        } ${receipt.paidAt?.substringBefore('T') ?: "—"}",
+                                        money(allocation.invoiceAmount, allocation.invoiceCurrency)
+                                    )
                                 }
                             }
                         } else if (invoice.totals.paid != null) {
@@ -178,9 +289,14 @@ suspend fun buildInvoicePdf(
                         }
                         spacer(height = 8.dp)
                         card(background = PaleBlue, cornerRadius = 0.dp, padding = Padding.all(12.dp)) {
-                            column(horizontalAlignment = HorizontalAlignment.End) {
-                                text(label("Amount Due", "المبلغ المستحق", isArabic)) { fontSize = 10.sp; color = MutedInk }
-                                text(money(invoice.totals.amountDue, invoice.currency)) { fontSize = 18.sp; color = Ink }
+                            column(horizontalAlignment = endAlignment(isArabic)) {
+                                text(label("Amount Due", "المبلغ المستحق", isArabic)) {
+                                    fontSize = 10.sp; color = PdfColor.fromRgb(0x000000)
+                                    if (isArabic) align = TextAlign.End
+                                }
+                                text(money(invoice.totals.amountDue, invoice.currency)) {
+                                    fontSize = 18.sp; color = Ink
+                                }
                             }
                         }
                     }
@@ -198,8 +314,6 @@ suspend fun buildInvoicePdf(
         fileName = "invoice-${safeFilePart(invoice.invoiceNumber ?: invoice.id)}.pdf",
     )
 }
-
-
 
 suspend fun buildCustomerStatementPdf(
     repository: StatementRepository,
@@ -259,54 +373,78 @@ suspend fun buildCustomerStatementPdf(
     val totalUnpaid = balanceSnapshot.summary?.outstandingReceivables
         ?: first.summary?.closingBalance ?: entries.lastOrNull()?.balance.orEmpty()
     val unallocatedCredit = balanceSnapshot.summary?.unallocatedCredits ?: "0"
+    val fonts = loadFonts()   // add this
     val document = pdf {
-        metadata { title = "Statement of account — $customerName" }
+        defaultTextStyle = TextStyle.Default.copy(font = fonts.regular)
+        metadata { title = "${label("Statement", "كشف حساب", isArabic)} — $customerName" }
         page(size = PageSize.A4) {
             padding = Padding.all(30.dp)
             column(spacing = 12.dp) {
-                row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
+                row(horizontalArrangement = spaceBetweenArrangement(isArabic)) {
                     column(spacing = 11.dp) {
                         row(spacing = 7.dp) {
-                            card(background = StatementGreen, cornerRadius = 3.dp, padding = Padding.symmetric(horizontal = 8.dp, vertical = 4.dp)) {
-                            text(company.companyName.take(1).uppercase()) { fontSize = 10.sp; bold = true; color = PdfColor.fromRgb(0xFFFFFF) }
+                            card(
+                                background = StatementGreen,
+                                cornerRadius = 3.dp,
+                                padding = Padding.symmetric(horizontal = 8.dp, vertical = 4.dp)
+                            ) {
+                                text(company.companyName.take(1).uppercase()) {
+                                    fontSize = 10.sp; font = fonts.bold; color = PdfColor.fromRgb(0xFFFFFF)
+                                }
                             }
-                            text(company.companyName) { fontSize = 10.sp; bold = true; color = Ink }
+                            text(company.companyName) { fontSize = 10.sp; font = fonts.bold; color = Ink }
                         }
-                        text("STATEMENT OF") { fontSize = 27.sp; bold = true; color = StatementGreen }
-                        text("ACCOUNT") { fontSize = 27.sp; bold = true; color = StatementGreen }
+                        text(label("STATEMENT OF", "كشف", isArabic)) {
+                            fontSize = 27.sp; font = fonts.bold; color = StatementGreen
+                        }
+                        text(label("ACCOUNT", "حساب", isArabic)) {
+                            fontSize = 27.sp; font = fonts.bold; color = StatementGreen
+                        }
                     }
-                    column(horizontalAlignment = HorizontalAlignment.End, spacing = 6.dp) {
+                    column(horizontalAlignment = endAlignment(isArabic), spacing = 6.dp) {
                         row(spacing = 14.dp) {
-                            text("STATEMENT NO.") { fontSize = 8.sp; color = MutedInk }
-                            text("ST-${periodTo.filter(Char::isDigit).takeLast(4)}") { fontSize = 8.sp; bold = true; color = Ink }
+                            text(label("STATEMENT NO.", "رقم الكشف", isArabic)) { fontSize = 8.sp; color = MutedInk }
+                            text("ST-${periodTo.filter(Char::isDigit).takeLast(4)}") {
+                                fontSize = 8.sp; font = fonts.bold; color = Ink
+                            }
                         }
                         row(spacing = 14.dp) {
-                            text("AS OF") { fontSize = 8.sp; color = MutedInk }
-                            text(periodTo) { fontSize = 8.sp; bold = true; color = Ink }
+                            text(label("AS OF", "كما في", isArabic)) { fontSize = 8.sp; color = MutedInk }
+                            text(periodTo) { fontSize = 8.sp; font = fonts.bold; color = Ink }
                         }
                         row(spacing = 14.dp) {
-                            text("ACCOUNT") { fontSize = 8.sp; color = MutedInk }
-                            text(customerName) { fontSize = 8.sp; bold = true; color = Ink }
+                            text(label("ACCOUNT", "الحساب", isArabic)) { fontSize = 8.sp; color = MutedInk }
+                            text(customerName) { fontSize = 8.sp; font = fonts.bold; color = Ink }
                         }
                     }
                 }
                 divider(color = Rule, thickness = 0.6.dp)
                 row(spacing = 24.dp) {
-                    weighted(1f) { column(spacing = 4.dp) {
-                        text("FROM") { fontSize = 8.sp; color = MutedInk }
-                        text(company.companyName) { fontSize = 10.sp; bold = true; color = Ink }
-                        company.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
-                        company.phoneNumber?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
-                        company.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
-                    } }
-                    weighted(1f) { column(spacing = 4.dp) {
-                        text("ACCOUNT OF") { fontSize = 8.sp; color = MutedInk }
-                        text(customerName) { fontSize = 10.sp; bold = true; color = Ink }
-                        customerProfile.addressLine?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
-                        customerProfile.city?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
-                        customerProfile.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
-                        customerProfile.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
-                    } }
+                    weighted(1f) {
+                        column(spacing = 4.dp) {
+                            text(label("FROM", "من", isArabic)) { fontSize = 8.sp; color = MutedInk }
+                            text(company.companyName) { fontSize = 10.sp; font = fonts.bold; color = Ink }
+                            company.address?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                            company.phoneNumber?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                            company.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                        }
+                    }
+                    weighted(1f) {
+                        column(spacing = 4.dp) {
+                            text(label("ACCOUNT OF", "حساب", isArabic)) { fontSize = 8.sp; color = MutedInk }
+                            text(customerName) { fontSize = 10.sp; font = fonts.bold; color = Ink }
+                            customerProfile.addressLine?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                            customerProfile.city?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                            customerProfile.email?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                            customerProfile.phone?.takeIf(String::isNotBlank)
+                                ?.let { text(it) { fontSize = 8.sp; color = Ink } }
+                        }
+                    }
                 }
                 table(
                     columns = listOf(
@@ -317,75 +455,144 @@ suspend fun buildCustomerStatementPdf(
                     cellPadding = Padding.symmetric(horizontal = 6.dp, vertical = 7.dp),
                 ) {
                     header {
-                        cell("INVOICE") { fontSize = 7.sp; color = MutedInk }
-                        cell("INVOICE DATE") { fontSize = 7.sp; color = MutedInk }
-                        cell("DUE DATE") { fontSize = 7.sp; color = MutedInk }
-                        cell("ORIGINAL", horizontalAlignment = HorizontalAlignment.End) { fontSize = 7.sp; color = MutedInk }
-                        cell("PAID", horizontalAlignment = HorizontalAlignment.End) { fontSize = 7.sp; color = MutedInk }
-                        cell("UNPAID", horizontalAlignment = HorizontalAlignment.End) { fontSize = 7.sp; color = MutedInk }
+                        cell(label("INVOICE", "الفاتورة", isArabic)) { fontSize = 7.sp; color = MutedInk }
+                        cell(label("INVOICE DATE", "تاريخ الفاتورة", isArabic)) { fontSize = 7.sp; color = MutedInk }
+                        cell(label("DUE DATE", "تاريخ الاستحقاق", isArabic)) { fontSize = 7.sp; color = MutedInk }
+                        cell(
+                            label("ORIGINAL", "الأصل", isArabic),
+                            horizontalAlignment = endAlignment(isArabic)
+                        ) { fontSize = 7.sp; color = MutedInk }
+                        cell(
+                            label("PAID", "المدفوع", isArabic),
+                            horizontalAlignment = endAlignment(isArabic)
+                        ) { fontSize = 7.sp; color = MutedInk }
+                        cell(
+                            label("UNPAID", "غير مدفوع", isArabic),
+                            horizontalAlignment = endAlignment(isArabic)
+                        ) { fontSize = 7.sp; color = MutedInk }
                     }
                     invoices.forEachIndexed { index, invoice ->
-                        val paid = ((invoice.netTotal.toDoubleOrNull() ?: 0.0) - (invoice.amountDue.toDoubleOrNull() ?: 0.0)).coerceAtLeast(0.0)
+                        val paid = ((invoice.netTotal.toDoubleOrNull() ?: 0.0) - (invoice.amountDue.toDoubleOrNull()
+                            ?: 0.0)).coerceAtLeast(0.0)
                         row(background = if (index % 2 == 1) StatementStripe else PdfColor.fromRgb(0xFFFFFF)) {
                             cell(invoice.invoiceNumber ?: "—") { fontSize = 8.sp; color = Ink }
                             cell(invoice.issueDate?.takeLast(5) ?: "—") { fontSize = 8.sp; color = Ink }
                             cell(invoice.dueDate.takeLast(5)) { fontSize = 8.sp; color = Ink }
-                            cell(money(invoice.total, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
-                            cell("${paid.format2()} ${invoice.currency}", horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
-                            cell(money(invoice.amountDue, invoice.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
+                            cell(
+                                money(invoice.total, invoice.currency),
+                                horizontalAlignment = endAlignment(isArabic)
+                            ) { fontSize = 8.sp; color = Ink }
+                            cell(
+                                "${paid.format2()} ${invoice.currency}",
+                                horizontalAlignment = endAlignment(isArabic)
+                            ) { fontSize = 8.sp; color = Ink }
+                            cell(
+                                money(invoice.amountDue, invoice.currency),
+                                horizontalAlignment = endAlignment(isArabic)
+                            ) { fontSize = 8.sp; color = Ink }
                         }
                     }
                     row {
-                        cell("TOTAL UNPAID") { fontSize = 7.sp; bold = true; color = MutedInk }
+                        cell(label("TOTAL UNPAID", "إجمالي غير مدفوع", isArabic)) {
+                            fontSize = 7.sp; font = fonts.bold; color = MutedInk
+                        }
                         cell("") {}
                         cell("") {}
                         cell("") {}
                         cell("") {}
-                        cell(money(totalUnpaid, balanceSnapshot.accountingCurrency ?: first.accountingCurrency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; bold = true; color = Ink }
+                        cell(
+                            money(totalUnpaid, balanceSnapshot.accountingCurrency ?: first.accountingCurrency),
+                            horizontalAlignment = endAlignment(isArabic)
+                        ) { fontSize = 8.sp; font = fonts.bold; color = Ink }
                     }
                 }
-                text("PAYMENT ACTIVITY") { fontSize = 8.sp; bold = true; color = MutedInk }
+                text(label("PAYMENT ACTIVITY", "نشاط المدفوعات", isArabic)) {
+                    fontSize = 8.sp; font = fonts.bold; color = MutedInk
+                }
                 table(
                     columns = listOf(TableColumn.Fixed(75.dp), TableColumn.Weight(1f), TableColumn.Fixed(100.dp)),
                     border = TableBorder(color = Rule, width = 0.5.dp),
                     cellPadding = Padding.symmetric(horizontal = 6.dp, vertical = 6.dp),
                 ) {
                     header {
-                        cell("DATE") { fontSize = 7.sp; color = MutedInk }
-                        cell("REFERENCE") { fontSize = 7.sp; color = MutedInk }
-                        cell("PAID", horizontalAlignment = HorizontalAlignment.End) { fontSize = 7.sp; color = MutedInk }
+                        cell(label("DATE", "التاريخ", isArabic)) { fontSize = 7.sp; color = MutedInk }
+                        cell(label("REFERENCE", "المرجع", isArabic)) { fontSize = 7.sp; color = MutedInk }
+                        cell(
+                            label("PAID", "المدفوع", isArabic),
+                            horizontalAlignment = endAlignment(isArabic)
+                        ) { fontSize = 7.sp; color = MutedInk }
                     }
                     paymentsInPeriod.forEachIndexed { index, payment ->
                         row(background = if (index % 2 == 1) StatementStripe else PdfColor.fromRgb(0xFFFFFF)) {
                             cell(payment.paidAt?.substringBefore('T') ?: "—") { fontSize = 8.sp; color = Ink }
-                            cell(payment.reference?.takeIf(String::isNotBlank) ?: payment.paymentMethod ?: "Payment") { fontSize = 8.sp; color = Ink }
-                            cell(money(payment.amount, payment.currency), horizontalAlignment = HorizontalAlignment.End) { fontSize = 8.sp; color = Ink }
+                            cell(
+                                payment.reference?.takeIf(String::isNotBlank) ?: payment.paymentMethod
+                                ?: label("Payment", "دفعة", isArabic)
+                            ) { fontSize = 8.sp; color = Ink }
+                            cell(
+                                money(payment.amount, payment.currency),
+                                horizontalAlignment = endAlignment(isArabic)
+                            ) { fontSize = 8.sp; color = Ink }
                         }
                     }
                 }
                 spacer(height = 8.dp)
-                row(spacing = 24.dp, horizontalArrangement = HorizontalArrangement.SpaceBetween) {
-                    weighted(1f) { column(spacing = 6.dp) {
-                        text("UNALLOCATED CREDIT") { fontSize = 7.sp; color = MutedInk }
-                        text(money(unallocatedCredit, balanceSnapshot.accountingCurrency ?: first.accountingCurrency)) { fontSize = 9.sp; color = Ink }
-                    } }
+                row(spacing = 24.dp, horizontalArrangement = spaceBetweenArrangement(isArabic)) {
+                    weighted(1f) {
+                        column(spacing = 6.dp) {
+                            text(label("UNALLOCATED CREDIT", "رصيد غير مخصص", isArabic)) {
+                                fontSize = 7.sp; color = MutedInk
+                            }
+                            text(
+                                money(
+                                    unallocatedCredit,
+                                    balanceSnapshot.accountingCurrency ?: first.accountingCurrency
+                                )
+                            ) { fontSize = 9.sp; color = Ink }
+                        }
+                    }
                     box(width = 225.dp) {
                         column(spacing = 9.dp) {
-                            row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
-                                text("TOTAL UNPAID") { fontSize = 7.sp; color = MutedInk }
-                                text(money(totalUnpaid, balanceSnapshot.accountingCurrency ?: first.accountingCurrency)) { fontSize = 8.sp; bold = true; color = Ink }
+                            row(horizontalArrangement = spaceBetweenArrangement(isArabic)) {
+                                text(label("TOTAL UNPAID", "إجمالي غير مدفوع", isArabic)) {
+                                    fontSize = 7.sp; color = MutedInk
+                                }
+                                text(
+                                    money(
+                                        totalUnpaid,
+                                        balanceSnapshot.accountingCurrency ?: first.accountingCurrency
+                                    )
+                                ) { fontSize = 8.sp; font = fonts.bold; color = Ink }
                             }
-                            row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
-                                text("UNALLOCATED CREDIT") { fontSize = 7.sp; color = MutedInk }
-                                text("−${money(unallocatedCredit, balanceSnapshot.accountingCurrency ?: first.accountingCurrency)}") { fontSize = 8.sp; color = Ink }
+                            row(horizontalArrangement = spaceBetweenArrangement(isArabic)) {
+                                text(label("UNALLOCATED CREDIT", "رصيد غير مخصص", isArabic)) {
+                                    fontSize = 7.sp; color = MutedInk
+                                }
+                                text(
+                                    "−${
+                                        money(
+                                            unallocatedCredit,
+                                            balanceSnapshot.accountingCurrency ?: first.accountingCurrency
+                                        )
+                                    }"
+                                ) { fontSize = 8.sp; color = Ink }
                             }
                             card(background = StatementGreen, cornerRadius = 3.dp, padding = Padding.all(14.dp)) {
                                 column(spacing = 6.dp) {
-                                    text("BALANCE DUE") { fontSize = 7.sp; color = PdfColor.fromRgb(0xB9D0C8) }
-                                    text(money(closing, balanceSnapshot.accountingCurrency ?: first.accountingCurrency)) { fontSize = 20.sp; bold = true; color = PdfColor.fromRgb(0xFFFFFF) }
+                                    text(label("BALANCE DUE", "الرصيد المستحق", isArabic)) {
+                                        fontSize = 7.sp; color = PdfColor.fromRgb(0xB9D0C8)
+                                    }
+                                    text(
+                                        money(
+                                            closing,
+                                            balanceSnapshot.accountingCurrency ?: first.accountingCurrency
+                                        )
+                                    ) { fontSize = 20.sp; font = fonts.bold; color = PdfColor.fromRgb(0xFFFFFF) }
                                     divider(color = PdfColor.fromRgb(0x42665E), thickness = 0.5.dp)
-                                    row(horizontalArrangement = HorizontalArrangement.SpaceBetween) {
-                                        text("AS OF") { fontSize = 7.sp; color = PdfColor.fromRgb(0xB9D0C8) }
+                                    row(horizontalArrangement = spaceBetweenArrangement(isArabic)) {
+                                        text(label("AS OF", "كما في", isArabic)) {
+                                            fontSize = 7.sp; color = PdfColor.fromRgb(0xB9D0C8)
+                                        }
                                         text(periodTo) { fontSize = 8.sp; color = PdfColor.fromRgb(0xFFFFFF) }
                                     }
                                 }
@@ -396,9 +603,35 @@ suspend fun buildCustomerStatementPdf(
                 spacer(height = 12.dp)
                 divider(color = Rule, thickness = 0.6.dp)
                 row(spacing = 24.dp) {
-                    weighted(1.5f) { column(spacing = 4.dp) { text("NOTES") { fontSize = 7.sp; bold = true; color = MutedInk }; text(company.invoiceFooter?.takeIf(String::isNotBlank) ?: "—") { fontSize = 8.sp; color = MutedInk } } }
-                    weighted(1.2f) { column(spacing = 4.dp) { text("REMITTANCE · QUOTE") { fontSize = 7.sp; bold = true; color = MutedInk }; text(customerName) { fontSize = 8.sp; color = MutedInk } } }
-                    weighted(1f) { column(spacing = 4.dp) { text("CONTACT") { fontSize = 7.sp; bold = true; color = MutedInk }; text(company.email ?: company.phoneNumber ?: "—") { fontSize = 8.sp; color = MutedInk } } }
+                    weighted(1.5f) {
+                        column(spacing = 4.dp) {
+                            text(label("NOTES", "ملاحظات", isArabic)) {
+                                fontSize = 7.sp; font = fonts.bold; color = MutedInk
+                            }; text(company.invoiceFooter?.takeIf(String::isNotBlank) ?: "—") {
+                            fontSize = 8.sp; color = MutedInk
+                        }
+                        }
+                    }
+                    weighted(1.2f) {
+                        column(spacing = 4.dp) {
+                            text(
+                                label(
+                                    "REMITTANCE · QUOTE",
+                                    "تسوية · عرض سعر",
+                                    isArabic
+                                )
+                            ) { fontSize = 7.sp; font = fonts.bold; color = MutedInk }; text(customerName) {
+                            fontSize = 8.sp; color = MutedInk
+                        }
+                        }
+                    }
+                    weighted(1f) {
+                        column(spacing = 4.dp) {
+                            text(label("CONTACT", "اتصال", isArabic)) {
+                                fontSize = 7.sp; font = fonts.bold; color = MutedInk
+                            }; text(company.email ?: company.phoneNumber ?: "—") { fontSize = 8.sp; color = MutedInk }
+                        }
+                    }
                 }
             }
         }
