@@ -62,14 +62,17 @@ private data class EmailVerificationUiState(
 fun App() {
 
     val authRepository = remember { AuthRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
-    val registrationRepository = remember { RegistrationRepository(ApiClient.httpClient, ApiConfig.BASE_URL, authRepository) }
+    val registrationRepository =
+        remember { RegistrationRepository(ApiClient.httpClient, ApiConfig.BASE_URL, authRepository) }
     val authViewModel: LoginViewModel = viewModel { LoginViewModel(authRepository) }
-    val registrationVm: RegistrationViewModel = viewModel(key = "registration") { RegistrationViewModel(registrationRepository) }
+    val registrationVm: RegistrationViewModel =
+        viewModel(key = "registration") { RegistrationViewModel(registrationRepository) }
     val registrationState by registrationVm.state.collectAsStateWithLifecycle()
     var registrationOpen by remember { mutableStateOf(false) }
     val authState by authViewModel.state.collectAsStateWithLifecycle()
     val signedIn = authState as? AuthState.SignedIn
-    val identityKey = signedIn?.let { "${ApiConfig.BASE_URL}:${it.session.user.id}:${it.session.activeCompany?.id}:${it.session.activeCompany?.role}" }
+    val identityKey =
+        signedIn?.let { "${ApiConfig.BASE_URL}:${it.session.user.id}:${it.session.activeCompany?.id}:${it.session.activeCompany?.role}" }
     val appearanceVm: LedgerViewModel = viewModel { LedgerViewModel() }
     val appearance by appearanceVm.state.collectAsStateWithLifecycle()
 
@@ -93,7 +96,10 @@ fun App() {
     }
     val expensesState by expensesVm.state.collectAsStateWithLifecycle()
     val statementsVm: StatementsViewModel = viewModel {
-        StatementsViewModel(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), StatementRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+        StatementsViewModel(
+            CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
+            StatementRepository(ApiClient.httpClient, ApiConfig.BASE_URL)
+        )
     }
     val productsVm: ProductsViewModel = viewModel {
         ProductsViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
@@ -121,9 +127,9 @@ fun App() {
             SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             createUpdateChecker(
                 "https://gist.githubusercontent.com/BayoumeBytes/603c5800da928771aedf79622c1264ff/raw/version.json",
-                "1.0.3",
+                "1.0.5",
             ),
-            "1.0.3",
+            "1.0.5",
         )
     }
     val settingsState by settingsVm.state.collectAsStateWithLifecycle()
@@ -147,14 +153,20 @@ fun App() {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                 if (registrationOpen) {
                     RegistrationScreen(
-                        registrationState, registrationVm,
-                        submit = { registrationVm.submit { registrationOpen = false; authViewModel.finishRegistration() } },
+                        registrationState,
+                        registrationVm,
+                        submit = {
+                            registrationVm.submit {
+                                registrationOpen = false; authViewModel.finishRegistration()
+                            }
+                        },
                         leave = {
                             val mayHaveSession = registrationState.phase != RegistrationPhase.EDITING
                             registrationVm.reset(); registrationOpen = false
                             if (mayHaveSession) authViewModel.signOut()
                         },
-                        arabic = appearance.arabic, language = { appearanceVm.preferences(arabic = !appearance.arabic) },
+                        arabic = appearance.arabic,
+                        language = { appearanceVm.preferences(arabic = !appearance.arabic) },
                     )
                 } else when (val current = authState) {
                     AuthState.CheckingSession -> {
@@ -165,49 +177,62 @@ fun App() {
 
                     is AuthState.SignedIn -> {
                         if (current.session.activeCompany == null) {
-                            val setupVm: RegistrationViewModel = viewModel(key = "company-setup:${current.session.user.id}") { RegistrationViewModel(registrationRepository, current.session.user.id) }
+                            val setupVm: RegistrationViewModel =
+                                viewModel(key = "company-setup:${current.session.user.id}") {
+                                    RegistrationViewModel(
+                                        registrationRepository,
+                                        current.session.user.id
+                                    )
+                                }
                             val setupState by setupVm.state.collectAsStateWithLifecycle()
                             LaunchedEffect(current.session.user.id) { setupVm.existingAccount(current.session.user.id) }
                             RegistrationScreen(
-                                setupState, setupVm,
+                                setupState,
+                                setupVm,
                                 submit = { setupVm.submit { authViewModel.finishRegistration() } },
                                 leave = { setupVm.reset(); authViewModel.signOut() },
-                                arabic = appearance.arabic, language = { appearanceVm.preferences(arabic = !appearance.arabic) },
+                                arabic = appearance.arabic,
+                                language = { appearanceVm.preferences(arabic = !appearance.arabic) },
                                 existingAccount = true,
                             )
                         } else if (boundIdentity != identityKey) {
-                            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                        } else key(identityKey) { LedgerWorkspace(
-                            session = current.session,
-                            logout = authViewModel::signOut,
-                            appearance = appearance,
-                            setArabic = { appearanceVm.preferences(arabic = it) },
-                            setTheme = { appearanceVm.preferences(theme = it) },
-                            settingsState = settingsState,
-                            settingsVm = settingsVm,
-                            invoiceState = invoiceState,
-                            invoiceVm = invoiceVm,
-                            invoiceBrowserState = invoiceBrowserState,
-                            invoiceBrowserVm = invoiceBrowserVm,
-                            customerState = customerState,
-                            customerVm = customerVm,
-                            inventoryState = inventoryState,
-                            inventoryVm = inventoryVm,
-                            productsState = productsState,
-                            productsVm = productsVm,
-                            statementsVm = statementsVm,
-                            paymentsVm = paymentsVm,
-                            paymentsState = paymentsState,
-                            expensesVm = expensesVm,
-                            expensesState = expensesState,
-                            reportsVm = reportsVm,
-                            reportsState = reportsState,
-                            stockState = stockState,
-                            retryStock = stockVm::loadStockAttention,
-                            metricsState = metricsState,
-                            selectPeriod = metricsVm::selectPeriod,
-                            retryMetrics = metricsVm::load,
-                        ) }
+                            Box(
+                                Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) { CircularProgressIndicator() }
+                        } else key(identityKey) {
+                            LedgerWorkspace(
+                                session = current.session,
+                                logout = authViewModel::signOut,
+                                appearance = appearance,
+                                setArabic = { appearanceVm.preferences(arabic = it) },
+                                setTheme = { appearanceVm.preferences(theme = it) },
+                                settingsState = settingsState,
+                                settingsVm = settingsVm,
+                                invoiceState = invoiceState,
+                                invoiceVm = invoiceVm,
+                                invoiceBrowserState = invoiceBrowserState,
+                                invoiceBrowserVm = invoiceBrowserVm,
+                                customerState = customerState,
+                                customerVm = customerVm,
+                                inventoryState = inventoryState,
+                                inventoryVm = inventoryVm,
+                                productsState = productsState,
+                                productsVm = productsVm,
+                                statementsVm = statementsVm,
+                                paymentsVm = paymentsVm,
+                                paymentsState = paymentsState,
+                                expensesVm = expensesVm,
+                                expensesState = expensesState,
+                                reportsVm = reportsVm,
+                                reportsState = reportsState,
+                                stockState = stockState,
+                                retryStock = stockVm::loadStockAttention,
+                                metricsState = metricsState,
+                                selectPeriod = metricsVm::selectPeriod,
+                                retryMetrics = metricsVm::load,
+                            )
+                        }
                     }
 
                     is AuthState.EmailVerificationRequired, is AuthState.VerifyingEmail -> {
@@ -217,11 +242,13 @@ fun App() {
                                 maskedEmail = value.maskedEmail,
                                 error = value.error,
                             )
+
                             is AuthState.VerifyingEmail -> EmailVerificationUiState(
                                 email = value.email,
                                 maskedEmail = value.maskedEmail,
                                 error = null,
                             )
+
                             else -> error("Unreachable auth state")
                         }
                         EmailVerificationScreen(
