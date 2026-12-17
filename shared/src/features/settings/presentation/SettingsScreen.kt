@@ -45,7 +45,7 @@ fun SettingsScreen(
     settings: SettingsState,
     settingsVm: SettingsViewModel,
     logout: () -> Unit,
-    currentVersion: String = "1.0.0",
+    currentVersion: String = "1.0.5",
     profile: Boolean = false,
 ) {
     var showUpdateDialog by remember { mutableStateOf(false) }
@@ -124,7 +124,11 @@ fun SettingsScreen(
                             { setTheme(ThemeChoice.entries[it]) },
                         )
                         Spacer(Modifier.height(12.dp))
-                        Action("Check for updates", { settingsVm.checkForUpdates() }, enabled = !settings.updateChecking)
+                        Action(
+                            "Check for updates",
+                            { settingsVm.checkForUpdates() },
+                            enabled = !settings.updateChecking
+                        )
                         settings.updateError?.let { error ->
                             Spacer(Modifier.height(8.dp))
                             ErrorText(error)

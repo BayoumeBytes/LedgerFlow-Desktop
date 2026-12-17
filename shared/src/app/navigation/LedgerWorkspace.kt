@@ -134,7 +134,9 @@ fun LedgerWorkspace(
         invoiceVm.loadInvoices()
         customerVm.retry()
         retryMetrics()
-        if (posted) { retryStock(); inventoryVm.refresh(); productsVm.refresh() }
+        if (posted) {
+            retryStock(); inventoryVm.refresh(); productsVm.refresh()
+        }
     }
 
     fun inventoryChanged() {
@@ -189,6 +191,7 @@ fun LedgerWorkspace(
                 retryMetrics()
                 if (manual) retryStock()
             }
+
             "Invoices" -> invoiceBrowserVm.refreshVisiblePage()
             "Customers" -> customerVm.refreshVisiblePage()
             "Inventory" -> inventoryVm.refresh()
@@ -277,12 +280,12 @@ fun LedgerWorkspace(
                                                     modifier = Modifier.size(38.dp),
                                                 )
                                             } else {
-                                            Text(
-                                                userInitials,
-                                                Modifier.padding(9.dp),
-                                                color = Color(0xFF53604D),
-                                                fontSize = 11.sp,
-                                            )
+                                                Text(
+                                                    userInitials,
+                                                    Modifier.padding(9.dp),
+                                                    color = Color(0xFF53604D),
+                                                    fontSize = 11.sp,
+                                                )
                                             }
                                         }
                                         if (!compact) {
@@ -316,7 +319,10 @@ fun LedgerWorkspace(
                                     }
                                 }
                             }
-                            if (session.activeCompany == null) Text(L("No active company."), Modifier.padding(horizontal = 20.dp))
+                            if (session.activeCompany == null) Text(
+                                L("No active company."),
+                                Modifier.padding(horizontal = 20.dp)
+                            )
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
                     },
@@ -436,7 +442,8 @@ fun LedgerWorkspace(
 
                                             "Payments" -> {
                                                 LaunchedEffect(Unit) { paymentsVm.ensureLoaded() }
-                                                PaymentsScreen(paymentsState, paymentsVm,
+                                                PaymentsScreen(
+                                                    paymentsState, paymentsVm,
                                                     create = { editor = Editor("Payment") },
                                                     detail = { selectedApiPaymentId = it },
                                                 )
@@ -452,10 +459,15 @@ fun LedgerWorkspace(
                                             }
 
                                             "Credit notes" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
-                                                refunds = false, refreshRequest = correctionRefresh, onChanged = { paymentsChanged(); inventoryChanged() },
+                                                refunds = false,
+                                                refreshRequest = correctionRefresh,
+                                                onChanged = { paymentsChanged(); inventoryChanged() },
                                             )
+
                                             "Refunds" -> org.bayoumebytes.ledgerflow.features.corrections.presentation.list.CorrectionsRoute(
-                                                refunds = true, refreshRequest = correctionRefresh, onChanged = ::paymentsChanged,
+                                                refunds = true,
+                                                refreshRequest = correctionRefresh,
+                                                onChanged = ::paymentsChanged,
                                             )
 
                                             "Profile", "Settings" -> {
@@ -466,7 +478,7 @@ fun LedgerWorkspace(
                                                     settings = settingsState,
                                                     settingsVm = settingsVm,
                                                     logout = logout,
-                                                    currentVersion = "1.0.0",
+                                                    currentVersion = "1.0.5",
                                                     profile = route == "Profile",
                                                 )
                                             }
@@ -526,7 +538,10 @@ fun LedgerWorkspace(
                     onIssued = {
                         refreshAfterInvoice(true)
                         val statement = statementsVm.statement.state.value
-                        if (statement.customerId != null) statementsVm.statement.applyRange(statement.from, statement.to)
+                        if (statement.customerId != null) statementsVm.statement.applyRange(
+                            statement.from,
+                            statement.to
+                        )
                         notify("Invoice issued.")
                     },
                     onCreditChanged = { paymentsChanged(); inventoryChanged() },
@@ -534,7 +549,10 @@ fun LedgerWorkspace(
                     onVoided = {
                         refreshAfterInvoice(false)
                         val statement = statementsVm.statement.state.value
-                        if (statement.customerId != null) statementsVm.statement.applyRange(statement.from, statement.to)
+                        if (statement.customerId != null) statementsVm.statement.applyRange(
+                            statement.from,
+                            statement.to
+                        )
                         notify("Invoice voided.")
                     },
                 )
@@ -548,10 +566,18 @@ fun LedgerWorkspace(
                 )
             }
             selectedApiPaymentId?.let { paymentId ->
-                ServerPaymentDetailDialog(paymentId, close = { selectedApiPaymentId = null }, onChanged = ::paymentsChanged)
+                ServerPaymentDetailDialog(
+                    paymentId,
+                    close = { selectedApiPaymentId = null },
+                    onChanged = ::paymentsChanged
+                )
             }
             selectedApiProduct?.let { product ->
-                ServerProductDetailDialog(product, close = { selectedApiProduct = null }, onChanged = ::inventoryChanged)
+                ServerProductDetailDialog(
+                    product,
+                    close = { selectedApiProduct = null },
+                    onChanged = ::inventoryChanged
+                )
             }
             if (productCreationOpen) ProductEditorDialog(
                 close = { productCreationOpen = false },
@@ -577,10 +603,18 @@ fun LedgerWorkspace(
                         selectedApiPaymentId = receipts.singleOrNull()?.id
                         notify("Payment recorded.")
                     },
-                ) else key(value) { EditorDialog(value, { editor = null }, { notify(it) }, expensesVm = expensesVm, onInvoiceSaved = ::refreshAfterInvoice, onCustomerSaved = {
-                    customerVm.refreshAfterCreate()
-                    retryMetrics()
-                }) }
+                ) else key(value) {
+                    EditorDialog(
+                        value,
+                        { editor = null },
+                        { notify(it) },
+                        expensesVm = expensesVm,
+                        onInvoiceSaved = ::refreshAfterInvoice,
+                        onCustomerSaved = {
+                            customerVm.refreshAfterCreate()
+                            retryMetrics()
+                        })
+                }
             }
         }
     }
