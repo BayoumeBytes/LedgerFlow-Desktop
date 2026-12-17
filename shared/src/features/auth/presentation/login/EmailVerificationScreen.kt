@@ -11,6 +11,7 @@ import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.ui.ErrorText
 import org.bayoumebytes.ledgerflow.core.ui.Heading
 
+
 @Composable
 fun EmailVerificationScreen(
     maskedEmail: String?, initialEmail: String, busy: Boolean, error: String?,
@@ -21,15 +22,40 @@ fun EmailVerificationScreen(
     Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Heading("Verify your email", maskedEmail?.let { "Enter the six-digit code sent to $it." }
             ?: "Enter the email address for this account and the six-digit code.")
-        OutlinedTextField(email, { email = it }, label = { Text(L("Email or username")) }, enabled = !busy,
-            singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
-        OutlinedTextField(code, { code = it.filter(Char::isDigit).take(6) }, label = { Text(L("Verification code")) }, enabled = !busy,
-            singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+        OutlinedTextField(
+            email,
+            { email = it },
+            label = { Text(L("Email or username")) },
+            enabled = !busy,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+        )
+        OutlinedTextField(
+            code,
+            { code = it.filter(Char::isDigit).take(6) },
+            label = { Text(L("Verification code")) },
+            enabled = !busy,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+        )
         ErrorText(error)
-        Button({ verify(email, code) }, enabled = !busy && email.isNotBlank() && code.length == 6, modifier = Modifier.fillMaxWidth()) {
-            if (busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text(L("Verify and continue"))
+        Button(
+            { verify(email, code) },
+            enabled = !busy && email.isNotBlank() && code.length == 6,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            if (busy) CircularProgressIndicator(
+                Modifier.size(18.dp),
+                strokeWidth = 2.dp
+            ) else Text(L("Verify and continue"))
         }
-        TextButton({ resend(email) }, enabled = !busy && email.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text(L("Resend code")) }
+        TextButton({ resend(email) }, enabled = !busy && email.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
+            Text(
+                L("Resend code")
+            )
+        }
         TextButton(cancel, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text(L("Back to sign in")) }
     }
 }
