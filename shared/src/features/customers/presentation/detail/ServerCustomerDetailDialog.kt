@@ -105,7 +105,9 @@ private fun CustomerDetailDialog(
             CustomerProfile(
                 name = customer.name.detailValue(), email = customer.email.detailValue(),
                 phone = customer.phone.detailValue(), address = address,
-                showBalances = false,
+                openingBalance = moneyOrMissing(customer.openingBalance?.amount, customer.openingBalance?.currency),
+                currentBalance = moneyOrMissing(customer.currentBalance?.amount, customer.currentBalance?.currency),
+                showBalances = true,
                 editCustomer = editCustomer.takeIf {
                     state.profile.data != null && !state.profile.loading
                 },

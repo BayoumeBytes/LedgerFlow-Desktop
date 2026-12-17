@@ -45,7 +45,7 @@ fun SettingsScreen(
     settings: SettingsState,
     settingsVm: SettingsViewModel,
     logout: () -> Unit,
-    currentVersion: String = "1.0.5",
+    currentVersion: String = "1.0.6",
     profile: Boolean = false,
 ) {
     var showUpdateDialog by remember { mutableStateOf(false) }
