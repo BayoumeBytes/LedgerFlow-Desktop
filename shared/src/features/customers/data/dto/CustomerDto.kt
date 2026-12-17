@@ -16,10 +16,22 @@ data class CustomerDto(
     val createdAt: String? = null,
     val updatedAt: String? = null,
     val currentBalance: CustomerMoneyDto? = null,
+    val openingBalance: CustomerOpeningBalanceDto? = null,
 )
 
 @Serializable
 data class CustomerMoneyDto(
     val amount: String? = null,
     val currency: String? = null,
+)
+
+/** The customer's opening balance as returned by the customer profile. Amount is exact decimal text. */
+@Serializable
+data class CustomerOpeningBalanceDto(
+    val amount: String? = null,
+    val currency: String? = null,
+    val direction: String? = null,
+    val effectiveDate: String? = null,
+    val reference: String? = null,
+    val notes: String? = null,
 )
