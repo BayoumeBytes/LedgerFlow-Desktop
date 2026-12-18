@@ -87,6 +87,16 @@ compose.desktop {
         }
     }
 }
+// Development runs point at the local backend. Packaged/release runs do not set
+// this property, so the shared JVM implementation falls back to production.
+// Override with: ./gradlew :desktopApp:run -Pledger.apiBaseUrl=http://localhost:8080/api/v1
+val developmentApiBaseUrl = providers.gradleProperty("ledger.apiBaseUrl")
+    .getOrElse("http://localhost:3000/api/v1")
+
+tasks.matching { it.name == "run" || it.name == "runDistributable" }.configureEach {
+    (this as JavaExec).systemProperty("ledger.apiBaseUrl", developmentApiBaseUrl)
+}
+
 tasks.jar {
     manifest {
         attributes(mapOf("Main-Class" to "org.bayoumebytes.ledgerflow.MainKt"))
