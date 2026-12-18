@@ -1484,4 +1484,12 @@
     <string name="members_load_failed_ar">تعذر تحميل الأعضاء.</string>
     <string name="members_update_failed">Could not update permissions.</string>
     <string name="members_update_failed_ar">تعذر تحديث الصلاحيات.</string>
+    <string name="invoice_color_required">Enter a color code for every color product.</string>
+    <string name="invoice_color_required_ar">أدخل رمز لون لكل منتج ملوّن.</string>
+    <string name="invoice_price_estimate">Product price (estimate)</string>
+    <string name="invoice_price_estimate_ar">سعر المنتج (تقديري)</string>
+    <string name="invoice_color_estimate">Color lines are estimated at the product price; the server applies each color\'s price.</string>
+    <string name="invoice_color_estimate_ar">تُقدَّر بنود الألوان بسعر المنتج؛ ويطبق الخادم سعر كل لون.</string>
+    <string name="invoice_color_reprice">Saving applies the color\'s current price.</string>
+    <string name="invoice_color_reprice_ar">يؤدي الحفظ إلى تطبيق السعر الحالي للون.</string>
 </resources>

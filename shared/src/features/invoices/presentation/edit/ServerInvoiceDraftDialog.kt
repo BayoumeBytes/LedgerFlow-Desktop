@@ -26,7 +26,10 @@ private class ServerDraftPresenter(private val repository: InvoiceRepository, pr
         if (state.value.busy || state.value.completed) return
         mutable.value = DraftActionState(busy = true)
         scope.launch {
-            try { block(); mutable.value = DraftActionState(completed = true); onSaved(deleted) } catch (e: CancellationException) { throw e } catch (_: Exception) { mutable.value = DraftActionState(error = "Draft update was not confirmed. Refresh the invoice and review its status before trying again.") }
+            try { block(); mutable.value = DraftActionState(completed = true); onSaved(deleted) } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                val unconfirmed = "Draft update was not confirmed. Refresh the invoice and review its status before trying again."
+                mutable.value = DraftActionState(error = if (e.isDefiniteRejection()) e.serverMessage(unconfirmed) else unconfirmed)
+            }
         }
     }
 }
@@ -50,6 +53,8 @@ fun ServerInvoiceDraftDialog(invoice: InvoiceDetailDto, deleting: Boolean, close
                 invoice.dates?.dueDate?.let { put("dueDate", it) }
                 put("items", JsonArray(invoice.items.map { item -> buildJsonObject {
                     item.productId?.let { put("productId", it) }
+                    item.variantId?.let { put("variantId", it) }
+                    item.colorCode?.let { put("colorCode", it) }; item.colorName?.let { put("colorName", it) }
                     item.description?.let { put("description", it) }; item.unit?.let { put("unit", it) }
                     item.quantity?.let { put("quantity", it) }; item.unitPrice?.let { put("unitPrice", it) }
                     if (item.fixedDiscountAmount != null) put("fixedDiscountAmount", item.fixedDiscountAmount)

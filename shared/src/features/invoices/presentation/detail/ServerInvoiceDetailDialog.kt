@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.descriptionWithColor
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -176,7 +177,7 @@ private fun InvoiceDetailDialog(
                                 val credited = creditedQuantities[id]?.let(::quantityUnits) ?: 0L
                                 if (credited == 0L) return@mapNotNull null
                                 val original = item.quantity?.let(::quantityUnits) ?: return@mapNotNull null
-                                listOf(item.description.detailValue(), item.quantity, quantityFromUnits(credited), quantityFromUnits((original - credited).coerceAtLeast(0L)))
+                                listOf(item.descriptionWithColor().detailValue(), item.quantity, quantityFromUnits(credited), quantityFromUnits((original - credited).coerceAtLeast(0L)))
                             }, null,
                         )
                     }

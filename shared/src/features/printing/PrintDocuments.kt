@@ -19,6 +19,7 @@ import io.ktor.client.call.body
 import io.ktor.client.request.get
 import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.descriptionWithColor
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentListItemDto
 import org.bayoumebytes.ledgerflow.features.statements.data.StatementRepository
@@ -214,7 +215,7 @@ suspend fun buildInvoicePdf(
                     }
                     invoice.items.sortedBy { it.position ?: Int.MAX_VALUE }.forEach { item ->
                         row {
-                            val description = item.description?.takeIf(String::isNotBlank) ?: "—"
+                            val description = item.descriptionWithColor() ?: "—"
                             val numbers = listOf(
                                 item.quantity ?: "—",
                                 money(item.unitPrice, invoice.currency),

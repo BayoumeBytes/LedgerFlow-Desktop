@@ -755,6 +755,10 @@ private val englishResources = mapOf(
     "VIEWER" to Res.string.members_viewer,
     "Could not load members." to Res.string.members_load_failed,
     "Could not update permissions." to Res.string.members_update_failed,
+    "Enter a color code for every color product." to Res.string.invoice_color_required,
+    "Product price (estimate)" to Res.string.invoice_price_estimate,
+    "Color lines are estimated at the product price; the server applies each color's price." to Res.string.invoice_color_estimate,
+    "Saving applies the color's current price." to Res.string.invoice_color_reprice,
 )
 private val arabicResources = mapOf(
     "Create your account" to Res.string.registration_9e709348f5_ar,
@@ -1505,6 +1509,10 @@ private val arabicResources = mapOf(
     "VIEWER" to Res.string.members_viewer_ar,
     "Could not load members." to Res.string.members_load_failed_ar,
     "Could not update permissions." to Res.string.members_update_failed_ar,
+    "Enter a color code for every color product." to Res.string.invoice_color_required_ar,
+    "Product price (estimate)" to Res.string.invoice_price_estimate_ar,
+    "Color lines are estimated at the product price; the server applies each color's price." to Res.string.invoice_color_estimate_ar,
+    "Saving applies the color's current price." to Res.string.invoice_color_reprice_ar,
 )
 
 @Composable

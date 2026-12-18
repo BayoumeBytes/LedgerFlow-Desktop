@@ -694,4 +694,8 @@
     <string name="members_viewer">مشاهد</string>
     <string name="members_load_failed">تعذر تحميل الأعضاء.</string>
     <string name="members_update_failed">تعذر تحديث الصلاحيات.</string>
+    <string name="invoice_color_required">أدخل رمز لون لكل منتج ملوّن.</string>
+    <string name="invoice_price_estimate">سعر المنتج (تقديري)</string>
+    <string name="invoice_color_estimate">تُقدَّر بنود الألوان بسعر المنتج؛ ويطبق الخادم سعر كل لون.</string>
+    <string name="invoice_color_reprice">يؤدي الحفظ إلى تطبيق السعر الحالي للون.</string>
 </resources>

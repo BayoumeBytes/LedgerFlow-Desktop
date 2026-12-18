@@ -3,6 +3,7 @@ package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
+import org.bayoumebytes.ledgerflow.features.invoices.data.dto.descriptionWithColor
 
 /** Only map known values. Never infer customer account balances from a single invoice. */
 internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {
@@ -25,7 +26,7 @@ internal fun InvoiceDetailDto.toDocumentState(): InvoiceDocumentState {
         issueDate = dates?.issueDate.value(),
         dueDate = dates?.dueDate.value(),
         lines = items.sortedBy { it.position ?: Int.MAX_VALUE }.map {
-            listOf(it.description.value(), it.quantity.value(), it.unitPrice.money(), (it.amount ?: it.subtotal ?: it.total).money())
+            listOf(it.descriptionWithColor().value(), it.quantity.value(), it.unitPrice.money(), (it.amount ?: it.subtotal ?: it.total).money())
         }.ifEmpty { listOf(listOf("—", "—", "—", "—")) },
         subtotal = totals.subtotal.money(), discount = totals.discount.money(),
         tax = totals.tax.money(), total = totals.total.money(),

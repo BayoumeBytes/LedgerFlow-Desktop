@@ -18,8 +18,7 @@ import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.Cus
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
 
-private data class DraftLine(val id: String, val body: JsonObject)
-private fun JsonObject.text(key: String, default: String = "") = (get(key) as? JsonPrimitive)?.contentOrNull ?: default
+private data class DraftLine(val id: String, val body: JsonObject, val original: JsonObject = body)
 
 @Composable
 internal fun ServerInvoiceDraftForm(
@@ -65,14 +64,19 @@ internal fun ServerInvoiceDraftForm(
                             it.body.text("description").isNotBlank() &&
                             paymentUnits(it.body.text("unitPrice"), currency) != null)
                 }
+            val colorLines = lines.filter { it.original.isColorLine() }
             if (!valid) {
                 error = "Select a customer and enter valid dates, quantities and prices."
+            } else if (colorLines.any { it.body.text("colorCode").isBlank() }) {
+                error = "Enter a color code for every color product."
+            } else if (colorLines.any { it.body.text("hex").isNotBlank() && swatchArgb(it.body.text("hex").trim()) == null }) {
+                error = "Enter the swatch as #RRGGBB."
             } else {
                 save(buildJsonObject {
                     put("customerId", checkNotNull(customerId))
                     put("currency", currency)
                     put("dueDate", due)
-                    put("items", JsonArray(lines.map { it.body }))
+                    put("items", JsonArray(lines.map { draftRequestItem(it.body, it.original, colorLines.isNotEmpty()) }))
                     body["issueDate"]?.let { put("issueDate", it) }
                 })
             }
@@ -99,6 +103,15 @@ internal fun ServerInvoiceDraftForm(
                         Field("Description", line.body.text("description"), { changeLine(line.id, "description", it) })
                         Field("Unit", line.body.text("unit", "piece"), { changeLine(line.id, "unit", it) })
                         Field("Unit price", line.body.text("unitPrice"), { changeLine(line.id, "unitPrice", it) })
+                    }
+                    if (line.original.isColorLine()) {
+                        Field("Color code", line.body.text("colorCode"), { code ->
+                            // The loaded name belongs to the old code.
+                            lines = lines.map { if (it.id == line.id) it.copy(body = JsonObject(it.body - "colorName" - "hex" + ("colorCode" to JsonPrimitive(code)))) else it }
+                        })
+                        Field("Color name (optional)", line.body.text("colorName"), { changeLine(line.id, "colorName", it) })
+                        Field("Swatch · #RRGGBB (optional)", line.body.text("hex"), { changeLine(line.id, "hex", it) })
+                        Text(L("Saving applies the color's current price."), color = Muted)
                     }
                     Field("Quantity", line.body.text("quantity"), { changeLine(line.id, "quantity", it) })
                     TextButton({ lines = lines.filterNot { it.id == line.id } }) { Text(L("Remove")) }

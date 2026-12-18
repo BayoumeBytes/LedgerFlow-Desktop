@@ -84,14 +84,19 @@ private fun CreateInvoiceForm(
     SectionLabel("Invoice items")
     productSelector()
     state.lines.forEach { line ->
-        key(line.productId) {
+        key(line.key) {
             Panel {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(line.name, modifier = Modifier.weight(1f), style = RecordTextStyle)
-                    TextButton({ update(state.copy(lines = state.lines.filterNot { it.productId == line.productId })) }, enabled = !state.locked) { Text(L("Remove")) }
+                    TextButton({ update(state.copy(lines = state.lines.filterNot { it.key == line.key })) }, enabled = !state.locked) { Text(L("Remove")) }
                 }
-                InfoRow("Unit price", line.unitPrice.display(line.currency))
-                InvoiceInput("Quantity", line.quantity, { value -> updateLine(line.productId) { it.copy(quantity = value) } }, !state.locked)
+                InfoRow(if (line.isColorLine) "Product price (estimate)" else "Unit price", line.unitPrice.display(line.currency))
+                if (line.isColorLine) {
+                    InvoiceInput("Color code", line.colorCode, { value -> updateLine(line.key) { it.copy(colorCode = value) } }, !state.locked)
+                    InvoiceInput("Color name (optional)", line.colorName, { value -> updateLine(line.key) { it.copy(colorName = value) } }, !state.locked)
+                    InvoiceInput("Swatch · #RRGGBB (optional)", line.hex, { value -> updateLine(line.key) { it.copy(hex = value) } }, !state.locked)
+                }
+                InvoiceInput("Quantity", line.quantity, { value -> updateLine(line.key) { it.copy(quantity = value) } }, !state.locked)
             }
         }
     }
@@ -107,6 +112,7 @@ private fun CreateInvoiceForm(
         HorizontalDivider()
         InfoRow("Invoice total", previewMoney(totals?.total, state.currency), true)
         Text(L("Preview only. Final totals are calculated by the server."), color = Muted)
+        if (state.lines.any { it.isColorLine }) Text(L("Color lines are estimated at the product price; the server applies each color's price."), color = Muted)
     }
     InvoiceInput("Notes", state.notes, { update(state.copy(notes = it)) }, !state.locked, singleLine = false)
     ErrorText(state.error)

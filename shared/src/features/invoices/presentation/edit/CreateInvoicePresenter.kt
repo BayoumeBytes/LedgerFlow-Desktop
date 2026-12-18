@@ -37,14 +37,15 @@ class CreateInvoicePresenter(
     private var completed = false
     private var issued = false
     private var created: InvoiceMutationReceipt? = null
+    private var addedColorLines = 0
 
     fun update(form: CreateInvoiceState) {
         if (!mutableState.value.locked) mutableState.value = form.copy(error = null)
     }
 
-    fun updateLine(id: String, change: (ServerInvoiceLine) -> ServerInvoiceLine) {
+    fun updateLine(key: String, change: (ServerInvoiceLine) -> ServerInvoiceLine) {
         val current = mutableState.value
-        update(current.copy(lines = current.lines.map { if (it.productId == id) change(it) else it }))
+        update(current.copy(lines = current.lines.map { if (it.key == key) change(it) else it }))
     }
 
     fun addProduct(product: ProductListItemDto) {
@@ -53,7 +54,7 @@ class CreateInvoicePresenter(
         val error = when {
             !product.isActive -> "This product is archived."
             product.currency != current.currency -> "Products must use the invoice currency."
-            current.lines.any { it.productId == product.id } -> "Product already added. Edit its quantity."
+            !product.hasVariants && current.lines.any { it.productId == product.id } -> "Product already added. Edit its quantity."
             else -> null
         }
         if (error != null) {
@@ -61,7 +62,9 @@ class CreateInvoicePresenter(
             return
         }
         productPicker.select(product)
-        update(current.copy(lines = current.lines + ServerInvoiceLine(product.id, product.name, product.unitPrice, product.currency)))
+        val line = ServerInvoiceLine(product.id, product.name, product.unitPrice, product.currency, hasVariants = product.hasVariants)
+        val added = if (product.hasVariants) line.copy(key = "${product.id}#${++addedColorLines}") else line
+        update(current.copy(lines = current.lines + added))
     }
 
     fun submit(post: Boolean, onSuccess: (Boolean) -> Unit) {
@@ -73,9 +76,7 @@ class CreateInvoicePresenter(
             mutableState.value = current.copy(error = error)
             return
         }
-        val body = CreateInvoiceRequest(customer!!.id, current.currency, current.issueDate.trim(), current.dueDate.trim(), current.notes.trim(), current.lines.map {
-            it.copy(discountPercent = current.discountPercent, taxPercent = current.taxPercent).toRequest()
-        })
+        val body = CreateInvoiceRequest(customer!!.id, current.currency, current.issueDate.trim(), current.dueDate.trim(), current.notes.trim(), current.requestItems())
         mutableState.value = current.copy(saving = true, locked = true, error = null)
         scope.launch {
             try {
