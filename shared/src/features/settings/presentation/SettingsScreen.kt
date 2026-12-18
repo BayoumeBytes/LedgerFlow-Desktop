@@ -46,7 +46,7 @@ fun SettingsScreen(
     settings: SettingsState,
     settingsVm: SettingsViewModel,
     logout: () -> Unit,
-    currentVersion: String = "1.0.6",
+    currentVersion: String = "1.1.0",
     profile: Boolean = false,
     role: String? = null,
     /** Member management, supplied only for OWNER and ADMIN. */

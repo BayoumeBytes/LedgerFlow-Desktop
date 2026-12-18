@@ -499,7 +499,7 @@ fun LedgerWorkspace(
                                                     settings = settingsState,
                                                     settingsVm = settingsVm,
                                                     logout = logout,
-                                                    currentVersion = "1.0.6",
+                                                    currentVersion = "1.1.0",
                                                     profile = route == "Profile",
                                                     role = session.activeCompany?.role,
                                                     members = if (canManageMembers(session.activeCompany?.role)) {
