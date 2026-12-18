@@ -591,6 +591,7 @@ fun LedgerWorkspace(
                     close = { selectedApiProduct = null },
                     onChanged = ::inventoryChanged,
                     allowNegativeStock = allowNegativeStock,
+                    role = session.activeCompany?.role,
                 )
             }
             if (productCreationOpen) ProductEditorDialog(

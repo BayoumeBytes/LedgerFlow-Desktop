@@ -17,18 +17,27 @@ import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.products.presentation.edit.ProductEditorDialog
 import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
+import org.bayoumebytes.ledgerflow.features.products.data.ProductVariantRepository
+import org.bayoumebytes.ledgerflow.features.products.presentation.variants.*
+import org.bayoumebytes.ledgerflow.features.colors.data.ColorRepository
+import org.bayoumebytes.ledgerflow.features.colors.presentation.colorAccess
 import org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment.StockAdjustmentDialog
 import org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment.stockReasonLabel
 
 private enum class ProductDialogMode { Details, Edit, Adjustment }
 
 @Composable
-fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, onChanged: () -> Unit = {}, allowNegativeStock: Boolean? = null) {
+fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, onChanged: () -> Unit = {}, allowNegativeStock: Boolean? = null, role: String? = null) {
     val scope = rememberCoroutineScope()
     val presenter = remember(product.id, scope) {
         ProductDetailPresenter(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL), product.id, scope)
     }
     val state by presenter.state.collectAsStateWithLifecycle()
+    val variantsPresenter = remember(product.id, scope) {
+        VariantsPresenter(ProductVariantRepository(ApiClient.httpClient, ApiConfig.BASE_URL), ColorRepository(ApiClient.httpClient, ApiConfig.BASE_URL), product.id, scope)
+    }
+    val variantsState by variantsPresenter.state.collectAsStateWithLifecycle()
+    var tab by remember(product.id) { mutableStateOf(0) }
     var mode by remember(product.id) { mutableStateOf(ProductDialogMode.Details) }
     LaunchedEffect(presenter) { presenter.load() }
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
@@ -43,7 +52,13 @@ fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, on
                 mode = ProductDialogMode.Details; presenter.load(); onChanged()
             }, allowNegativeStock = allowNegativeStock)
         else -> ProductDetails(state, close, presenter::load, presenter::loadMovements,
-            edit = { mode = ProductDialogMode.Edit }, adjust = { mode = ProductDialogMode.Adjustment })
+            edit = { mode = ProductDialogMode.Edit }, adjust = { mode = ProductDialogMode.Adjustment },
+            tab = tab, selectTab = { tab = it },
+            variants = { loaded ->
+                VariantsTab(variantsState, variantsPresenter, loaded.currency, colorAccess(role).canCreate) {
+                    presenter.refresh(); onChanged()
+                }
+            })
     }
 }
 
@@ -52,6 +67,7 @@ fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, on
 private fun ProductDetails(
     state: ProductDetailState, close: () -> Unit, retry: () -> Unit, movements: (Int) -> Unit,
     edit: () -> Unit, adjust: () -> Unit,
+    tab: Int, selectTab: (Int) -> Unit, variants: @Composable (ProductListItemDto) -> Unit,
 ) {
     FormDialog("Product details", close) {
         when {
@@ -59,6 +75,15 @@ private fun ProductDetails(
             state.error != null -> { ErrorText(state.error); TextButton(retry) { Text(L("Retry")) } }
             state.product != null -> {
                 val product = state.product
+                if (product.tracksStock || product.hasVariants) TabRow(selectedTabIndex = tab) {
+                    listOf("Details", "Variants").forEachIndexed { index, title ->
+                        Tab(selected = tab == index, onClick = { selectTab(index) }, text = { Text(L(title)) })
+                    }
+                }
+                if (tab == 1) {
+                    variants(product)
+                    return@FormDialog
+                }
                 Badge(when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.quantity.isNegative -> "Negative stock"; product.isLowStock -> "Low stock"; else -> "In stock" })
                 Text(product.name, style = RecordTextStyle, fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
                 InfoRow("SKU", product.sku.detailValue())

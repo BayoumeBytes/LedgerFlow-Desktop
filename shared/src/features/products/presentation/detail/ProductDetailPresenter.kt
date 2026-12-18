@@ -45,6 +45,19 @@ class ProductDetailPresenter(
             } catch (e: CancellationException) { throw e } catch (_: Exception) { mutableState.update { it.copy(movementsLoading = false, movementsError = "Could not load stock movements.") } }
         }
     }
+    /** Reloads the record and stock without clearing the dialog, after a variant or stock change. */
+    fun refresh() {
+        request?.cancel()
+        request = scope.launch {
+            try {
+                val product = products.getProductById(id)
+                mutableState.update { it.copy(loading = false, product = product, error = null) }
+                val balance = inventory.getBalance(id)
+                mutableState.update { it.copy(balance = balance, balanceError = null) }
+                loadMovements(state.value.movementPage)
+            } catch (e: CancellationException) { throw e } catch (_: Exception) { mutableState.update { it.copy(balanceError = "Could not load current stock.") } }
+        }
+    }
     fun acceptProduct(product: ProductListItemDto) { mutableState.update { it.copy(product = product, balance = it.balance?.copy(lowStockThreshold = product.lowStockThreshold, isLowStock = product.isLowStock)) } }
     fun cancel() { request?.cancel(); historyRequest?.cancel() }
 }
