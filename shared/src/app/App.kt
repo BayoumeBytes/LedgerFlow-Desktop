@@ -30,6 +30,8 @@ import org.bayoumebytes.ledgerflow.features.auth.presentation.login.EmailVerific
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginScreen
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsViewModel
+import org.bayoumebytes.ledgerflow.features.colors.data.ColorRepository
+import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorsViewModel
 import org.bayoumebytes.ledgerflow.features.inventory.presentation.list.InventoryViewModel
 import org.bayoumebytes.ledgerflow.features.products.presentation.stock.StockAttentionViewModel
 
@@ -105,6 +107,9 @@ fun App() {
         ProductsViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val productsState by productsVm.state.collectAsStateWithLifecycle()
+    val colorsVm: ColorsViewModel = viewModel {
+        ColorsViewModel(ColorRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
     val inventoryVm: InventoryViewModel = viewModel {
         InventoryViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
@@ -142,6 +147,7 @@ fun App() {
         // Hide the workspace until every previous-account presentation holder has been cleared.
         invoiceVm.clear(); stockVm.clear(); metricsVm.clear(); invoiceBrowserVm.clear()
         customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear(); expensesVm.clear(); reportsVm.clear()
+        colorsVm.clear()
         boundIdentity = identityKey
     }
     LedgerTheme(appearance.theme) {
@@ -231,6 +237,7 @@ fun App() {
                                 metricsState = metricsState,
                                 selectPeriod = metricsVm::selectPeriod,
                                 retryMetrics = metricsVm::load,
+                                colorsVm = colorsVm,
                             )
                         }
                     }

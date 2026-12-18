@@ -7,6 +7,7 @@ val Pages =
         "Customers",
         "Products",
         "Inventory",
+        "Colors",
         "Payments",
         "Credit notes",
         "Refunds",

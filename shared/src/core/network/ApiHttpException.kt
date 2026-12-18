@@ -15,6 +15,13 @@ open class ApiHttpException(
     val retryAfterMillis: Long? = null,
 ) : IllegalStateException(message)
 
+/** The server's own problem text, shown verbatim; [fallback] covers network and decoding failures. */
+internal fun Throwable.serverMessage(fallback: String): String =
+    (this as? ApiHttpException)?.problem?.userMessage() ?: fallback
+
+/** A 4xx answer: the write was definitely refused, so a corrected retry needs a new idempotency key. */
+internal fun Throwable.isDefiniteRejection(): Boolean = this is ApiHttpException && statusCode in 400..499
+
 /** Keep the existing UI error message while making structured server errors available to callers. */
 internal suspend fun HttpResponse.requireApiSuccess(message: String) {
     if (status.isSuccess()) return

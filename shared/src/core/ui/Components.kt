@@ -157,6 +157,12 @@ fun Glyph(
                 line(.5f, .52f, .5f, .95f)
             }
 
+            "Colors" -> {
+                drawCircle(color, w * .22f, androidx.compose.ui.geometry.Offset(w * .5f, h * .3f), style = stroke)
+                drawCircle(color, w * .22f, androidx.compose.ui.geometry.Offset(w * .3f, h * .66f), style = stroke)
+                drawCircle(color, w * .22f, androidx.compose.ui.geometry.Offset(w * .7f, h * .66f), style = stroke)
+            }
+
             "Settings" -> {
                 drawCircle(color, w * .32f, center, style = stroke)
                 drawCircle(color, w * .1f, center, style = stroke)
@@ -450,6 +456,8 @@ fun DataTable(
     rows: List<List<String>>,
     onRow: ((Int) -> Unit)?,
     badges: Set<Int> = emptySet(),
+    /** Drawn before the first cell of each row, for example a color swatch. */
+    leading: (@Composable (Int) -> Unit)? = null,
 ) {
     if (rows.isEmpty()) {
         EmptyState()
@@ -472,6 +480,15 @@ fun DataTable(
                             modifier = Modifier.weight(.8f),
                         )
                         if (j in badges && cell != "—") Badge(cell)
+                        else if (j == 0 && leading != null)
+                            Row(
+                                Modifier.weight(1.2f),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                leading(i)
+                                Text(L(cell), style = RecordTextStyle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            }
                         else
                             Text(
                                 L(cell),
@@ -511,14 +528,20 @@ fun DataTable(
                     Box(Modifier.weight(1f).padding(end = 8.dp)) {
                         if (j in badges && cell != "—") Badge(cell)
                         else
-                            Text(
-                                L(cell),
-                                style = RecordTextStyle,
-                                fontSize = 12.sp,
-                                fontWeight = if (j == 0) FontWeight.Medium else FontWeight.Normal,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                if (j == 0) leading?.invoke(i)
+                                Text(
+                                    L(cell),
+                                    style = RecordTextStyle,
+                                    fontSize = 12.sp,
+                                    fontWeight = if (j == 0) FontWeight.Medium else FontWeight.Normal,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                     }
                 }
             }

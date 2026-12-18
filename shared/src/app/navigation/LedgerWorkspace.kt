@@ -57,6 +57,8 @@ import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsS
 import org.bayoumebytes.ledgerflow.features.products.presentation.edit.ProductEditorDialog
 
 import org.bayoumebytes.ledgerflow.features.statements.presentation.StatementsScreen
+import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorsScreen
+import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorsViewModel
 import org.bayoumebytes.ledgerflow.features.statements.presentation.StatementsViewModel
 
 import org.bayoumebytes.ledgerflow.features.payments.presentation.list.PaymentsScreen
@@ -101,6 +103,7 @@ fun LedgerWorkspace(
     metricsState: DashboardMetricsState,
     selectPeriod: (Int) -> Unit,
     retryMetrics: () -> Unit,
+    colorsVm: ColorsViewModel,
 ) {
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
@@ -164,9 +167,10 @@ fun LedgerWorkspace(
 
     val statementState by statementsVm.statement.state.collectAsStateWithLifecycle()
     val allowNegativeStock = settingsState.finance?.allowNegativeStock
+    val colorsState by colorsVm.state.collectAsStateWithLifecycle()
     var correctionRefresh by remember { mutableIntStateOf(0) }
     val refreshable = page in allowed && when (page) {
-        "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Expenses", "Reports", "Credit notes", "Refunds", "Profile", "Settings" -> true
+        "Dashboard", "Invoices", "Customers", "Inventory", "Colors", "Products", "Payments", "Expenses", "Reports", "Credit notes", "Refunds", "Profile", "Settings" -> true
         "Statements" -> statementState.customerId != null
         else -> false
     }
@@ -175,6 +179,7 @@ fun LedgerWorkspace(
         "Invoices" -> invoiceBrowserState.result.loading
         "Customers" -> customerState.loading
         "Inventory" -> inventoryState.loading
+        "Colors" -> colorsState.loading
         "Products" -> productsState.loading
         "Payments" -> paymentsState.loading
         "Expenses" -> expensesState.loading
@@ -196,6 +201,7 @@ fun LedgerWorkspace(
             "Invoices" -> invoiceBrowserVm.refreshVisiblePage()
             "Customers" -> customerVm.refreshVisiblePage()
             "Inventory" -> inventoryVm.refresh()
+            "Colors" -> colorsVm.refresh()
             "Products" -> productsVm.refresh()
             "Payments" -> paymentsVm.refresh()
             "Expenses" -> expensesVm.refresh()
@@ -437,6 +443,11 @@ fun LedgerWorkspace(
                                                     previous = productsVm::previousPage, next = productsVm::nextPage,
                                                     retry = productsVm::refresh,
                                                 )
+                                            }
+
+                                            "Colors" -> {
+                                                LaunchedEffect(Unit) { colorsVm.ensureLoaded() }
+                                                ColorsScreen(colorsState, colorsVm, session.activeCompany?.role)
                                             }
 
                                             "Statements" -> StatementsScreen(statementsVm)
