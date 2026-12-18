@@ -22,6 +22,9 @@ payments, statements, corrections, expenses, and reports are server-backed featu
 | Customer list, profile, and editor | `features/customers/` |
 | Invoice list, create, detail, and void | `features/invoices/` |
 | Products and stock attention | `features/products/` |
+| Product variants (per-product colors) | `features/products/data/`, `features/products/presentation/variants/` |
+| Color library | `features/colors/` |
+| Company members and color permissions (shown under Settings) | `features/company/` |
 | Inventory and stock adjustments | `features/inventory/` |
 | Payments, receipts, reversals, and refunds | `features/payments/`, `features/corrections/` |
 | Customer statements | `features/statements/` |
@@ -29,6 +32,7 @@ payments, statements, corrections, expenses, and reports are server-backed featu
 | Reports and dashboard metrics | `features/reports/`, `features/dashboard/` |
 | Company settings and profile | `features/settings/` |
 | Shared UI and formatting | `core/ui/` |
+| Exact decimal types | `core/model/` |
 | HTTP, session cookies, API errors | `core/network/` |
 | Theme and language preferences | `core/preferences/`, `app/Theme.kt` |
 
@@ -45,6 +49,9 @@ Feature repositories decode server DTOs and own API requests. Presentation state
 view models and collected by Compose screens. Money is retained as server-provided decimal strings
 and formatted using the returned currency. Writes that support idempotency keep their request key
 through safe retries; they are sent directly to the server and are not queued offline.
+
+Quantities can have six decimal places. They use `DecimalNumber`, which keeps the exact digits and is
+serialized as a JSON number.
 
 The supplied [OpenAPI document](../openapi.json) describes the API contract. The Kotlin Toolchain
 module manifests are `shared/module.yaml` and `libs.versions.toml`.
