@@ -591,6 +591,22 @@
                         "productId": {
                           "type": "string"
                         },
+                        "variantId": {
+                          "type": "string",
+                          "description": "Existing active variant of the product. Send either variantId or colorCode, not both."
+                        },
+                        "colorCode": {
+                          "type": "string",
+                          "description": "Color code; looked up by normalized key and created when missing (requires COLOR_CREATE). Send either variantId or colorCode, not both."
+                        },
+                        "colorName": {
+                          "type": "string",
+                          "description": "Name used only when creating a color from colorCode. Defaults to the standard code."
+                        },
+                        "hex": {
+                          "type": "string",
+                          "description": "Optional #RRGGBB swatch used only when creating a color from colorCode."
+                        },
                         "description": {
                           "type": "string"
                         },
@@ -859,6 +875,22 @@
                       "properties": {
                         "productId": {
                           "type": "string"
+                        },
+                        "variantId": {
+                          "type": "string",
+                          "description": "Existing active variant of the product. Send either variantId or colorCode, not both."
+                        },
+                        "colorCode": {
+                          "type": "string",
+                          "description": "Color code; looked up by normalized key and created when missing (requires COLOR_CREATE). Send either variantId or colorCode, not both."
+                        },
+                        "colorName": {
+                          "type": "string",
+                          "description": "Name used only when creating a color from colorCode. Defaults to the standard code."
+                        },
+                        "hex": {
+                          "type": "string",
+                          "description": "Optional #RRGGBB swatch used only when creating a color from colorCode."
                         },
                         "description": {
                           "type": "string"
@@ -5406,7 +5438,7 @@
     "/api/v1/inventory": {
       "get": {
         "tags": ["Inventory"],
-        "summary": "List current stock by product.",
+        "summary": "List current stock balances per variant (one row per variant for products with variants, one row per product otherwise), or per product with variants nested when groupBy=product.",
         "parameters": [
           {
             "in": "query",
@@ -5431,6 +5463,15 @@
             "name": "includeArchived",
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "groupBy",
+            "description": "Set to product to return one row per product with the total across its variants and nested variant rows.",
+            "schema": {
+              "type": "string",
+              "enum": ["product"]
             }
           }
         ],
@@ -5517,7 +5558,7 @@
     "/api/v1/inventory/products/{productId}": {
       "get": {
         "tags": ["Inventory"],
-        "summary": "Read the current stock balance for a product.",
+        "summary": "Read the current stock balance for a product. Products with variants return the total across variants with the per-variant rows nested under variants.",
         "parameters": [
           {
             "in": "path",
@@ -5661,6 +5702,10 @@
                   "productId": {
                     "type": "string"
                   },
+                  "variantId": {
+                    "type": ["string", "null"],
+                    "description": "Required when the product has color variants; must be omitted or null otherwise."
+                  },
                   "quantityChange": {
                     "type": "number",
                     "minimum": -9007199254740991,
@@ -5749,6 +5794,10 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "variantId": {
+                    "type": ["string", "null"],
+                    "description": "Required for movements on a product with color variants; must match the reversed movement's variant. Rejected for products without variants."
+                  },
                   "notes": {
                     "type": "string"
                   },
@@ -7509,6 +7558,9 @@
           "action": {
             "type": "string"
           },
+          "maskedEmail": {
+            "type": "string"
+          },
           "errors": {
             "type": "array",
             "items": {
@@ -7750,13 +7802,19 @@
             "type": "number",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
-            "multipleOf": 1e-6
+            "multipleOf": 1e-6,
+            "description": "For products with variants, the sum of the product's variant balances."
           },
           "isLowStock": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "For products with variants, true when any active variant is at or below its threshold (variant threshold, falling back to product threshold)."
           },
           "tracksStock": {
             "type": "boolean"
+          },
+          "hasVariants": {
+            "type": "boolean",
+            "description": "True when the product is stocked and priced per color variant."
           },
           "companyId": {
             "type": "string"
@@ -8049,6 +8107,15 @@
               "type": "object",
               "properties": {
                 "productId": {
+                  "type": ["string", "null"]
+                },
+                "variantId": {
+                  "type": ["string", "null"]
+                },
+                "colorCode": {
+                  "type": ["string", "null"]
+                },
+                "colorName": {
                   "type": ["string", "null"]
                 },
                 "description": {
