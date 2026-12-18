@@ -31,6 +31,8 @@ import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginScreen
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsViewModel
 import org.bayoumebytes.ledgerflow.features.colors.data.ColorRepository
+import org.bayoumebytes.ledgerflow.features.company.data.CompanyMembersRepository
+import org.bayoumebytes.ledgerflow.features.company.presentation.MembersViewModel
 import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorsViewModel
 import org.bayoumebytes.ledgerflow.features.inventory.presentation.list.InventoryViewModel
 import org.bayoumebytes.ledgerflow.features.products.presentation.stock.StockAttentionViewModel
@@ -110,6 +112,9 @@ fun App() {
     val colorsVm: ColorsViewModel = viewModel {
         ColorsViewModel(ColorRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
+    val membersVm: MembersViewModel = viewModel {
+        MembersViewModel(CompanyMembersRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+    }
     val inventoryVm: InventoryViewModel = viewModel {
         InventoryViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
@@ -148,6 +153,7 @@ fun App() {
         invoiceVm.clear(); stockVm.clear(); metricsVm.clear(); invoiceBrowserVm.clear()
         customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear(); expensesVm.clear(); reportsVm.clear()
         colorsVm.clear()
+        membersVm.clear()
         boundIdentity = identityKey
     }
     LedgerTheme(appearance.theme) {
@@ -238,6 +244,7 @@ fun App() {
                                 selectPeriod = metricsVm::selectPeriod,
                                 retryMetrics = metricsVm::load,
                                 colorsVm = colorsVm,
+                                membersVm = membersVm,
                             )
                         }
                     }

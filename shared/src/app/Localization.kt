@@ -744,6 +744,17 @@ private val englishResources = mapOf(
     "Could not load variants." to Res.string.variants_load_failed,
     "Could not change the variant." to Res.string.variants_change_failed,
     "Could not add variants." to Res.string.variants_add_failed,
+    "Members & permissions" to Res.string.members_title,
+    "Can create colors" to Res.string.members_can_create_colors,
+    "Included with role" to Res.string.members_included,
+    "Read-only role" to Res.string.members_read_only,
+    "COLOR_CREATE" to Res.string.members_color_create,
+    "OWNER" to Res.string.members_owner,
+    "ADMIN" to Res.string.members_admin,
+    "MEMBER" to Res.string.members_member,
+    "VIEWER" to Res.string.members_viewer,
+    "Could not load members." to Res.string.members_load_failed,
+    "Could not update permissions." to Res.string.members_update_failed,
 )
 private val arabicResources = mapOf(
     "Create your account" to Res.string.registration_9e709348f5_ar,
@@ -1483,6 +1494,17 @@ private val arabicResources = mapOf(
     "Could not load variants." to Res.string.variants_load_failed_ar,
     "Could not change the variant." to Res.string.variants_change_failed_ar,
     "Could not add variants." to Res.string.variants_add_failed_ar,
+    "Members & permissions" to Res.string.members_title_ar,
+    "Can create colors" to Res.string.members_can_create_colors_ar,
+    "Included with role" to Res.string.members_included_ar,
+    "Read-only role" to Res.string.members_read_only_ar,
+    "COLOR_CREATE" to Res.string.members_color_create_ar,
+    "OWNER" to Res.string.members_owner_ar,
+    "ADMIN" to Res.string.members_admin_ar,
+    "MEMBER" to Res.string.members_member_ar,
+    "VIEWER" to Res.string.members_viewer_ar,
+    "Could not load members." to Res.string.members_load_failed_ar,
+    "Could not update permissions." to Res.string.members_update_failed_ar,
 )
 
 @Composable

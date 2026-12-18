@@ -1462,4 +1462,26 @@
     <string name="variants_change_failed_ar">تعذر تغيير المتغير.</string>
     <string name="variants_add_failed">Could not add variants.</string>
     <string name="variants_add_failed_ar">تعذرت إضافة المتغيرات.</string>
+    <string name="members_title">Members &amp; permissions</string>
+    <string name="members_title_ar">الأعضاء والصلاحيات</string>
+    <string name="members_can_create_colors">Can create colors</string>
+    <string name="members_can_create_colors_ar">يمكنه إنشاء الألوان</string>
+    <string name="members_included">Included with role</string>
+    <string name="members_included_ar">مشمولة مع الدور</string>
+    <string name="members_read_only">Read-only role</string>
+    <string name="members_read_only_ar">دور للقراءة فقط</string>
+    <string name="members_color_create">COLOR_CREATE</string>
+    <string name="members_color_create_ar">إنشاء الألوان</string>
+    <string name="members_owner">OWNER</string>
+    <string name="members_owner_ar">المالك</string>
+    <string name="members_admin">ADMIN</string>
+    <string name="members_admin_ar">مدير</string>
+    <string name="members_member">MEMBER</string>
+    <string name="members_member_ar">عضو</string>
+    <string name="members_viewer">VIEWER</string>
+    <string name="members_viewer_ar">مشاهد</string>
+    <string name="members_load_failed">Could not load members.</string>
+    <string name="members_load_failed_ar">تعذر تحميل الأعضاء.</string>
+    <string name="members_update_failed">Could not update permissions.</string>
+    <string name="members_update_failed_ar">تعذر تحديث الصلاحيات.</string>
 </resources>

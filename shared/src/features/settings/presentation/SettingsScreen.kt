@@ -48,6 +48,8 @@ fun SettingsScreen(
     currentVersion: String = "1.0.6",
     profile: Boolean = false,
     role: String? = null,
+    /** Member management, supplied only for OWNER and ADMIN. */
+    members: (@Composable () -> Unit)? = null,
 ) {
     var showUpdateDialog by remember { mutableStateOf(false) }
 
@@ -108,6 +110,7 @@ fun SettingsScreen(
                         FinanceSettingsPanel(finance, settings, settingsVm, role)
                     }
                 }
+                members?.let { panel -> item { panel() } }
                 item {
                     Panel {
                         SectionLabel("Appearance & language")

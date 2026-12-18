@@ -683,4 +683,15 @@
     <string name="variants_load_failed">تعذر تحميل المتغيرات.</string>
     <string name="variants_change_failed">تعذر تغيير المتغير.</string>
     <string name="variants_add_failed">تعذرت إضافة المتغيرات.</string>
+    <string name="members_title">الأعضاء والصلاحيات</string>
+    <string name="members_can_create_colors">يمكنه إنشاء الألوان</string>
+    <string name="members_included">مشمولة مع الدور</string>
+    <string name="members_read_only">دور للقراءة فقط</string>
+    <string name="members_color_create">إنشاء الألوان</string>
+    <string name="members_owner">المالك</string>
+    <string name="members_admin">مدير</string>
+    <string name="members_member">عضو</string>
+    <string name="members_viewer">مشاهد</string>
+    <string name="members_load_failed">تعذر تحميل الأعضاء.</string>
+    <string name="members_update_failed">تعذر تحديث الصلاحيات.</string>
 </resources>

@@ -58,6 +58,9 @@ import org.bayoumebytes.ledgerflow.features.products.presentation.edit.ProductEd
 
 import org.bayoumebytes.ledgerflow.features.statements.presentation.StatementsScreen
 import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorsScreen
+import org.bayoumebytes.ledgerflow.features.company.presentation.MembersScreen
+import org.bayoumebytes.ledgerflow.features.company.presentation.MembersViewModel
+import org.bayoumebytes.ledgerflow.features.company.presentation.canManageMembers
 import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorsViewModel
 import org.bayoumebytes.ledgerflow.features.statements.presentation.StatementsViewModel
 
@@ -104,6 +107,7 @@ fun LedgerWorkspace(
     selectPeriod: (Int) -> Unit,
     retryMetrics: () -> Unit,
     colorsVm: ColorsViewModel,
+    membersVm: MembersViewModel,
 ) {
     val nav = rememberNavController()
     val backStack by nav.currentBackStackEntryAsState()
@@ -207,7 +211,11 @@ fun LedgerWorkspace(
             "Expenses" -> expensesVm.refresh()
             "Reports" -> reportsVm.refresh()
             "Statements" -> statementsVm.statement.refresh()
-            "Profile", "Settings" -> settingsVm.retry()
+            "Profile" -> settingsVm.retry()
+            "Settings" -> {
+                settingsVm.retry()
+                if (canManageMembers(session.activeCompany?.role)) membersVm.retry()
+            }
             "Credit notes", "Refunds" -> correctionRefresh++
         }
     }
@@ -493,6 +501,9 @@ fun LedgerWorkspace(
                                                     currentVersion = "1.0.6",
                                                     profile = route == "Profile",
                                                     role = session.activeCompany?.role,
+                                                    members = if (canManageMembers(session.activeCompany?.role)) {
+                                                        { MembersScreen(membersVm) }
+                                                    } else null,
                                                 )
                                             }
 
