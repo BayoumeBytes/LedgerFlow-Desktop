@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.products.data.dto
 
+import org.bayoumebytes.ledgerflow.core.model.DecimalNumber
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -39,8 +40,8 @@ class ProductPageDtoTest {
     fun decodesZeroStockAndKeepsPricesAsDecimalStrings() {
         val page = Json.decodeFromString<ProductPageDto>(response)
         val product = page.data.single()
-        assertEquals(0.0, product.quantity)
-        assertEquals(5L, product.lowStockThreshold)
+        assertEquals(DecimalNumber.Zero, product.quantity)
+        assertEquals(DecimalNumber.of(5), product.lowStockThreshold)
         assertTrue(product.isLowStock)
         assertTrue(product.tracksStock)
         assertTrue(product.isActive)
@@ -68,7 +69,7 @@ class ProductPageDtoTest {
     fun decodesFractionalProductQuantity() {
         val fractional = response.replace("\"quantity\": 0", "\"quantity\": 4.5")
         val product = Json.decodeFromString<ProductPageDto>(fractional).data.single()
-        assertEquals(4.5, product.quantity)
+        assertEquals(DecimalNumber.of("4.5"), product.quantity)
     }
 
     @Test

@@ -3,6 +3,7 @@ package org.bayoumebytes.ledgerflow.features.products.presentation
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
 import kotlin.test.*
+import org.bayoumebytes.ledgerflow.core.model.DecimalNumber
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.products.presentation.edit.newProductEditorState
 import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsListState
@@ -10,7 +11,7 @@ import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsL
 class ProductCatalogPresentationTest {
     private fun product(index: Int, category: String) = ProductListItemDto(
         "product-$index", "Keyboard $index", category, null, null,
-        true, 0.0, false, "KB-$index", null, "piece", "50.00", "USD", index != 26,
+        true, DecimalNumber.Zero, false, "KB-$index", null, "piece", "50.00", "USD", index != 26,
         "company-1", "2026-11-27T00:00:00Z", "2026-11-27T00:00:00Z",
     )
 

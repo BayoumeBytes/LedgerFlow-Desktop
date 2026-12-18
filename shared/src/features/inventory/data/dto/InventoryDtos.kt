@@ -1,13 +1,14 @@
 package org.bayoumebytes.ledgerflow.features.inventory.data.dto
 
 import kotlinx.serialization.Serializable
+import org.bayoumebytes.ledgerflow.core.model.DecimalNumber
 import org.bayoumebytes.ledgerflow.core.network.PaginationDto
 
 @Serializable
 data class InventoryBalanceDto(
     val product: InventoryProductDto,
-    val quantity: Long,
-    val lowStockThreshold: Long? = null,
+    val quantity: DecimalNumber,
+    val lowStockThreshold: DecimalNumber? = null,
     val isLowStock: Boolean = false,
     val updatedAt: String? = null,
 )
@@ -22,9 +23,9 @@ data class InventoryMovementPageDto(val data: List<InventoryMovementDto>, val pa
 data class InventoryMovementDto(
     val id: String,
     val productId: String,
-    val quantityChange: Long,
-    val quantityBefore: Long,
-    val quantityAfter: Long,
+    val quantityChange: DecimalNumber,
+    val quantityBefore: DecimalNumber,
+    val quantityAfter: DecimalNumber,
     val reason: String,
     val notes: String? = null,
     val reversalOfId: String? = null,
@@ -34,9 +35,9 @@ data class InventoryMovementDto(
 @Serializable
 data class AdjustInventoryRequest(
     val productId: String,
-    val quantityChange: Long,
+    val quantityChange: DecimalNumber,
     val reason: String,
-    val expectedQuantity: Long,
+    val expectedQuantity: DecimalNumber,
     val notes: String? = null,
 )
 

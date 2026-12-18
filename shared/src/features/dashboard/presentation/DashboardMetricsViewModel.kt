@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
-import org.bayoumebytes.ledgerflow.features.reports.presentation.addDecimalStrings
-import org.bayoumebytes.ledgerflow.features.reports.presentation.isPositiveDecimal
+import org.bayoumebytes.ledgerflow.core.model.addDecimalStrings
+import org.bayoumebytes.ledgerflow.core.model.isPositiveDecimal
 import org.bayoumebytes.ledgerflow.features.reports.data.ReportsRepository
 import kotlin.time.Clock
 

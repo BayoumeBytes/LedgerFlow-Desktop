@@ -59,14 +59,14 @@ private fun ProductDetails(
             state.error != null -> { ErrorText(state.error); TextButton(retry) { Text(L("Retry")) } }
             state.product != null -> {
                 val product = state.product
-                Badge(when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.quantity < 0 -> "Negative stock"; product.isLowStock -> "Low stock"; else -> "In stock" })
+                Badge(when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.quantity.isNegative -> "Negative stock"; product.isLowStock -> "Low stock"; else -> "In stock" })
                 Text(product.name, style = RecordTextStyle, fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
                 InfoRow("SKU", product.sku.detailValue())
                 InfoRow("Category", product.category.detailValue())
                 InfoRow("Unit", product.unit)
                 InfoRow("Selling price", product.unitPrice.display(product.currency))
                 InfoRow("Cost", product.costPrice?.display(product.currency) ?: "—")
-                val quantity = state.balance?.quantity?.toString() ?: product.quantity.toString().removeSuffix(".0")
+                val quantity = state.balance?.quantity?.toString() ?: product.quantity.toString()
                 InfoRow("Stock on hand", quantity, true)
                 InfoRow("Low-stock threshold", product.lowStockThreshold?.toString() ?: "—")
                 product.description?.takeIf { it.isNotBlank() }?.let { InfoRow("Description", it) }
@@ -84,7 +84,7 @@ private fun ProductDetails(
                         DataTable(
                             listOf("Date", "Quantity", "Type", "Reference"),
                             history.data.map {
-                                listOf(it.createdAt?.substringBefore('T').detailValue(), (if (it.quantityChange > 0) "+" else "") + it.quantityChange, stockReasonLabel(it.reason), it.reversalOfId ?: it.id)
+                                listOf(it.createdAt?.substringBefore('T').detailValue(), (if (it.quantityChange.isPositive) "+" else "") + it.quantityChange, stockReasonLabel(it.reason), it.reversalOfId ?: it.id)
                             }, null,
                         )
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

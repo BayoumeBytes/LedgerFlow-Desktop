@@ -1,8 +1,9 @@
 package org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment
 
+import org.bayoumebytes.ledgerflow.core.model.DecimalNumber
 import org.bayoumebytes.ledgerflow.features.inventory.data.dto.InventoryBalanceDto
 
-internal const val MaximumStockQuantity = 9_007_199_254_740_991L
+internal val MaximumStockQuantity = DecimalNumber.of(9_007_199_254_740_991L)
 
 data class StockAdjustmentState(
     val quantity: String = "",
@@ -17,10 +18,14 @@ data class StockAdjustmentState(
     val error: String? = null,
     val allowNegativeStock: Boolean? = null,
 ) {
+    /** The typed change, or null when it is not a decimal with at most six decimals. */
+    val change: DecimalNumber? get() = DecimalNumber.parse(quantity)?.takeIf { it.decimalPlaces <= 6 }
+
     fun validationError(selectedId: String?): String? {
         val current = balance
-        val change = quantity.trim().toLongOrNull()
+        val change = change
         val result = if (current != null && change != null) current.quantity + change else null
+        val range = -MaximumStockQuantity..MaximumStockQuantity
         val rangeError =
             if (allowNegativeStock == false) "The resulting stock quantity must be non-negative and within range."
             else "The resulting stock quantity must be within range."
@@ -28,14 +33,13 @@ data class StockAdjustmentState(
             selectedId == null -> "Select a product."
             current == null || current.product.id != selectedId || stockLoading -> "Load the current stock before adjusting."
             !current.product.isActive -> "This product is archived."
-            change == null || change == 0L || change !in -MaximumStockQuantity..MaximumStockQuantity -> "Enter a non-zero whole quantity change."
-            current.quantity !in -MaximumStockQuantity..MaximumStockQuantity -> rangeError
-            result == null -> rangeError
-            result !in -MaximumStockQuantity..MaximumStockQuantity -> rangeError
-            allowNegativeStock == false && result !in 0..MaximumStockQuantity -> rangeError
+            change == null || change.isZero || change !in range -> "Enter a non-zero quantity change with up to 6 decimal places."
+            current.quantity !in range -> rangeError
+            result == null || result !in range -> rangeError
+            allowNegativeStock == false && result.isNegative -> rangeError
             reason !in reasons || reason == "REVERSAL" -> "Select an adjustment reason."
-            reason in listOf("OPENING_BALANCE", "STOCK_RECEIVED", "RETURNED") && change < 0 -> "This reason requires a positive quantity change."
-            reason in listOf("DAMAGED", "LOST", "SOLD") && change > 0 -> "This reason requires a negative quantity change."
+            reason in listOf("OPENING_BALANCE", "STOCK_RECEIVED", "RETURNED") && change.isNegative -> "This reason requires a positive quantity change."
+            reason in listOf("DAMAGED", "LOST", "SOLD") && change.isPositive -> "This reason requires a negative quantity change."
             reason == "OTHER" && notes.isBlank() -> "Add notes for the Other reason."
             notes.length > 2000 -> "Notes must be 2000 characters or fewer."
             else -> null

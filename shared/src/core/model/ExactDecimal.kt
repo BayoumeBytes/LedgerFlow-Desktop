@@ -1,4 +1,4 @@
-package org.bayoumebytes.ledgerflow.features.reports.presentation
+package org.bayoumebytes.ledgerflow.core.model
 
 internal fun isPositiveDecimal(value: String?): Boolean {
     val parsed = value?.trim()?.toDecimalParts() ?: return false

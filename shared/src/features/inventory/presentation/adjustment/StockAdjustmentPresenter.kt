@@ -86,7 +86,7 @@ class StockAdjustmentPresenter(
         val product = picker.state.value.selected
         val error = form.validationError(product?.id)
         if (error != null) { mutableState.value = form.copy(error = error); return }
-        val body = AdjustInventoryRequest(product!!.id, form.quantity.trim().toLong(), form.reason, form.balance!!.quantity, form.notes.trim().takeIf { it.isNotEmpty() })
+        val body = AdjustInventoryRequest(product!!.id, form.change!!, form.reason, form.balance!!.quantity, form.notes.trim().takeIf { it.isNotEmpty() })
         mutableState.value = form.copy(saving = true, locked = true, error = null)
         scope.launch {
             try {

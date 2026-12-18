@@ -348,7 +348,7 @@
     <string name="inventory_reason_retry">إعادة تحميل أسباب التسوية</string>
     <string name="inventory_select_product">اختر منتجاً.</string>
     <string name="inventory_load_stock_first">حمّل المخزون الحالي قبل التسوية.</string>
-    <string name="inventory_whole_quantity">أدخل تغيراً في الكمية بعدد صحيح غير صفري.</string>
+    <string name="inventory_whole_quantity">أدخل تغيراً غير صفري في الكمية بست منازل عشرية كحد أقصى.</string>
     <string name="inventory_quantity_range">يجب أن تكون كمية المخزون الناتجة غير سالبة وضمن النطاق.</string>
     <string name="inventory_quantity_within_range">يجب أن تكون كمية المخزون الناتجة ضمن النطاق.</string>
     <string name="inventory_negative_stock">مخزون سالب</string>

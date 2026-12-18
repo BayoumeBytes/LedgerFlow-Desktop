@@ -724,8 +724,8 @@
     <string name="inventory_select_product_ar">اختر منتجاً.</string>
     <string name="inventory_load_stock_first">Load the current stock before adjusting.</string>
     <string name="inventory_load_stock_first_ar">حمّل المخزون الحالي قبل التسوية.</string>
-    <string name="inventory_whole_quantity">Enter a non-zero whole quantity change.</string>
-    <string name="inventory_whole_quantity_ar">أدخل تغيراً في الكمية بعدد صحيح غير صفري.</string>
+    <string name="inventory_whole_quantity">Enter a non-zero quantity change with up to 6 decimal places.</string>
+    <string name="inventory_whole_quantity_ar">أدخل تغيراً غير صفري في الكمية بست منازل عشرية كحد أقصى.</string>
     <string name="inventory_quantity_range">The resulting stock quantity must be non-negative and within range.</string>
     <string name="inventory_quantity_range_ar">يجب أن تكون كمية المخزون الناتجة غير سالبة وضمن النطاق.</string>
     <string name="inventory_quantity_within_range">The resulting stock quantity must be within range.</string>
