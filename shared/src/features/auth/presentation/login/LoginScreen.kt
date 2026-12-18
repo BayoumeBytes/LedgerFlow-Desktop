@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.auth.presentation.login
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.background
@@ -79,7 +80,7 @@ fun LoginScreen(
                 TextButton({ visible = !visible }) {
                     Text(
                         L(if (visible) "Hide" else "Show"),
-                        fontSize = 11.sp
+                        fontSize = MaterialTheme.typography.bodySmall.fontSize
                     )
                 }
             })

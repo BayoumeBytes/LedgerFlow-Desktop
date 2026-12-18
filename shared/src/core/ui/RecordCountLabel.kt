@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.core.ui
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,7 +17,7 @@ fun CountLabel(count: Int, label: String) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(L(label), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+        Text(L(label), fontWeight = FontWeight.SemiBold, fontSize = MaterialTheme.typography.titleMedium.fontSize)
         Badge(count.toString())
     }
 }

@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.app.navigation
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
@@ -281,13 +282,13 @@ fun LedgerWorkspace(
                                                 },
                                             )
                                         },
-                                    ) { Text(L("Refresh")) }
+                                    ) { Text(L("Refresh"), color = Muted) }
                                 }
                                 Spacer(Modifier.width(14.dp))
                                 var menu by remember { mutableStateOf(false) }
                                 Box {
                                     TextButton({ menu = true }) {
-                                        Surface(color = Color(0xFFEDF0E7), shape = CircleShape) {
+                                        Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = CircleShape) {
                                             if (settingsState.logoBytes != null) {
                                                 AsyncImage(
                                                     model = settingsState.logoBytes,
@@ -298,8 +299,8 @@ fun LedgerWorkspace(
                                                 Text(
                                                     userInitials,
                                                     Modifier.padding(9.dp),
-                                                    color = Color(0xFF53604D),
-                                                    fontSize = 11.sp,
+                                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                    fontSize = MaterialTheme.typography.bodySmall.fontSize,
                                                 )
                                             }
                                         }
@@ -308,7 +309,7 @@ fun LedgerWorkspace(
                                             Text(
                                                 session.user.fullName,
                                                 style = RecordTextStyle,
-                                                fontSize = 12.sp,
+                                                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                                             )
                                         }
                                     }
@@ -353,7 +354,7 @@ fun LedgerWorkspace(
                                             selected = page == target,
                                             onClick = { navigate(target) },
                                             icon = { Glyph(target, Modifier.size(20.dp)) },
-                                            label = { Text(L(target), fontSize = 9.sp) },
+                                            label = { Text(L(target), fontSize = MaterialTheme.typography.labelSmall.fontSize) },
                                         )
                                     }
                             }

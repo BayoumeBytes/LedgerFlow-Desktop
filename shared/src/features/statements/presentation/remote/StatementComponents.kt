@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.statements.presentation.remote
 
+import androidx.compose.material3.MaterialTheme
 import org.bayoumebytes.ledgerflow.core.model.validDateRange
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -40,7 +41,7 @@ internal fun CustomerStatementContent(
                 val report = state.report
                 val currency = report.accountingCurrency
                 Text(L(report.customer?.name.detailValue()), style = MaterialTheme.typography.titleLarge.merge(RecordTextStyle))
-                Text(customerAddress.detailValue(), style = RecordTextStyle, fontSize = 12.sp, color = Muted)
+                Text(customerAddress.detailValue(), style = RecordTextStyle, fontSize = MaterialTheme.typography.bodyMedium.fontSize, color = Muted)
                 Text(
                     "${report.period?.from.detailValue()} – ${report.period?.to.detailValue()} · ${report.period?.timezone.detailValue()}",
                     style = LtrRecordTextStyle, color = Muted,

@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.settings.presentation
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
@@ -69,7 +70,7 @@ fun SettingsScreen(
             }
             settings.message?.let { message ->
                 item {
-                    Text(L(message), color = MaterialTheme.colorScheme.primary, fontSize = 12.sp)
+                    Text(L(message), color = MaterialTheme.colorScheme.primary, fontSize = MaterialTheme.typography.bodyMedium.fontSize)
                 }
             }
             if (settings.loading && settings.user == null && settings.company == null) {
@@ -81,7 +82,7 @@ fun SettingsScreen(
                     ) {
                         CircularProgressIndicator()
                         Spacer(Modifier.width(12.dp))
-                        Text(L("Loading settings…"), color = Muted, fontSize = 12.sp)
+                        Text(L("Loading settings…"), color = Muted, fontSize = MaterialTheme.typography.bodyMedium.fontSize)
                     }
                 }
             }
@@ -141,14 +142,14 @@ fun SettingsScreen(
                             Spacer(Modifier.height(8.dp))
                             Text(
                                 "Version ${info.version} available. You're on $currentVersion.",
-                                fontSize = 11.sp,
+                                fontSize = MaterialTheme.typography.bodySmall.fontSize,
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
                         Text(
                             L("Appearance preferences are saved on this device."),
                             Modifier.padding(top = 8.dp),
-                            fontSize = 11.sp,
+                            fontSize = MaterialTheme.typography.bodySmall.fontSize,
                             color = Muted,
                         )
                     }
@@ -265,7 +266,7 @@ private fun CompanyProfilePanel(
                 Text(
                     L(if (company.logo.isNullOrBlank()) "No company logo uploaded." else "Company logo uploaded."),
                     color = Muted,
-                    fontSize = 12.sp,
+                    fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                 )
             }
             if (settings.logoBytes != null) {
@@ -373,7 +374,7 @@ private fun FinanceSettingsPanel(
             Text(
                 L("Allow negative stock"),
                 Modifier.weight(1f),
-                fontSize = 12.sp,
+                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
             )
             Switch(
                 allowNegativeStock,
@@ -384,7 +385,7 @@ private fun FinanceSettingsPanel(
         Text(
             L("Invoices and stock additions or deductions may take stock below zero. Existing negative balances must be replenished."),
             Modifier.padding(top = 4.dp),
-            fontSize = 11.sp,
+            fontSize = MaterialTheme.typography.bodySmall.fontSize,
             color = Muted,
         )
         Spacer(Modifier.height(8.dp))

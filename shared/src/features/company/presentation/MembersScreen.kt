@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.company.presentation
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -33,7 +34,7 @@ fun MembersScreen(viewModel: MembersViewModel) {
                 val toggle = colorCreateToggle(member)
                 Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(member.fullName.ifBlank { member.username }, style = RecordTextStyle, fontWeight = FontWeight.Medium)
-                    Text(member.email ?: member.username, style = LtrRecordTextStyle, color = Muted, fontSize = 12.sp)
+                    Text(member.email ?: member.username, style = LtrRecordTextStyle, color = Muted, fontSize = MaterialTheme.typography.bodyMedium.fontSize)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Badge(member.role)
                         member.permissions.forEach { Badge(it) }
@@ -45,8 +46,8 @@ fun MembersScreen(viewModel: MembersViewModel) {
                             enabled = toggle.enabled && state.savingUserId == null,
                         )
                         Column {
-                            Text(L("Can create colors"), fontSize = 12.sp)
-                            toggle.note?.let { Text(L(it), color = Muted, fontSize = 11.sp) }
+                            Text(L("Can create colors"), fontSize = MaterialTheme.typography.bodyMedium.fontSize)
+                            toggle.note?.let { Text(L(it), color = Muted, fontSize = MaterialTheme.typography.bodySmall.fontSize) }
                         }
                     }
                 }

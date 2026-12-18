@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.dashboard.presentation
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -44,13 +45,13 @@ fun DashboardMetricsSection(state: DashboardMetricsState, retry: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (LocalCompact.current) {
             metrics.chunked(2).forEach { pair ->
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    pair.forEach { Metric(it, Modifier.weight(1f)) }
+                Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    pair.forEach { Metric(it, Modifier.weight(1f).fillMaxHeight()) }
                 }
             }
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                metrics.forEach { Metric(it, Modifier.weight(1f)) }
+            Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                metrics.forEach { Metric(it, Modifier.weight(1f).fillMaxHeight()) }
             }
         }
         when {
@@ -59,9 +60,9 @@ fun DashboardMetricsSection(state: DashboardMetricsState, retry: () -> Unit) {
                 Text(L(state.error), color = MaterialTheme.colorScheme.error, modifier = Modifier.weight(1f))
                 TextButton(retry) { Text(L("Retry")) }
             }
-            report != null -> Text(
+            report != null && LocalCompact.current -> Text(
                 "${report.period.from} – ${report.period.to} · ${report.period.timeZone}",
-                style = LtrRecordTextStyle, color = Muted, fontSize = 12.sp,
+                style = LtrRecordTextStyle, color = Muted, fontSize = MaterialTheme.typography.bodyMedium.fontSize,
             )
         }
     }
@@ -71,14 +72,14 @@ fun DashboardMetricsSection(state: DashboardMetricsState, retry: () -> Unit) {
 private fun Metric(metric: DashboardMetric, modifier: Modifier) {
     Panel(modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(L(metric.title), fontSize = 11.sp, color = Muted, modifier = Modifier.weight(1f))
+            Text(L(metric.title), fontSize = MaterialTheme.typography.bodySmall.fontSize, color = Muted, modifier = Modifier.weight(1f))
             Glyph(
                 when (metric.title) {
                     "Invoiced sales" -> "Reports"
                     "Payments received" -> "Payments"
                     "Expenses" -> "Expenses"
                     else -> "Customers"
-                }, Modifier.size(17.dp), Teal,
+                }, Modifier.size(17.dp), MaterialTheme.colorScheme.primary,
             )
         }
         val amounts = metric.amounts?.entries?.sortedWith(
@@ -89,7 +90,7 @@ private fun Metric(metric: DashboardMetric, modifier: Modifier) {
                 when {
                     metric.loading -> "Loading…"
                     metric.unavailable -> "Unavailable"
-                    metric.showZero -> "0"
+                    metric.showZero -> "0.00".display("USD")
                     else -> "—"
                 }, style = LtrRecordTextStyle, fontSize = 25.sp, fontWeight = FontWeight.SemiBold,
             )
@@ -102,6 +103,6 @@ private fun Metric(metric: DashboardMetric, modifier: Modifier) {
                 )
             }
         }
-        Text(L(metric.note), fontSize = 11.sp, color = Muted)
+        Text(L(metric.note), fontSize = MaterialTheme.typography.bodySmall.fontSize, color = Muted)
     }
 }

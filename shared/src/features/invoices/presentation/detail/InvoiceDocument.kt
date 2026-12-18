@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.invoices.presentation.detail
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -52,7 +53,7 @@ internal fun InvoiceDocument(document: InvoiceDocumentState) {
                         style = RecordTextStyle,
                         fontSize = 23.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Teal,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                     Text(
                         document.companyAddress,
@@ -140,7 +141,7 @@ internal fun InvoiceDocument(document: InvoiceDocumentState) {
                     document.footer,
                     style = RecordTextStyle,
                     fontSize = 11.sp,
-                    color = Teal,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(top = 22.dp),
                 )
             }

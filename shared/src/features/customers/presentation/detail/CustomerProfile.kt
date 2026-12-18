@@ -40,7 +40,7 @@ internal fun CustomerProfile(
                     contentDescription = editDescription.orEmpty()
                 },
             ) {
-                Glyph("Edit", color = Teal)
+                Glyph("Edit", color = MaterialTheme.colorScheme.primary)
             }
         }
     }

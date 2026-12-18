@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.core.ui
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material3.*
@@ -60,7 +61,7 @@ fun RecordListLayout(
                 Panel {
                     Text(
                         L("Date range"),
-                        fontSize = 11.sp,
+                        fontSize = MaterialTheme.typography.bodySmall.fontSize,
                         color = Muted,
                         modifier = Modifier.padding(bottom = 8.dp),
                     )
@@ -76,7 +77,7 @@ fun RecordListLayout(
         if (footerLabel.isNotBlank()) item {
             Text(
                 L(footerLabel),
-                fontSize = 10.sp,
+                fontSize = MaterialTheme.typography.labelSmall.fontSize,
                 color = Muted,
             )
         }

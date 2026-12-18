@@ -1,6 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.dashboard.presentation
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,7 +53,18 @@ fun Dashboard(
                 }
             } else {
                 Heading("Business overview", "A clear view of your business, all in one place.") {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        metricsState.report?.period?.let {
+                            Text(
+                                "${it.from} – ${it.to} · ${it.timeZone}",
+                                style = LtrRecordTextStyle,
+                                color = Muted,
+                                fontSize = MaterialTheme.typography.bodySmall.fontSize,
+                            )
+                        }
                         PeriodSelector(period, selectPeriod, Modifier.width(150.dp))
                         Action("New invoice", { edit(Editor("Invoice")) })
                     }
@@ -97,7 +108,7 @@ private fun PeriodSelector(period: Int, select: (Int) -> Unit, modifier: Modifie
 private fun QuickActions(edit: (Editor) -> Unit) {
     Panel(Modifier.fillMaxWidth()) {
         SectionLabel("Quick actions")
-        Text(L("Keep your business moving."), fontSize = 11.sp, color = Muted, modifier = Modifier.padding(bottom = 17.dp))
+        Text(L("Keep your business moving."), fontSize = MaterialTheme.typography.bodySmall.fontSize, color = Muted, modifier = Modifier.padding(bottom = 17.dp))
         listOf(
             "Create invoice" to "Invoice",
             "Record payment" to "Payment",
@@ -105,12 +116,11 @@ private fun QuickActions(edit: (Editor) -> Unit) {
         ).forEach { (label, kind) ->
             Surface(
                 onClick = { edit(Editor(kind)) },
-                shape = RoundedCornerShape(7.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
             ) {
                 Row(
-                    Modifier.padding(13.dp),
+                    Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 ) {
@@ -121,9 +131,9 @@ private fun QuickActions(edit: (Editor) -> Unit) {
                             else -> "Invoices"
                         },
                         Modifier.size(17.dp),
-                        Teal,
+                        MaterialTheme.colorScheme.primary,
                     )
-                    Text(L(label), fontSize = 11.sp, modifier = Modifier.weight(1f))
+                    Text(L(label), fontSize = MaterialTheme.typography.bodySmall.fontSize, modifier = Modifier.weight(1f))
                     Glyph("Arrow", Modifier.size(15.dp), Muted)
                 }
             }
@@ -144,13 +154,13 @@ private fun RecentInvoices(
                 SectionLabel("Recent invoices")
                 Text(
                     L("Your latest activity, at a glance."),
-                    fontSize = 11.sp,
+                    fontSize = MaterialTheme.typography.bodySmall.fontSize,
                     color = Muted,
                     modifier = Modifier.padding(bottom = 16.dp),
                 )
             }
             TextButton({ navigate("Invoices") }) {
-                Text(L("View all invoices"), fontSize = 11.sp)
+                Text(L("View all invoices"), fontSize = MaterialTheme.typography.bodySmall.fontSize)
                 Spacer(Modifier.width(6.dp))
                 Glyph("Arrow", Modifier.size(15.dp))
             }

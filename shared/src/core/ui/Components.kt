@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.core.ui
 
+import androidx.compose.material3.MaterialTheme
 import org.bayoumebytes.ledgerflow.app.LocalArabic
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -11,6 +12,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
@@ -18,7 +20,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.bayoumebytes.ledgerflow.app.L
 
-val Teal = Color(0xFF137C70)
 val Muted: Color
     @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
@@ -273,7 +274,7 @@ fun Badge(text: String) {
             horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Box(Modifier.size(5.dp).background(color, CircleShape))
-            Text(L(text), color = color, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+            Text(L(text), color = color, fontSize = MaterialTheme.typography.bodySmall.fontSize, fontWeight = FontWeight.Medium)
         }
     }
 }
@@ -289,7 +290,7 @@ fun Action(text: String, onClick: () -> Unit, primary: Boolean = true, enabled: 
         ) {
             Glyph("Plus", Modifier.size(15.dp))
             Spacer(Modifier.width(7.dp))
-            Text(L(text), fontSize = 12.sp)
+            Text(L(text), fontSize = MaterialTheme.typography.bodyMedium.fontSize)
         }
     else
         OutlinedButton(
@@ -298,7 +299,7 @@ fun Action(text: String, onClick: () -> Unit, primary: Boolean = true, enabled: 
             shape = RoundedCornerShape(7.dp),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         ) {
-            Text(L(text), fontSize = 12.sp)
+            Text(L(text), fontSize = MaterialTheme.typography.bodyMedium.fontSize)
         }
 }
 
@@ -314,7 +315,7 @@ fun SearchField(
         onChange,
         modifier.heightIn(min = 48.dp),
         singleLine = true,
-        placeholder = { Text(L(placeholder), fontSize = 12.sp) },
+        placeholder = { Text(L(placeholder), fontSize = MaterialTheme.typography.bodyMedium.fontSize) },
         leadingIcon = { Glyph("Search", color = Muted) },
         shape = RoundedCornerShape(8.dp),
         textStyle = MaterialTheme.typography.bodySmall,
@@ -343,7 +344,7 @@ fun SelectField(
         ) {
             Text(
                 L(selected),
-                fontSize = 12.sp,
+                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -359,7 +360,7 @@ fun SelectField(
             )
             options.forEachIndexed { i, text ->
                 DropdownMenuItem(
-                    text = { Text(L(text), fontSize = 12.sp) },
+                    text = { Text(L(text), fontSize = MaterialTheme.typography.bodyMedium.fontSize) },
                     onClick = {
                         expanded = false
                         onSelect(i)
@@ -381,7 +382,7 @@ fun Field(
     OutlinedTextField(
         value,
         change,
-        label = { Text(L(label), fontSize = 12.sp) },
+        label = { Text(L(label), fontSize = MaterialTheme.typography.bodyMedium.fontSize) },
         modifier = modifier.fillMaxWidth(),
         singleLine = single,
         minLines = if (single) 1 else 3,
@@ -457,9 +458,16 @@ fun EmptyState() {
             Modifier.padding(top = 12.dp),
             fontWeight = FontWeight.Medium,
         )
-        Text(L("Try another search or adjust your filters."), color = Muted, fontSize = 12.sp)
+        Text(L("Try another search or adjust your filters."), color = Muted, fontSize = MaterialTheme.typography.bodyMedium.fontSize)
     }
 }
+
+private val NumericHeaders =
+    setOf(
+        "Amount", "Total", "Price", "Unit price", "Selling price", "Cost", "Current balance",
+        "Debit", "Credit", "Running balance", "Applied to invoice", "Payments received",
+        "Quantity", "Invoiced", "Credited", "Remaining", "Stock on hand", "Threshold", "Available",
+    )
 
 @Composable
 fun DataTable(
@@ -487,7 +495,7 @@ fun DataTable(
                         Text(
                             L(headers[j]),
                             color = Muted,
-                            fontSize = 11.sp,
+                            fontSize = MaterialTheme.typography.bodySmall.fontSize,
                             modifier = Modifier.weight(.8f),
                         )
                         if (j in badges && cell != "—") Badge(cell)
@@ -498,13 +506,13 @@ fun DataTable(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 leading(i)
-                                Text(L(cell), style = RecordTextStyle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                Text(L(cell), style = RecordTextStyle, fontSize = MaterialTheme.typography.bodyMedium.fontSize, fontWeight = FontWeight.SemiBold)
                             }
                         else
                             Text(
                                 L(cell),
                                 style = RecordTextStyle,
-                                fontSize = 12.sp,
+                                fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                                 fontWeight = if (j == 0) FontWeight.SemiBold else FontWeight.Normal,
                                 modifier = Modifier.weight(1.2f),
                             )
@@ -522,9 +530,10 @@ fun DataTable(
             headers.forEach {
                 Text(
                     L(it),
-                    Modifier.weight(1f),
+                    Modifier.weight(1f).padding(end = 8.dp),
                     style = MaterialTheme.typography.labelSmall,
                     color = Muted,
+                    textAlign = if (it in NumericHeaders) TextAlign.End else TextAlign.Start,
                 )
             }
         }
@@ -536,7 +545,12 @@ fun DataTable(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 row.forEachIndexed { j, cell ->
-                    Box(Modifier.weight(1f).padding(end = 8.dp)) {
+                    Box(
+                        Modifier.weight(1f).padding(end = 8.dp),
+                        contentAlignment =
+                            if (headers[j] in NumericHeaders) Alignment.CenterEnd
+                            else Alignment.CenterStart,
+                    ) {
                         if (j in badges && cell != "—") Badge(cell)
                         else
                             Row(
@@ -546,8 +560,8 @@ fun DataTable(
                                 if (j == 0) leading?.invoke(i)
                                 Text(
                                     L(cell),
-                                    style = RecordTextStyle,
-                                    fontSize = 12.sp,
+                                    style = RecordTextStyle.copy(fontFeatureSettings = "tnum"),
+                                    fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                                     fontWeight = if (j == 0) FontWeight.Medium else FontWeight.Normal,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
@@ -567,13 +581,13 @@ fun InfoRow(label: String, value: String, strong: Boolean = false) {
         Modifier.fillMaxWidth().padding(vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(L(label), Modifier.weight(1f), fontSize = 12.sp, color = Muted)
+        Text(L(label), Modifier.weight(1f), fontSize = MaterialTheme.typography.bodyMedium.fontSize, color = Muted)
         Text(
             L(value),
             Modifier.weight(1f),
             style =
                 if (label == "Phone" || label == "Email") LtrRecordTextStyle else RecordTextStyle,
-            fontSize = 13.sp,
+            fontSize = MaterialTheme.typography.bodyMedium.fontSize,
             fontWeight = if (strong) FontWeight.Bold else FontWeight.Normal,
         )
     }
@@ -583,7 +597,7 @@ fun InfoRow(label: String, value: String, strong: Boolean = false) {
 fun SectionLabel(text: String) {
     Text(
         L(text),
-        fontSize = 15.sp,
+        fontSize = MaterialTheme.typography.titleMedium.fontSize,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.padding(bottom = 14.dp),
     )

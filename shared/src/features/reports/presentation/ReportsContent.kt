@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.reports.presentation
 
+import androidx.compose.material3.MaterialTheme
 import org.bayoumebytes.ledgerflow.core.model.addDecimalStrings
 import org.bayoumebytes.ledgerflow.core.model.isPositiveDecimal
 import androidx.compose.foundation.layout.*
@@ -24,7 +25,7 @@ internal fun Reports(state: ReportsState) {
             "${report.period.from} – ${report.period.to} · ${report.period.timeZone}",
             style = LtrRecordTextStyle,
             color = Muted,
-            fontSize = 12.sp,
+            fontSize = MaterialTheme.typography.bodyMedium.fontSize,
         )
         Panel {
             SectionLabel("Sales report")
@@ -32,7 +33,7 @@ internal fun Reports(state: ReportsState) {
             InfoRow("Posted invoice count", report.sales.postedInvoiceCount.toString())
             Text(
                 L("Sales are calculated by the server from posted invoices in the selected period."),
-                fontSize = 11.sp,
+                fontSize = MaterialTheme.typography.bodySmall.fontSize,
                 color = Muted,
             )
         }
@@ -41,7 +42,7 @@ internal fun Reports(state: ReportsState) {
             Text(
                 L("Current balances for customers who owe your company."),
                 color = Muted,
-                fontSize = 11.sp,
+                fontSize = MaterialTheme.typography.bodySmall.fontSize,
                 modifier = Modifier.padding(bottom = 12.dp),
             )
             when {
@@ -121,13 +122,13 @@ internal fun Reports(state: ReportsState) {
                 Text(
                     L("Some stock values are unavailable because product costs are missing.") +
                         " ${report.inventory.missingStockCostCount}",
-                    fontSize = 11.sp,
+                    fontSize = MaterialTheme.typography.bodySmall.fontSize,
                     color = Muted,
                 )
             }
             Text(
                 L("Current inventory valuation is a snapshot, not an accounting profit calculation."),
-                fontSize = 11.sp,
+                fontSize = MaterialTheme.typography.bodySmall.fontSize,
                 color = Muted,
             )
         }

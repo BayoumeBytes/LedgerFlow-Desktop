@@ -1,6 +1,6 @@
 package org.bayoumebytes.ledgerflow.app.navigation
 
-import org.bayoumebytes.ledgerflow.app.LocalArabic
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +30,7 @@ internal fun Sidebar(
 ) {
     Column(
         Modifier
-            .width(218.dp)
+            .width(232.dp)
             .fillMaxHeight()
             .background(MaterialTheme.colorScheme.surface)
             .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant))
@@ -67,12 +67,12 @@ internal fun Sidebar(
                 Text(
                     session.activeCompany?.companyName ?: "need to create company",
                     style = RecordTextStyle,
-                    fontSize = 12.sp,
+                    fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
                     L("Business workspace") + " · USD",
-                    fontSize = 10.sp,
+                    fontSize = MaterialTheme.typography.labelSmall.fontSize,
                     color = Muted,
                     modifier = Modifier.padding(top = 4.dp),
                 )
@@ -85,9 +85,8 @@ internal fun Sidebar(
         ) {
             Text(
                 L("WORKSPACE"),
-                fontSize = 9.sp,
+                fontSize = MaterialTheme.typography.labelSmall.fontSize,
                 color = Muted,
-                letterSpacing = if (LocalArabic.current) 0.sp else 1.4.sp,
                 modifier = Modifier.padding(10.dp),
             )
             pages.forEach { p ->
@@ -95,16 +94,15 @@ internal fun Sidebar(
                     Spacer(Modifier.height(16.dp))
                     Text(
                         L("MANAGEMENT"),
-                        fontSize = 9.sp,
+                        fontSize = MaterialTheme.typography.labelSmall.fontSize,
                         color = Muted,
-                        letterSpacing = if (LocalArabic.current) 0.sp else 1.4.sp,
                         modifier = Modifier.padding(10.dp),
                     )
                 }
                 Surface(
                     onClick = { navigate(p) },
                     shape = RoundedCornerShape(7.dp),
-                    color = if (page == p) Teal.copy(alpha = .1f) else Color.Transparent,
+                    color = if (page == p) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 1.dp),
@@ -116,13 +114,13 @@ internal fun Sidebar(
                     ) {
                         Glyph(
                             p,
-                            color = if (page == p) Teal else Muted,
+                            color = if (page == p) MaterialTheme.colorScheme.onPrimaryContainer else Muted,
                             modifier = Modifier.size(18.dp),
                         )
                         Text(
                             L(p),
-                            fontSize = 12.sp,
-                            color = if (page == p) Teal else MaterialTheme.colorScheme.onSurface,
+                            fontSize = MaterialTheme.typography.bodyMedium.fontSize,
+                            color = if (page == p) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
                             fontWeight = if (page == p) FontWeight.SemiBold else FontWeight.Normal,
                         )
                     }

@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.products.presentation.stock
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -23,10 +24,10 @@ fun StockAttentionSection(
             Text(
                 L("Stock needs attention"),
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
+                fontSize = MaterialTheme.typography.titleMedium.fontSize,
                 modifier = Modifier.weight(1f),
             )
-            TextButton(viewInventory) { Text(L("View inventory"), fontSize = 11.sp) }
+            TextButton(viewInventory) { Text(L("View inventory"), fontSize = MaterialTheme.typography.bodySmall.fontSize) }
         }
         when {
             state.loading -> CircularProgressIndicator()
