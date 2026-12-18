@@ -17,14 +17,22 @@ data class StockAdjustmentState(
     val locked: Boolean = false,
     val error: String? = null,
     val allowNegativeStock: Boolean? = null,
+    val selectedVariantId: String? = null,
 ) {
+    /** The server nests variant rows only for products sold per color. */
+    val isColorProduct: Boolean get() = balance?.variants != null
+    val variantOptions: List<InventoryBalanceDto> get() = balance?.variants.orEmpty().filter { it.variant?.isActive == true }
+    /** The stock row being adjusted: the chosen color's for a color product, the product's otherwise. */
+    val row: InventoryBalanceDto?
+        get() = if (isColorProduct) variantOptions.find { it.variant?.id == selectedVariantId } else balance
     /** The typed change, or null when it is not a decimal with at most six decimals. */
     val change: DecimalNumber? get() = DecimalNumber.parse(quantity)?.takeIf { it.decimalPlaces <= 6 }
 
     fun validationError(selectedId: String?): String? {
         val current = balance
+        val row = row
         val change = change
-        val result = if (current != null && change != null) current.quantity + change else null
+        val result = if (row != null && change != null) row.quantity + change else null
         val range = -MaximumStockQuantity..MaximumStockQuantity
         val rangeError =
             if (allowNegativeStock == false) "The resulting stock quantity must be non-negative and within range."
@@ -33,8 +41,9 @@ data class StockAdjustmentState(
             selectedId == null -> "Select a product."
             current == null || current.product.id != selectedId || stockLoading -> "Load the current stock before adjusting."
             !current.product.isActive -> "This product is archived."
+            row == null -> "Select a color."
             change == null || change.isZero || change !in range -> "Enter a non-zero quantity change with up to 6 decimal places."
-            current.quantity !in range -> rangeError
+            row.quantity !in range -> rangeError
             result == null || result !in range -> rangeError
             allowNegativeStock == false && result.isNegative -> rangeError
             reason !in reasons || reason == "REVERSAL" -> "Select an adjustment reason."

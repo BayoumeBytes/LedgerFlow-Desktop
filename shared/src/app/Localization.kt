@@ -759,6 +759,11 @@ private val englishResources = mapOf(
     "Product price (estimate)" to Res.string.invoice_price_estimate,
     "Color lines are estimated at the product price; the server applies each color's price." to Res.string.invoice_color_estimate,
     "Saving applies the color's current price." to Res.string.invoice_color_reprice,
+    "Select a color." to Res.string.inventory_select_color,
+    "This product has no active color variants." to Res.string.inventory_no_colors,
+    "Stock by color" to Res.string.inventory_by_color,
+    "Select a color to adjust its stock." to Res.string.inventory_tap_color,
+    "Could not load color stock." to Res.string.inventory_color_failed,
 )
 private val arabicResources = mapOf(
     "Create your account" to Res.string.registration_9e709348f5_ar,
@@ -1513,6 +1518,11 @@ private val arabicResources = mapOf(
     "Product price (estimate)" to Res.string.invoice_price_estimate_ar,
     "Color lines are estimated at the product price; the server applies each color's price." to Res.string.invoice_color_estimate_ar,
     "Saving applies the color's current price." to Res.string.invoice_color_reprice_ar,
+    "Select a color." to Res.string.inventory_select_color_ar,
+    "This product has no active color variants." to Res.string.inventory_no_colors_ar,
+    "Stock by color" to Res.string.inventory_by_color_ar,
+    "Select a color to adjust its stock." to Res.string.inventory_tap_color_ar,
+    "Could not load color stock." to Res.string.inventory_color_failed_ar,
 )
 
 @Composable

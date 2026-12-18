@@ -17,6 +17,8 @@ import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.products.presentation.edit.ProductEditorDialog
 import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.listedVariants
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.stockStatus
 import org.bayoumebytes.ledgerflow.features.products.data.ProductVariantRepository
 import org.bayoumebytes.ledgerflow.features.products.presentation.variants.*
 import org.bayoumebytes.ledgerflow.features.colors.data.ColorRepository
@@ -38,6 +40,7 @@ fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, on
     }
     val variantsState by variantsPresenter.state.collectAsStateWithLifecycle()
     var tab by remember(product.id) { mutableStateOf(0) }
+    var adjustVariantId by remember(product.id) { mutableStateOf<String?>(null) }
     var mode by remember(product.id) { mutableStateOf(ProductDialogMode.Details) }
     LaunchedEffect(presenter) { presenter.load() }
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
@@ -50,9 +53,9 @@ fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, on
         mode == ProductDialogMode.Adjustment && current != null -> StockAdjustmentDialog(current,
             close = { mode = ProductDialogMode.Details }, onSaved = {
                 mode = ProductDialogMode.Details; presenter.load(); onChanged()
-            }, allowNegativeStock = allowNegativeStock)
+            }, allowNegativeStock = allowNegativeStock, initialVariantId = adjustVariantId)
         else -> ProductDetails(state, close, presenter::load, presenter::loadMovements,
-            edit = { mode = ProductDialogMode.Edit }, adjust = { mode = ProductDialogMode.Adjustment },
+            edit = { mode = ProductDialogMode.Edit }, adjust = { variantId -> adjustVariantId = variantId; mode = ProductDialogMode.Adjustment },
             tab = tab, selectTab = { tab = it },
             variants = { loaded ->
                 VariantsTab(variantsState, variantsPresenter, loaded.currency, colorAccess(role).canCreate) {
@@ -66,7 +69,7 @@ fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, on
 @Composable
 private fun ProductDetails(
     state: ProductDetailState, close: () -> Unit, retry: () -> Unit, movements: (Int) -> Unit,
-    edit: () -> Unit, adjust: () -> Unit,
+    edit: () -> Unit, adjust: (variantId: String?) -> Unit,
     tab: Int, selectTab: (Int) -> Unit, variants: @Composable (ProductListItemDto) -> Unit,
 ) {
     FormDialog("Product details", close) {
@@ -84,7 +87,7 @@ private fun ProductDetails(
                     variants(product)
                     return@FormDialog
                 }
-                Badge(when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.quantity.isNegative -> "Negative stock"; product.isLowStock -> "Low stock"; else -> "In stock" })
+                Badge(stockStatus(product.isActive, product.tracksStock, product.quantity, product.isLowStock))
                 Text(product.name, style = RecordTextStyle, fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
                 InfoRow("SKU", product.sku.detailValue())
                 InfoRow("Category", product.category.detailValue())
@@ -98,7 +101,28 @@ private fun ProductDetails(
                 ErrorText(state.balanceError)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Action("Edit product", edit, false)
-                    Action("Adjust stock", adjust, enabled = product.isActive && product.tracksStock)
+                    Action("Adjust stock", { adjust(null) }, enabled = product.isActive && product.tracksStock)
+                }
+                val variants = state.balance?.variants
+                if (variants != null) {
+                    SectionLabel("Stock by color")
+                    val listed = variants.listedVariants()
+                    DataTable(
+                        listOf("Code", "Name", "Stock", "Status"),
+                        listed.map {
+                            listOf(
+                                it.variant!!.color.code, it.variant.color.name, it.quantity.toString(),
+                                stockStatus(product.isActive && it.variant.isActive, product.tracksStock, it.quantity, it.isLowStock),
+                            )
+                        },
+                        onRow = { index ->
+                            val variant = listed[index].variant!!
+                            if (product.isActive && product.tracksStock && variant.isActive) adjust(variant.id)
+                        },
+                        badges = setOf(3),
+                        leading = { ColorSwatch(listed[it].variant!!.color.hex) },
+                    )
+                    Text(L("Select a color to adjust its stock."), color = Muted, fontSize = 12.sp)
                 }
                 SectionLabel("Stock movement history")
                 when {
@@ -106,10 +130,15 @@ private fun ProductDetails(
                     state.movementsError != null -> { ErrorText(state.movementsError); TextButton({ movements(state.movementPage) }) { Text(L("Retry")) } }
                     state.movements != null -> {
                         val history = state.movements
+                        val codes = variants?.mapNotNull { row -> row.variant?.let { it.id to it.color.code } }?.toMap()
                         DataTable(
-                            listOf("Date", "Quantity", "Type", "Reference"),
+                            listOfNotNull("Date", "Color".takeIf { codes != null }, "Quantity", "Type", "Reference"),
                             history.data.map {
-                                listOf(it.createdAt?.substringBefore('T').detailValue(), (if (it.quantityChange.isPositive) "+" else "") + it.quantityChange, stockReasonLabel(it.reason), it.reversalOfId ?: it.id)
+                                listOfNotNull(
+                                    it.createdAt?.substringBefore('T').detailValue(),
+                                    codes?.let { byId -> byId[it.variantId] ?: "—" },
+                                    (if (it.quantityChange.isPositive) "+" else "") + it.quantityChange, stockReasonLabel(it.reason), it.reversalOfId ?: it.id,
+                                )
                             }, null,
                         )
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

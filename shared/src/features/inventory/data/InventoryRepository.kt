@@ -20,6 +20,24 @@ class InventoryRepository(private val client: HttpClient, private val baseUrl: S
         return response.body<InventoryBalanceDto>()
     }
 
+    /** Every flat balance row; the server pages by product and expands variants inside each page. */
+    suspend fun getAllBalances(includeArchived: Boolean = false): List<InventoryBalanceDto> {
+        val rows = mutableListOf<InventoryBalanceDto>()
+        var page = 1
+        while (true) {
+            val response = client.get("${baseUrl.trimEnd('/')}/inventory") {
+                parameter("page", page)
+                parameter("pageSize", 100)
+                parameter("includeArchived", includeArchived)
+            }
+            response.requireApiSuccess("Could not load stock: HTTP ${response.status.value}")
+            val body = response.body<InventoryPageDto>()
+            rows += body.data
+            if (!body.pagination.hasNextPage || page >= body.pagination.totalPages || page >= 100_000) return rows
+            page++
+        }
+    }
+
     suspend fun getMovements(productId: String, page: Int = 1): InventoryMovementPageDto {
         require(page in 1..100_000)
         val response = client.get("${baseUrl.trimEnd('/')}/inventory/products/$productId/movements") {

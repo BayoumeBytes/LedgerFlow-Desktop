@@ -31,6 +31,10 @@ data class InventoryVariantDto(
 @Serializable
 data class InventoryProductDto(val id: String, val name: String, val sku: String? = null, val unit: String? = null, val isActive: Boolean = true)
 
+/** GET /inventory: one row per variant for color products, one per product otherwise. */
+@Serializable
+data class InventoryPageDto(val data: List<InventoryBalanceDto>, val pagination: PaginationDto)
+
 @Serializable
 data class InventoryMovementPageDto(val data: List<InventoryMovementDto>, val pagination: PaginationDto)
 

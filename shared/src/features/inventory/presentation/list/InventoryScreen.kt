@@ -7,6 +7,8 @@ import androidx.compose.ui.Modifier
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.colorLabel
+import org.bayoumebytes.ledgerflow.features.inventory.presentation.stockStatus
 
 @Composable
 fun InventoryScreen(
@@ -28,14 +30,26 @@ fun InventoryScreen(
             state.error != null -> { ErrorText(state.error); TextButton(retry) { Text(L("Retry")) } }
             else -> {
                 CountLabel(state.filtered.size, "Products")
-                val rows = state.rows
+                ErrorText(state.variantError)
+                val rows = state.tableRows
+                val colored = rows.any { it.variant != null }
                 DataTable(
-                    listOf("Product", "SKU", "Stock on hand", "Threshold", "Status"),
-                    rows.map { product -> listOf(
-                        product.name, product.sku.detailValue(), "${product.quantity} · ${product.unit}",
-                        product.lowStockThreshold?.toString() ?: "—",
-                        when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.quantity.isNegative -> "Negative stock"; product.isLowStock -> "Low stock"; else -> "In stock" },
-                    ) }, { detail(rows[it]) }, setOf(4),
+                    listOfNotNull("Product", "SKU", "Color".takeIf { colored }, "Stock on hand", "Threshold", "Status"),
+                    rows.map { (product, variant) ->
+                        val quantity = variant?.quantity ?: product.quantity
+                        listOfNotNull(
+                            product.name,
+                            (variant?.variant?.sku ?: product.sku).detailValue(),
+                            (variant?.colorLabel() ?: "—").takeIf { colored },
+                            "$quantity · ${product.unit}",
+                            (if (variant != null) variant.lowStockThreshold else product.lowStockThreshold)?.toString() ?: "—",
+                            stockStatus(
+                                product.isActive && variant?.variant?.isActive != false, product.tracksStock,
+                                quantity, variant?.isLowStock ?: product.isLowStock,
+                            ),
+                        )
+                    },
+                    { detail(rows[it].product) }, setOf(if (colored) 5 else 4),
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     TextButton(previous, enabled = state.page > 1) { Text(L("Previous")) }

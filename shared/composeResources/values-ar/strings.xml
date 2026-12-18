@@ -698,4 +698,9 @@
     <string name="invoice_price_estimate">سعر المنتج (تقديري)</string>
     <string name="invoice_color_estimate">تُقدَّر بنود الألوان بسعر المنتج؛ ويطبق الخادم سعر كل لون.</string>
     <string name="invoice_color_reprice">يؤدي الحفظ إلى تطبيق السعر الحالي للون.</string>
+    <string name="inventory_select_color">اختر لوناً.</string>
+    <string name="inventory_no_colors">لا توجد متغيرات ألوان نشطة لهذا المنتج.</string>
+    <string name="inventory_by_color">المخزون حسب اللون</string>
+    <string name="inventory_tap_color">اختر لوناً لتسوية مخزونه.</string>
+    <string name="inventory_color_failed">تعذر تحميل مخزون الألوان.</string>
 </resources>

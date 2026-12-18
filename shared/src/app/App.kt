@@ -31,6 +31,7 @@ import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginScreen
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.presentation.list.ProductsViewModel
 import org.bayoumebytes.ledgerflow.features.colors.data.ColorRepository
+import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
 import org.bayoumebytes.ledgerflow.features.company.data.CompanyMembersRepository
 import org.bayoumebytes.ledgerflow.features.company.presentation.MembersViewModel
 import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorsViewModel
@@ -116,11 +117,11 @@ fun App() {
         MembersViewModel(CompanyMembersRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val inventoryVm: InventoryViewModel = viewModel {
-        InventoryViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+        InventoryViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val inventoryState by inventoryVm.state.collectAsStateWithLifecycle()
     val stockVm: StockAttentionViewModel = viewModel {
-        StockAttentionViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+        StockAttentionViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
 
     val reportsRepository = remember { ReportsRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }

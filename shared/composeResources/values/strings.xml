@@ -1492,4 +1492,14 @@
     <string name="invoice_color_estimate_ar">تُقدَّر بنود الألوان بسعر المنتج؛ ويطبق الخادم سعر كل لون.</string>
     <string name="invoice_color_reprice">Saving applies the color\'s current price.</string>
     <string name="invoice_color_reprice_ar">يؤدي الحفظ إلى تطبيق السعر الحالي للون.</string>
+    <string name="inventory_select_color">Select a color.</string>
+    <string name="inventory_select_color_ar">اختر لوناً.</string>
+    <string name="inventory_no_colors">This product has no active color variants.</string>
+    <string name="inventory_no_colors_ar">لا توجد متغيرات ألوان نشطة لهذا المنتج.</string>
+    <string name="inventory_by_color">Stock by color</string>
+    <string name="inventory_by_color_ar">المخزون حسب اللون</string>
+    <string name="inventory_tap_color">Select a color to adjust its stock.</string>
+    <string name="inventory_tap_color_ar">اختر لوناً لتسوية مخزونه.</string>
+    <string name="inventory_color_failed">Could not load color stock.</string>
+    <string name="inventory_color_failed_ar">تعذر تحميل مخزون الألوان.</string>
 </resources>

@@ -20,10 +20,11 @@ class StockAdjustmentPresenter(
     private val scope: CoroutineScope,
     initialProduct: ProductListItemDto? = null,
     allowNegativeStock: Boolean? = null,
+    initialVariantId: String? = null,
 ) {
     val picker = ProductPicker(products, scope, stockTrackedOnly = true, initialProduct = initialProduct)
     private var negativeStockAllowed = allowNegativeStock
-    private val mutableState = MutableStateFlow(StockAdjustmentState(allowNegativeStock = allowNegativeStock))
+    private val mutableState = MutableStateFlow(StockAdjustmentState(allowNegativeStock = allowNegativeStock, selectedVariantId = initialVariantId))
     val state = mutableState.asStateFlow()
     private var stockRequest: Job? = null
     private var key = newKey()
@@ -58,13 +59,18 @@ class StockAdjustmentPresenter(
         if (mutableState.value.locked) return
         picker.search(input)
         stockRequest?.cancel()
-        mutableState.value = mutableState.value.copy(balance = null, stockLoading = false, error = null)
+        mutableState.value = mutableState.value.copy(balance = null, stockLoading = false, error = null, selectedVariantId = null)
     }
 
     fun selectProduct(product: ProductListItemDto) {
         if (mutableState.value.locked) return
+        if (picker.state.value.selected?.id != product.id) mutableState.value = mutableState.value.copy(selectedVariantId = null)
         picker.select(product)
         refreshStock()
+    }
+
+    fun selectVariant(id: String) {
+        if (!mutableState.value.locked) mutableState.value = mutableState.value.copy(selectedVariantId = id, error = null)
     }
 
     fun refreshStock() {
@@ -86,7 +92,7 @@ class StockAdjustmentPresenter(
         val product = picker.state.value.selected
         val error = form.validationError(product?.id)
         if (error != null) { mutableState.value = form.copy(error = error); return }
-        val body = AdjustInventoryRequest(product!!.id, form.change!!, form.reason, form.balance!!.quantity, form.notes.trim().takeIf { it.isNotEmpty() })
+        val body = AdjustInventoryRequest(product!!.id, form.change!!, form.reason, form.row!!.quantity, form.notes.trim().takeIf { it.isNotEmpty() }, form.row!!.variant?.id)
         mutableState.value = form.copy(saving = true, locked = true, error = null)
         scope.launch {
             try {
