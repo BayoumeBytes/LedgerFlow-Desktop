@@ -6,13 +6,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import org.bayoumebytes.ledgerflow.core.preferences.ThemeChoice
 import org.bayoumebytes.ledgerflow.resources.*
 import org.jetbrains.compose.resources.Font
 
 @Composable
-fun LedgerTheme(choice: ThemeChoice, content: @Composable () -> Unit) {
+fun LedgerTheme(choice: ThemeChoice, arabic: Boolean, content: @Composable () -> Unit) {
     val dark = choice == ThemeChoice.Dark || choice == ThemeChoice.System && isSystemInDarkTheme()
     val colors =
         if (dark)
@@ -37,9 +38,19 @@ fun LedgerTheme(choice: ThemeChoice, content: @Composable () -> Unit) {
                 outlineVariant = Color(0xFFE6EAED),
                 surfaceVariant = Color(0xFFF1F4F5),
             )
-    val font = FontFamily(Font(Res.font.ledger_sans))
+    val font =
+        if (arabic)
+            FontFamily(
+                Font(Res.font.noto_sans_arabic_regular, FontWeight.Normal),
+                Font(Res.font.noto_sans_arabic_medium, FontWeight.Medium),
+                Font(Res.font.noto_sans_arabic_semibold, FontWeight.SemiBold),
+                Font(Res.font.noto_sans_arabic_bold, FontWeight.Bold),
+            )
+        else FontFamily(Font(Res.font.ledger_sans))
     val base = Typography()
-    fun TextStyle.ledger() = copy(fontFamily = font)
+    // Letter spacing breaks the joins between Arabic letters.
+    fun TextStyle.ledger() =
+        copy(fontFamily = font, letterSpacing = if (arabic) 0.sp else letterSpacing)
     MaterialTheme(
         colorScheme = colors,
         typography =

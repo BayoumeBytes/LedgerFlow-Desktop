@@ -42,8 +42,8 @@ private class Fonts(val regular: PdfFont, val bold: PdfFont)
 
 @OptIn(org.jetbrains.compose.resources.ExperimentalResourceApi::class)
 private suspend fun loadFonts() = Fonts(
-    regular = PdfFont.Custom(name = "Amiri", bytes = Res.readBytes("font/Amiri-Regular.ttf")),
-    bold = PdfFont.Custom(name = "Amiri-Bold", bytes = Res.readBytes("font/Amiri-Bold.ttf")),
+    regular = PdfFont.Custom(name = "NotoSansArabic", bytes = Res.readBytes("font/noto_sans_arabic_regular.ttf")),
+    bold = PdfFont.Custom(name = "NotoSansArabic-Bold", bytes = Res.readBytes("font/noto_sans_arabic_bold.ttf")),
 )
 
 private fun ContainerScope.pairLine(label: String, value: String, isArabic: Boolean, textFont: PdfFont) {
@@ -62,6 +62,10 @@ private fun ContainerScope.pairLine(label: String, value: String, isArabic: Bool
 
 private fun rightAlign(value: String): TextAlign =
     if (value.any { it in '\u0600'..'\u06FF' }) TextAlign.Start else TextAlign.End
+
+/** Keeps a line on the left edge; `Start` and `End` swap sides for right-to-left text. */
+private fun leftAlign(value: String): TextAlign =
+    if (value.firstOrNull(Char::isLetter) in '\u0600'..'\u06FF') TextAlign.End else TextAlign.Start
 
 fun Double.format2(): String {
     val cents = (this * 100).roundToLong()
@@ -155,11 +159,13 @@ suspend fun buildInvoicePdf(
                         cell {
                             text(label("BILL TO", "إلى", isArabic)) {
                                 fontSize = 10.sp; color = Ink; font = fonts.bold
+                                align = leftAlign(label("BILL TO", "إلى", isArabic))
                             }
-                            text(invoice.customer?.name ?: "—") { fontSize = 12.sp; color = Ink }
-                            invoice.customer?.address?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
-                            invoice.customer?.phone?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
-                            invoice.customer?.email?.takeIf(String::isNotBlank)?.let { text(it) { fontSize = 9.sp } }
+                            val name = invoice.customer?.name ?: "—"
+                            text(name) { fontSize = 12.sp; color = Ink; align = leftAlign(name) }
+                            listOfNotNull(invoice.customer?.address, invoice.customer?.phone, invoice.customer?.email)
+                                .filter(String::isNotBlank)
+                                .forEach { text(it) { fontSize = 9.sp; align = leftAlign(it) } }
                         }
                         cell {
                             pairLine(

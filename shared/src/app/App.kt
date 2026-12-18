@@ -157,7 +157,7 @@ fun App() {
         membersVm.clear()
         boundIdentity = identityKey
     }
-    LedgerTheme(appearance.theme) {
+    LedgerTheme(appearance.theme, appearance.arabic) {
         CompositionLocalProvider(
             LocalArabic provides appearance.arabic,
             LocalLayoutDirection provides

@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.app.navigation
 
+import org.bayoumebytes.ledgerflow.app.LocalArabic
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +87,7 @@ internal fun Sidebar(
                 L("WORKSPACE"),
                 fontSize = 9.sp,
                 color = Muted,
-                letterSpacing = 1.4.sp,
+                letterSpacing = if (LocalArabic.current) 0.sp else 1.4.sp,
                 modifier = Modifier.padding(10.dp),
             )
             pages.forEach { p ->
@@ -96,7 +97,7 @@ internal fun Sidebar(
                         L("MANAGEMENT"),
                         fontSize = 9.sp,
                         color = Muted,
-                        letterSpacing = 1.4.sp,
+                        letterSpacing = if (LocalArabic.current) 0.sp else 1.4.sp,
                         modifier = Modifier.padding(10.dp),
                     )
                 }

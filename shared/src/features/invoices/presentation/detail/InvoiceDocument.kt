@@ -8,6 +8,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.app.LedgerTheme
+import org.bayoumebytes.ledgerflow.app.LocalArabic
 import org.bayoumebytes.ledgerflow.core.preferences.ThemeChoice
 import org.bayoumebytes.ledgerflow.core.ui.*
 
@@ -42,7 +43,7 @@ internal data class InvoiceDocumentState(
 
 @Composable
 internal fun InvoiceDocument(document: InvoiceDocumentState) {
-    LedgerTheme(ThemeChoice.Light) {
+    LedgerTheme(ThemeChoice.Light, LocalArabic.current) {
         Panel(Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(1f)) {
@@ -74,7 +75,7 @@ internal fun InvoiceDocument(document: InvoiceDocumentState) {
                     )
                 }
                 Column {
-                    Text(L("INVOICE"), fontSize = 11.sp, color = Muted, letterSpacing = 2.sp)
+                    Text(L("INVOICE"), fontSize = 11.sp, color = Muted, letterSpacing = if (LocalArabic.current) 0.sp else 2.sp)
                     Text(
                         document.number,
                         style = LtrRecordTextStyle,
@@ -88,7 +89,7 @@ internal fun InvoiceDocument(document: InvoiceDocumentState) {
                 Modifier.padding(vertical = 24.dp),
                 color = MaterialTheme.colorScheme.outlineVariant,
             )
-            Text(L("BILL TO"), fontSize = 9.sp, color = Muted, letterSpacing = 1.sp)
+            Text(L("BILL TO"), fontSize = 9.sp, color = Muted, letterSpacing = if (LocalArabic.current) 0.sp else 1.sp)
             Text(
                 document.customerName,
                 style = RecordTextStyle,

@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.core.ui
 
+import org.bayoumebytes.ledgerflow.app.LocalArabic
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.*
@@ -22,8 +23,18 @@ val Muted: Color
     @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
 
 // Resolve each value independently of the surrounding RTL or LTR layout.
-val RecordTextStyle = TextStyle(textDirection = TextDirection.ContentOrLtr)
-val LtrRecordTextStyle = TextStyle(textDirection = TextDirection.Ltr)
+val RecordTextStyle: TextStyle
+    @Composable get() = recordTextStyle(TextDirection.ContentOrLtr)
+val LtrRecordTextStyle: TextStyle
+    @Composable get() = recordTextStyle(TextDirection.Ltr)
+
+/** A `style` argument replaces the theme's text style, so the Arabic font is carried over here. */
+@Composable
+private fun recordTextStyle(direction: TextDirection) =
+    TextStyle(
+        textDirection = direction,
+        fontFamily = if (LocalArabic.current) LocalTextStyle.current.fontFamily else null,
+    )
 val LocalCompact = staticCompositionLocalOf { false }
 
 @Composable
