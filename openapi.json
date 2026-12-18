@@ -593,11 +593,11 @@
                         },
                         "variantId": {
                           "type": "string",
-                          "description": "Existing active variant of the product. Send either variantId or colorCode, not both."
+                          "description": "Optional existing active variant (color label) of the product. Send at most one of variantId or colorCode. Does not affect which stock is deducted."
                         },
                         "colorCode": {
                           "type": "string",
-                          "description": "Color code; looked up by normalized key and created when missing (requires COLOR_CREATE). Send either variantId or colorCode, not both."
+                          "description": "Optional color code; looked up by normalized key. A missing color or product variant is created (requires COLOR_CREATE). Send at most one of variantId or colorCode."
                         },
                         "colorName": {
                           "type": "string",
@@ -878,11 +878,11 @@
                         },
                         "variantId": {
                           "type": "string",
-                          "description": "Existing active variant of the product. Send either variantId or colorCode, not both."
+                          "description": "Optional existing active variant (color label) of the product. Send at most one of variantId or colorCode. Does not affect which stock is deducted."
                         },
                         "colorCode": {
                           "type": "string",
-                          "description": "Color code; looked up by normalized key and created when missing (requires COLOR_CREATE). Send either variantId or colorCode, not both."
+                          "description": "Optional color code; looked up by normalized key. A missing color or product variant is created (requires COLOR_CREATE). Send at most one of variantId or colorCode."
                         },
                         "colorName": {
                           "type": "string",
@@ -5017,7 +5017,7 @@
         "tags": [
           "Product variants"
         ],
-        "summary": "Create up to 500 color variants in one transaction. Any failing row (named \"Row N\") saves nothing. Rejected when the product has stock or movements without a variant.",
+        "summary": "Create up to 500 color variants in one transaction. Any failing row (named \"Row N\") saves nothing. Colors are labels only: stock is tracked per product.",
         "parameters": [
           {
             "in": "path",
@@ -5074,10 +5074,6 @@
                           "type": "null"
                         }
                       ]
-                    },
-                    "openingQuantity": {
-                      "type": "number",
-                      "description": "Creates an OPENING_BALANCE movement for the variant."
                     }
                   },
                   "additionalProperties": false
@@ -5438,7 +5434,7 @@
     "/api/v1/inventory": {
       "get": {
         "tags": ["Inventory"],
-        "summary": "List current stock balances per variant (one row per variant for products with variants, one row per product otherwise), or per product with variants nested when groupBy=product.",
+        "summary": "List current stock balances, one row per product. Color variants do not have separate stock.",
         "parameters": [
           {
             "in": "query",
@@ -5463,15 +5459,6 @@
             "name": "includeArchived",
             "schema": {
               "type": "boolean"
-            }
-          },
-          {
-            "in": "query",
-            "name": "groupBy",
-            "description": "Set to product to return one row per product with the total across its variants and nested variant rows.",
-            "schema": {
-              "type": "string",
-              "enum": ["product"]
             }
           }
         ],
@@ -5558,7 +5545,7 @@
     "/api/v1/inventory/products/{productId}": {
       "get": {
         "tags": ["Inventory"],
-        "summary": "Read the current stock balance for a product. Products with variants return the total across variants with the per-variant rows nested under variants.",
+        "summary": "Read the current stock balance for a product. Color variants do not have separate stock.",
         "parameters": [
           {
             "in": "path",
@@ -5702,10 +5689,6 @@
                   "productId": {
                     "type": "string"
                   },
-                  "variantId": {
-                    "type": ["string", "null"],
-                    "description": "Required when the product has color variants; must be omitted or null otherwise."
-                  },
                   "quantityChange": {
                     "type": "number",
                     "minimum": -9007199254740991,
@@ -5794,10 +5777,6 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "variantId": {
-                    "type": ["string", "null"],
-                    "description": "Required for movements on a product with color variants; must match the reversed movement's variant. Rejected for products without variants."
-                  },
                   "notes": {
                     "type": "string"
                   },
@@ -7803,18 +7782,18 @@
             "minimum": -9007199254740991,
             "maximum": 9007199254740991,
             "multipleOf": 1e-6,
-            "description": "For products with variants, the sum of the product's variant balances."
+            "description": "The product's stock, shared by all of its color variants."
           },
           "isLowStock": {
             "type": "boolean",
-            "description": "For products with variants, true when any active variant is at or below its threshold (variant threshold, falling back to product threshold)."
+            "description": "True when an active product is at or below its low-stock threshold."
           },
           "tracksStock": {
             "type": "boolean"
           },
           "hasVariants": {
             "type": "boolean",
-            "description": "True when the product is stocked and priced per color variant."
+            "description": "True when the product has color variants. Variants are optional labels with their own prices; stock is tracked per product."
           },
           "companyId": {
             "type": "string"
@@ -7928,9 +7907,6 @@
               "null"
             ]
           },
-          "quantity": {
-            "type": "number"
-          },
           "isActive": {
             "type": "boolean"
           },
@@ -7948,7 +7924,6 @@
           "productId",
           "color",
           "unitPrice",
-          "quantity",
           "isActive"
         ]
       },

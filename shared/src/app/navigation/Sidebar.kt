@@ -59,7 +59,7 @@ internal fun Sidebar(
             shape = RoundedCornerShape(8.dp),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
             modifier = Modifier
-                .padding(top = 16.dp, bottom = 24.dp)
+                .padding(top = 8.dp, bottom = 12.dp)
                 .fillMaxWidth(),
         ) {
             Column(Modifier.padding(12.dp)) {
@@ -106,10 +106,10 @@ internal fun Sidebar(
                     color = if (page == p) Teal.copy(alpha = .1f) else Color.Transparent,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 2.dp),
+                        .padding(vertical = 1.dp),
                 ) {
                     Row(
-                        Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
+                        Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(11.dp),
                     ) {

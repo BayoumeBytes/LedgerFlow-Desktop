@@ -14,6 +14,7 @@ import org.bayoumebytes.ledgerflow.core.network.ApiClient
 import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
+import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorCodeField
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
@@ -91,8 +92,20 @@ private fun CreateInvoiceForm(
                     TextButton({ update(state.copy(lines = state.lines.filterNot { it.key == line.key })) }, enabled = !state.locked) { Text(L("Remove")) }
                 }
                 InfoRow(if (line.isColorLine) "Product price (estimate)" else "Unit price", line.unitPrice.display(line.currency))
-                if (line.isColorLine) {
-                    InvoiceInput("Color code", line.colorCode, { value -> updateLine(line.key) { it.copy(colorCode = value) } }, !state.locked)
+                ColorCodeField(
+                    "Color code (optional)", line.colorCode,
+                    onType = { value ->
+                        updateLine(line.key) {
+                            it.copy(colorCode = value, colorName = if (it.savedColor) "" else it.colorName, savedColor = false, variantId = null)
+                        }
+                    },
+                    onPick = { color ->
+                        updateLine(line.key) { it.copy(colorCode = color.code, colorName = color.name, hex = "", savedColor = true, variantId = null) }
+                    },
+                    enabled = !state.locked,
+                )
+                if (line.savedColor) InfoRow("Color", line.colorName)
+                else if (line.colorCode.isNotBlank()) {
                     InvoiceInput("Color name (optional)", line.colorName, { value -> updateLine(line.key) { it.copy(colorName = value) } }, !state.locked)
                     InvoiceInput("Swatch · #RRGGBB (optional)", line.hex, { value -> updateLine(line.key) { it.copy(hex = value) } }, !state.locked)
                 }

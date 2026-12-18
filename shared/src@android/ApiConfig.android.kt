@@ -8,7 +8,7 @@ import android.content.pm.ApplicationInfo
  * For a physical device use your computer's LAN IP here, or run
  * `adb reverse tcp:8000 tcp:8000` and change the host to `localhost`.
  */
-private const val DEVELOPMENT_BASE_URL = "http://10.0.2.2:8000/api/v1"
+private const val DEVELOPMENT_BASE_URL = "https://ledger-flow-tan-three.vercel.app/api/v1"
 
 private var applicationContext: Context? = null
 

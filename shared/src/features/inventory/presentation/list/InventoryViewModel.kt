@@ -8,11 +8,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
-import org.bayoumebytes.ledgerflow.core.network.serverMessage
-import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 
-class InventoryViewModel(private val products: ProductRepository, private val inventory: InventoryRepository) : ViewModel() {
+class InventoryViewModel(private val products: ProductRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(InventoryListState())
     val state = mutableState.asStateFlow()
     private var request: Job? = null
@@ -55,7 +53,6 @@ class InventoryViewModel(private val products: ProductRepository, private val in
                     page = if (append && updated.page < updated.totalPages) updated.page + 1
                     else updated.page.coerceAtMost(updated.totalPages),
                 )
-                loadVariants(records.any { it.hasVariants })
             } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 println("InventoryViewModel: failed to load inventory (${e::class.simpleName}): ${e.message}")
                 val detail = (e as? ApiHttpException)?.problem?.detail?.takeIf { it.isNotBlank() }
@@ -64,19 +61,6 @@ class InventoryViewModel(private val products: ProductRepository, private val in
                     ?: "Unknown error"
                 mutableState.value = mutableState.value.copy(loading = false, error = "Could not load inventory: $detail")
             }
-        }
-    }
-
-    private suspend fun loadVariants(needed: Boolean) {
-        if (!needed) {
-            mutableState.value = mutableState.value.copy(variantRows = emptyMap(), variantError = null)
-            return
-        }
-        try {
-            val rows = inventory.getAllBalances(includeArchived = true).filter { it.variant != null }.groupBy { it.product.id }
-            mutableState.value = mutableState.value.copy(variantRows = rows, variantError = null)
-        } catch (e: CancellationException) { throw e } catch (e: Exception) {
-            mutableState.value = mutableState.value.copy(variantRows = emptyMap(), variantError = e.serverMessage("Could not load color stock."))
         }
     }
 

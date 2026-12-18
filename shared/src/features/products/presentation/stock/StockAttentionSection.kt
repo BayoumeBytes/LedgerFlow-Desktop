@@ -10,7 +10,6 @@ import androidx.compose.ui.unit.sp
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
-import org.bayoumebytes.ledgerflow.features.inventory.presentation.colorLabel
 
 @Composable
 fun StockAttentionSection(
@@ -37,21 +36,16 @@ fun StockAttentionSection(
             }
             state.products.isEmpty() -> Text(L("No low-stock products."), color = Muted)
             else -> {
-                ErrorText(state.colorError)
-                val rows = state.rows
-                val colored = rows.any { it.second != null }
                 DataTable(
-                    headers = listOfNotNull("Product", "SKU", "Color".takeIf { colored }, "Available", "Status"),
-                    rows = rows.map { (product, variant) ->
-                        val quantity = variant?.quantity ?: product.quantity
-                        listOfNotNull(
-                            product.name, variant?.variant?.sku ?: product.sku ?: "—",
-                            (variant?.colorLabel() ?: "—").takeIf { colored },
-                            "$quantity ${product.unit}", if (quantity.isNegative) "Negative stock" else "Low stock",
+                    headers = listOf("Product", "SKU", "Available", "Status"),
+                    rows = state.products.map { product ->
+                        listOf(
+                            product.name, product.sku ?: "—", "${product.quantity} ${product.unit}",
+                            if (product.quantity.isNegative) "Negative stock" else "Low stock",
                         )
                     },
-                    onRow = { onProductClick(rows[it].first) },
-                    badges = setOf(if (colored) 4 else 3),
+                    onRow = { onProductClick(state.products[it]) },
+                    badges = setOf(3),
                 )
             }
         }

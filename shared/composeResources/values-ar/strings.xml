@@ -661,17 +661,14 @@
     <string name="variants_details_tab">التفاصيل</string>
     <string name="variants_add">إضافة متغيرات</string>
     <string name="variants_price">السعر</string>
-    <string name="variants_stock">المخزون</string>
     <string name="variants_selected">المتغير المحدد</string>
     <string name="variants_color">اللون</string>
     <string name="variants_archive">أرشفة المتغير</string>
     <string name="variants_restore">استعادة المتغير</string>
-    <string name="variants_pick">اختر من المكتبة</string>
     <string name="variants_remove_row">إزالة الصف</string>
     <string name="variants_color_name">اسم اللون (اختياري)</string>
     <string name="variants_price_optional">السعر (اختياري)</string>
     <string name="variants_cost_optional">التكلفة (اختياري)</string>
-    <string name="variants_opening">الكمية الافتتاحية (اختياري)</string>
     <string name="variants_add_row">إضافة صف آخر</string>
     <string name="variants_created">المتغيرات المنشأة</string>
     <string name="variants_on_product">موجود مسبقاً في هذا المنتج</string>
@@ -679,7 +676,6 @@
     <string name="variants_save">حفظ المتغيرات</string>
     <string name="variants_row_color">اختر لوناً من المكتبة أو أدخل رمز لون لكل صف.</string>
     <string name="variants_row_price">يجب أن تكون الأسعار مبالغ عشرية غير سالبة.</string>
-    <string name="variants_row_opening">يجب أن تكون الكمية الافتتاحية صفراً أو موجبة بست منازل عشرية كحد أقصى.</string>
     <string name="variants_load_failed">تعذر تحميل المتغيرات.</string>
     <string name="variants_change_failed">تعذر تغيير المتغير.</string>
     <string name="variants_add_failed">تعذرت إضافة المتغيرات.</string>
@@ -694,13 +690,9 @@
     <string name="members_viewer">مشاهد</string>
     <string name="members_load_failed">تعذر تحميل الأعضاء.</string>
     <string name="members_update_failed">تعذر تحديث الصلاحيات.</string>
-    <string name="invoice_color_required">أدخل رمز لون لكل منتج ملوّن.</string>
     <string name="invoice_price_estimate">سعر المنتج (تقديري)</string>
     <string name="invoice_color_estimate">تُقدَّر بنود الألوان بسعر المنتج؛ ويطبق الخادم سعر كل لون.</string>
     <string name="invoice_color_reprice">يؤدي الحفظ إلى تطبيق السعر الحالي للون.</string>
-    <string name="inventory_select_color">اختر لوناً.</string>
-    <string name="inventory_no_colors">لا توجد متغيرات ألوان نشطة لهذا المنتج.</string>
-    <string name="inventory_by_color">المخزون حسب اللون</string>
-    <string name="inventory_tap_color">اختر لوناً لتسوية مخزونه.</string>
-    <string name="inventory_color_failed">تعذر تحميل مخزون الألوان.</string>
+    <string name="invoice_color_optional">رمز اللون (اختياري)</string>
+    <string name="colors_new_code">لا يوجد لون محفوظ مطابق. يُحفظ الرمز الجديد تلقائياً.</string>
 </resources>

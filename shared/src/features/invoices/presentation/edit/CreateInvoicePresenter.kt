@@ -37,7 +37,7 @@ class CreateInvoicePresenter(
     private var completed = false
     private var issued = false
     private var created: InvoiceMutationReceipt? = null
-    private var addedColorLines = 0
+    private var addedLines = 0
 
     fun update(form: CreateInvoiceState) {
         if (!mutableState.value.locked) mutableState.value = form.copy(error = null)
@@ -54,7 +54,7 @@ class CreateInvoicePresenter(
         val error = when {
             !product.isActive -> "This product is archived."
             product.currency != current.currency -> "Products must use the invoice currency."
-            !product.hasVariants && current.lines.any { it.productId == product.id } -> "Product already added. Edit its quantity."
+            !product.hasVariants && current.lines.any { it.productId == product.id && !it.isColorLine } -> "Product already added. Edit its quantity."
             else -> null
         }
         if (error != null) {
@@ -63,8 +63,7 @@ class CreateInvoicePresenter(
         }
         productPicker.select(product)
         val line = ServerInvoiceLine(product.id, product.name, product.unitPrice, product.currency, hasVariants = product.hasVariants)
-        val added = if (product.hasVariants) line.copy(key = "${product.id}#${++addedColorLines}") else line
-        update(current.copy(lines = current.lines + added))
+        update(current.copy(lines = current.lines + line.copy(key = "${product.id}#${++addedLines}")))
     }
 
     fun submit(post: Boolean, onSuccess: (Boolean) -> Unit) {

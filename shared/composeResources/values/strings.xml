@@ -1418,8 +1418,6 @@
     <string name="variants_add_ar">إضافة متغيرات</string>
     <string name="variants_price">Price</string>
     <string name="variants_price_ar">السعر</string>
-    <string name="variants_stock">Stock</string>
-    <string name="variants_stock_ar">المخزون</string>
     <string name="variants_selected">Selected variant</string>
     <string name="variants_selected_ar">المتغير المحدد</string>
     <string name="variants_color">Color</string>
@@ -1428,8 +1426,6 @@
     <string name="variants_archive_ar">أرشفة المتغير</string>
     <string name="variants_restore">Restore variant</string>
     <string name="variants_restore_ar">استعادة المتغير</string>
-    <string name="variants_pick">Pick from library</string>
-    <string name="variants_pick_ar">اختر من المكتبة</string>
     <string name="variants_remove_row">Remove row</string>
     <string name="variants_remove_row_ar">إزالة الصف</string>
     <string name="variants_color_name">Color name (optional)</string>
@@ -1438,8 +1434,6 @@
     <string name="variants_price_optional_ar">السعر (اختياري)</string>
     <string name="variants_cost_optional">Cost (optional)</string>
     <string name="variants_cost_optional_ar">التكلفة (اختياري)</string>
-    <string name="variants_opening">Opening quantity (optional)</string>
-    <string name="variants_opening_ar">الكمية الافتتاحية (اختياري)</string>
     <string name="variants_add_row">Add another row</string>
     <string name="variants_add_row_ar">إضافة صف آخر</string>
     <string name="variants_created">Variants created</string>
@@ -1454,8 +1448,6 @@
     <string name="variants_row_color_ar">اختر لوناً من المكتبة أو أدخل رمز لون لكل صف.</string>
     <string name="variants_row_price">Prices must be non-negative decimal amounts.</string>
     <string name="variants_row_price_ar">يجب أن تكون الأسعار مبالغ عشرية غير سالبة.</string>
-    <string name="variants_row_opening">Opening quantity must be zero or positive with up to 6 decimal places.</string>
-    <string name="variants_row_opening_ar">يجب أن تكون الكمية الافتتاحية صفراً أو موجبة بست منازل عشرية كحد أقصى.</string>
     <string name="variants_load_failed">Could not load variants.</string>
     <string name="variants_load_failed_ar">تعذر تحميل المتغيرات.</string>
     <string name="variants_change_failed">Could not change the variant.</string>
@@ -1484,22 +1476,14 @@
     <string name="members_load_failed_ar">تعذر تحميل الأعضاء.</string>
     <string name="members_update_failed">Could not update permissions.</string>
     <string name="members_update_failed_ar">تعذر تحديث الصلاحيات.</string>
-    <string name="invoice_color_required">Enter a color code for every color product.</string>
-    <string name="invoice_color_required_ar">أدخل رمز لون لكل منتج ملوّن.</string>
     <string name="invoice_price_estimate">Product price (estimate)</string>
     <string name="invoice_price_estimate_ar">سعر المنتج (تقديري)</string>
     <string name="invoice_color_estimate">Color lines are estimated at the product price; the server applies each color\'s price.</string>
     <string name="invoice_color_estimate_ar">تُقدَّر بنود الألوان بسعر المنتج؛ ويطبق الخادم سعر كل لون.</string>
     <string name="invoice_color_reprice">Saving applies the color\'s current price.</string>
     <string name="invoice_color_reprice_ar">يؤدي الحفظ إلى تطبيق السعر الحالي للون.</string>
-    <string name="inventory_select_color">Select a color.</string>
-    <string name="inventory_select_color_ar">اختر لوناً.</string>
-    <string name="inventory_no_colors">This product has no active color variants.</string>
-    <string name="inventory_no_colors_ar">لا توجد متغيرات ألوان نشطة لهذا المنتج.</string>
-    <string name="inventory_by_color">Stock by color</string>
-    <string name="inventory_by_color_ar">المخزون حسب اللون</string>
-    <string name="inventory_tap_color">Select a color to adjust its stock.</string>
-    <string name="inventory_tap_color_ar">اختر لوناً لتسوية مخزونه.</string>
-    <string name="inventory_color_failed">Could not load color stock.</string>
-    <string name="inventory_color_failed_ar">تعذر تحميل مخزون الألوان.</string>
+    <string name="invoice_color_optional">Color code (optional)</string>
+    <string name="invoice_color_optional_ar">رمز اللون (اختياري)</string>
+    <string name="colors_new_code">No saved color matches. A new code is saved automatically.</string>
+    <string name="colors_new_code_ar">لا يوجد لون محفوظ مطابق. يُحفظ الرمز الجديد تلقائياً.</string>
 </resources>

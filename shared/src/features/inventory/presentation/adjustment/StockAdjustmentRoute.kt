@@ -10,7 +10,6 @@ import org.bayoumebytes.ledgerflow.core.network.ApiClient
 import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
-import org.bayoumebytes.ledgerflow.features.inventory.presentation.colorLabel
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductSelector
@@ -21,11 +20,10 @@ fun StockAdjustmentDialog(
     close: () -> Unit,
     onSaved: () -> Unit,
     allowNegativeStock: Boolean? = null,
-    initialVariantId: String? = null,
 ) {
     val scope = rememberCoroutineScope()
-    val presenter = remember(scope, initialProduct?.id, initialVariantId) {
-        StockAdjustmentPresenter(InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL), ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope, initialProduct, allowNegativeStock, initialVariantId)
+    val presenter = remember(scope, initialProduct?.id) {
+        StockAdjustmentPresenter(InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL), ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope, initialProduct, allowNegativeStock)
     }
     val state by presenter.state.collectAsStateWithLifecycle()
     val picker by presenter.picker.state.collectAsStateWithLifecycle()
@@ -38,16 +36,7 @@ fun StockAdjustmentDialog(
             onSelect = presenter::selectProduct, onLoadMore = presenter.picker::loadMore, onRetry = presenter.picker::retry,
         )
         if (state.stockLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-        if (state.isColorProduct) {
-            val options = state.variantOptions
-            when {
-                options.isEmpty() -> Text(L("This product has no active color variants."), color = Muted)
-                state.locked -> InfoRow("Color", state.row?.colorLabel() ?: "—")
-                else -> SelectField("Color", state.row?.colorLabel() ?: "Select a color.", options.map { it.colorLabel() },
-                    { options[it].variant?.id?.let(presenter::selectVariant) })
-            }
-        }
-        InfoRow("Current stock", state.row?.quantity?.toString() ?: "—")
+        InfoRow("Current stock", state.balance?.quantity?.toString() ?: "—")
         TextButton(presenter::refreshStock, enabled = picker.selected != null && !state.locked && !state.stockLoading) { Text(L("Refresh current stock")) }
         OutlinedTextField(state.quantity, { presenter.update(state.copy(quantity = it)) }, label = { Text(L("Quantity change · e.g. 10 or -2")) }, modifier = Modifier.fillMaxWidth(), enabled = !state.locked, singleLine = true)
         when {

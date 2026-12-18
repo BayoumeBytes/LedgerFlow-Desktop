@@ -12,13 +12,20 @@ import org.bayoumebytes.ledgerflow.core.model.validDateRange
 import org.bayoumebytes.ledgerflow.core.network.ApiClient
 import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorCodeField
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
 
-private data class DraftLine(val id: String, val body: JsonObject, val original: JsonObject = body)
+private data class DraftLine(
+    val id: String,
+    val body: JsonObject,
+    val original: JsonObject = body,
+    /** The code belongs to a saved color, so its name and swatch are not editable. */
+    val savedColor: Boolean = body.text("colorCode").isNotBlank(),
+)
 
 @Composable
 internal fun ServerInvoiceDraftForm(
@@ -64,12 +71,9 @@ internal fun ServerInvoiceDraftForm(
                             it.body.text("description").isNotBlank() &&
                             paymentUnits(it.body.text("unitPrice"), currency) != null)
                 }
-            val colorLines = lines.filter { it.original.isColorLine() }
             if (!valid) {
                 error = "Select a customer and enter valid dates, quantities and prices."
-            } else if (colorLines.any { it.body.text("colorCode").isBlank() }) {
-                error = "Enter a color code for every color product."
-            } else if (colorLines.any { it.body.text("hex").isNotBlank() && swatchArgb(it.body.text("hex").trim()) == null }) {
+            } else if (lines.any { it.body.text("colorCode").isNotBlank() && it.body.text("hex").isNotBlank() && swatchArgb(it.body.text("hex").trim()) == null }) {
                 error = "Enter the swatch as #RRGGBB."
             } else {
                 save(buildJsonObject {
@@ -104,14 +108,27 @@ internal fun ServerInvoiceDraftForm(
                         Field("Unit", line.body.text("unit", "piece"), { changeLine(line.id, "unit", it) })
                         Field("Unit price", line.body.text("unitPrice"), { changeLine(line.id, "unitPrice", it) })
                     }
-                    if (line.original.isColorLine()) {
-                        Field("Color code", line.body.text("colorCode"), { code ->
-                            // The loaded name belongs to the old code.
-                            lines = lines.map { if (it.id == line.id) it.copy(body = JsonObject(it.body - "colorName" - "hex" + ("colorCode" to JsonPrimitive(code)))) else it }
-                        })
-                        Field("Color name (optional)", line.body.text("colorName"), { changeLine(line.id, "colorName", it) })
-                        Field("Swatch · #RRGGBB (optional)", line.body.text("hex"), { changeLine(line.id, "hex", it) })
-                        Text(L("Saving applies the color's current price."), color = Muted)
+                    if (line.body.text("productId").isNotEmpty()) {
+                        // The previous name and swatch belong to the previous code.
+                        fun setColor(code: String, name: String?) {
+                            val color = listOfNotNull("colorCode" to JsonPrimitive(code), name?.let { "colorName" to JsonPrimitive(it) })
+                            lines = lines.map {
+                                if (it.id == line.id) it.copy(body = JsonObject(it.body - "colorName" - "hex" + color), savedColor = name != null) else it
+                            }
+                        }
+                        ColorCodeField(
+                            "Color code (optional)", line.body.text("colorCode"),
+                            onType = { setColor(it, null) },
+                            onPick = { setColor(it.code, it.name) },
+                        )
+                        if (line.savedColor) InfoRow("Color", line.body.text("colorName"))
+                        else if (line.body.text("colorCode").isNotBlank()) {
+                            Field("Color name (optional)", line.body.text("colorName"), { changeLine(line.id, "colorName", it) })
+                            Field("Swatch · #RRGGBB (optional)", line.body.text("hex"), { changeLine(line.id, "hex", it) })
+                        }
+                        if (line.original.isColorLine() || line.body.text("colorCode").isNotBlank()) {
+                            Text(L("Saving applies the color's current price."), color = Muted)
+                        }
                     }
                     Field("Quantity", line.body.text("quantity"), { changeLine(line.id, "quantity", it) })
                     TextButton({ lines = lines.filterNot { it.id == line.id } }) { Text(L("Remove")) }

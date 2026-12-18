@@ -1,7 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.products.data.dto
 
 import kotlinx.serialization.Serializable
-import org.bayoumebytes.ledgerflow.core.model.DecimalNumber
 import org.bayoumebytes.ledgerflow.core.network.PaginationDto
 
 @Serializable
@@ -19,11 +18,9 @@ data class ProductVariantDto(
     val productId: String,
     val color: VariantColorDto,
     val unitPrice: String,
-    val quantity: DecimalNumber,
     val isActive: Boolean,
     val sku: String? = null,
     val costPrice: String? = null,
-    val lowStockThreshold: DecimalNumber? = null,
     val createdAt: String? = null,
     val updatedAt: String? = null,
 )
@@ -39,7 +36,6 @@ data class NewVariantRow(
     val colorName: String? = null,
     val unitPrice: String? = null,
     val costPrice: String? = null,
-    val openingQuantity: DecimalNumber? = null,
 ) {
     init {
         require((colorId == null) != (colorCode == null)) { "Send exactly one of colorId or colorCode." }

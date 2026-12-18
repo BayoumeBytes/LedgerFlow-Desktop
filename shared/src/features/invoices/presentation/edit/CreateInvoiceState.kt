@@ -18,12 +18,15 @@ data class ServerInvoiceLine(
     val colorCode: String = "",
     val colorName: String = "",
     val hex: String = "",
+    /** True when the code was picked from the saved colors, which already have a name and swatch. */
+    val savedColor: Boolean = false,
     /** Only set for a line loaded from an existing draft; new lines name their color by code. */
     val variantId: String? = null,
-    /** Identifies the form line: a color product can appear once per color. */
+    /** Identifies the form line: a product can appear once per color. */
     val key: String = productId,
 ) {
-    val isColorLine: Boolean get() = hasVariants || variantId != null
+    /** Color is an optional label on any product line. */
+    val isColorLine: Boolean get() = variantId != null || colorCode.isNotBlank()
 
     /**
      * No unitPrice is sent, so the server applies the product's or variant's price. Zero percentages are
@@ -31,13 +34,13 @@ data class ServerInvoiceLine(
      */
     fun toRequest(): CreateInvoiceItem {
         fun percent(value: String) = value.trim().takeUnless(::isZeroPercent)
-        val code = colorCode.trim().takeIf { isColorLine && variantId == null && it.isNotEmpty() }
+        val code = colorCode.trim().takeIf { variantId == null && it.isNotEmpty() }
         return CreateInvoiceItem(
             productId, quantity.trim(), percent(discountPercent), percent(taxPercent),
             variantId = variantId,
             colorCode = code,
-            colorName = colorName.trim().takeIf { code != null && it.isNotEmpty() },
-            hex = hex.trim().takeIf { code != null && it.isNotEmpty() },
+            colorName = colorName.trim().takeIf { code != null && !savedColor && it.isNotEmpty() },
+            hex = hex.trim().takeIf { code != null && !savedColor && it.isNotEmpty() },
         )
     }
 }
@@ -81,8 +84,7 @@ internal fun CreateInvoiceState.validationError(customerSelected: Boolean): Stri
     notes.length > 2000 -> "Notes must be 2000 characters or fewer."
         !validInvoicePercent(discountPercent) || !validInvoicePercent(taxPercent) -> "Check the invoice discount and tax percentages."
     lines.any { it.currency != currency } -> "Products must use the invoice currency."
-    lines.any { it.isColorLine && it.variantId == null && it.colorCode.isBlank() } -> "Enter a color code for every color product."
     lines.any { it.isColorLine && it.colorCode.trim().length > 64 } -> "Color code must be 64 characters or fewer."
-    lines.any { it.isColorLine && it.hex.isNotBlank() && swatchArgb(it.hex.trim()) == null } -> "Enter the swatch as #RRGGBB."
+    lines.any { it.isColorLine && !it.savedColor && it.hex.isNotBlank() && swatchArgb(it.hex.trim()) == null } -> "Enter the swatch as #RRGGBB."
     else -> null
 }

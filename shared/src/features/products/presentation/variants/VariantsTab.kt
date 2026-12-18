@@ -32,19 +32,18 @@ fun VariantsTab(state: VariantsState, presenter: VariantsPresenter, currency: St
         if (state.error != null) TextButton({ presenter.load() }) { Text(L("Retry")) }
     } else {
         DataTable(
-            listOf("Code", "Name", "Price", "Stock", "Status"),
+            listOf("Code", "Name", "Price", "Status"),
             result.data.map {
-                listOf(it.color.code, it.color.name, it.unitPrice.display(currency), it.quantity.toString(), if (it.isActive) "Active" else "Archived")
+                listOf(it.color.code, it.color.name, it.unitPrice.display(currency), if (it.isActive) "Active" else "Archived")
             },
             onRow = { selectedId = result.data[it].id },
-            badges = setOf(4),
+            badges = setOf(3),
             leading = { ColorSwatch(result.data[it].color.hex) },
         )
         result.data.find { it.id == selectedId }?.let { variant ->
             SectionLabel("Selected variant")
             InfoRow("Color", "${variant.color.code} – ${variant.color.name}")
             InfoRow("Cost", variant.costPrice?.display(currency) ?: MissingFieldValue)
-            InfoRow("Low-stock threshold", variant.lowStockThreshold?.toString() ?: MissingFieldValue)
             if (canEdit) {
                 if (variant.isActive) Action("Archive variant", { presenter.setActive(variant, false, onChanged) }, primary = false, enabled = !state.saving)
                 else Action("Restore variant", { presenter.setActive(variant, true, onChanged) }, primary = false, enabled = !state.saving)

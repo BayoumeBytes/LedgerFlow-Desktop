@@ -8,11 +8,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
-import org.bayoumebytes.ledgerflow.core.network.serverMessage
-import org.bayoumebytes.ledgerflow.features.inventory.data.InventoryRepository
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 
-class StockAttentionViewModel(private val repository: ProductRepository, private val inventory: InventoryRepository) : ViewModel() {
+class StockAttentionViewModel(private val repository: ProductRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(StockAttentionState())
     val state = mutableState.asStateFlow()
     private var loadJob: Job? = null
@@ -23,16 +21,7 @@ class StockAttentionViewModel(private val repository: ProductRepository, private
         loadJob = viewModelScope.launch {
             try {
                 val products = repository.getStockAttention()
-                var colorError: String? = null
-                val lowVariants = if (products.none { it.hasVariants }) emptyMap() else try {
-                    inventory.getAllBalances().filter { it.variant != null && it.isLowStock }.groupBy { it.product.id }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    colorError = e.serverMessage("Could not load color stock.")
-                    emptyMap()
-                }
-                mutableState.value = StockAttentionState(loading = false, products = products, lowVariants = lowVariants, colorError = colorError)
+                mutableState.value = StockAttentionState(loading = false, products = products)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

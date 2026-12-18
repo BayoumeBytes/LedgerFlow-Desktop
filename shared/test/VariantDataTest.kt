@@ -14,12 +14,10 @@ import io.ktor.utils.io.ByteReadChannel
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.*
-import org.bayoumebytes.ledgerflow.core.model.DecimalNumber
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.features.colors.data.dto.*
 import org.bayoumebytes.ledgerflow.features.company.data.CompanyMembersRepository
 import org.bayoumebytes.ledgerflow.features.company.data.dto.UpdatePermissionsRequest
-import org.bayoumebytes.ledgerflow.features.inventory.data.dto.*
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.*
 import org.bayoumebytes.ledgerflow.features.products.data.ProductVariantRepository
 import org.bayoumebytes.ledgerflow.features.products.data.dto.*
@@ -68,17 +66,15 @@ class VariantDataTest {
     }
 
     @Test
-    fun variantBulkPostsAnArrayWithRawQuantities() = runBlocking {
+    fun variantBulkPostsAnArrayOfColorRows() = runBlocking {
         val requests = mutableListOf<Captured>()
         val response = """{"created":0,"duplicates":[{"row":1,"colorId":"c1","code":"LM-204","variantId":"v1","isActive":false}],"duplicatesInRequest":[{"row":2,"colorId":"c1","code":"LM-204","mergedIntoRow":1}],"variants":[]}"""
         val result = ProductVariantRepository(client(requests = requests, body = response), "http://x/api/v1").createVariants(
-            "p1", listOf(NewVariantRow(colorId = "c1", openingQuantity = DecimalNumber.of("0.000001")), NewVariantRow(colorCode = "LM 204")), "k",
+            "p1", listOf(NewVariantRow(colorId = "c1"), NewVariantRow(colorCode = "LM 204")), "k",
         )
         assertEquals("/api/v1/products/p1/variants/bulk", requests.single().path)
         val rows = json.parseToJsonElement(requests.single().body!!).jsonArray
-        assertEquals(setOf("colorId", "openingQuantity"), rows[0].jsonObject.keys)
-        assertFalse(rows[0].jsonObject.getValue("openingQuantity").jsonPrimitive.isString)
-        assertEquals("0.000001", rows[0].jsonObject.getValue("openingQuantity").jsonPrimitive.content)
+        assertEquals(setOf("colorId"), rows[0].jsonObject.keys)
         assertEquals(false, result.duplicates.single().isActive)
         assertEquals(1, result.duplicatesInRequest.single().mergedIntoRow)
         assertFailsWith<IllegalArgumentException> { NewVariantRow() }
@@ -94,22 +90,6 @@ class VariantDataTest {
         assertEquals(HttpMethod.Put, requests.single().method)
         assertEquals("/api/v1/company/members/u1/permissions", requests.single().path)
         assertEquals("""{"permissions":[]}""", requests.single().body)
-    }
-
-    @Test
-    fun groupedInventoryBalanceDecodesVariantRows() {
-        val balance = json.decodeFromString<InventoryBalanceDto>(
-            """{"product":{"id":"p1","name":"Wood"},"companyId":"co","quantity":10.500001,"isLowStock":true,"variants":[
-            {"product":{"id":"p1","name":"Wood"},"quantity":10.5,"isLowStock":false,"variant":{"id":"v1","color":{"id":"c1","code":"LM-204","name":"Walnut","hex":"#AA0000"},"lowStockThreshold":2,"isActive":true}},
-            {"product":{"id":"p1","name":"Wood"},"quantity":0.000001,"isLowStock":true,"variant":{"id":"v2","color":{"id":"c2","code":"RAL9010","name":"White","hex":null},"isActive":false}}]}""",
-        )
-        assertEquals("10.500001", balance.quantity.toString())
-        assertEquals(listOf("v1", "v2"), balance.variants?.map { it.variant?.id })
-        assertEquals("0.000001", balance.variants?.last()?.quantity.toString())
-        val movement = json.decodeFromString<InventoryMovementDto>(
-            """{"id":"m","productId":"p1","variantId":"v1","quantityChange":-0.5,"quantityBefore":1,"quantityAfter":0.5,"reason":"SOLD"}""",
-        )
-        assertEquals("v1", movement.variantId)
     }
 
     @Test

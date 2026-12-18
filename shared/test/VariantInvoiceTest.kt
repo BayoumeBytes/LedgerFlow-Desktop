@@ -12,11 +12,17 @@ class VariantInvoiceTest {
     private fun keys(item: CreateInvoiceItem) = Json.parseToJsonElement(Json.encodeToString(item)).jsonObject.keys
 
     @Test
-    fun colorLineRequiresACodeAndAValidSwatch() {
-        assertEquals("Enter a color code for every color product.", state(colorLine).validationError(true))
+    fun colorIsOptionalAndTypedSwatchesAreValidated() {
+        assertNull(state(colorLine).validationError(true))
         assertNull(state(colorLine.copy(colorCode = "LM 204")).validationError(true))
         assertEquals("Enter the swatch as #RRGGBB.", state(colorLine.copy(colorCode = "LM", hex = "red")).validationError(true))
-        assertNull(state(colorLine.copy(variantId = "v1")).validationError(true))
+        assertEquals(setOf("productId", "quantity"), keys(state(colorLine).requestItems().single()))
+    }
+
+    @Test
+    fun savedColorSendsOnlyItsCodeOnAnyProduct() {
+        val line = ServerInvoiceLine("p2", "Keyboard", "50.00", "USD", colorCode = "LM-204", colorName = "Walnut", savedColor = true)
+        assertEquals(setOf("productId", "quantity", "colorCode"), keys(state(line).requestItems().single()))
     }
 
     @Test
@@ -33,7 +39,7 @@ class VariantInvoiceTest {
 
     @Test
     fun plainInvoiceOmitsZeroPercentsAndKeepsChangedOnes() {
-        val plain = state(ServerInvoiceLine("p2", "Keyboard", "50.00", "USD", colorCode = "ignored")).requestItems().single()
+        val plain = state(ServerInvoiceLine("p2", "Keyboard", "50.00", "USD")).requestItems().single()
         assertEquals(setOf("productId", "quantity"), keys(plain))
         val taxed = state(ServerInvoiceLine("p2", "Keyboard", "50.00", "USD")).copy(taxPercent = "11").requestItems().single()
         assertEquals(setOf("productId", "quantity", "taxPercent"), keys(taxed))
@@ -51,6 +57,16 @@ class VariantInvoiceTest {
         assertEquals("W1", recolored.text("colorCode"))
         val manual = json("description" to "Fee", "unit" to "piece", "quantity" to "1", "unitPrice" to "3")
         assertEquals(manual, draftRequestItem(manual, manual))
+    }
+
+    @Test
+    fun draftLineCanGainOrDropAColor() {
+        val plain = json("productId" to "p1", "quantity" to "1", "unitPrice" to "12")
+        val colored = draftRequestItem(JsonObject(plain + ("colorCode" to JsonPrimitive("W1"))), plain)
+        assertEquals(setOf("productId", "colorCode", "quantity"), colored.keys)
+        val original = json("productId" to "p1", "variantId" to "v1", "colorCode" to "LM-204", "quantity" to "1")
+        val cleared = draftRequestItem(JsonObject(original + ("colorCode" to JsonPrimitive(""))), original)
+        assertEquals(setOf("productId", "quantity"), cleared.keys)
     }
 
     @Test

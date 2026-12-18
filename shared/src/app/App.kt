@@ -117,11 +117,11 @@ fun App() {
         MembersViewModel(CompanyMembersRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val inventoryVm: InventoryViewModel = viewModel {
-        InventoryViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+        InventoryViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val inventoryState by inventoryVm.state.collectAsStateWithLifecycle()
     val stockVm: StockAttentionViewModel = viewModel {
-        StockAttentionViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
+        StockAttentionViewModel(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
 
     val reportsRepository = remember { ReportsRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }

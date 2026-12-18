@@ -8,6 +8,7 @@ import androidx.compose.ui.window.rememberWindowState
 import io.github.vinceglb.filekit.FileKit
 import org.bayoumebytes.ledgerflow.app.App
 import org.bayoumebytes.ledgerflow.app.AppName
+import org.bayoumebytes.ledgerflow.app.CompactDesktop
 
 fun main() = application {
     FileKit.init(appId = "org.bayoumebytes.ledgerflow")
@@ -20,6 +21,6 @@ fun main() = application {
             height = 900.dp,
         ),
     ) {
-        App()
+        CompactDesktop { App() }
     }
 }

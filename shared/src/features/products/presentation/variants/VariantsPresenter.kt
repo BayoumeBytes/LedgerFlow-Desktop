@@ -3,7 +3,6 @@ package org.bayoumebytes.ledgerflow.features.products.presentation.variants
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,21 +11,17 @@ import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.core.network.isDefiniteRejection
 import org.bayoumebytes.ledgerflow.core.network.newIdempotencyKey
 import org.bayoumebytes.ledgerflow.core.network.serverMessage
-import org.bayoumebytes.ledgerflow.features.colors.data.ColorRepository
-import org.bayoumebytes.ledgerflow.features.colors.data.dto.ColorDto
 import org.bayoumebytes.ledgerflow.features.products.data.ProductVariantRepository
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductVariantDto
 
 class VariantsPresenter(
     private val variants: ProductVariantRepository,
-    private val colors: ColorRepository,
     private val productId: String,
     private val scope: CoroutineScope,
 ) {
     private val mutableState = MutableStateFlow(VariantsState())
     val state = mutableState.asStateFlow()
     private var listRequest: Job? = null
-    private var colorRequest: Job? = null
     private var key = newIdempotencyKey()
     private var lastSubmission: Any? = null
 
@@ -65,38 +60,11 @@ class VariantsPresenter(
         }
     }
 
-    fun startAdding() { mutableState.update { it.copy(rows = listOf(VariantFormRow()), formError = null, bulkResult = null, pickingRow = null) } }
+    fun startAdding() { mutableState.update { it.copy(rows = listOf(VariantFormRow()), formError = null, bulkResult = null) } }
     fun addRow() { if (state.value.rows.size < 500) mutableState.update { it.copy(rows = it.rows + VariantFormRow()) } }
-    fun removeRow(index: Int) { if (state.value.rows.size > 1) mutableState.update { it.copy(rows = it.rows.filterIndexed { i, _ -> i != index }, pickingRow = null) } }
+    fun removeRow(index: Int) { if (state.value.rows.size > 1) mutableState.update { it.copy(rows = it.rows.filterIndexed { i, _ -> i != index }) } }
     fun updateRow(index: Int, row: VariantFormRow) {
         mutableState.update { it.copy(rows = it.rows.mapIndexed { i, old -> if (i == index) row else old }, formError = null) }
-    }
-
-    fun pickColor(index: Int) {
-        mutableState.update { it.copy(pickingRow = index, colorQuery = "", colorMatches = emptyList()) }
-        searchColors("")
-    }
-
-    fun searchColors(query: String) {
-        colorRequest?.cancel()
-        mutableState.update { it.copy(colorQuery = query, colorError = null) }
-        colorRequest = scope.launch {
-            delay(if (query.isEmpty()) 0L else 300L)
-            try {
-                val matches = colors.getColors(query, pageSize = 10).data
-                ensureActive()
-                mutableState.update { it.copy(colorMatches = matches) }
-            } catch (e: CancellationException) { throw e } catch (e: Exception) {
-                mutableState.update { it.copy(colorError = e.serverMessage("Could not load colors.")) }
-            }
-        }
-    }
-
-    fun chooseColor(color: ColorDto) {
-        val index = state.value.pickingRow ?: return
-        val row = state.value.rows.getOrNull(index) ?: return
-        updateRow(index, row.copy(colorId = color.id, colorCode = color.code, colorName = color.name))
-        mutableState.update { it.copy(pickingRow = null) }
     }
 
     fun submit(onChanged: () -> Unit) {
