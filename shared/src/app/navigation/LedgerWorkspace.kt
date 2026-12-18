@@ -163,6 +163,7 @@ fun LedgerWorkspace(
     }
 
     val statementState by statementsVm.statement.state.collectAsStateWithLifecycle()
+    val allowNegativeStock = settingsState.finance?.allowNegativeStock
     var correctionRefresh by remember { mutableIntStateOf(0) }
     val refreshable = page in allowed && when (page) {
         "Dashboard", "Invoices", "Customers", "Inventory", "Products", "Payments", "Expenses", "Reports", "Credit notes", "Refunds", "Profile", "Settings" -> true
@@ -480,6 +481,7 @@ fun LedgerWorkspace(
                                                     logout = logout,
                                                     currentVersion = "1.0.6",
                                                     profile = route == "Profile",
+                                                    role = session.activeCompany?.role,
                                                 )
                                             }
 
@@ -576,7 +578,8 @@ fun LedgerWorkspace(
                 ServerProductDetailDialog(
                     product,
                     close = { selectedApiProduct = null },
-                    onChanged = ::inventoryChanged
+                    onChanged = ::inventoryChanged,
+                    allowNegativeStock = allowNegativeStock,
                 )
             }
             if (productCreationOpen) ProductEditorDialog(
@@ -593,6 +596,7 @@ fun LedgerWorkspace(
             if (stockAdjustmentOpen) StockAdjustmentDialog(
                 close = { stockAdjustmentOpen = false },
                 onSaved = { stockAdjustmentOpen = false; inventoryChanged(); notify("Stock adjusted.") },
+                allowNegativeStock = allowNegativeStock,
             )
             editor?.let { value ->
                 if (value.kind == "Payment") PaymentRecordDialog(

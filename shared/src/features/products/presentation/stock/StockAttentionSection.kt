@@ -38,7 +38,7 @@ fun StockAttentionSection(
             else -> DataTable(
                 headers = listOf("Product", "SKU", "Available", "Status"),
                 rows = state.products.map {
-                    listOf(it.name, it.sku ?: "—", "${it.quantity.toString().removeSuffix(".0")} ${it.unit}", "Low stock")
+                    listOf(it.name, it.sku ?: "—", "${it.quantity.toString().removeSuffix(".0")} ${it.unit}", if (it.quantity < 0) "Negative stock" else "Low stock")
                 },
                 onRow = { onProductClick(state.products[it]) },
                 badges = setOf(3),

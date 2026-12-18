@@ -34,7 +34,7 @@ fun InventoryScreen(
                     rows.map { product -> listOf(
                         product.name, product.sku.detailValue(), "${product.quantity.toString().removeSuffix(".0")} · ${product.unit}",
                         product.lowStockThreshold?.toString() ?: "—",
-                        when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.isLowStock -> "Low stock"; else -> "In stock" },
+                        when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.quantity < 0 -> "Negative stock"; product.isLowStock -> "Low stock"; else -> "In stock" },
                     ) }, { detail(rows[it]) }, setOf(4),
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

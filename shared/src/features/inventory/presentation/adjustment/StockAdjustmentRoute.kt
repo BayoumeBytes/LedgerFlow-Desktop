@@ -15,14 +15,20 @@ import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductSelector
 
 @Composable
-fun StockAdjustmentDialog(initialProduct: ProductListItemDto? = null, close: () -> Unit, onSaved: () -> Unit) {
+fun StockAdjustmentDialog(
+    initialProduct: ProductListItemDto? = null,
+    close: () -> Unit,
+    onSaved: () -> Unit,
+    allowNegativeStock: Boolean? = null,
+) {
     val scope = rememberCoroutineScope()
     val presenter = remember(scope, initialProduct?.id) {
-        StockAdjustmentPresenter(InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL), ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope, initialProduct)
+        StockAdjustmentPresenter(InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL), ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope, initialProduct, allowNegativeStock)
     }
     val state by presenter.state.collectAsStateWithLifecycle()
     val picker by presenter.picker.state.collectAsStateWithLifecycle()
     LaunchedEffect(presenter) { presenter.start() }
+    LaunchedEffect(presenter, allowNegativeStock) { presenter.setAllowNegativeStock(allowNegativeStock) }
     FormDialog("Adjust stock", close, dismissEnabled = !state.saving) {
         ProductSelector(
             enabled = !state.locked, label = "Product", state = picker,

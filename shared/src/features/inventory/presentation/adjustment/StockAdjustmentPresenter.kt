@@ -19,9 +19,11 @@ class StockAdjustmentPresenter(
     products: ProductRepository,
     private val scope: CoroutineScope,
     initialProduct: ProductListItemDto? = null,
+    allowNegativeStock: Boolean? = null,
 ) {
     val picker = ProductPicker(products, scope, stockTrackedOnly = true, initialProduct = initialProduct)
-    private val mutableState = MutableStateFlow(StockAdjustmentState())
+    private var negativeStockAllowed = allowNegativeStock
+    private val mutableState = MutableStateFlow(StockAdjustmentState(allowNegativeStock = allowNegativeStock))
     val state = mutableState.asStateFlow()
     private var stockRequest: Job? = null
     private var key = newKey()
@@ -45,6 +47,12 @@ class StockAdjustmentPresenter(
     fun update(form: StockAdjustmentState) {
         val current = mutableState.value
         if (!current.locked) mutableState.value = current.copy(quantity = form.quantity, reason = form.reason, notes = form.notes, error = null)
+    }
+
+    fun setAllowNegativeStock(value: Boolean?) {
+        if (negativeStockAllowed == value) return
+        negativeStockAllowed = value
+        mutableState.value = mutableState.value.copy(allowNegativeStock = value)
     }
     fun searchProduct(input: String) {
         if (mutableState.value.locked) return

@@ -40,11 +40,13 @@ class InventoryPresentationTest {
 
     @Test
     fun adjustmentValidatesNonzeroWholeUnitsReasonSignAndAvailableStock() {
-        val form = StockAdjustmentState(quantity = "-3", reason = "DAMAGED", reasons = listOf("DAMAGED", "STOCK_RECEIVED", "OTHER"), reasonsLoading = false, balance = stock)
+        val form = StockAdjustmentState(quantity = "-3", reason = "DAMAGED", reasons = listOf("DAMAGED", "STOCK_RECEIVED", "OTHER"), reasonsLoading = false, balance = stock, allowNegativeStock = false)
         assertNull(form.validationError("product-1"))
         assertNotNull(form.copy(quantity = "0").validationError("product-1"))
         assertNotNull(form.copy(quantity = "1.5").validationError("product-1"))
         assertNotNull(form.copy(quantity = "-11").validationError("product-1"))
+        assertNull(form.copy(quantity = "-11", allowNegativeStock = true).validationError("product-1"))
+        assertNull(form.copy(quantity = "-11", allowNegativeStock = null).validationError("product-1"))
         assertNotNull(form.copy(reason = "STOCK_RECEIVED").validationError("product-1"))
         assertNotNull(form.copy(reason = "OTHER").validationError("product-1"))
         assertNull(form.copy(reason = "OTHER", notes = "Recount").validationError("product-1"))

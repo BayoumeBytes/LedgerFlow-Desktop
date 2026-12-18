@@ -23,7 +23,7 @@ import org.bayoumebytes.ledgerflow.features.inventory.presentation.adjustment.st
 private enum class ProductDialogMode { Details, Edit, Adjustment }
 
 @Composable
-fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, onChanged: () -> Unit = {}) {
+fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, onChanged: () -> Unit = {}, allowNegativeStock: Boolean? = null) {
     val scope = rememberCoroutineScope()
     val presenter = remember(product.id, scope) {
         ProductDetailPresenter(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), InventoryRepository(ApiClient.httpClient, ApiConfig.BASE_URL), product.id, scope)
@@ -41,7 +41,7 @@ fun ServerProductDetailDialog(product: ProductListItemDto, close: () -> Unit, on
         mode == ProductDialogMode.Adjustment && current != null -> StockAdjustmentDialog(current,
             close = { mode = ProductDialogMode.Details }, onSaved = {
                 mode = ProductDialogMode.Details; presenter.load(); onChanged()
-            })
+            }, allowNegativeStock = allowNegativeStock)
         else -> ProductDetails(state, close, presenter::load, presenter::loadMovements,
             edit = { mode = ProductDialogMode.Edit }, adjust = { mode = ProductDialogMode.Adjustment })
     }
@@ -59,7 +59,7 @@ private fun ProductDetails(
             state.error != null -> { ErrorText(state.error); TextButton(retry) { Text(L("Retry")) } }
             state.product != null -> {
                 val product = state.product
-                Badge(when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.isLowStock -> "Low stock"; else -> "In stock" })
+                Badge(when { !product.isActive -> "Archived"; !product.tracksStock -> "Stock not tracked"; product.quantity < 0 -> "Negative stock"; product.isLowStock -> "Low stock"; else -> "In stock" })
                 Text(product.name, style = RecordTextStyle, fontWeight = FontWeight.SemiBold, fontSize = 20.sp)
                 InfoRow("SKU", product.sku.detailValue())
                 InfoRow("Category", product.category.detailValue())

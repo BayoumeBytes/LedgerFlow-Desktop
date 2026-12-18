@@ -47,6 +47,7 @@ fun SettingsScreen(
     logout: () -> Unit,
     currentVersion: String = "1.0.6",
     profile: Boolean = false,
+    role: String? = null,
 ) {
     var showUpdateDialog by remember { mutableStateOf(false) }
 
@@ -104,7 +105,7 @@ fun SettingsScreen(
                 }
                 settings.finance?.let { finance ->
                     item {
-                        FinanceSettingsPanel(finance, settings, settingsVm)
+                        FinanceSettingsPanel(finance, settings, settingsVm, role)
                     }
                 }
                 item {
@@ -328,6 +329,7 @@ private fun FinanceSettingsPanel(
     finance: FinanceSettingsDto,
     settings: SettingsState,
     settingsVm: SettingsViewModel,
+    role: String?,
 ) {
     val currencies = (finance.supportedCurrencies ?: listOf("USD", "LBP"))
         .filter { it in setOf("USD", "LBP") }
@@ -370,8 +372,18 @@ private fun FinanceSettingsPanel(
                 Modifier.weight(1f),
                 fontSize = 12.sp,
             )
-            Switch(allowNegativeStock, { allowNegativeStock = it })
+            Switch(
+                allowNegativeStock,
+                { allowNegativeStock = it },
+                enabled = role == "OWNER" || role == "ADMIN",
+            )
         }
+        Text(
+            L("Invoices and stock additions or deductions may take stock below zero. Existing negative balances must be replenished."),
+            Modifier.padding(top = 4.dp),
+            fontSize = 11.sp,
+            color = Muted,
+        )
         Spacer(Modifier.height(8.dp))
         ErrorText(settings.financeError)
         Action(

@@ -728,6 +728,10 @@
     <string name="inventory_whole_quantity_ar">أدخل تغيراً في الكمية بعدد صحيح غير صفري.</string>
     <string name="inventory_quantity_range">The resulting stock quantity must be non-negative and within range.</string>
     <string name="inventory_quantity_range_ar">يجب أن تكون كمية المخزون الناتجة غير سالبة وضمن النطاق.</string>
+    <string name="inventory_quantity_within_range">The resulting stock quantity must be within range.</string>
+    <string name="inventory_quantity_within_range_ar">يجب أن تكون كمية المخزون الناتجة ضمن النطاق.</string>
+    <string name="inventory_negative_stock">Negative stock</string>
+    <string name="inventory_negative_stock_ar">مخزون سالب</string>
     <string name="inventory_reason_required">Select an adjustment reason.</string>
     <string name="inventory_reason_required_ar">اختر سبباً للتسوية.</string>
     <string name="inventory_reason_positive">This reason requires a positive quantity change.</string>
@@ -1322,6 +1326,8 @@
     <string name="settings_locale_ar">الإعدادات المحلية</string>
     <string name="settings_negative_stock">Allow negative stock</string>
     <string name="settings_negative_stock_ar">السماح بالمخزون السالب</string>
+    <string name="settings_negative_stock_help">Invoices and stock additions or deductions may take stock below zero. Existing negative balances must be replenished.</string>
+    <string name="settings_negative_stock_help_ar">قد تؤدي الفواتير أو إضافات المخزون أو خصوماته إلى جعل المخزون أقل من الصفر. يجب تعويض الأرصدة السالبة الموجودة.</string>
     <string name="settings_save_financial">Save financial settings</string>
     <string name="settings_save_financial_ar">حفظ الإعدادات المالية</string>
     <string name="settings_financial_updated">Financial settings updated.</string>
