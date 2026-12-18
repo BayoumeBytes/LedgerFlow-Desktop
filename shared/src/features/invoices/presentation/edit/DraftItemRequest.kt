@@ -15,9 +15,9 @@ internal fun JsonObject.isColorLine() = text("variantId").isNotEmpty() || text("
  * The PATCH form of one draft line. An untouched color keeps its variantId; an edited code is sent as
  * colorCode (with optional name and swatch) instead. Color lines carry no unitPrice.
  */
-internal fun draftRequestItem(current: JsonObject, original: JsonObject, omitZeroPercents: Boolean): JsonObject {
+internal fun draftRequestItem(current: JsonObject, original: JsonObject): JsonObject {
     val item = current.toMutableMap()
-    if (omitZeroPercents) listOf("discountPercent", "taxPercent").forEach { key ->
+    listOf("discountPercent", "taxPercent").forEach { key ->
         if (isZeroPercent(current.text(key))) item.remove(key)
     }
     if (original.isColorLine()) {

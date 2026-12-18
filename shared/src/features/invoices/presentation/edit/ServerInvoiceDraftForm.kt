@@ -76,7 +76,7 @@ internal fun ServerInvoiceDraftForm(
                     put("customerId", checkNotNull(customerId))
                     put("currency", currency)
                     put("dueDate", due)
-                    put("items", JsonArray(lines.map { draftRequestItem(it.body, it.original, colorLines.isNotEmpty()) }))
+                    put("items", JsonArray(lines.map { draftRequestItem(it.body, it.original) }))
                     body["issueDate"]?.let { put("issueDate", it) }
                 })
             }

@@ -25,9 +25,12 @@ data class ServerInvoiceLine(
 ) {
     val isColorLine: Boolean get() = hasVariants || variantId != null
 
-    /** Color lines send no unitPrice, so the server applies the variant's price. */
-    fun toRequest(omitZeroPercents: Boolean = false): CreateInvoiceItem {
-        fun percent(value: String) = value.trim().takeUnless { omitZeroPercents && isZeroPercent(it) }
+    /**
+     * No unitPrice is sent, so the server applies the product's or variant's price. Zero percentages are
+     * left out too: the server refuses any percentage from a MEMBER, even zero.
+     */
+    fun toRequest(): CreateInvoiceItem {
+        fun percent(value: String) = value.trim().takeUnless(::isZeroPercent)
         val code = colorCode.trim().takeIf { isColorLine && variantId == null && it.isNotEmpty() }
         return CreateInvoiceItem(
             productId, quantity.trim(), percent(discountPercent), percent(taxPercent),
@@ -53,14 +56,8 @@ data class CreateInvoiceState(
     val posted: Boolean = false,
     val error: String? = null,
 ) {
-    /**
-     * The server refuses any percentage from a MEMBER, even zero. Invoices with color lines omit zeros
-     * so members can use them; other invoices are sent as before.
-     */
-    internal fun requestItems(): List<CreateInvoiceItem> {
-        val omitZeros = lines.any { it.isColorLine }
-        return lines.map { it.copy(discountPercent = discountPercent, taxPercent = taxPercent).toRequest(omitZeros) }
-    }
+    internal fun requestItems(): List<CreateInvoiceItem> =
+        lines.map { it.copy(discountPercent = discountPercent, taxPercent = taxPercent).toRequest() }
 
     internal val previewTotals: InvoiceTotalsPreview?
         get() = invoiceTotalsPreview(lines.map { it.copy(discountPercent = discountPercent, taxPercent = taxPercent) }, currency)

@@ -32,9 +32,11 @@ class VariantInvoiceTest {
     }
 
     @Test
-    fun plainInvoiceKeepsItsPreviousShape() {
+    fun plainInvoiceOmitsZeroPercentsAndKeepsChangedOnes() {
         val plain = state(ServerInvoiceLine("p2", "Keyboard", "50.00", "USD", colorCode = "ignored")).requestItems().single()
-        assertEquals(setOf("productId", "quantity", "discountPercent", "taxPercent"), keys(plain))
+        assertEquals(setOf("productId", "quantity"), keys(plain))
+        val taxed = state(ServerInvoiceLine("p2", "Keyboard", "50.00", "USD")).copy(taxPercent = "11").requestItems().single()
+        assertEquals(setOf("productId", "quantity", "taxPercent"), keys(taxed))
     }
 
     private fun json(vararg pairs: Pair<String, String>) = JsonObject(pairs.associate { it.first to JsonPrimitive(it.second) })
@@ -42,13 +44,13 @@ class VariantInvoiceTest {
     @Test
     fun loadedDraftLineKeepsItsVariantUntilTheCodeChanges() {
         val original = json("productId" to "p1", "variantId" to "v1", "colorCode" to "LM-204", "colorName" to "Walnut", "unitPrice" to "12", "quantity" to "1", "taxPercent" to "0.00")
-        val untouched = draftRequestItem(original, original, omitZeroPercents = true)
+        val untouched = draftRequestItem(original, original)
         assertEquals(setOf("productId", "variantId", "quantity"), untouched.keys)
-        val recolored = draftRequestItem(JsonObject(original - "colorName" + ("colorCode" to JsonPrimitive("W1"))), original, omitZeroPercents = false)
-        assertEquals(setOf("productId", "colorCode", "quantity", "taxPercent"), recolored.keys)
+        val recolored = draftRequestItem(JsonObject(original - "colorName" + ("colorCode" to JsonPrimitive("W1"))), original)
+        assertEquals(setOf("productId", "colorCode", "quantity"), recolored.keys)
         assertEquals("W1", recolored.text("colorCode"))
         val manual = json("description" to "Fee", "unit" to "piece", "quantity" to "1", "unitPrice" to "3")
-        assertEquals(manual, draftRequestItem(manual, manual, omitZeroPercents = false))
+        assertEquals(manual, draftRequestItem(manual, manual))
     }
 
     @Test
