@@ -22,7 +22,16 @@ data class CreateInvoiceItem(
     val unit: String? = null,
     val unitPrice: String? = null,
     val fixedDiscountAmount: String? = null,
-)
+    val variantId: String? = null,
+    val colorCode: String? = null,
+    val colorName: String? = null,
+    val hex: String? = null,
+) {
+    init {
+        require(variantId == null || colorCode == null) { "Send variantId or colorCode, not both." }
+        require(colorCode != null || (colorName == null && hex == null)) { "colorName and hex require colorCode." }
+    }
+}
 
 @Serializable
 data class InvoiceMutationReceipt(

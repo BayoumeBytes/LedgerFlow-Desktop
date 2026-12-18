@@ -56,6 +56,9 @@ data class InvoiceDetailLineDto(
     val discountAmount: String? = null,
     val taxAmount: String? = null,
     val total: String? = null,
+    val variantId: String? = null,
+    val colorCode: String? = null,
+    val colorName: String? = null,
 )
 
 @Serializable
