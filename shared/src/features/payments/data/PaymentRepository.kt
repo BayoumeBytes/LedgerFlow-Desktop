@@ -122,7 +122,7 @@ class PaymentRepository(private val client: HttpClient, private val baseUrl: Str
         }
     }
 
-    suspend fun reverse(payment: PaymentDetailDto, allocationId: String?, reason: String, reasonCode: String, key: String) {
+    suspend fun reverse(payment: PaymentDetailDto, allocationId: String?, reason: String, reasonCode: String, key: String): ReversalResponseDto? {
         val path = if (allocationId == null) "$root/payments/${payment.id}/reverse" else "$root/payments/${payment.id}/allocations/$allocationId/reverse"
         val response = client.post(path) {
             contentType(ContentType.Application.Json); header("Idempotency-Key", key)
@@ -130,6 +130,8 @@ class PaymentRepository(private val client: HttpClient, private val baseUrl: Str
             else setBody(ReverseAllocationRequest(payment.version, reason))
         }
         response.requireApiSuccess("Could not reverse payment: HTTP ${response.status.value}")
+        // The reversal already succeeded; an unreadable body only costs the opening-balance note.
+        return try { response.body<ReversalResponseDto>() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { null }
     }
     suspend fun corrections(id: String, page: Int = 1): PaymentCorrectionPageDto {
         val response = client.get("$root/payments/$id/corrections") { parameter("page", page); parameter("pageSize", 25) }

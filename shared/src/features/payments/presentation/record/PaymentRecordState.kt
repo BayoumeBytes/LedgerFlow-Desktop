@@ -1,5 +1,8 @@
 package org.bayoumebytes.ledgerflow.features.payments.presentation.record
 
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.OpeningBalanceDto
+import org.bayoumebytes.ledgerflow.features.payments.presentation.defaultOpeningAllocation
+import org.bayoumebytes.ledgerflow.features.payments.presentation.openingAllocationError
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.InvoicePaymentTender
@@ -28,11 +31,19 @@ data class PaymentRecordState(
     val tenderCurrency: String? = null,
     val secondAmount: String? = null,
     val unallocatedOnly: Boolean = false,
+    /** The customer's payable opening balance, when the payment may settle it. */
+    val opening: OpeningBalanceDto? = null,
+    val applyOpening: Boolean = false,
+    /** Typed amount for the opening balance; null while it follows the default. */
+    val openingAmount: String? = null,
     val saving: Boolean = false, val locked: Boolean = false, val error: String? = null,
 ) {
     val currency: String get() = tenderCurrency ?: invoice?.currency ?: "USD"
     val secondCurrency: String get() = if (currency == "USD") "LBP" else "USD"
     val amountError: String? get() = if (invoice == null && !unallocatedOnly) "Select an invoice." else validateAmount(amount, currency)
+    val effectiveOpeningAmount: String get() = openingAmount ?: defaultOpeningAllocation(amount, currency, opening)
+    val openingAmountError: String? get() = if (!applyOpening) null
+        else openingAllocationError(effectiveOpeningAmount, currency, paymentUnits(amount, currency), opening)
     val secondAmountError: String? get() = secondAmount?.let { validateAmount(it, secondCurrency) }
 
     private fun validateAmount(value: String, currency: String): String? {
@@ -49,6 +60,7 @@ data class PaymentRecordState(
     fun validationError(): String? {
         amountError?.let { return it }
         secondAmountError?.let { return it }
+        openingAmountError?.let { return it }
         if (reference.length > 255 || notes.length > 2000) return "Reference must be at most 255 characters and notes at most 2000."
         return null
     }

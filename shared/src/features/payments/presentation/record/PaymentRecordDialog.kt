@@ -14,6 +14,9 @@ import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentDetailDto
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerBalanceDto
+import org.bayoumebytes.ledgerflow.features.payments.presentation.overpaymentCredit
+import org.bayoumebytes.ledgerflow.core.ui.ApiMoneyFormatting.display
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentMethodLabel
 
 @Composable
@@ -21,27 +24,32 @@ fun PaymentRecordDialog(
     close: () -> Unit, onSaved: (List<PaymentDetailDto>) -> Unit,
     initialCustomer: CustomerDto? = null, initialInvoice: PayableInvoice? = null,
     unallocatedOnly: Boolean = false,
+    /** Customer-payment form context: the balance it reduces and the escape hatch to the invoice flow. */
+    balance: CustomerBalanceDto? = null, applyToInvoices: (() -> Unit)? = null,
 ) {
     val scope = rememberCoroutineScope()
     val presenter = remember(scope, initialCustomer?.id, initialInvoice?.id, unallocatedOnly) {
         PaymentRecordPresenter(
             PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
-            scope, initialCustomer, initialInvoice, unallocatedOnly,
+            scope, initialCustomer, initialInvoice, unallocatedOnly, balance?.accountingCurrency, balance?.openingBalance,
         )
     }
     val state by presenter.state.collectAsStateWithLifecycle()
     val picker by presenter.picker.state.collectAsStateWithLifecycle()
     LaunchedEffect(presenter) { presenter.start() }
 
-    FormDialog(if (unallocatedOnly) "Add balance" else "Record payment", close, dismissEnabled = !state.saving) {
+    FormDialog(if (unallocatedOnly) "Record customer payment" else "Record payment", close, dismissEnabled = !state.saving) {
         if (unallocatedOnly) {
             InfoRow("Customer", picker.selected?.name.detailValue())
-            SectionLabel("Advance payment")
+            if (balance?.summary?.netBalance != null) {
+                InfoRow("Current balance", balanceOrZero(balance.summary.netBalance, balance.accountingCurrency), true)
+            }
+            Text(L("This payment reduces the customer's overall balance (opening balance and invoices). It isn't applied to a specific invoice."), color = Muted)
             if (!state.locked) {
                 val currencies = listOf("USD", "LBP")
                 SelectField("Payment currency", state.currency, currencies, { index ->
-                    presenter.update { it.copy(tenderCurrency = currencies[index], amount = "") }
+                    presenter.update { it.copy(tenderCurrency = currencies[index], amount = "", openingAmount = null) }
                 })
             } else {
                 InfoRow("Payment currency", state.currency)
@@ -49,18 +57,46 @@ fun PaymentRecordDialog(
             TenderAmount(state.currency, state.amount, state.amountError, !state.locked) { value ->
                 presenter.update { it.copy(amount = value) }
             }
-            InfoRow("Reference", L("Advance payment"))
+            state.opening?.let { opening ->
+                SectionLabel("Apply this payment to")
+                if (!state.locked) {
+                    val choices = listOf("Leave as customer credit", "Opening balance")
+                    SelectField("Apply this payment to", choices[if (state.applyOpening) 1 else 0], choices.map { L(it) }, { index ->
+                        presenter.update { it.copy(applyOpening = index == 1, openingAmount = null) }
+                    })
+                } else {
+                    InfoRow("Apply this payment to", L(if (state.applyOpening) "Opening balance" else "Leave as customer credit"))
+                }
+                if (state.applyOpening) {
+                    InfoRow("Opening balance remaining", moneyOrMissing(opening.remaining, opening.currency))
+                    OutlinedTextField(
+                        state.effectiveOpeningAmount, { value -> presenter.update { it.copy(openingAmount = value) } },
+                        label = { Text(L("Amount applied to opening balance")) }, modifier = Modifier.fillMaxWidth(),
+                        enabled = !state.locked, singleLine = true,
+                        isError = state.openingAmountError != null && state.amount.isNotEmpty(),
+                    )
+                    if (state.amount.isNotEmpty()) ErrorText(state.openingAmountError)
+                    if (opening.currency != state.currency) Text(L("The server applies the exchange rate and checks the remaining opening balance."), color = Muted)
+                }
+            }
+            val credit = overpaymentCredit(balance?.summary?.netBalance, state.amount, state.currency, balance?.accountingCurrency)
+            if (credit != null) Text(L("This will leave the customer with a credit of") + " " + credit.display(state.currency), color = Muted)
             if (!state.locked) {
                 val methods = listOf("CASH", "BANK_TRANSFER", "CARD", "OTHER")
                 SelectField("Method", paymentMethodLabel(state.method), methods.map(::paymentMethodLabel), {
                     presenter.update { current -> current.copy(method = methods[it]) }
                 })
                 OutlinedTextField(
+                    state.reference, { value -> presenter.update { it.copy(reference = value) } },
+                    label = { Text(L("Reference (optional)")) }, modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
                     state.notes, { value -> presenter.update { it.copy(notes = value) } },
                     label = { Text(L("Notes")) }, modifier = Modifier.fillMaxWidth(),
                 )
             } else {
                 InfoRow("Method", L(paymentMethodLabel(state.method)))
+                InfoRow("Reference", state.reference.detailValue())
                 InfoRow("Notes", state.notes.detailValue())
             }
         } else if (initialInvoice != null || state.locked) {
@@ -130,10 +166,13 @@ fun PaymentRecordDialog(
         if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
         if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
         Action(
-            if (unallocatedOnly) "Add balance" else "Record payment",
+            if (unallocatedOnly) "Record customer payment" else "Record payment",
             { presenter.save(onSaved) },
-            enabled = !state.saving && state.amountError == null && state.secondAmountError == null,
+            enabled = !state.saving && state.amountError == null && state.secondAmountError == null && state.openingAmountError == null,
         )
+        if (unallocatedOnly && applyToInvoices != null && !state.locked) {
+            TextButton(applyToInvoices) { Text(L("Apply to invoices instead")) }
+        }
     }
 }
 

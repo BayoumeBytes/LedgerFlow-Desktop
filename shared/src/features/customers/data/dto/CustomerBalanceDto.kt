@@ -10,6 +10,18 @@ data class CustomerBalanceDto(
     val summary: CustomerBalanceSummaryDto? = null,
     val creditPosition: String? = null,
     val ledgerStatus: String? = null,
+    /** Null when the customer has no opening balance. */
+    val openingBalance: OpeningBalanceDto? = null,
+)
+
+@Serializable
+data class OpeningBalanceDto(
+    val currency: String? = null,
+    val direction: String? = null,
+    val total: String? = null,
+    val paid: String? = null,
+    val remaining: String? = null,
+    val payable: Boolean = false,
 )
 
 @Serializable

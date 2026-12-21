@@ -3,7 +3,14 @@ package org.bayoumebytes.ledgerflow.features.payments.data.dto
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class PaymentAllocationInput(val invoiceId: String, val paymentAmount: String)
+data class PaymentAllocationInput(
+    /** Exactly one of [invoiceId] or [openingBalance] is set; null fields are not sent. */
+    val invoiceId: String? = null, val paymentAmount: String, val openingBalance: Boolean? = null,
+) {
+    companion object {
+        fun toOpeningBalance(paymentAmount: String) = PaymentAllocationInput(paymentAmount = paymentAmount, openingBalance = true)
+    }
+}
 
 @Serializable
 data class CreatePaymentRequest(

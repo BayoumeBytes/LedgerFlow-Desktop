@@ -17,9 +17,16 @@ data class PaymentDetailDto(
 
 @Serializable
 data class PaymentAllocationDto(
-    val id: String, val invoiceId: String, val invoiceNumber: String? = null,
+    val id: String, val invoiceId: String? = null, val openingBalanceId: String? = null, val invoiceNumber: String? = null,
     val paymentAmount: String? = null, val invoiceCurrency: String? = null, val invoiceAmount: String? = null,
 )
+
+/** Opening-balance settlement reported by a reversal; null when the reversal touched no opening balance. */
+@Serializable
+data class AffectedOpeningBalanceDto(val openingBalanceId: String? = null, val currency: String? = null, val reversedAmount: String? = null)
+
+@Serializable
+data class ReversalResponseDto(val affectedOpeningBalance: AffectedOpeningBalanceDto? = null)
 
 @Serializable
 data class PaymentCorrectionPageDto(val data: List<PaymentCorrectionDto>, val pagination: PaginationDto)

@@ -11,18 +11,21 @@ import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentDetailDto
+import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentAllocationInput
+import org.bayoumebytes.ledgerflow.features.customers.data.dto.OpeningBalanceDto
 
 class PaymentRecordPresenter(
     private val payments: PaymentRepository, customers: CustomerRepository, private val scope: CoroutineScope,
     initialCustomer: CustomerDto? = null, private val initialInvoice: PayableInvoice? = null,
-    private val unallocatedOnly: Boolean = false,
+    private val unallocatedOnly: Boolean = false, defaultCurrency: String? = null, openingBalance: OpeningBalanceDto? = null,
 ) {
     val picker = CustomerPicker(customers, scope).apply { initialCustomer?.let(::select) }
     private val mutableState = MutableStateFlow(
         PaymentRecordState(
             invoice = initialInvoice,
             unallocatedOnly = unallocatedOnly,
-            reference = if (unallocatedOnly) "Advance payment" else "",
+            opening = openingBalance?.takeIf { unallocatedOnly && it.payable },
+            tenderCurrency = defaultCurrency?.takeIf { unallocatedOnly && it in listOf("USD", "LBP") },
         ),
     )
     val state = mutableState.asStateFlow()
@@ -91,8 +94,9 @@ class PaymentRecordPresenter(
                 currency = form.currency,
                 amount = form.amount.trim(),
                 paymentMethod = form.method,
-                reference = "Advance payment",
+                reference = form.reference.trim().takeIf { it.isNotEmpty() },
                 notes = form.notes.trim().takeIf { it.isNotEmpty() },
+                allocations = if (form.applyOpening) listOf(PaymentAllocationInput.toOpeningBalance(form.effectiveOpeningAmount.trim())) else emptyList(),
             )
             mutableState.update { it.copy(saving = true, locked = true, error = null) }
             scope.launch {
@@ -111,7 +115,7 @@ class PaymentRecordPresenter(
                         it.copy(
                             saving = false,
                             locked = !rejected,
-                            error = problem?.detail ?: e.message ?: "Could not record payment.",
+                            error = customerPaymentError(e),
                         )
                     }
                 }
@@ -140,5 +144,23 @@ class PaymentRecordPresenter(
                 mutableState.update { it.copy(saving = false, locked = !rejected, error = message) }
             }
         }
+    }
+}
+
+/** Clear text for the failures of a customer payment; a lost response keeps the key so a retry can't duplicate. */
+internal fun customerPaymentError(e: Exception): String {
+    val http = e as? ApiHttpException ?: return "Network error. Check your connection and retry; the payment will not be recorded twice."
+    val problem = http.problem
+    return when {
+        problem?.code == "LEDGER_NOT_AUTHORITATIVE" ->
+            "This company has not completed its ledger cutover yet, so customer payments can't be recorded."
+        http.statusCode == 404 && problem?.detail?.contains("opening balance", ignoreCase = true) == true ->
+            "This customer has no payable opening balance. Refresh and try again."
+        http.statusCode == 409 && problem?.detail?.contains("outstanding opening balance", ignoreCase = true) == true ->
+            "The amount applied exceeds the outstanding opening balance."
+        http.statusCode == 409 && problem?.detail?.contains("available payment funds", ignoreCase = true) == true ->
+            "The amount applied exceeds the available payment funds."
+        http.statusCode == 400 -> problem?.detail?.takeIf { it.isNotBlank() } ?: "Check the payment amount and currency."
+        else -> problem?.detail?.takeIf { it.isNotBlank() } ?: e.message ?: "Could not record payment."
     }
 }

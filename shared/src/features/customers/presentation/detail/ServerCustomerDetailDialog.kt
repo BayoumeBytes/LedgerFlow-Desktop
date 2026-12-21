@@ -19,6 +19,7 @@ import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddres
 import org.bayoumebytes.ledgerflow.features.statements.presentation.remote.CustomerStatementRoute
 import org.bayoumebytes.ledgerflow.features.invoices.presentation.detail.ServerInvoiceDetailDialog
 import org.bayoumebytes.ledgerflow.features.payments.presentation.detail.ServerPaymentDetailDialog
+import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PayableInvoice
 
 private enum class CustomerDialogMode { Details, Statement, Edit, Payment, Advance, Invoice, PaymentDetail }
 
@@ -37,6 +38,7 @@ fun ServerCustomerDetailDialog(
     var mode by remember(customerId) { mutableStateOf(CustomerDialogMode.Details) }
     var selectedInvoiceId by remember(customerId) { mutableStateOf<String?>(null) }
     var selectedPaymentId by remember(customerId) { mutableStateOf<String?>(null) }
+    var paymentRecorded by remember(customerId) { mutableStateOf(false) }
     LaunchedEffect(presenter) { presenter.load(customerId) }
     DisposableEffect(presenter) { onDispose { presenter.cancel() } }
     val customer = state.profile.data
@@ -59,8 +61,12 @@ fun ServerCustomerDetailDialog(
         mode == CustomerDialogMode.Advance && customer != null -> PaymentRecordDialog(
             initialCustomer = customer,
             unallocatedOnly = true,
+            balance = state.balance.data,
+            applyToInvoices = ({ mode = CustomerDialogMode.Payment }).takeIf {
+                state.invoices.data?.data?.any { PayableInvoice.from(it) != null } == true
+            },
             close = { mode = CustomerDialogMode.Details },
-            onSaved = { mode = CustomerDialogMode.Details; presenter.load(customerId); onPaymentSaved() },
+            onSaved = { paymentRecorded = true; mode = CustomerDialogMode.Details; presenter.load(customerId); onPaymentSaved() },
         )
         mode == CustomerDialogMode.Invoice && selectedInvoiceId != null -> ServerInvoiceDetailDialog(
             invoiceId = selectedInvoiceId!!,
@@ -76,7 +82,7 @@ fun ServerCustomerDetailDialog(
             state, retry = { presenter.load(customerId) },
             viewStatement = { mode = CustomerDialogMode.Statement },
             editCustomer = { mode = CustomerDialogMode.Edit },
-            addBalance = { mode = CustomerDialogMode.Advance },
+            addBalance = { mode = CustomerDialogMode.Advance }, paymentRecorded = paymentRecorded,
             recordPayment = { mode = CustomerDialogMode.Payment }, close = close,
             openInvoice = { selectedInvoiceId = it; mode = CustomerDialogMode.Invoice },
             openPayment = { selectedPaymentId = it; mode = CustomerDialogMode.PaymentDetail },
@@ -96,7 +102,7 @@ private fun EditCustomerDialog(customer: CustomerDto, close: () -> Unit, onSaved
 @Composable
 private fun CustomerDetailDialog(
     state: CustomerDetailState, retry: () -> Unit, viewStatement: () -> Unit,
-    editCustomer: () -> Unit, addBalance: () -> Unit, recordPayment: () -> Unit, close: () -> Unit,
+    editCustomer: () -> Unit, addBalance: () -> Unit, paymentRecorded: Boolean, recordPayment: () -> Unit, close: () -> Unit,
     openInvoice: (String) -> Unit, openPayment: (String) -> Unit,
 ) {
     FormDialog("Customer", close) {
@@ -115,15 +121,33 @@ private fun CustomerDetailDialog(
         }
         Panel(Modifier.fillMaxWidth()) {
             DetailSection(state.balance, retry) { balance ->
+                if (paymentRecorded) {
+                    Text(
+                        L("Payment recorded. New balance:") + " " + balanceOrZero(balance.summary?.netBalance, balance.accountingCurrency),
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 InfoRow("Unallocated balance", balanceOrZero(balance.summary?.unallocatedCredits, balance.accountingCurrency), true)
-                InfoRow("Opening balance", balanceOrZero(balance.summary?.importedOpeningNet, balance.accountingCurrency))
+                val opening = balance.openingBalance
+                if (opening == null) {
+                    InfoRow("Opening balance", balanceOrZero(balance.summary?.importedOpeningNet, balance.accountingCurrency))
+                } else {
+                    val parts = buildList {
+                        add(L("Total") + " " + moneyOrMissing(opening.total, opening.currency))
+                        if (opening.direction != "CREDIT") {
+                            add(L("Paid") + " " + moneyOrMissing(opening.paid, opening.currency))
+                            add(L("Remaining") + " " + moneyOrMissing(opening.remaining, opening.currency))
+                        }
+                    }
+                    InfoRow("Opening balance", parts.joinToString(" · "))
+                }
                 InfoRow("Outstanding receivables · الذمم المستحقة", balance.displayUnpaidBalance(), true)
             }
         }
         // Profile actions use the loaded server customer.
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Action("Add balance", addBalance, enabled = state.profile.data != null && !state.profile.loading)
-            Action("Record payment", recordPayment, false, enabled = state.profile.data != null && !state.profile.loading)
+            Action("Record customer payment", addBalance, enabled = state.profile.data != null && !state.profile.loading)
+            Action("Pay invoices", recordPayment, false, enabled = state.profile.data != null && !state.profile.loading)
             Action("View statement", viewStatement, false)
         }
         SectionLabel("Related invoices")
