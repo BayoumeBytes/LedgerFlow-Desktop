@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.settings.presentation
 
+import org.bayoumebytes.ledgerflow.AppVersion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -46,7 +47,7 @@ fun SettingsScreen(
     settings: SettingsState,
     settingsVm: SettingsViewModel,
     logout: () -> Unit,
-    currentVersion: String = "1.1.2",
+    currentVersion: String = AppVersion.NAME,
     profile: Boolean = false,
     role: String? = null,
     /** Member management, supplied only for OWNER and ADMIN. */

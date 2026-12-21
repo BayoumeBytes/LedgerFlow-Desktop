@@ -12,6 +12,30 @@ repositories {
     mavenCentral()
 }
 
+// Generates AppVersion.kt from app.version / app.versionCode in gradle.properties
+val generateAppVersion by tasks.registering {
+    val version = providers.gradleProperty("app.version")
+    val code = providers.gradleProperty("app.versionCode")
+    val outDir = layout.buildDirectory.dir("generated/appVersion")
+    inputs.property("version", version)
+    inputs.property("code", code)
+    outputs.dir(outDir)
+    doLast {
+        val file = outDir.get().asFile.resolve("org/bayoumebytes/ledgerflow/AppVersion.kt")
+        file.parentFile.mkdirs()
+        file.writeText(
+            """
+            |package org.bayoumebytes.ledgerflow
+            |
+            |object AppVersion {
+            |    const val NAME = "${version.get()}"
+            |    const val CODE = ${code.get()}
+            |}
+            |""".trimMargin()
+        )
+    }
+}
+
 kotlin {
     // Android
     android {
@@ -67,6 +91,7 @@ kotlin {
     sourceSets {
         commonMain {
             kotlin.srcDir("src")
+            kotlin.srcDir(generateAppVersion)
             resources.srcDir("resources")
 
             dependencies {

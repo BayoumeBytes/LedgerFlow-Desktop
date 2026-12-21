@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.app.navigation
 
+import org.bayoumebytes.ledgerflow.AppVersion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -508,7 +509,7 @@ fun LedgerWorkspace(
                                                     settings = settingsState,
                                                     settingsVm = settingsVm,
                                                     logout = logout,
-                                                    currentVersion = "1.1.2",
+                                                    currentVersion = AppVersion.NAME,
                                                     profile = route == "Profile",
                                                     role = session.activeCompany?.role,
                                                     members = if (canManageMembers(session.activeCompany?.role)) {

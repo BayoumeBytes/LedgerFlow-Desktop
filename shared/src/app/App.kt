@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.app
 
+import org.bayoumebytes.ledgerflow.AppVersion
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.*
@@ -143,9 +144,9 @@ fun App() {
             SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             createUpdateChecker(
                 "https://gist.githubusercontent.com/BayoumeBytes/603c5800da928771aedf79622c1264ff/raw/version.json",
-                "1.1.2",
+                AppVersion.NAME,
             ),
-            "1.1.2",
+            AppVersion.NAME,
         )
     }
     val settingsState by settingsVm.state.collectAsStateWithLifecycle()
