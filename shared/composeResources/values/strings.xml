@@ -1486,4 +1486,12 @@
     <string name="invoice_color_optional_ar">رمز اللون (اختياري)</string>
     <string name="colors_new_code">No saved color matches. A new code is saved automatically.</string>
     <string name="colors_new_code_ar">لا يوجد لون محفوظ مطابق. يُحفظ الرمز الجديد تلقائياً.</string>
+    <string name="s_add_row">Add</string>
+    <string name="s_add_row_ar">إضافة</string>
+    <string name="s_line_rows">rows</string>
+    <string name="s_line_rows_ar">صفوف</string>
+    <string name="s_color_opt">Color (optional)</string>
+    <string name="s_color_opt_ar">اللون (اختياري)</string>
+    <string name="s_custom_price_err">Enter custom prices as decimals, e.g. 12.50.</string>
+    <string name="s_custom_price_err_ar">أدخل الأسعار المخصصة كأرقام عشرية، مثل 12.50.</string>
 </resources>

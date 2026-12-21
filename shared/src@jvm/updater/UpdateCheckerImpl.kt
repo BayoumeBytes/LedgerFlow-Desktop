@@ -2,10 +2,18 @@ package org.bayoumebytes.ledgerflow.features.settings.presentation
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 
 actual interface UpdateChecker {
     actual suspend fun checkForUpdates(): UpdateInfo?
     actual fun openBrowser(url: String)
+}
+
+private val updateJson = Json { ignoreUnknownKeys = true }
+
+internal fun parseUpdateJson(json: String): UpdateInfo {
+    val info = updateJson.decodeFromString<UpdateInfo>(json)
+    return info.copy(releaseNotes = info.releaseNotes?.ifEmpty { null })
 }
 
 actual fun createUpdateChecker(checkUrl: String, currentVersion: String): UpdateChecker =
@@ -47,40 +55,6 @@ actual fun createUpdateChecker(checkUrl: String, currentVersion: String): Update
                 println("=== OPEN BROWSER ERROR ===")
                 e.printStackTrace()
             }
-        }
-
-        private fun parseUpdateJson(json: String): UpdateInfo {
-            val version = extractJsonValue(json, "version")
-            val downloadUrl = extractJsonValue(json, "downloadUrl")
-            val releaseNotes = extractJsonValue(json, "releaseNotes")
-            return UpdateInfo(
-                version = version,
-                downloadUrl = downloadUrl,
-                releaseNotes = if (releaseNotes.isEmpty()) null else releaseNotes,
-            )
-        }
-
-        private fun extractJsonValue(json: String, key: String): String {
-            val keyMarker = "\"$key\""
-            val keyStart = json.indexOf(keyMarker)
-            if (keyStart == -1) return ""
-
-            // Find the colon after the key
-            val colonStart = json.indexOf(':', keyStart + keyMarker.length)
-            if (colonStart == -1) return ""
-
-            // Skip whitespace and find the opening quote of the value
-            var valueStart = colonStart + 1
-            while (valueStart < json.length && json[valueStart].isWhitespace()) {
-                valueStart++
-            }
-
-            if (valueStart >= json.length || json[valueStart] != '"') return ""
-            valueStart++ // skip opening quote
-
-            // Find the closing quote
-            val end = json.indexOf('"', valueStart)
-            return if (end == -1) json.substring(valueStart) else json.substring(valueStart, end)
         }
 
         private fun isNewer(latest: String, current: String): Boolean {

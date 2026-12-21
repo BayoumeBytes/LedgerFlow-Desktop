@@ -39,7 +39,7 @@ fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, in
     SideEffect { onBusy(state.saving) }
     DisposableEffect(Unit) { onDispose { onBusy(false) } }
     CreateInvoiceForm(
-        state = state, update = presenter::update, updateLine = presenter::updateLine,
+        state = state, update = presenter::update, updateLine = presenter::updateLine, addRow = presenter::addRow,
         submit = { presenter.submit(it, onSaved) },
         customerSelector = {
             CustomerSelector(
@@ -69,6 +69,7 @@ private fun CreateInvoiceForm(
     state: CreateInvoiceState,
     update: (CreateInvoiceState) -> Unit,
     updateLine: (String, (ServerInvoiceLine) -> ServerInvoiceLine) -> Unit,
+    addRow: (String) -> Unit,
     submit: (Boolean) -> Unit,
     customerSelector: @Composable () -> Unit,
     productSelector: @Composable () -> Unit,
@@ -84,32 +85,31 @@ private fun CreateInvoiceForm(
     }
     SectionLabel("Invoice items")
     productSelector()
-    state.lines.forEach { line ->
-        key(line.key) {
-            Panel {
+    var collapsed by remember { mutableStateOf(setOf<String>()) }
+    state.lines.groupBy { it.productId }.forEach { (productId, rows) ->
+        key(productId) {
+            val open = productId !in collapsed
+            val first = rows.first()
+            Panel(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(line.name, modifier = Modifier.weight(1f), style = RecordTextStyle)
-                    TextButton({ update(state.copy(lines = state.lines.filterNot { it.key == line.key })) }, enabled = !state.locked) { Text(L("Remove")) }
+                    TextButton({ collapsed = if (open) collapsed + productId else collapsed - productId }) { Text(if (open) "▴" else "▾") }
+                    Column(Modifier.weight(1f)) {
+                        Text(first.name, style = RecordTextStyle)
+                        Text(first.unitPrice.display(first.currency) + if (rows.size > 1) " · ${rows.size} ${L("rows")}" else "", color = Muted)
+                    }
+                    TextButton({ update(state.copy(lines = state.lines.filterNot { it.productId == productId })) }, enabled = !state.locked) { Text(L("Remove")) }
                 }
-                InfoRow(if (line.isColorLine) "Product price (estimate)" else "Unit price", line.unitPrice.display(line.currency))
-                ColorCodeField(
-                    "Color code (optional)", line.colorCode,
-                    onType = { value ->
-                        updateLine(line.key) {
-                            it.copy(colorCode = value, colorName = if (it.savedColor) "" else it.colorName, savedColor = false, variantId = null)
+                if (open) {
+                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                    rows.forEach { line ->
+                        key(line.key) {
+                            InvoiceLineRow(line, rows.size > 1, state.locked,
+                                change = { updateLine(line.key, it) },
+                                remove = { update(state.copy(lines = state.lines.filterNot { it.key == line.key })) })
                         }
-                    },
-                    onPick = { color ->
-                        updateLine(line.key) { it.copy(colorCode = color.code, colorName = color.name, hex = "", savedColor = true, variantId = null) }
-                    },
-                    enabled = !state.locked,
-                )
-                if (line.savedColor) InfoRow("Color", line.colorName)
-                else if (line.colorCode.isNotBlank()) {
-                    InvoiceInput("Color name (optional)", line.colorName, { value -> updateLine(line.key) { it.copy(colorName = value) } }, !state.locked)
-                    InvoiceInput("Swatch · #RRGGBB (optional)", line.hex, { value -> updateLine(line.key) { it.copy(hex = value) } }, !state.locked)
+                    }
+                    TextButton({ addRow(rows.last().key) }, enabled = !state.locked) { Text("+ " + L("Add")) }
                 }
-                InvoiceInput("Quantity", line.quantity, { value -> updateLine(line.key) { it.copy(quantity = value) } }, !state.locked)
             }
         }
     }
@@ -138,13 +138,48 @@ private fun CreateInvoiceForm(
     }
 }
 
+/** One table row of a product: [color | quantity | custom unit price]. */
+@Composable
+private fun InvoiceLineRow(
+    line: ServerInvoiceLine, removable: Boolean, locked: Boolean,
+    change: ((ServerInvoiceLine) -> ServerInvoiceLine) -> Unit, remove: () -> Unit,
+) {
+    Column(Modifier.padding(vertical = 4.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+            Box(Modifier.weight(2f)) {
+                ColorCodeField(
+                    "Color (optional)", line.colorCode,
+                    onType = { value ->
+                        change { it.copy(colorCode = value, colorName = if (it.savedColor) "" else it.colorName, savedColor = false, variantId = null) }
+                    },
+                    onPick = { color ->
+                        change { it.copy(colorCode = color.code, colorName = color.name, hex = "", savedColor = true, variantId = null) }
+                    },
+                    enabled = !locked,
+                )
+            }
+            InvoiceInput("Quantity", line.quantity, { value -> change { it.copy(quantity = value) } }, !locked, Modifier.weight(1f))
+            InvoiceInput("Unit price", line.customPrice, { value -> change { it.copy(customPrice = value) } }, !locked, Modifier.weight(1.2f), placeholder = line.unitPrice)
+            if (removable) TextButton(remove, enabled = !locked) { Text("✕") }
+        }
+        if (!line.savedColor && line.colorCode.isNotBlank()) {
+            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                InvoiceInput("Color name (optional)", line.colorName, { value -> change { it.copy(colorName = value) } }, !locked, Modifier.weight(1f))
+                InvoiceInput("Swatch · #RRGGBB (optional)", line.hex, { value -> change { it.copy(hex = value) } }, !locked, Modifier.weight(1f))
+            }
+        }
+        HorizontalDivider(Modifier.padding(top = 8.dp))
+    }
+}
+
 @Composable
 private fun InvoiceInput(
     label: String, value: String, change: (String) -> Unit, enabled: Boolean,
-    modifier: Modifier = Modifier, singleLine: Boolean = true,
+    modifier: Modifier = Modifier, singleLine: Boolean = true, placeholder: String? = null,
 ) {
     OutlinedTextField(
         value = value, onValueChange = change, label = { Text(L(label)) },
+        placeholder = placeholder?.let { { Text(it) } },
         modifier = modifier.fillMaxWidth(), enabled = enabled, singleLine = singleLine,
         minLines = if (singleLine) 1 else 3,
     )

@@ -24,12 +24,17 @@ data class ServerInvoiceLine(
     val variantId: String? = null,
     /** Identifies the form line: a product can appear once per color. */
     val key: String = productId,
+    /** Optional per-line price override; blank means the server applies the product's or color's price. */
+    val customPrice: String = "",
 ) {
+    /** The price shown in totals: the override when entered, else the product price. */
+    val effectivePrice: String get() = customPrice.trim().ifEmpty { unitPrice }
+
     /** Color is an optional label on any product line. */
     val isColorLine: Boolean get() = variantId != null || colorCode.isNotBlank()
 
     /**
-     * No unitPrice is sent, so the server applies the product's or variant's price. Zero percentages are
+     * No unitPrice is sent unless a custom price is entered, so the server applies the product's or variant's price. Zero percentages are
      * left out too: the server refuses any percentage from a MEMBER, even zero.
      */
     fun toRequest(): CreateInvoiceItem {
@@ -37,6 +42,7 @@ data class ServerInvoiceLine(
         val code = colorCode.trim().takeIf { variantId == null && it.isNotEmpty() }
         return CreateInvoiceItem(
             productId, quantity.trim(), percent(discountPercent), percent(taxPercent),
+            unitPrice = customPrice.trim().takeIf { it.isNotEmpty() },
             variantId = variantId,
             colorCode = code,
             colorName = colorName.trim().takeIf { code != null && !savedColor && it.isNotEmpty() },
@@ -83,6 +89,7 @@ internal fun CreateInvoiceState.validationError(customerSelected: Boolean): Stri
     !validDateRange(issueDate, dueDate) -> "Enter a valid date range."
     notes.length > 2000 -> "Notes must be 2000 characters or fewer."
         !validInvoicePercent(discountPercent) || !validInvoicePercent(taxPercent) -> "Check the invoice discount and tax percentages."
+    lines.any { it.customPrice.isNotBlank() && !it.customPrice.trim().matches(Regex("[0-9]{1,12}(\\.[0-9]{1,2})?")) } -> "Enter custom prices as decimals, e.g. 12.50."
     lines.any { it.currency != currency } -> "Products must use the invoice currency."
     lines.any { it.isColorLine && it.colorCode.trim().length > 64 } -> "Color code must be 64 characters or fewer."
     lines.any { it.isColorLine && !it.savedColor && it.hex.isNotBlank() && swatchArgb(it.hex.trim()) == null } -> "Enter the swatch as #RRGGBB."

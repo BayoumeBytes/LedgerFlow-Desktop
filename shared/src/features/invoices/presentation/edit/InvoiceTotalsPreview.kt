@@ -13,7 +13,7 @@ internal fun invoiceTotalsPreview(lines: List<ServerInvoiceLine>, currency: Stri
     for (line in lines) {
         if (line.currency != currency || !validInvoiceQuantity(line.quantity) ||
             !validInvoicePercent(line.discountPercent) || !validInvoicePercent(line.taxPercent)) return null
-        val price = scaledDecimal(line.unitPrice, 2) ?: return null
+        val price = scaledDecimal(line.effectivePrice, 2) ?: return null
         val quantity = scaledDecimal(line.quantity, 6) ?: return null
         val discountRate = scaledDecimal(line.discountPercent, 2) ?: return null
         val taxRate = scaledDecimal(line.taxPercent, 2) ?: return null

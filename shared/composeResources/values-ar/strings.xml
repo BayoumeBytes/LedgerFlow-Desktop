@@ -695,4 +695,8 @@
     <string name="invoice_color_reprice">يؤدي الحفظ إلى تطبيق السعر الحالي للون.</string>
     <string name="invoice_color_optional">رمز اللون (اختياري)</string>
     <string name="colors_new_code">لا يوجد لون محفوظ مطابق. يُحفظ الرمز الجديد تلقائياً.</string>
+    <string name="s_add_row">إضافة</string>
+    <string name="s_line_rows">صفوف</string>
+    <string name="s_color_opt">اللون (اختياري)</string>
+    <string name="s_custom_price_err">أدخل الأسعار المخصصة كأرقام عشرية، مثل 12.50.</string>
 </resources>

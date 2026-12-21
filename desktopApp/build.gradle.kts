@@ -93,8 +93,9 @@ compose.desktop {
 val developmentApiBaseUrl = providers.gradleProperty("ledger.apiBaseUrl")
     .getOrElse("https://ledger-flow-tan-three.vercel.app/api/v1")
 
-tasks.matching { it.name == "run" || it.name == "runDistributable" }.configureEach {
-    (this as JavaExec).systemProperty("ledger.apiBaseUrl", developmentApiBaseUrl)
+// runDistributable is not a JavaExec in newer Compose plugins, so only configure tasks that are.
+tasks.withType<JavaExec>().matching { it.name == "run" }.configureEach {
+    systemProperty("ledger.apiBaseUrl", developmentApiBaseUrl)
 }
 
 tasks.jar {

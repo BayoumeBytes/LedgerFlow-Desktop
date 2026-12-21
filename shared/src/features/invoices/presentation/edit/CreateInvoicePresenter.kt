@@ -66,6 +66,19 @@ class CreateInvoicePresenter(
         update(current.copy(lines = current.lines + line.copy(key = "${product.id}#${++addedLines}")))
     }
 
+    /** Another row of the same product with its own color, quantity and price. */
+    fun addRow(key: String) {
+        val current = mutableState.value
+        if (current.locked) return
+        val source = current.lines.indexOfFirst { it.key == key }.takeIf { it >= 0 } ?: return
+        val base = current.lines[source]
+        val row = ServerInvoiceLine(base.productId, base.name, base.unitPrice, base.currency, hasVariants = base.hasVariants)
+        val lines = current.lines.toMutableList()
+        val last = lines.indexOfLast { it.productId == base.productId }
+        lines.add(last + 1, row.copy(key = "${base.productId}#${++addedLines}"))
+        update(current.copy(lines = lines))
+    }
+
     fun submit(post: Boolean, onSuccess: (Boolean) -> Unit) {
         val current = mutableState.value
         if (current.saving || completed) return
