@@ -17,7 +17,11 @@ data class CustomerDto(
     val updatedAt: String? = null,
     val currentBalance: CustomerMoneyDto? = null,
     val openingBalance: CustomerOpeningBalanceDto? = null,
-)
+    /** ISO date-time when the customer was archived; null while active. */
+    val archivedAt: String? = null,
+) {
+    val isArchived: Boolean get() = archivedAt != null
+}
 
 @Serializable
 data class CustomerMoneyDto(

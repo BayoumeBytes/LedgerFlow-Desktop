@@ -11,6 +11,7 @@ import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerArchivedNotice
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.PaymentDetailDto
@@ -162,13 +163,14 @@ fun PaymentRecordDialog(
                 label = { Text(L("Notes")) }, modifier = Modifier.fillMaxWidth(), enabled = !state.locked,
             )
         }
+        CustomerArchivedNotice(picker, onRestore = { presenter.picker.restoreSelected() })
         ErrorText(state.error)
         if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
         if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
         Action(
             if (unallocatedOnly) "Record customer payment" else "Record payment",
             { presenter.save(onSaved) },
-            enabled = !state.saving && state.amountError == null && state.secondAmountError == null && state.openingAmountError == null,
+            enabled = !state.saving && !picker.selectedArchived && state.amountError == null && state.secondAmountError == null && state.openingAmountError == null,
         )
         if (unallocatedOnly && applyToInvoices != null && !state.locked) {
             TextButton(applyToInvoices) { Text(L("Apply to invoices instead")) }

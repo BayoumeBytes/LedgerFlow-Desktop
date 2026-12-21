@@ -729,4 +729,17 @@
     <string name="s_op18">المبلغ المطبّق يتجاوز الرصيد الافتتاحي المستحق.</string>
     <string name="s_op19">المبلغ المطبّق يتجاوز أموال الدفعة المتاحة.</string>
     <string name="s_op20">خطأ في الشبكة. تحقق من اتصالك وأعد المحاولة؛ لن تُطبَّق الدفعة مرتين.</string>
+    <string name="customer_archive">أرشفة</string>
+    <string name="customer_restore">استعادة</string>
+    <string name="customer_archive_title">أرشفة العميل</string>
+    <string name="customer_restore_action">استعادة العميل</string>
+    <string name="customer_archived_toast">تمت أرشفة العميل.</string>
+    <string name="customer_restored_toast">تمت استعادة العميل.</string>
+    <string name="customer_archive_failed">تعذرت أرشفة العميل.</string>
+    <string name="customer_restore_failed">تعذرت استعادة العميل.</string>
+    <string name="customer_archived_empty">لا يوجد عملاء مؤرشفون</string>
+    <string name="customer_archived_empty_hint">يظهر العملاء المؤرشفون هنا ويمكن استعادتهم.</string>
+    <string name="customer_archive_confirm">تبقى فواتير هذا العميل ودفعاته محفوظة. يُمنع إنشاء فواتير ودفعات جديدة حتى تتم استعادة العميل.</string>
+    <string name="customer_archived_notice">هذا العميل مؤرشف. استعده للمتابعة.</string>
+    <string name="customer_archived_detail">هذا العميل مؤرشف. يُمنع إنشاء فواتير ودفعات جديدة حتى تتم استعادته.</string>
 </resources>

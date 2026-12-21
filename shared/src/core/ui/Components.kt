@@ -447,18 +447,18 @@ fun ErrorText(error: String?) {
 }
 
 @Composable
-fun EmptyState() {
+fun EmptyState(title: String = "No matching records", hint: String = "Try another search or adjust your filters.") {
     Column(
         Modifier.fillMaxWidth().padding(36.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Glyph("Search", Modifier.size(30.dp), Muted)
         Text(
-            L("No matching records"),
+            L(title),
             Modifier.padding(top = 12.dp),
             fontWeight = FontWeight.Medium,
         )
-        Text(L("Try another search or adjust your filters."), color = Muted, fontSize = MaterialTheme.typography.bodyMedium.fontSize)
+        Text(L(hint), color = Muted, fontSize = MaterialTheme.typography.bodyMedium.fontSize)
     }
 }
 
@@ -477,9 +477,13 @@ fun DataTable(
     badges: Set<Int> = emptySet(),
     /** Drawn before the first cell of each row, for example a color swatch. */
     leading: (@Composable (Int) -> Unit)? = null,
+    /** Drawn after the last cell of each row, for example a row action button. */
+    trailing: (@Composable (Int) -> Unit)? = null,
+    emptyTitle: String = "No matching records",
+    emptyHint: String = "Try another search or adjust your filters.",
 ) {
     if (rows.isEmpty()) {
-        EmptyState()
+        EmptyState(emptyTitle, emptyHint)
         return
     }
     if (LocalCompact.current) {
@@ -518,6 +522,7 @@ fun DataTable(
                             )
                     }
                 }
+                if (trailing != null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { trailing(i) }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
@@ -536,6 +541,7 @@ fun DataTable(
                     textAlign = if (it in NumericHeaders) TextAlign.End else TextAlign.Start,
                 )
             }
+            if (trailing != null) Spacer(Modifier.weight(.8f))
         }
         rows.forEachIndexed { i, row ->
             Row(
@@ -569,6 +575,7 @@ fun DataTable(
                             }
                     }
                 }
+                if (trailing != null) Box(Modifier.weight(.8f), contentAlignment = Alignment.CenterEnd) { trailing(i) }
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f))
         }

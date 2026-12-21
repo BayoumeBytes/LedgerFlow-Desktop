@@ -91,6 +91,8 @@ fun LedgerWorkspace(
     invoiceBrowserVm: InvoiceBrowserViewModel,
     customerState: CustomerListState,
     customerVm: CustomerListViewModel,
+    archivedCustomerState: CustomerListState,
+    archivedCustomerVm: CustomerListViewModel,
     inventoryState: InventoryListState,
     inventoryVm: InventoryViewModel,
     productsState: ProductsListState,
@@ -126,6 +128,7 @@ fun LedgerWorkspace(
         mutableStateOf<InvoiceListItemDto?>(null)
     }
     var selectedApiCustomer by remember { mutableStateOf<CustomerDto?>(null) }
+    var showArchivedCustomers by remember { mutableStateOf(false) }
     var selectedApiPaymentId by remember { mutableStateOf<String?>(null) }
     var productCreationOpen by remember { mutableStateOf(false) }
     var stockAdjustmentOpen by remember { mutableStateOf(false) }
@@ -182,7 +185,7 @@ fun LedgerWorkspace(
     val loadingPage = when (page) {
         "Dashboard" -> invoiceState.loading || metricsState.loading || stockState.loading
         "Invoices" -> invoiceBrowserState.result.loading
-        "Customers" -> customerState.loading
+        "Customers" -> (if (showArchivedCustomers) archivedCustomerState else customerState).loading
         "Inventory" -> inventoryState.loading
         "Colors" -> colorsState.loading
         "Products" -> productsState.loading
@@ -204,7 +207,7 @@ fun LedgerWorkspace(
             }
 
             "Invoices" -> invoiceBrowserVm.refreshVisiblePage()
-            "Customers" -> customerVm.refreshVisiblePage()
+            "Customers" -> (if (showArchivedCustomers) archivedCustomerVm else customerVm).refreshVisiblePage()
             "Inventory" -> inventoryVm.refresh()
             "Colors" -> colorsVm.refresh()
             "Products" -> productsVm.refresh()
@@ -420,15 +423,21 @@ fun LedgerWorkspace(
                                             }
 
                                             "Customers" -> {
-                                                LaunchedEffect(Unit) { customerVm.ensureLoaded() }
+                                                val listVm = if (showArchivedCustomers) archivedCustomerVm else customerVm
+                                                LaunchedEffect(listVm) { listVm.ensureLoaded() }
                                                 CustomersScreen(
-                                                    state = customerState,
+                                                    state = if (showArchivedCustomers) archivedCustomerState else customerState,
+                                                    showArchived = showArchivedCustomers,
+                                                    setShowArchived = { showArchivedCustomers = it },
+                                                    // Both lists refetch through CustomerArchiveEvents; this only reports the outcome.
+                                                    archive = { c -> listVm.archive(c) { notify("Customer archived.") } },
+                                                    restore = { c -> listVm.restore(c) { notify("Customer restored.") } },
                                                     edit = { editor = it },
                                                     detail = { selectedApiCustomer = it },
-                                                    setSearch = customerVm::setSearch,
-                                                    previousPage = customerVm::previousPage,
-                                                    nextPage = customerVm::nextPage,
-                                                    retry = customerVm::retry,
+                                                    setSearch = listVm::setSearch,
+                                                    previousPage = listVm::previousPage,
+                                                    nextPage = listVm::nextPage,
+                                                    retry = listVm::retry,
                                                 )
                                             }
 
@@ -586,7 +595,11 @@ fun LedgerWorkspace(
                 ServerCustomerDetailDialog(
                     customerId = customer.id,
                     close = { selectedApiCustomer = null },
-                    onCustomerUpdated = { customerVm.retry(); notify("Customer saved.") },
+                    onCustomerUpdated = { customerVm.retry(); archivedCustomerVm.invalidate(); notify("Customer saved.") },
+                    onArchiveChanged = { archived ->
+                        if (archived) selectedApiCustomer = null
+                        notify(if (archived) "Customer archived." else "Customer restored.")
+                    },
                     onPaymentSaved = { paymentsChanged(); notify("Payment recorded.") },
                 )
             }

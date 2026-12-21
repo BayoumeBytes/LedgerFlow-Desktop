@@ -92,6 +92,11 @@ fun App() {
         CustomerListViewModel(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
     val customerState by customerVm.state.collectAsStateWithLifecycle()
+    // Separate holder (and state) from the active list, so the two never share rows or pages.
+    val archivedCustomerVm: CustomerListViewModel = viewModel(key = "archivedCustomers") {
+        CustomerListViewModel(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), archived = true)
+    }
+    val archivedCustomerState by archivedCustomerVm.state.collectAsStateWithLifecycle()
     val paymentsVm: PaymentsViewModel = viewModel {
         PaymentsViewModel(PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL))
     }
@@ -152,7 +157,7 @@ fun App() {
     LaunchedEffect(identityKey) {
         // Hide the workspace until every previous-account presentation holder has been cleared.
         invoiceVm.clear(); stockVm.clear(); metricsVm.clear(); invoiceBrowserVm.clear()
-        customerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear(); expensesVm.clear(); reportsVm.clear()
+        customerVm.clear(); archivedCustomerVm.clear(); inventoryVm.clear(); productsVm.clear(); statementsVm.clear(); paymentsVm.clear(); expensesVm.clear(); reportsVm.clear()
         colorsVm.clear()
         membersVm.clear()
         boundIdentity = identityKey
@@ -228,6 +233,8 @@ fun App() {
                                 invoiceBrowserVm = invoiceBrowserVm,
                                 customerState = customerState,
                                 customerVm = customerVm,
+                                archivedCustomerState = archivedCustomerState,
+                                archivedCustomerVm = archivedCustomerVm,
                                 inventoryState = inventoryState,
                                 inventoryVm = inventoryVm,
                                 productsState = productsState,

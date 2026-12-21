@@ -14,7 +14,7 @@ import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorCodeField
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
-import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerArchivedNotice
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
 import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
@@ -32,6 +32,9 @@ internal fun ServerInvoiceDraftForm(
     body: JsonObject,
     close: () -> Unit,
     save: (JsonObject) -> Unit,
+    saving: Boolean = false,
+    /** The server refused the last save because the customer is archived. */
+    archivedConflict: Boolean = false,
 ) {
     val scope = rememberCoroutineScope()
     val picker = remember { CustomerPicker(CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope) }
@@ -45,11 +48,10 @@ internal fun ServerInvoiceDraftForm(
     }
     var nextLineId by remember(body) { mutableIntStateOf(lines.size) }
     var error by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(archivedConflict) { if (archivedConflict) picker.markArchivedConflict() }
 
     LaunchedEffect(picker, body) {
-        body.text("customerId").takeIf { it.isNotBlank() }?.let {
-            picker.select(CustomerDto(it, name = it))
-        }
+        body.text("customerId").takeIf { it.isNotBlank() }?.let(picker::selectById)
         picker.ensureLoaded()
     }
     DisposableEffect(picker) { onDispose { picker.clear() } }
@@ -60,8 +62,8 @@ internal fun ServerInvoiceDraftForm(
         }
     }
 
-    FormDialog("Edit server draft", close, footer = {
-        Button({
+    FormDialog("Edit server draft", close, dismissEnabled = !saving, footer = {
+        Button(enabled = !saving && !customer.selectedArchived, onClick = {
             val customerId = customer.selected?.id
             val issueDate = body.text("issueDate")
             val valid = customerId != null && validDateRange(issueDate.ifBlank { due }, due) &&
@@ -89,6 +91,7 @@ internal fun ServerInvoiceDraftForm(
         Badge("DRAFT")
         Text(L("This edits a server draft using its current version. Notes cannot be changed here."), color = Muted)
         CustomerSelector(
+            enabled = !saving,
             state = customer,
             onOpen = picker::ensureLoaded,
             onSearch = picker::search,
@@ -96,6 +99,7 @@ internal fun ServerInvoiceDraftForm(
             onLoadMore = picker::loadMore,
             onRetry = picker::retry,
         )
+        CustomerArchivedNotice(customer, onRestore = { picker.restoreSelected() })
         SelectField("Currency", currency, listOf("USD", "LBP"), { currency = listOf("USD", "LBP")[it] })
         Field("Due date · YYYY-MM-DD", due, { due = it })
         lines.forEach { line ->

@@ -1,5 +1,6 @@
 package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
+import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerArchivedNotice
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
 import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductSelector
 import androidx.compose.foundation.layout.*
@@ -41,6 +42,7 @@ fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, in
     CreateInvoiceForm(
         state = state, update = presenter::update, updateLine = presenter::updateLine, addRow = presenter::addRow,
         submit = { presenter.submit(it, onSaved) },
+        customerArchived = customers.selectedArchived,
         customerSelector = {
             CustomerSelector(
                 enabled = !state.locked, state = customers,
@@ -50,6 +52,7 @@ fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, in
                 onLoadMore = presenter.customerPicker::loadMore,
                 onRetry = presenter.customerPicker::retry,
             )
+            CustomerArchivedNotice(customers, onRestore = { presenter.customerPicker.restoreSelected() })
         },
         productSelector = {
             ProductSelector(
@@ -71,6 +74,7 @@ private fun CreateInvoiceForm(
     updateLine: (String, (ServerInvoiceLine) -> ServerInvoiceLine) -> Unit,
     addRow: (String) -> Unit,
     submit: (Boolean) -> Unit,
+    customerArchived: Boolean,
     customerSelector: @Composable () -> Unit,
     productSelector: @Composable () -> Unit,
 ) {
@@ -133,8 +137,8 @@ private fun CreateInvoiceForm(
     if (state.draftSaved && !state.posted) Text(L("Draft saved. If posting failed, retry Post invoice or keep it as a draft."), color = Muted)
     if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Action("Save draft", { submit(false) }, primary = false, enabled = !state.saving && !state.posted)
-        Action("Post invoice", { submit(true) }, enabled = !state.saving)
+        Action("Save draft", { submit(false) }, primary = false, enabled = !state.saving && !state.posted && !customerArchived)
+        Action("Post invoice", { submit(true) }, enabled = !state.saving && !customerArchived)
     }
 }
 

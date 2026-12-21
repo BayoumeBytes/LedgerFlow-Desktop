@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.isCustomerArchivedConflict
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
@@ -83,6 +84,7 @@ class CreateInvoicePresenter(
         val current = mutableState.value
         if (current.saving || completed) return
         val customer = customerPicker.state.value.selected
+        if (customerPicker.state.value.selectedArchived) return
         val error = current.validationError(customer != null)
         if (error != null) {
             mutableState.value = current.copy(error = error)
@@ -121,9 +123,12 @@ class CreateInvoicePresenter(
                 // A rejected create has no draft. A lost response keeps the same payload/key for retry.
                 val editable = created == null && e is ApiHttpException && e.statusCode in 400..499
                 if (editable) createKey = newKey()
+                // The archived-customer notice (with a restore button) replaces the generic failure text.
+                val archived = e.isCustomerArchivedConflict()
+                if (archived) customerPicker.markArchivedConflict()
                 mutableState.value = mutableState.value.copy(
                     saving = false, locked = !editable,
-                    error = if (issued) {
+                    error = if (archived) null else if (issued) {
                         "Invoice was posted, but customer balance could not be applied: " +
                             ((e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Unknown error.")
                     } else {

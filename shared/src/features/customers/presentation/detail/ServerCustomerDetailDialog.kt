@@ -13,6 +13,7 @@ import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.customers.presentation.displayUnpaidBalance
+import org.bayoumebytes.ledgerflow.features.customers.presentation.list.ArchiveConfirmMessage
 import org.bayoumebytes.ledgerflow.features.customers.presentation.edit.EditCustomerRoute
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
@@ -29,6 +30,7 @@ fun ServerCustomerDetailDialog(
     close: () -> Unit,
     onCustomerUpdated: () -> Unit = {},
     onPaymentSaved: () -> Unit = {},
+    onArchiveChanged: (archived: Boolean) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val presenter = remember(customerId, scope) {
@@ -86,6 +88,7 @@ fun ServerCustomerDetailDialog(
             recordPayment = { mode = CustomerDialogMode.Payment }, close = close,
             openInvoice = { selectedInvoiceId = it; mode = CustomerDialogMode.Invoice },
             openPayment = { selectedPaymentId = it; mode = CustomerDialogMode.PaymentDetail },
+            setArchived = { archive -> presenter.setArchived(customerId, archive, onArchiveChanged) },
         )
     }
 }
@@ -103,10 +106,15 @@ private fun EditCustomerDialog(customer: CustomerDto, close: () -> Unit, onSaved
 private fun CustomerDetailDialog(
     state: CustomerDetailState, retry: () -> Unit, viewStatement: () -> Unit,
     editCustomer: () -> Unit, addBalance: () -> Unit, paymentRecorded: Boolean, recordPayment: () -> Unit, close: () -> Unit,
-    openInvoice: (String) -> Unit, openPayment: (String) -> Unit,
+    openInvoice: (String) -> Unit, openPayment: (String) -> Unit, setArchived: (Boolean) -> Unit,
 ) {
+    var confirmingArchive by remember { mutableStateOf(false) }
     FormDialog("Customer", close) {
         DetailSection(state.profile, retry) { customer ->
+            if (customer.isArchived) {
+                Badge("Archived")
+                Text(L("This customer is archived. New invoices and payments are blocked until it is restored."), color = Muted)
+            }
             val address = customer.displayAddress().takeUnless { it == "—" }.detailValue()
             CustomerProfile(
                 name = customer.name.detailValue(), email = customer.email.detailValue(),
@@ -149,7 +157,20 @@ private fun CustomerDetailDialog(
             Action("Record customer payment", addBalance, enabled = state.profile.data != null && !state.profile.loading)
             Action("Pay invoices", recordPayment, false, enabled = state.profile.data != null && !state.profile.loading)
             Action("View statement", viewStatement, false)
+            val profile = state.profile.data
+            if (profile != null && !state.profile.loading) OutlinedButton(
+                { if (profile.isArchived) setArchived(false) else confirmingArchive = true },
+                enabled = !state.archiveBusy,
+            ) { Text(L(if (profile.isArchived) "Restore" else "Archive")) }
         }
+        ErrorText(state.archiveError)
+        if (confirmingArchive) ConfirmDialog(
+            title = "Archive customer",
+            message = ArchiveConfirmMessage,
+            confirmLabel = "Archive",
+            onConfirm = { confirmingArchive = false; setArchived(true) },
+            onDismiss = { confirmingArchive = false },
+        )
         SectionLabel("Related invoices")
         DetailSection(state.invoices, retry) { page ->
             DataTable(

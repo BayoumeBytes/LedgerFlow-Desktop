@@ -12,4 +12,7 @@ data class CustomerDetailState(
     val balance: CustomerDetailSection<CustomerBalanceDto> = CustomerDetailSection(),
     val invoices: CustomerDetailSection<InvoicePageDto> = CustomerDetailSection(),
     val payments: CustomerDetailSection<PaymentPageDto> = CustomerDetailSection(),
+    /** An archive or restore request is in flight; its button stays disabled. */
+    val archiveBusy: Boolean = false,
+    val archiveError: String? = null,
 )

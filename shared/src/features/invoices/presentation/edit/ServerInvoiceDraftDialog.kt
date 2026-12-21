@@ -10,10 +10,11 @@ import kotlinx.serialization.json.*
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.network.*
 import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.customers.data.isCustomerArchivedConflict
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.*
 
-private data class DraftActionState(val busy: Boolean = false, val error: String? = null, val completed: Boolean = false)
+private data class DraftActionState(val busy: Boolean = false, val error: String? = null, val completed: Boolean = false, val archivedConflict: Boolean = false)
 private class ServerDraftPresenter(private val repository: InvoiceRepository, private val invoice: InvoiceDetailDto, private val scope: CoroutineScope) {
     private val mutable = MutableStateFlow(DraftActionState())
     val state = mutable.asStateFlow()
@@ -27,6 +28,8 @@ private class ServerDraftPresenter(private val repository: InvoiceRepository, pr
         mutable.value = DraftActionState(busy = true)
         scope.launch {
             try { block(); mutable.value = DraftActionState(completed = true); onSaved(deleted) } catch (e: CancellationException) { throw e } catch (e: Exception) {
+                // The form stays open with its edits so the customer can be restored from it.
+                if (e.isCustomerArchivedConflict()) { mutable.value = DraftActionState(archivedConflict = true); return@launch }
                 val unconfirmed = "Draft update was not confirmed. Refresh the invoice and review its status before trying again."
                 mutable.value = DraftActionState(error = if (e.isDefiniteRejection()) e.serverMessage(unconfirmed) else unconfirmed)
             }
@@ -39,7 +42,7 @@ fun ServerInvoiceDraftDialog(invoice: InvoiceDetailDto, deleting: Boolean, close
     val presenter = remember(invoice.id, invoice.version) { ServerDraftPresenter(InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL), invoice, scope) }
     val state by presenter.state.collectAsStateWithLifecycle()
     when {
-        state.busy -> FormDialog("Server draft", close, dismissEnabled = false) { CircularProgressIndicator() }
+        state.busy && deleting -> FormDialog("Server draft", close, dismissEnabled = false) { CircularProgressIndicator() }
         state.error != null -> FormDialog("Server draft", close) { ErrorText(state.error) }
         deleting -> FormDialog("Delete draft", close) {
             Text(L("Delete this server draft? Issued invoices cannot be deleted."))
@@ -62,7 +65,7 @@ fun ServerInvoiceDraftDialog(invoice: InvoiceDetailDto, deleting: Boolean, close
                     item.taxPercent?.let { put("taxPercent", it) }
                 } }))
             } }
-            ServerInvoiceDraftForm(body, close, save = { presenter.save(it, onSaved) })
+            ServerInvoiceDraftForm(body, close, save = { presenter.save(it, onSaved) }, saving = state.busy, archivedConflict = state.archivedConflict)
         }
     }
 }

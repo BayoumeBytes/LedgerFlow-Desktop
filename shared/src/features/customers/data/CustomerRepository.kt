@@ -24,6 +24,8 @@ class CustomerRepository(private val client: HttpClient, private val baseUrl: St
         page: Int = 1,
         pageSize: Int = 20,
         search: String = "",
+        /** Only the archived-customers list opts in; pickers and forms keep the default (active only). */
+        archived: Boolean = false,
     ): CustomerPageDto {
         require(page in 1..100_000)
         require(pageSize in 1..100)
@@ -31,6 +33,7 @@ class CustomerRepository(private val client: HttpClient, private val baseUrl: St
             parameter("page", page)
             parameter("pageSize", pageSize)
             if (search.isNotBlank()) parameter("search", search.trim())
+            if (archived) parameter("archived", true)
         }
         response.requireApiSuccess("Could not load customers: HTTP ${response.status.value}")
         return response.body<CustomerPageDto>()
@@ -83,5 +86,17 @@ class CustomerRepository(private val client: HttpClient, private val baseUrl: St
         }
         response.requireApiSuccess("Could not update customer: HTTP ${response.status.value}")
         return response.body<CustomerDto>()
+    }
+
+    /** Idempotent. Invoices, payments and ledger history are kept. */
+    suspend fun archiveCustomer(id: String): CustomerDto = changeArchive(id, "archive", "archive customer")
+
+    suspend fun restoreCustomer(id: String): CustomerDto = changeArchive(id, "restore", "restore customer")
+
+    private suspend fun changeArchive(id: String, action: String, label: String): CustomerDto {
+        require(id.isNotBlank())
+        val response = client.post("${baseUrl.trimEnd('/')}/customers/$id/$action")
+        response.requireApiSuccess("Could not $label: HTTP ${response.status.value}")
+        return response.body<CustomerDto>().also { CustomerArchiveEvents.changed() }
     }
 }

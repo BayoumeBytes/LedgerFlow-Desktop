@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.update
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.core.network.newIdempotencyKey
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
+import org.bayoumebytes.ledgerflow.features.customers.data.isCustomerArchivedConflict
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
@@ -83,6 +84,7 @@ class PaymentRecordPresenter(
         val form = state.value
         if (form.saving || completed) return
         val customer = picker.state.value.selected ?: return
+        if (picker.state.value.selectedArchived) return
         val error = form.validationError()
         if (error != null) {
             mutableState.update { it.copy(error = error) }
@@ -110,12 +112,13 @@ class PaymentRecordPresenter(
                 } catch (e: Exception) {
                     val rejected = e is ApiHttpException && e.statusCode in 400..499 && e.statusCode != 429
                     if (rejected) key = newIdempotencyKey()
-                    val problem = (e as? ApiHttpException)?.problem
+                    val archived = e.isCustomerArchivedConflict()
+                    if (archived) picker.markArchivedConflict()
                     mutableState.update {
                         it.copy(
                             saving = false,
                             locked = !rejected,
-                            error = customerPaymentError(e),
+                            error = if (archived) null else customerPaymentError(e),
                         )
                     }
                 }
@@ -139,7 +142,9 @@ class PaymentRecordPresenter(
                 val problem = (e as? ApiHttpException)?.problem
                 val splitRouteMissing = request.tenders.size == 2 && e is ApiHttpException &&
                     (e.statusCode == 405 || e.statusCode == 404 && (problem == null || problem.detail.startsWith("Cannot POST ")))
-                val message = if (splitRouteMissing) "This server does not support split payments yet."
+                val archived = e.isCustomerArchivedConflict()
+                if (archived) picker.markArchivedConflict()
+                val message = if (archived) null else if (splitRouteMissing) "This server does not support split payments yet."
                     else problem?.detail ?: e.message ?: "Could not record payment."
                 mutableState.update { it.copy(saving = false, locked = !rejected, error = message) }
             }

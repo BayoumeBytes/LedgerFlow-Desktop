@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.bayoumebytes.ledgerflow.core.network.serverMessage
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 
@@ -49,6 +50,24 @@ class CustomerDetailPresenter(private val repository: CustomerRepository, privat
 
     fun acceptUpdatedProfile(customer: CustomerDto) {
         mutableState.update { it.copy(profile = CustomerDetailSection(loading = false, data = customer)) }
+    }
+
+    /** Archives or restores the loaded customer; [onDone] receives true after an archive and false after a restore. */
+    fun setArchived(id: String, archive: Boolean, onDone: (Boolean) -> Unit) {
+        if (mutableState.value.archiveBusy) return
+        mutableState.update { it.copy(archiveBusy = true, archiveError = null) }
+        scope.launch {
+            try {
+                val customer = if (archive) repository.archiveCustomer(id) else repository.restoreCustomer(id)
+                mutableState.update { it.copy(archiveBusy = false, profile = CustomerDetailSection(loading = false, data = customer)) }
+                onDone(archive)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                val message = if (archive) "Could not archive customer." else "Could not restore customer."
+                mutableState.update { it.copy(archiveBusy = false, archiveError = e.serverMessage(message)) }
+            }
+        }
     }
 
     fun cancel() { request?.cancel() }

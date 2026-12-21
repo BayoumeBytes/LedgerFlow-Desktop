@@ -10,6 +10,10 @@ data class CustomerListState(
     val requestedPage: Int = 1,
     val search: String = "",
     val error: String? = null,
+    /** Customers with an archive or restore request in flight; their action button is disabled. */
+    val busyIds: Set<String> = emptySet(),
+    /** The last archive or restore failure; the row stays in the list. */
+    val actionError: String? = null,
 ) {
     /** The endpoint supports pagination only, so search applies to the loaded page. */
     val visibleCustomers: List<CustomerDto>
