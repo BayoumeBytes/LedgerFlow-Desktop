@@ -143,9 +143,9 @@ fun App() {
             SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             createUpdateChecker(
                 "https://gist.githubusercontent.com/BayoumeBytes/603c5800da928771aedf79622c1264ff/raw/version.json",
-                "1.1.1",
+                "1.1.2",
             ),
-            "1.1.1",
+            "1.1.2",
         )
     }
     val settingsState by settingsVm.state.collectAsStateWithLifecycle()
