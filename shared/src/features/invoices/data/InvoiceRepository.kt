@@ -36,6 +36,7 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
                 "issueFrom" to query.issueFrom, "issueTo" to query.issueTo,
             ).forEach { (key, value) -> if (value.isNotBlank()) parameter(key, value.trim()) }
             if (query.overdue) parameter("overdue", true)
+            if (query.includeArchived) parameter("includeArchived", true)
         }
 
         if (response.status == HttpStatusCode.Unauthorized) {

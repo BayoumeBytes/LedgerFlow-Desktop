@@ -26,6 +26,13 @@ internal fun InvoiceFilters(query: InvoiceListQuery, update: (InvoiceListQuery) 
                 label = { Text(L(label)) },
             )
         }
+        item {
+            FilterChip(
+                selected = query.includeArchived,
+                onClick = { update(query.copy(includeArchived = !query.includeArchived)) },
+                label = { Text(L("Archived")) },
+            )
+        }
         item { OutlinedButton({ showFilters = true }) { Text(L("Filter")) } }
     }
     if (showFilters) FormDialog("Filter", { showFilters = false }) {
