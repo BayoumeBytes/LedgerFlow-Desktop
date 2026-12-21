@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.isCatalogPriceConflict
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceMutationReceipt
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.VoidInvoiceRequest
@@ -117,7 +118,7 @@ class InvoiceDetailPresenter(
         val current = mutableState.value
         val invoice = current.invoice ?: return
         if (!current.canIssue || !current.issueConfirming || current.issueSubmitting) return
-        mutableState.value = current.copy(issueSubmitting = true, issueLocked = true, issueError = null)
+        mutableState.value = current.copy(issueSubmitting = true, issueLocked = true, issueError = null, issuePriceConflict = false)
         request = scope.launch {
             var issuedInvoice: InvoiceDetailDto? = null
             try {
@@ -137,10 +138,11 @@ class InvoiceDetailPresenter(
                     return@launch
                 }
                 val rejected = e is ApiHttpException && e.statusCode in 400..499
-                val conflict = e is ApiHttpException && e.statusCode in listOf(404, 409)
+                val priceConflict = e.isCatalogPriceConflict()
+                val conflict = !priceConflict && e is ApiHttpException && e.statusCode in listOf(404, 409)
                 if (rejected) key = newKey()
                 mutableState.value = mutableState.value.copy(issueSubmitting = false, issueLocked = !rejected,
-                    issueBlocked = conflict, issueConfirming = !conflict,
+                    issueBlocked = conflict, issueConfirming = !conflict && !priceConflict, issuePriceConflict = priceConflict,
                     issueError = (e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Could not issue invoice.")
                 return@launch
             }

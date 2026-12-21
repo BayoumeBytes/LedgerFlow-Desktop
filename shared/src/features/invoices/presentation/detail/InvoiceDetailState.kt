@@ -18,6 +18,8 @@ data class InvoiceDetailState(
     val issueLocked: Boolean = false,
     val issueBlocked: Boolean = false,
     val issueError: String? = null,
+    /** A new item's price does not fit a catalog price: the draft stays issuable once the line is corrected. */
+    val issuePriceConflict: Boolean = false,
     val balanceApplicationFailed: Boolean = false,
 ) {
     val canIssue: Boolean get() = invoice?.let { it.status == "DRAFT" && it.version > 0 } == true && !issueBlocked

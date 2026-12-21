@@ -19,19 +19,21 @@ import org.bayoumebytes.ledgerflow.features.colors.presentation.ColorCodeField
 import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.CATALOG_PRICE_HINT
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 
 @Composable
 fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, initialCustomer: CustomerDto? = null) {
     val scope = rememberCoroutineScope()
-    val presenter = remember(scope, initialCustomer?.id) {
+    val canCreateItems = canCreateCatalogItems(LocalCompanyRole.current)
+    val presenter = remember(scope, initialCustomer?.id, canCreateItems) {
         CreateInvoicePresenter(
             InvoiceRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             CustomerRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
             PaymentRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
-            scope, initialCustomer,
+            scope, initialCustomer, canCreateItems,
         )
     }
     val state by presenter.state.collectAsStateWithLifecycle()
@@ -41,6 +43,7 @@ fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, in
     DisposableEffect(Unit) { onDispose { onBusy(false) } }
     CreateInvoiceForm(
         state = state, update = presenter::update, updateLine = presenter::updateLine, addRow = presenter::addRow,
+        switchToCatalog = presenter::switchToCatalog,
         submit = { presenter.submit(it, onSaved) },
         customerArchived = customers.selectedArchived,
         customerSelector = {
@@ -62,6 +65,7 @@ fun CreateInvoiceRoute(onSaved: (Boolean) -> Unit, onBusy: (Boolean) -> Unit, in
                 onSelect = presenter::addProduct,
                 onLoadMore = presenter.productPicker::loadMore,
                 onRetry = presenter.productPicker::retry,
+                onCreate = presenter::addNewItem.takeIf { canCreateItems },
             )
         },
     )
@@ -73,6 +77,7 @@ private fun CreateInvoiceForm(
     update: (CreateInvoiceState) -> Unit,
     updateLine: (String, (ServerInvoiceLine) -> ServerInvoiceLine) -> Unit,
     addRow: (String) -> Unit,
+    switchToCatalog: (String) -> Unit,
     submit: (Boolean) -> Unit,
     customerArchived: Boolean,
     customerSelector: @Composable () -> Unit,
@@ -90,18 +95,25 @@ private fun CreateInvoiceForm(
     SectionLabel("Invoice items")
     productSelector()
     var collapsed by remember { mutableStateOf(setOf<String>()) }
-    state.lines.groupBy { it.productId }.forEach { (productId, rows) ->
+    state.lines.groupBy { it.groupId }.forEach { (productId, rows) ->
         key(productId) {
             val open = productId !in collapsed
             val first = rows.first()
-            Panel(Modifier.fillMaxWidth()) {
+            if (first.newItem) {
+                NewItemPanel(
+                    first, state.locked,
+                    change = { updateLine(first.key, it) },
+                    switchToCatalog = { switchToCatalog(first.key) },
+                    remove = { update(state.copy(lines = state.lines.filterNot { it.key == first.key })) },
+                )
+            } else Panel(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextButton({ collapsed = if (open) collapsed + productId else collapsed - productId }) { Text(if (open) "▴" else "▾") }
                     Column(Modifier.weight(1f)) {
                         Text(first.name, style = RecordTextStyle)
                         Text(first.unitPrice.display(first.currency) + if (rows.size > 1) " · ${rows.size} ${L("rows")}" else "", color = Muted)
                     }
-                    TextButton({ update(state.copy(lines = state.lines.filterNot { it.productId == productId })) }, enabled = !state.locked) { Text(L("Remove")) }
+                    TextButton({ update(state.copy(lines = state.lines.filterNot { it.groupId == productId })) }, enabled = !state.locked) { Text(L("Remove")) }
                 }
                 if (open) {
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
@@ -133,6 +145,7 @@ private fun CreateInvoiceForm(
     }
     InvoiceInput("Notes", state.notes, { update(state.copy(notes = it)) }, !state.locked, singleLine = false)
     ErrorText(state.error)
+    if (state.priceConflict) Text(L(CATALOG_PRICE_HINT), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
     if (state.locked && !state.saving) Text(L("Submission is locked for safe retry. Retry with the same values."), color = Muted)
     if (state.draftSaved && !state.posted) Text(L("Draft saved. If posting failed, retry Post invoice or keep it as a draft."), color = Muted)
     if (state.saving) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -175,6 +188,33 @@ private fun InvoiceLineRow(
         HorizontalDivider(Modifier.padding(top = 8.dp))
     }
 }
+
+/** A line for an item that is not in the catalog yet: [name | unit | quantity | unit price]. */
+@Composable
+private fun NewItemPanel(
+    line: ServerInvoiceLine, locked: Boolean,
+    change: ((ServerInvoiceLine) -> ServerInvoiceLine) -> Unit, switchToCatalog: () -> Unit, remove: () -> Unit,
+) {
+    Panel(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Badge("New item")
+            Spacer(Modifier.weight(1f))
+            TextButton(switchToCatalog, enabled = !locked) { Text(L("Pick a catalog item")) }
+            TextButton(remove, enabled = !locked) { Text(L("Remove")) }
+        }
+        InvoiceInput("Item name", line.name, { value -> change { it.copy(name = value.take(255)) } }, !locked)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+            InvoiceInput("Unit", line.unit, { value -> change { it.copy(unit = value.take(255)) } }, !locked, Modifier.weight(1f))
+            InvoiceInput("Quantity", line.quantity, { value -> change { it.copy(quantity = value) } }, !locked, Modifier.weight(1f))
+            InvoiceInput("Unit price", line.customPrice, { value -> change { it.copy(customPrice = value) } }, !locked, Modifier.weight(1.2f))
+        }
+        Text(L(NEW_ITEM_HELPER), color = Muted, modifier = Modifier.padding(top = 8.dp))
+    }
+}
+
+internal const val NEW_ITEM_HELPER =
+    "This item will be added to your catalog when the invoice is issued, and its stock will be received automatically."
 
 @Composable
 private fun InvoiceInput(

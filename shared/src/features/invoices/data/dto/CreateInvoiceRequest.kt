@@ -26,8 +26,13 @@ data class CreateInvoiceItem(
     val colorCode: String? = null,
     val colorName: String? = null,
     val hex: String? = null,
+    /** A manual line the server turns into a catalog product when the invoice is issued. Send true or omit. */
+    val createProduct: Boolean? = null,
 ) {
     init {
+        require(createProduct != true || (productId == null && variantId == null && colorCode == null && colorName == null && hex == null)) {
+            "A new-item line carries no product, variant or color."
+        }
         require(variantId == null || colorCode == null) { "Send variantId or colorCode, not both." }
         require(colorCode != null || (colorName == null && hex == null)) { "colorName and hex require colorCode." }
     }

@@ -242,7 +242,7 @@ fun LedgerWorkspace(
 
     ) {
         val compact = maxWidth < 850.dp
-        CompositionLocalProvider(LocalCompact provides compact) {
+        CompositionLocalProvider(LocalCompact provides compact, LocalCompanyRole provides session.activeCompany?.role) {
             Row(Modifier.fillMaxSize()) {
                 if (!compact) Sidebar(page, allowed, ::navigate, session)
                 Scaffold(

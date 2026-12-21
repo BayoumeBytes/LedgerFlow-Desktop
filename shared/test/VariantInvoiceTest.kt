@@ -56,7 +56,8 @@ class VariantInvoiceTest {
         assertEquals(setOf("productId", "colorCode", "quantity"), recolored.keys)
         assertEquals("W1", recolored.text("colorCode"))
         val manual = json("description" to "Fee", "unit" to "piece", "quantity" to "1", "unitPrice" to "3")
-        assertEquals(manual, draftRequestItem(manual, manual))
+        // A line without a product is a new item: sent as a manual line with createProduct = true.
+        assertEquals(JsonObject(manual + ("createProduct" to JsonPrimitive(true))), draftRequestItem(manual, manual))
     }
 
     @Test

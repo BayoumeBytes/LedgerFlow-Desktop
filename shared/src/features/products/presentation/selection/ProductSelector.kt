@@ -22,6 +22,8 @@ fun ProductSelector(
     onSelect: (ProductListItemDto) -> Unit,
     onLoadMore: () -> Unit,
     onRetry: () -> Unit,
+    /** Offered at the bottom of an empty result so a typed name can become a new item; null hides it (e.g. for MEMBER). */
+    onCreate: ((String) -> Unit)? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
     ExposedDropdownMenuBox(
@@ -82,6 +84,16 @@ fun ProductSelector(
                 )
                 state.products.isEmpty() -> DropdownMenuItem(
                     text = { Text(L("No products found.")) }, onClick = {}, enabled = false,
+                )
+            }
+            val typed = state.search.trim()
+            if (onCreate != null && typed.isNotEmpty() && state.products.isEmpty() && !state.loading && state.error == null) {
+                DropdownMenuItem(
+                    text = { Text(L("Create new item") + ": '$typed'", style = RecordTextStyle, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                    onClick = {
+                        onCreate(typed)
+                        expanded = false
+                    },
                 )
             }
         }

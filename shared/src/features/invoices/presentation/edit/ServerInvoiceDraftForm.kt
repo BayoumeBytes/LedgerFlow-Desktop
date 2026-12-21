@@ -3,6 +3,7 @@ package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -17,7 +18,9 @@ import org.bayoumebytes.ledgerflow.features.customers.data.CustomerRepository
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerArchivedNotice
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
-import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
+import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductPicker
+import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductSelector
 
 private data class DraftLine(
     val id: String,
@@ -48,6 +51,11 @@ internal fun ServerInvoiceDraftForm(
     }
     var nextLineId by remember(body) { mutableIntStateOf(lines.size) }
     var error by remember { mutableStateOf<String?>(null) }
+    val canCreateItems = canCreateCatalogItems(LocalCompanyRole.current)
+    val productPicker = remember { ProductPicker(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope) }
+    val products by productPicker.state.collectAsStateWithLifecycle()
+    /** The new-item line that is being swapped for a catalog item. */
+    var pickingFor by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(archivedConflict) { if (archivedConflict) picker.markArchivedConflict() }
 
     LaunchedEffect(picker, body) {
@@ -71,7 +79,7 @@ internal fun ServerInvoiceDraftForm(
                     validInvoiceQuantity(it.body.text("quantity")) &&
                         (it.body.text("productId").isNotEmpty() ||
                             it.body.text("description").isNotBlank() &&
-                            paymentUnits(it.body.text("unitPrice"), currency) != null)
+                            validNewItemPrice(it.body.text("unitPrice"), currency))
                 }
             if (!valid) {
                 error = "Select a customer and enter valid dates, quantities and prices."
@@ -108,9 +116,33 @@ internal fun ServerInvoiceDraftForm(
                     if (line.body.text("productId").isNotEmpty()) {
                         InfoRow("Product", line.body.text("productId"))
                     } else {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Badge("New item")
+                            Spacer(Modifier.weight(1f))
+                            TextButton({
+                                productPicker.search(line.body.text("description"))
+                                pickingFor = if (pickingFor == line.id) null else line.id
+                            }) { Text(L("Pick a catalog item")) }
+                        }
+                        if (pickingFor == line.id) ProductSelector(
+                            label = "Pick a catalog item", state = products,
+                            onOpen = productPicker::ensureLoaded, onSearch = productPicker::search,
+                            onSelect = { product ->
+                                if (product.currency != currency) error = "Products must use the invoice currency."
+                                else {
+                                    // The manual fields are dropped so a productId is never combined with createProduct.
+                                    val keep = line.body.filterKeys { it in setOf("quantity", "discountPercent", "taxPercent", "fixedDiscountAmount") }
+                                    lines = lines.map { if (it.id == line.id) it.copy(body = JsonObject(keep + ("productId" to JsonPrimitive(product.id))), original = JsonObject(keep + ("productId" to JsonPrimitive(product.id)))) else it }
+                                    pickingFor = null
+                                    error = null
+                                }
+                            },
+                            onLoadMore = productPicker::loadMore, onRetry = productPicker::retry,
+                        )
                         Field("Description", line.body.text("description"), { changeLine(line.id, "description", it) })
-                        Field("Unit", line.body.text("unit", "piece"), { changeLine(line.id, "unit", it) })
+                        Field("Unit", line.body.text("unit", DEFAULT_NEW_ITEM_UNIT), { changeLine(line.id, "unit", it) })
                         Field("Unit price", line.body.text("unitPrice"), { changeLine(line.id, "unitPrice", it) })
+                        Text(L(NEW_ITEM_HELPER), color = Muted)
                     }
                     if (line.body.text("productId").isNotEmpty()) {
                         // The previous name and swatch belong to the previous code.
@@ -139,7 +171,7 @@ internal fun ServerInvoiceDraftForm(
                 }
             }
         }
-        TextButton(
+        if (canCreateItems) TextButton(
             {
                 val id = nextLineId.toString()
                 nextLineId += 1
@@ -154,7 +186,7 @@ internal fun ServerInvoiceDraftForm(
                 )
             },
             enabled = lines.size < 100,
-        ) { Text(L("Add line")) }
+        ) { Text(L("Add new item")) }
         ErrorText(error)
     }
 }

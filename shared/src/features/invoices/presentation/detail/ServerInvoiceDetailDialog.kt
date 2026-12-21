@@ -14,6 +14,7 @@ import org.bayoumebytes.ledgerflow.core.network.ApiConfig
 import org.bayoumebytes.ledgerflow.core.ui.*
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.quantityFromUnits
 import org.bayoumebytes.ledgerflow.features.corrections.presentation.components.quantityUnits
+import org.bayoumebytes.ledgerflow.features.invoices.data.CATALOG_PRICE_HINT
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
 import org.bayoumebytes.ledgerflow.features.printing.GeneratedPdf
@@ -203,6 +204,7 @@ private fun InvoiceDetailDialog(
                     }
                 }
                 ErrorText(state.issueError)
+                if (state.issuePriceConflict) Text(L(CATALOG_PRICE_HINT), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                 if (state.balanceApplicationFailed) TextButton(retryBalanceApplication) { Text(L("Retry")) }
                 if (state.issueBlocked) TextButton(retry) { Text(L("Reload invoice details")) }
                 if (invoice.status == "ISSUED" && !state.voidConfirming)

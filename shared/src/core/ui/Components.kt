@@ -38,6 +38,11 @@ private fun recordTextStyle(direction: TextDirection) =
     )
 val LocalCompact = staticCompositionLocalOf { false }
 
+/** The signed-in user's role in the active company; only OWNER and ADMIN may send manual and new-item lines. */
+val LocalCompanyRole = staticCompositionLocalOf<String?> { null }
+
+fun canCreateCatalogItems(role: String?): Boolean = role == "OWNER" || role == "ADMIN"
+
 @Composable
 fun Glyph(
     name: String,

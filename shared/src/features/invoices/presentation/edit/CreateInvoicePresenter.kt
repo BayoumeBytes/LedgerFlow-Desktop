@@ -14,6 +14,7 @@ import org.bayoumebytes.ledgerflow.features.customers.data.dto.CustomerDto
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
 import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.InvoiceRepository
+import org.bayoumebytes.ledgerflow.features.invoices.data.isCatalogPriceConflict
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.CreateInvoiceRequest
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceMutationReceipt
 import org.bayoumebytes.ledgerflow.features.payments.data.PaymentRepository
@@ -27,6 +28,8 @@ class CreateInvoicePresenter(
     private val payments: PaymentRepository,
     private val scope: CoroutineScope,
     initialCustomer: CustomerDto? = null,
+    /** Only OWNER and ADMIN may send manual lines; the server answers 403 to anyone else. */
+    private val canCreateItems: Boolean = false,
 ) {
     val customerPicker = CustomerPicker(customers, scope).apply { initialCustomer?.let { select(it) } }
     val productPicker = ProductPicker(products, scope)
@@ -67,6 +70,27 @@ class CreateInvoicePresenter(
         update(current.copy(lines = current.lines + line.copy(key = "${product.id}#${++addedLines}")))
     }
 
+    /** Turns the typed text into a new-item line; the product is created when the invoice is issued. */
+    fun addNewItem(description: String) {
+        val current = mutableState.value
+        val name = description.trim()
+        if (current.locked || !canCreateItems || name.isEmpty()) return
+        val key = "new#${++addedLines}"
+        productPicker.search("")
+        update(current.copy(lines = current.lines + ServerInvoiceLine(
+            productId = key, name = name, unitPrice = "", currency = current.currency, newItem = true, key = key,
+        )))
+    }
+
+    /** Back to the catalog search: the manual fields are dropped, so no productId ever meets createProduct. */
+    fun switchToCatalog(key: String) {
+        val current = mutableState.value
+        val line = current.lines.firstOrNull { it.key == key && it.newItem }
+        if (current.locked || line == null) return
+        productPicker.search(line.name)
+        update(current.copy(lines = current.lines.filterNot { it.key == key }))
+    }
+
     /** Another row of the same product with its own color, quantity and price. */
     fun addRow(key: String) {
         val current = mutableState.value
@@ -91,7 +115,7 @@ class CreateInvoicePresenter(
             return
         }
         val body = CreateInvoiceRequest(customer!!.id, current.currency, current.issueDate.trim(), current.dueDate.trim(), current.notes.trim(), current.requestItems())
-        mutableState.value = current.copy(saving = true, locked = true, error = null)
+        mutableState.value = current.copy(saving = true, locked = true, error = null, priceConflict = false)
         scope.launch {
             try {
                 val receipt = created ?: invoices.createInvoice(body, createKey).also { created = it }
@@ -124,10 +148,11 @@ class CreateInvoicePresenter(
                 val editable = created == null && e is ApiHttpException && e.statusCode in 400..499
                 if (editable) createKey = newKey()
                 // The archived-customer notice (with a restore button) replaces the generic failure text.
+                val priceConflict = e.isCatalogPriceConflict()
                 val archived = e.isCustomerArchivedConflict()
                 if (archived) customerPicker.markArchivedConflict()
                 mutableState.value = mutableState.value.copy(
-                    saving = false, locked = !editable,
+                    saving = false, locked = !editable, priceConflict = priceConflict,
                     error = if (archived) null else if (issued) {
                         "Invoice was posted, but customer balance could not be applied: " +
                             ((e as? ApiHttpException)?.problem?.detail ?: e.message ?: "Unknown error.")

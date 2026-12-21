@@ -17,6 +17,7 @@ internal fun JsonObject.isColorLine() = text("variantId").isNotEmpty() || text("
  * had a color carries no unitPrice.
  */
 internal fun draftRequestItem(current: JsonObject, original: JsonObject): JsonObject {
+    if (current.text("productId").isBlank()) return newItemDraftRequest(current)
     val item = current.toMutableMap()
     listOf("discountPercent", "taxPercent").forEach { key ->
         if (isZeroPercent(current.text(key))) item.remove(key)
@@ -35,5 +36,21 @@ internal fun draftRequestItem(current: JsonObject, original: JsonObject): JsonOb
             }
         }
     }
+    return JsonObject(item)
+}
+
+/**
+ * A line without a product is a new item, whether it was just typed or loaded from a draft (the invoice read does not say it was
+ * flagged). It is sent as a manual line with createProduct = true (a real boolean) and never with a product, variant or color.
+ */
+internal fun newItemDraftRequest(current: JsonObject): JsonObject {
+    val item = current.toMutableMap()
+    listOf("productId", "variantId", "colorCode", "colorName", "hex").forEach(item::remove)
+    listOf("discountPercent", "taxPercent").forEach { key -> if (isZeroPercent(current.text(key))) item.remove(key) }
+    listOf("description", "unit", "unitPrice", "quantity").forEach { key ->
+        item[key] = JsonPrimitive(current.text(key).trim())
+    }
+    if (item.getValue("unit").let { (it as JsonPrimitive).content.isEmpty() }) item["unit"] = JsonPrimitive(DEFAULT_NEW_ITEM_UNIT)
+    item["createProduct"] = JsonPrimitive(true)
     return JsonObject(item)
 }

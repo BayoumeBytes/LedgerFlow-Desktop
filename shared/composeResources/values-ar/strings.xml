@@ -742,4 +742,17 @@
     <string name="customer_archive_confirm">تبقى فواتير هذا العميل ودفعاته محفوظة. يُمنع إنشاء فواتير ودفعات جديدة حتى تتم استعادة العميل.</string>
     <string name="customer_archived_notice">هذا العميل مؤرشف. استعده للمتابعة.</string>
     <string name="customer_archived_detail">هذا العميل مؤرشف. يُمنع إنشاء فواتير ودفعات جديدة حتى تتم استعادته.</string>
+    <string name="new_item_badge">عنصر جديد</string>
+    <string name="new_item_create">إنشاء عنصر جديد</string>
+    <string name="new_item_pick_catalog">اختر عنصراً من الكتالوج</string>
+    <string name="new_item_name">اسم العنصر</string>
+    <string name="new_item_add">إضافة عنصر جديد</string>
+    <string name="new_item_helper">ستتم إضافة هذا العنصر إلى الكتالوج عند إصدار الفاتورة، وسيتم استلام مخزونه تلقائياً.</string>
+    <string name="new_item_price_hint">عدّل المسودة وصحّح سعر العنصر الجديد، ثم أصدرها مرة أخرى.</string>
+    <string name="new_item_name_required">أدخل اسماً لكل عنصر جديد.</string>
+    <string name="new_item_name_long">يجب ألا يتجاوز اسم العنصر 255 حرفاً.</string>
+    <string name="new_item_unit_required">أدخل وحدة لكل عنصر جديد.</string>
+    <string name="new_item_unit_long">يجب ألا تتجاوز الوحدة 255 حرفاً.</string>
+    <string name="new_item_price_lbp">أدخل سعر كل عنصر جديد كرقم صحيح بالليرة اللبنانية.</string>
+    <string name="new_item_price_usd">أدخل سعر كل عنصر جديد بخانتين عشريتين كحد أقصى، مثل 12.50.</string>
 </resources>

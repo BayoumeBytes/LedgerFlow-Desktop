@@ -53,4 +53,49 @@ class CreateInvoiceRequestTest {
         assertEquals(1, receipt.version)
         assertNull(receipt.invoiceNumber)
     }
+
+    private fun newItem() = ServerInvoiceLine(
+        "new#1", " USB-C cable 2m ", "", "USD", quantity = "10", customPrice = "4.50", newItem = true, key = "new#1", unit = "piece",
+    )
+
+    @Test
+    fun newItemLineIsAManualLineWithCreateProduct() {
+        val item = Json.parseToJsonElement(Json.encodeToString(newItem().toRequest())).jsonObject
+        assertEquals(setOf("description", "unit", "unitPrice", "quantity", "createProduct"), item.keys)
+        assertEquals("USB-C cable 2m", item.getValue("description").jsonPrimitive.content)
+        assertFalse(item.getValue("createProduct").jsonPrimitive.isString)
+        assertEquals(true, item.getValue("createProduct").jsonPrimitive.boolean)
+    }
+
+    @Test
+    fun createProductNeverCombinesWithProductOrColor() {
+        assertFailsWith<IllegalArgumentException> { CreateInvoiceItem(productId = "p", quantity = "1", createProduct = true) }
+        assertFailsWith<IllegalArgumentException> { CreateInvoiceItem(quantity = "1", colorCode = "W1", createProduct = true) }
+    }
+
+    @Test
+    fun newItemPriceFollowsTheCatalogRule() {
+        val state = CreateInvoiceState(issueDate = "2026-11-26", dueDate = "2026-12-26", lines = listOf(newItem()))
+        assertNull(state.validationError(true))
+        assertNotNull(state.copy(lines = listOf(newItem().copy(customPrice = "4.505"))).validationError(true))
+        assertNotNull(state.copy(lines = listOf(newItem().copy(customPrice = ""))).validationError(true))
+        assertNotNull(state.copy(lines = listOf(newItem().copy(name = "   "))).validationError(true))
+        assertNotNull(state.copy(lines = listOf(newItem().copy(unit = " "))).validationError(true))
+        val lbp = state.copy(currency = "LBP")
+        assertNotNull(lbp.validationError(true))
+        assertNull(lbp.copy(lines = listOf(newItem().copy(customPrice = "450000"))).validationError(true))
+    }
+
+    @Test
+    fun loadedManualDraftLineIsSentAsANewItem() {
+        val loaded = JsonObject(mapOf(
+            "description" to JsonPrimitive(" Cable "), "unit" to JsonPrimitive(" "), "quantity" to JsonPrimitive("2"),
+            "unitPrice" to JsonPrimitive("4.50"), "colorCode" to JsonPrimitive(""), "hex" to JsonPrimitive(" "),
+        ))
+        val item = draftRequestItem(loaded, loaded)
+        assertEquals(setOf("description", "unit", "unitPrice", "quantity", "createProduct"), item.keys)
+        assertEquals("piece", item.text("unit"))
+        assertEquals("Cable", item.text("description"))
+        assertEquals(true, item.getValue("createProduct").jsonPrimitive.boolean)
+    }
 }
