@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -69,8 +70,11 @@ class CustomerListViewModel(
         if (!initialized) load(1)
     }
 
+    /** Searches all customers on the server, restarting from page 1. */
     fun setSearch(search: String) {
+        if (search == mutableState.value.search) return
         mutableState.value = mutableState.value.copy(search = search)
+        load(1, debounce = true)
     }
 
     fun previousPage() {
@@ -93,7 +97,7 @@ class CustomerListViewModel(
         if (request?.isActive != true) load(mutableState.value.requestedPage, keepRows = true)
     }
 
-    private fun load(page: Int, keepRows: Boolean = false) {
+    private fun load(page: Int, debounce: Boolean = false, keepRows: Boolean = false) {
         request?.cancel()
         initialized = true
         val current = mutableState.value
@@ -101,7 +105,8 @@ class CustomerListViewModel(
             else CustomerListState(requestedPage = page, search = current.search, busyIds = current.busyIds, actionError = current.actionError)
         request = viewModelScope.launch {
             try {
-                val response = repository.getCustomers(page = page, pageSize = 20, archived = archived)
+                if (debounce) delay(300)
+                val response = repository.getCustomers(page = page, pageSize = 20, search = current.search, archived = archived)
                 if (response.data.isEmpty() && page > 1) {
                     // The last row of a page was archived or restored: step back to the previous page.
                     load(page - 1)

@@ -2,6 +2,8 @@ package org.bayoumebytes.ledgerflow.features.invoices.data
 
 /** Optional GET /invoices filters. Blank fields are omitted from the request. */
 data class InvoiceListQuery(
+    /** Free-text search box: invoice number or customer name. */
+    val search: String = "",
     val invoiceNumber: String = "",
     val status: String = "",
     val paymentStatus: String = "",

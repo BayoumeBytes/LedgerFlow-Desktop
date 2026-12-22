@@ -23,15 +23,15 @@ fun InvoicesScreen(
     nextPage: () -> Unit,
     retry: () -> Unit,
 ) {
-    val filters = remember { RecordListState().apply { search = state.query.invoiceNumber } }
-    LaunchedEffect(filters.search) { updateQuery(state.query.copy(invoiceNumber = filters.search)) }
+    val filters = remember { RecordListState().apply { search = state.query.search } }
+    LaunchedEffect(filters.search) { updateQuery(state.query.copy(search = filters.search)) }
     RecordListLayout(
         page = "Invoices", subtitle = "From the first draft to the final payment.", filters = filters,
         action = "New invoice", onAction = { edit(Editor("Invoice")) },
         footerLabel = "Invoices are loaded and created on the server.",
         filterBar = { InvoiceFilters(state.query, updateQuery) },
     ) {
-        Text(L("Search by invoice number"), color = Muted)
+        Text(L("Search by invoice number or customer name"), color = Muted)
         val result = state.result
         when {
             result.loading && result.pagination == null -> CircularProgressIndicator()

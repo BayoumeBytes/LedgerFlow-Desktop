@@ -491,6 +491,13 @@
           },
           {
             "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "sort",
             "schema": {
               "type": "string"
@@ -502,6 +509,24 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "includeArchived",
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"]
+            },
+            "description": "Default false: rows of archived customers are hidden unless a customerId is given."
+          },
+          {
+            "in": "query",
+            "name": "includeVoided",
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"]
+            },
+            "description": "Default false: voided invoices are left out. status=VOIDED returns them without this flag."
           }
         ],
         "responses": {
@@ -633,6 +658,10 @@
                         "taxPercent": {
                           "type": "string",
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "createProduct": {
+                          "type": "boolean",
+                          "description": "Manual line only. Creates a catalog product from this line when the invoice is issued; stock is then received and sold automatically."
                         }
                       },
                       "required": ["quantity"],
@@ -918,6 +947,10 @@
                         "taxPercent": {
                           "type": "string",
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "createProduct": {
+                          "type": "boolean",
+                          "description": "Manual line only. Creates a catalog product from this line when the invoice is issued; stock is then received and sold automatically."
                         }
                       },
                       "required": ["quantity"],
@@ -1016,6 +1049,7 @@
       "post": {
         "tags": ["Invoices"],
         "summary": "Issue the draft. Send its current version in the body.",
+        "description": "Unallocated payment credit of the customer is applied automatically, oldest payment to oldest unpaid invoice first, including this one. The response reflects the result: paymentStatus may be UNPAID, PARTIALLY_PAID or PAID, with matching totals.paid, totals.amountDue and version. Opening balances are not settled automatically.",
         "parameters": [
           {
             "in": "path",
@@ -1091,7 +1125,8 @@
     "/api/v1/invoices/{invoiceId}/void": {
       "post": {
         "tags": ["Invoices"],
-        "summary": "Void an eligible issued invoice without conflicting settlements or credit notes. Invoice stock movements are reversed; send the current version and a reason.",
+        "summary": "Void an eligible issued invoice that has no credit notes. Invoice stock movements are reversed; send the current version and a reason.",
+        "description": "Payments allocated to the invoice do not block voiding: they are released and re-applied to the customer's other unpaid invoices, oldest first, and any remainder stays unallocated. The returned version can therefore advance by more than one.",
         "parameters": [
           {
             "in": "path",
@@ -1139,6 +1174,232 @@
               "application/json": {
                 "schema": {
                   "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem500"
+          }
+        }
+      }
+    },
+    "/api/v1/invoices/{invoiceId}/revise": {
+      "post": {
+        "tags": ["Invoices"],
+        "summary": "Revise an issued invoice: void it and issue a corrected copy under the same number with an -R1 suffix.",
+        "description": "Requires OWNER or ADMIN and authoritative ledger cutover. Everything happens in one transaction. Eligibility matches voiding (see canVoid on the invoice): issued, not voided and without credit notes. The customer and currency cannot change. The copy keeps the original issue date and time, exchange rates and number, adding -R1 (then -R2 when a revision is revised). Its receivable is posted at the time of revision, so earlier statements do not change. Stock is restored and deducted again. Payments applied to the original are applied to the copy first, at their original settlement rates; any excess settles other unpaid invoices or stays unallocated. The returned id is the new invoice.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "invoiceId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Current version of the invoice being revised."
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 1000
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "productId": {
+                          "type": "string"
+                        },
+                        "variantId": {
+                          "type": "string",
+                          "description": "Optional existing active variant (color label) of the product. Send at most one of variantId or colorCode. Does not affect which stock is deducted."
+                        },
+                        "colorCode": {
+                          "type": "string",
+                          "description": "Optional color code; looked up by normalized key. A missing color or product variant is created (requires COLOR_CREATE). Send at most one of variantId or colorCode."
+                        },
+                        "colorName": {
+                          "type": "string",
+                          "description": "Name used only when creating a color from colorCode. Defaults to the standard code."
+                        },
+                        "hex": {
+                          "type": "string",
+                          "description": "Optional #RRGGBB swatch used only when creating a color from colorCode."
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "unit": {
+                          "type": "string"
+                        },
+                        "quantity": {
+                          "type": "string",
+                          "pattern": "^(?=.*[1-9])(?:0|[1-9][0-9]{0,13})(?:\\.[0-9]{1,6})?$",
+                          "description": "Positive quantity with up to 6 decimal places."
+                        },
+                        "unitPrice": {
+                          "type": "string",
+                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "discountPercent": {
+                          "type": "string",
+                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "fixedDiscountAmount": {
+                          "type": "string",
+                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "taxPercent": {
+                          "type": "string",
+                          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+                        },
+                        "createProduct": {
+                          "type": "boolean",
+                          "description": "Manual line only. Creates a catalog product from this line when the invoice is issued; stock is then received and sold automatically."
+                        }
+                      },
+                      "required": ["quantity"],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "description": "The full corrected item list, not only the changed lines. Send unitPrice (and any discount or tax) to keep the original values; an omitted price is taken from the current catalog."
+                  },
+                  "dueDate": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Defaults to the original due date. Cannot be before the original issue date."
+                  },
+                  "notes": {
+                    "type": ["string", "null"],
+                    "maxLength": 2000,
+                    "description": "Defaults to the original notes. Send null to clear."
+                  }
+                },
+                "required": ["version", "reason", "items"],
+                "additionalProperties": false
+              },
+              "example": {
+                "version": 2,
+                "reason": "Quantity entered as 1 instead of 2",
+                "items": [
+                  {
+                    "productId": "123e4567-e89b-12d3-a456-426614174002",
+                    "quantity": "2",
+                    "unitPrice": "50.00"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The newly issued revision",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "invoiceNumber": {
+                      "type": "string",
+                      "example": "INV-20261222-0001-R1"
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "const": "ISSUED"
+                    },
+                    "paymentStatus": {
+                      "enum": ["UNPAID", "PARTIALLY_PAID", "PAID"]
+                    },
+                    "currency": {
+                      "enum": ["USD", "LBP"]
+                    },
+                    "issuedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "totals": {
+                      "type": "object",
+                      "properties": {
+                        "subtotal": {
+                          "type": "string"
+                        },
+                        "discount": {
+                          "type": "string"
+                        },
+                        "tax": {
+                          "type": "string"
+                        },
+                        "total": {
+                          "type": "string"
+                        },
+                        "paid": {
+                          "type": "string"
+                        },
+                        "amountDue": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "revisionOf": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "invoiceNumber": {
+                          "type": "string"
+                        },
+                        "correctionId": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1326,7 +1587,7 @@
       "post": {
         "tags": ["Invoices"],
         "summary": "Record one or two currencies against an issued invoice.",
-        "description": "Posts all tenders atomically and fully applies them to the invoice using the effective company rate. Combined overpayments are rejected. Retrying the same request with the same Idempotency-Key returns the original receipts.",
+        "description": "Posts all tenders atomically and applies them to the invoice using the effective company rate. Money beyond the invoice's balance due pays the customer's other unpaid invoices, oldest first, and any remainder stays unallocated. An invoice that is already fully paid is rejected. Retrying the same request with the same Idempotency-Key returns the original receipts.",
         "parameters": [
           {
             "in": "path",
@@ -1409,7 +1670,7 @@
         },
         "responses": {
           "201": {
-            "description": "One posted receipt per currency. Each receipt includes its invoice allocation.",
+            "description": "One posted receipt per currency, each with its allocations and unallocatedAmount.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1673,6 +1934,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "includeArchived",
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"]
+            },
+            "description": "Default false: rows of archived customers are hidden unless a customerId is given."
           }
         ],
         "responses": {
@@ -1720,8 +1990,8 @@
       },
       "post": {
         "tags": ["Payments"],
-        "summary": "Record a receipt. Allocate it to one or more invoices or leave it available as customer credit.",
-        "description": "Record money actually received from a customer. To record an advance before an invoice exists, omit allocations; the receipt remains unallocated customer credit. After issuing an eligible invoice for the same customer, allocate some or all of that receipt using POST /api/v1/payments/{paymentId}/allocations. The response includes the payment id, version, and unallocatedAmount. This records a real receipt, not an arbitrary balance adjustment.",
+        "summary": "Record a receipt. It pays unpaid invoices first and keeps the leftover as customer credit.",
+        "description": "Record money actually received from a customer. Explicit allocations are applied first. Remaining credit is then applied automatically to the customer's unpaid versioned invoices, oldest first, and only what is left stays unallocated; with no unpaid invoice the whole amount stays unallocated. Credit in another currency converts at the current company rate. Opening balances are settled only by an explicit openingBalance allocation. The response includes the payment id, version, allocations, and unallocatedAmount. This records a real receipt, not an arbitrary balance adjustment.",
         "parameters": [
           {
             "in": "header",
@@ -1739,7 +2009,7 @@
             "application/json": {
               "examples": {
                 "advancePayment": {
-                  "summary": "Record customer payment before invoice exists",
+                  "summary": "Record customer payment without choosing invoices",
                   "value": {
                     "customerId": "123e4567-e89b-12d3-a456-426614174000",
                     "currency": "USD",
@@ -1778,14 +2048,27 @@
                       "type": "object",
                       "properties": {
                         "invoiceId": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "Invoice to settle. Provide exactly one of invoiceId or openingBalance."
+                        },
+                        "openingBalance": {
+                          "const": true,
+                          "description": "Settle the customer's DEBIT opening balance instead of an invoice (at most one per request)."
                         },
                         "paymentAmount": {
                           "type": "string",
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                         }
                       },
-                      "required": ["invoiceId", "paymentAmount"],
+                      "required": ["paymentAmount"],
+                      "oneOf": [
+                        {
+                          "required": ["invoiceId"]
+                        },
+                        {
+                          "required": ["openingBalance"]
+                        }
+                      ],
                       "additionalProperties": false
                     }
                   }
@@ -1883,7 +2166,7 @@
       "post": {
         "tags": ["Payments"],
         "summary": "Apply available funds from this receipt to eligible invoices.",
-        "description": "Allocate previously unallocated payment credit, including an advance payment recorded before invoice creation. Invoice must be issued through the versioned flow and belong to the same customer as the payment. Use the payment version returned by the latest payment read or mutation; allocation cannot exceed available payment credit or invoice balance due.",
+        "description": "Manually allocate unallocated payment credit, for example credit released by an allocation reversal or left for an opening balance. New receipts and newly issued invoices are settled automatically. The invoice must be issued through the versioned flow and belong to the same customer as the payment. Use the payment version returned by the latest payment read or mutation; allocation cannot exceed available payment credit or invoice balance due.",
         "parameters": [
           {
             "in": "path",
@@ -1909,7 +2192,7 @@
             "application/json": {
               "examples": {
                 "applyAdvancePayment": {
-                  "summary": "Apply advance payment after invoice issuance",
+                  "summary": "Apply available credit to a chosen invoice",
                   "value": {
                     "version": 1,
                     "allocations": [
@@ -1934,14 +2217,27 @@
                       "type": "object",
                       "properties": {
                         "invoiceId": {
-                          "type": "string"
+                          "type": "string",
+                          "description": "Invoice to settle. Provide exactly one of invoiceId or openingBalance."
+                        },
+                        "openingBalance": {
+                          "const": true,
+                          "description": "Settle the customer's DEBIT opening balance instead of an invoice (at most one per request)."
                         },
                         "paymentAmount": {
                           "type": "string",
                           "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
                         }
                       },
-                      "required": ["invoiceId", "paymentAmount"],
+                      "required": ["paymentAmount"],
+                      "oneOf": [
+                        {
+                          "required": ["invoiceId"]
+                        },
+                        {
+                          "required": ["openingBalance"]
+                        }
+                      ],
                       "additionalProperties": false
                     }
                   }
@@ -1988,6 +2284,7 @@
       "post": {
         "tags": ["Payments"],
         "summary": "Reverse an eligible allocation in full and restore available credit.",
+        "description": "The released credit stays unallocated; it is applied automatically again when the next payment is recorded or invoice issued for this customer.",
         "parameters": [
           {
             "in": "path",
@@ -2072,6 +2369,7 @@
       "post": {
         "tags": ["Payments"],
         "summary": "Reverse an eligible erroneous receipt in full.",
+        "description": "Releases the receipt's allocations, so the affected invoices become unpaid again and can then be voided or paid. Other available credit is not applied at this point.",
         "parameters": [
           {
             "in": "path",
@@ -2714,6 +3012,7 @@
       "post": {
         "tags": ["Credit Notes"],
         "summary": "Issue the credit note. A draft with `restock: true` can also record an eligible sellable return.",
+        "description": "If the credit exceeds what is still owed on the invoice, the invoice's payments are released first. After crediting, the released money is applied to unpaid invoices, oldest first, including what is still owed on this one; any remainder stays unallocated.",
         "parameters": [
           {
             "in": "path",
@@ -3169,6 +3468,15 @@
               "minimum": 1,
               "maximum": 100
             }
+          },
+          {
+            "in": "query",
+            "name": "archived",
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"]
+            },
+            "description": "true lists only archived customers; default lists active ones."
           }
         ],
         "responses": {
@@ -3440,10 +3748,26 @@
           },
           {
             "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "sort",
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "includeVoided",
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"]
+            },
+            "description": "Default false: voided invoices are left out. status=VOIDED returns them without this flag."
           }
         ],
         "responses": {
@@ -3593,6 +3917,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "includeVoided",
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"]
+            },
+            "description": "Default false: a voided invoice and its void entry are both left out (balances are unaffected) and a revision is dated as the invoice it replaced. Reuse the same value on every page."
           }
         ],
         "responses": {
@@ -3701,6 +4034,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "in": "query",
+            "name": "includeVoided",
+            "schema": {
+              "type": "string",
+              "enum": ["true", "false"]
+            },
+            "description": "Default false: a voided invoice and its void entry are both left out and a revision is dated as the invoice it replaced. Filtering by INVOICE_VOID includes them."
           }
         ],
         "responses": {
@@ -4393,9 +4735,7 @@
     },
     "/api/v1/colors": {
       "post": {
-        "tags": [
-          "Colors"
-        ],
+        "tags": ["Colors"],
         "summary": "Get or create a color (201 created, 200 existing). Requires OWNER, ADMIN, or COLOR_CREATE.",
         "requestBody": {
           "required": true,
@@ -4414,17 +4754,11 @@
                     "maxLength": 255
                   },
                   "hex": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "pattern": "^#[0-9a-fA-F]{6}$"
                   }
                 },
-                "required": [
-                  "code",
-                  "name"
-                ],
+                "required": ["code", "name"],
                 "additionalProperties": false
               }
             }
@@ -4445,10 +4779,7 @@
                       "$ref": "#/components/schemas/Color"
                     }
                   },
-                  "required": [
-                    "created",
-                    "color"
-                  ]
+                  "required": ["created", "color"]
                 }
               }
             }
@@ -4467,10 +4798,7 @@
                       "$ref": "#/components/schemas/Color"
                     }
                   },
-                  "required": [
-                    "created",
-                    "color"
-                  ]
+                  "required": ["created", "color"]
                 }
               }
             }
@@ -4496,9 +4824,7 @@
         }
       },
       "get": {
-        "tags": [
-          "Colors"
-        ],
+        "tags": ["Colors"],
         "summary": "List and search colors by code prefix or name.",
         "parameters": [
           {
@@ -4552,10 +4878,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -4583,9 +4906,7 @@
     },
     "/api/v1/colors/bulk": {
       "post": {
-        "tags": [
-          "Colors"
-        ],
+        "tags": ["Colors"],
         "summary": "Create up to 1000 colors in one transaction. Duplicates in the batch are merged and reported.",
         "requestBody": {
           "required": true,
@@ -4611,24 +4932,16 @@
                           "maxLength": 255
                         },
                         "hex": {
-                          "type": [
-                            "string",
-                            "null"
-                          ],
+                          "type": ["string", "null"],
                           "pattern": "^#[0-9a-fA-F]{6}$"
                         }
                       },
-                      "required": [
-                        "code",
-                        "name"
-                      ],
+                      "required": ["code", "name"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "colors"
-                ],
+                "required": ["colors"],
                 "additionalProperties": false
               }
             }
@@ -4679,10 +4992,7 @@
                                 "$ref": "#/components/schemas/Color"
                               }
                             },
-                            "required": [
-                              "created",
-                              "color"
-                            ]
+                            "required": ["created", "color"]
                           },
                           {
                             "type": "object",
@@ -4729,9 +5039,7 @@
     },
     "/api/v1/colors/import": {
       "post": {
-        "tags": [
-          "Colors"
-        ],
+        "tags": ["Colors"],
         "summary": "Import colors from CSV text (header row with code,name[,hex]). Max 1000 rows, all-or-nothing.",
         "requestBody": {
           "required": true,
@@ -4744,9 +5052,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "csv"
-                ],
+                "required": ["csv"],
                 "additionalProperties": false
               }
             }
@@ -4797,10 +5103,7 @@
                                 "$ref": "#/components/schemas/Color"
                               }
                             },
-                            "required": [
-                              "created",
-                              "color"
-                            ]
+                            "required": ["created", "color"]
                           },
                           {
                             "type": "object",
@@ -4847,9 +5150,7 @@
     },
     "/api/v1/colors/{colorId}": {
       "get": {
-        "tags": [
-          "Colors"
-        ],
+        "tags": ["Colors"],
         "summary": "Get a color.",
         "parameters": [
           {
@@ -4893,9 +5194,7 @@
         }
       },
       "patch": {
-        "tags": [
-          "Colors"
-        ],
+        "tags": ["Colors"],
         "summary": "Update a color. OWNER and ADMIN only.",
         "parameters": [
           {
@@ -4924,10 +5223,7 @@
                     "maxLength": 255
                   },
                   "hex": {
-                    "type": [
-                      "string",
-                      "null"
-                    ],
+                    "type": ["string", "null"],
                     "pattern": "^#[0-9a-fA-F]{6}$"
                   },
                   "isActive": {
@@ -4973,9 +5269,7 @@
     },
     "/api/v1/colors/{colorId}/archive": {
       "post": {
-        "tags": [
-          "Colors"
-        ],
+        "tags": ["Colors"],
         "summary": "Archive a color. OWNER and ADMIN only. Returns 204.",
         "parameters": [
           {
@@ -5014,9 +5308,7 @@
     },
     "/api/v1/products/{productId}/variants/bulk": {
       "post": {
-        "tags": [
-          "Product variants"
-        ],
+        "tags": ["Product variants"],
         "summary": "Create up to 500 color variants in one transaction. Any failing row (named \"Row N\") saves nothing. Colors are labels only: stock is tracked per product.",
         "parameters": [
           {
@@ -5177,9 +5469,7 @@
     },
     "/api/v1/products/{productId}/variants": {
       "get": {
-        "tags": [
-          "Product variants"
-        ],
+        "tags": ["Product variants"],
         "summary": "List variants of a product; q matches color code prefix or color name.",
         "parameters": [
           {
@@ -5241,10 +5531,7 @@
                       "$ref": "#/components/schemas/Pagination"
                     }
                   },
-                  "required": [
-                    "data",
-                    "pagination"
-                  ]
+                  "required": ["data", "pagination"]
                 }
               }
             }
@@ -5272,9 +5559,7 @@
     },
     "/api/v1/products/{productId}/variants/{variantId}/archive": {
       "post": {
-        "tags": [
-          "Product variants"
-        ],
+        "tags": ["Product variants"],
         "summary": "Archive a variant. Variants are never deleted. Returns 204.",
         "parameters": [
           {
@@ -5321,9 +5606,7 @@
     },
     "/api/v1/products/{productId}/variants/{variantId}/unarchive": {
       "post": {
-        "tags": [
-          "Product variants"
-        ],
+        "tags": ["Product variants"],
         "summary": "Unarchive a variant. Variants are never deleted. Returns 204.",
         "parameters": [
           {
@@ -6448,8 +6731,14 @@
                   {
                     "type": "object",
                     "properties": {
-                      "email": { "type": "string", "format": "email" },
-                      "code": { "type": "string", "pattern": "^\\d{6}$" },
+                      "email": {
+                        "type": "string",
+                        "format": "email"
+                      },
+                      "code": {
+                        "type": "string",
+                        "pattern": "^\\d{6}$"
+                      },
                       "token": {
                         "type": "string",
                         "description": "Single-use 24-hour link token; send instead of code and account identifier."
@@ -6461,8 +6750,14 @@
                   {
                     "type": "object",
                     "properties": {
-                      "username": { "type": "string", "maxLength": 255 },
-                      "code": { "type": "string", "pattern": "^\\d{6}$" }
+                      "username": {
+                        "type": "string",
+                        "maxLength": 255
+                      },
+                      "code": {
+                        "type": "string",
+                        "pattern": "^\\d{6}$"
+                      }
                     },
                     "required": ["username", "code"],
                     "additionalProperties": false
@@ -6480,15 +6775,22 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "verified": { "type": "boolean", "const": true }
+                    "verified": {
+                      "type": "boolean",
+                      "const": true
+                    }
                   },
                   "required": ["verified"]
                 }
               }
             }
           },
-          "400": { "$ref": "#/components/responses/Problem400" },
-          "401": { "$ref": "#/components/responses/Problem401" }
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          }
         }
       }
     },
@@ -6507,7 +6809,10 @@
                   {
                     "type": "object",
                     "properties": {
-                      "email": { "type": "string", "format": "email" }
+                      "email": {
+                        "type": "string",
+                        "format": "email"
+                      }
                     },
                     "required": ["email"],
                     "additionalProperties": false
@@ -6515,7 +6820,10 @@
                   {
                     "type": "object",
                     "properties": {
-                      "username": { "type": "string", "maxLength": 255 }
+                      "username": {
+                        "type": "string",
+                        "maxLength": 255
+                      }
                     },
                     "required": ["username"],
                     "additionalProperties": false
@@ -6533,16 +6841,25 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "accepted": { "type": "boolean", "const": true },
-                    "alreadyVerified": { "type": "boolean" }
+                    "accepted": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "alreadyVerified": {
+                      "type": "boolean"
+                    }
                   },
                   "required": ["accepted"]
                 }
               }
             }
           },
-          "400": { "$ref": "#/components/responses/Problem400" },
-          "500": { "$ref": "#/components/responses/Problem500" }
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem500"
+          }
         }
       }
     },
@@ -7415,6 +7732,98 @@
           }
         }
       }
+    },
+    "/api/v1/customers/{customerId}/archive": {
+      "post": {
+        "tags": ["Customers"],
+        "summary": "Archive a customer. History is kept; new invoices and payments are blocked until restored.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Customer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem500"
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{customerId}/restore": {
+      "post": {
+        "tags": ["Customers"],
+        "summary": "Restore an archived customer.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "customerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Customer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem500"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -7727,6 +8136,10 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "archivedAt": {
+            "type": ["string", "null"],
+            "format": "date-time"
           }
         },
         "required": ["id", "name"]
@@ -7819,19 +8232,13 @@
             "type": "string"
           },
           "codeKey": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "name": {
             "type": "string"
           },
           "hex": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "isActive": {
             "type": "boolean"
@@ -7845,14 +8252,7 @@
             "format": "date-time"
           }
         },
-        "required": [
-          "id",
-          "code",
-          "name",
-          "isActive",
-          "createdAt",
-          "updatedAt"
-        ]
+        "required": ["id", "code", "name", "isActive", "createdAt", "updatedAt"]
       },
       "ProductVariant": {
         "type": "object",
@@ -7876,10 +8276,7 @@
                 "type": "string"
               },
               "hex": {
-                "type": [
-                  "string",
-                  "null"
-                ]
+                "type": ["string", "null"]
               },
               "isActive": {
                 "type": "boolean"
@@ -7887,25 +8284,16 @@
             }
           },
           "sku": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "unitPrice": {
             "type": "string"
           },
           "costPrice": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "lowStockThreshold": {
-            "type": [
-              "integer",
-              "null"
-            ]
+            "type": ["integer", "null"]
           },
           "isActive": {
             "type": "boolean"
@@ -7919,13 +8307,7 @@
             "format": "date-time"
           }
         },
-        "required": [
-          "id",
-          "productId",
-          "color",
-          "unitPrice",
-          "isActive"
-        ]
+        "required": ["id", "productId", "color", "unitPrice", "isActive"]
       },
       "Expense": {
         "type": "object",
@@ -8202,7 +8584,7 @@
           },
           "canVoid": {
             "type": "boolean",
-            "description": "Whether this owner/admin caller can void the current issued invoice. Requires an authoritative ledger, a native issued invoice with a valid version and original posting, no active settlements or issued credit notes, and active products for any stock reversals. Voiding reverses invoice stock movements atomically; eligibility and version are rechecked on submission."
+            "description": "Whether this owner/admin caller can void the current issued invoice. Requires an authoritative ledger, a native issued invoice with a valid version and original posting, no issued credit notes (payments on the invoice are released to unallocated credit and re-applied to other unpaid invoices), and active products for any stock reversals. Voiding reverses invoice stock movements atomically; eligibility and version are rechecked on submission."
           },
           "description": {
             "type": "string"
@@ -8227,6 +8609,32 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "revisionOf": {
+            "type": ["object", "null"],
+            "description": "The voided invoice this one corrects.",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "invoiceNumber": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "invoiceNumber"]
+          },
+          "replacedBy": {
+            "type": ["object", "null"],
+            "description": "The revision that replaced this voided invoice.",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "invoiceNumber": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "invoiceNumber"]
           }
         },
         "required": ["id", "currency", "items", "totals", "version", "canVoid"]

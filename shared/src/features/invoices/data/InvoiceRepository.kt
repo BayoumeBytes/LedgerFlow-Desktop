@@ -31,7 +31,7 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
             parameter("pageSize", pageSize)
             parameter("sort", sort)
             mapOf(
-                "invoiceNumber" to query.invoiceNumber, "status" to query.status,
+                "search" to query.search, "invoiceNumber" to query.invoiceNumber, "status" to query.status,
                 "paymentStatus" to query.paymentStatus, "customerName" to query.customerName,
                 "issueFrom" to query.issueFrom, "issueTo" to query.issueTo,
             ).forEach { (key, value) -> if (value.isNotBlank()) parameter(key, value.trim()) }

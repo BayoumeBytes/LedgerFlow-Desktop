@@ -273,7 +273,7 @@
     <string name="reports_load_error">تعذّر تحميل التقارير.</string>
     <string name="reports_no_balance">غير متوفر في هذا التقرير</string>
     <string name="dashboard_demo_scope">يستخدم مخطط المبيعات والإجراءات السريعة بيانات تجريبية.</string>
-    <string name="invoice_search_number">البحث برقم الفاتورة</string>
+    <string name="invoice_search_number">البحث برقم الفاتورة أو اسم العميل</string>
     <string name="invoice_server_list_notice">تستخدم قائمة الفواتير بيانات الخادم. إنشاء فاتورة جديدة يستخدم بيانات تجريبية.</string>
     <string name="invoice_list_error">تعذّر تحميل الفواتير.</string>
     <string name="invoice_page_previous">السابق</string>
@@ -282,7 +282,7 @@
     <string name="invoice_page_of">من</string>
     <string name="invoice_credited">مغطاة بإشعار دائن</string>
     <string name="customers_load_error">تعذّر تحميل العملاء.</string>
-    <string name="customers_page_search">ابحث في هذه الصفحة بالاسم أو البريد الإلكتروني أو الهاتف</string>
+    <string name="customers_page_search">ابحث بالاسم أو البريد الإلكتروني أو الهاتف</string>
     <string name="customers_server_notice">تستخدم قائمة العملاء بيانات الخادم. إضافة عميل تستخدم بيانات تجريبية.</string>
     <string name="customers_actions_unavailable">إجراءات العميل غير متصلة بالخادم بعد.</string>
     <string name="invoice_customer_search">ابحث عن عميل</string>

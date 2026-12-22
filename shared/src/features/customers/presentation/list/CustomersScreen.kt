@@ -42,7 +42,7 @@ fun CustomersScreen(
         },
         footerLabel = "Customers are loaded and created on the server.",
     ) {
-        Text(L("Search this page by name, email or phone"), color = Muted)
+        Text(L("Search by name, email or phone"), color = Muted)
         when {
             state.loading && state.pagination == null -> CircularProgressIndicator()
             state.error != null -> {
@@ -52,7 +52,7 @@ fun CustomersScreen(
             else -> {
                 Text("${state.pagination?.total ?: 0} " + L("Customers"), color = Muted)
                 ErrorText(state.actionError)
-                val records = state.visibleCustomers
+                val records = state.customers
                 DataTable(
                     listOf("Customer", "Contact", "Location", "Current balance"),
                     records.map { listOf(it.name.detailValue(), it.email.detailValue(), it.displayAddress().takeUnless { address -> address == "—" }.detailValue(), it.displayCurrentBalance()) },

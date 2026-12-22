@@ -14,15 +14,4 @@ data class CustomerListState(
     val busyIds: Set<String> = emptySet(),
     /** The last archive or restore failure; the row stays in the list. */
     val actionError: String? = null,
-) {
-    /** The endpoint supports pagination only, so search applies to the loaded page. */
-    val visibleCustomers: List<CustomerDto>
-        get() {
-            val query = search.trim()
-            if (query.isEmpty()) return customers
-            return customers.filter { customer ->
-                listOfNotNull(customer.name, customer.email, customer.phone)
-                    .any { it.contains(query, ignoreCase = true) }
-            }
-        }
-}
+)

@@ -10,7 +10,6 @@ import kotlin.test.assertTrue
 import org.bayoumebytes.ledgerflow.features.customers.presentation.customerValue
 import org.bayoumebytes.ledgerflow.features.customers.presentation.displayAddress
 import org.bayoumebytes.ledgerflow.features.customers.presentation.displayCurrentBalance
-import org.bayoumebytes.ledgerflow.features.customers.presentation.list.CustomerListState
 
 class CustomerPageDtoTest {
     private val response = """
@@ -58,27 +57,13 @@ class CustomerPageDtoTest {
     }
 
     @Test
-    fun searchMatchesLoadedPageWithoutMutatingRecordsOrPagination() {
-        val page = Json.decodeFromString<CustomerPageDto>(response)
-        val state = CustomerListState(loading = false, customers = page.data, pagination = page.pagination)
-        assertEquals(page.data, state.copy(search = " ABDALLAH ").visibleCustomers)
-        assertEquals(page.data, state.copy(search = "TEST@GMAIL").visibleCustomers)
-        assertEquals(page.data, state.copy(search = "4491168").visibleCustomers)
-        assertTrue(state.copy(search = "no match").visibleCustomers.isEmpty())
-        assertEquals(1L, state.pagination?.total)
-        assertEquals(page.data, state.customers)
-    }
-
-    @Test
-    fun acceptsEmptyPagesAndRetainsUnsearchableProfilesWhenSearchIsEmpty() {
+    fun acceptsEmptyPages() {
         val page = Json.decodeFromString<CustomerPageDto>("""
             {"data":[],"pagination":{
               "page":1,"pageSize":20,"total":0,"totalPages":0,"hasNextPage":false
             }}
         """.trimIndent())
         assertTrue(page.data.isEmpty())
-        val unknown = CustomerDto("customer-3")
-        assertEquals(listOf(unknown), CustomerListState(customers = listOf(unknown)).visibleCustomers)
     }
 
     @Test
