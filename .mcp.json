@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "compose-hot-reload": {
-      "command": "./kotlin",
-      "args": ["compose-hot-reload-mcp-server"]
+      "command": "./gradlew",
+      "args": ["--quiet", "--console=plain", ":desktopApp:hotMcpServer"]
     }
   }
 }

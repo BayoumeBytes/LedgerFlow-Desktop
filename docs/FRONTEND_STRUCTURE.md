@@ -53,5 +53,5 @@ through safe retries; they are sent directly to the server and are not queued of
 Quantities can have six decimal places. They use `DecimalNumber`, which keeps the exact digits and is
 serialized as a JSON number.
 
-The supplied [OpenAPI document](../openapi.json) describes the API contract. The Kotlin Toolchain
-module manifests are `shared/module.yaml` and `libs.versions.toml`.
+The supplied [OpenAPI document](../openapi.json) describes the API contract. The Gradle
+build is defined in `shared/build.gradle.kts` and `libs.versions.toml`.

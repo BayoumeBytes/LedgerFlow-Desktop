@@ -1,5 +1,5 @@
 import subprocess,json,sys
-p=subprocess.Popen(['./kotlin','compose-hot-reload-mcp-server'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open('/tmp/ledger-mcp.log','a'))
+p=subprocess.Popen(['./gradlew','--quiet','--console=plain',':desktopApp:hotMcpServer'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=open('/tmp/ledger-mcp.log','a'))
 def call(i,method,params):
  data=json.dumps({'jsonrpc':'2.0','id':i,'method':method,'params':params}).encode();p.stdin.write(data+b'\n');p.stdin.flush()
  while True:

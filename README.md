@@ -1,7 +1,7 @@
 # LedgerFlow
 
 This project is targeting Android, iOS, Desktop (fast UI development with Compose Hot Reload), built with
-the [Kotlin Toolchain](https://kotlin-toolchain.org/latest/).
+[Gradle](https://gradle.org/).
 
 - [/androidApp](./androidApp) contains the Android application.
 - [/desktopApp](./desktopApp) contains the desktop (JVM) application.
@@ -11,17 +11,14 @@ the [Kotlin Toolchain](https://kotlin-toolchain.org/latest/).
   sibling `src@<platform>` folders (for example `src@android`) hold code compiled only for the platform named in the
   folder.
 
-The `kotlin` (macOS/Linux) and `kotlin.bat` (Windows) scripts in the project root are self-bootstrapping wrappers for
-the Kotlin Toolchain: they download the pinned toolchain version on first use, so no separate installation is required.
-Build the whole project with `./kotlin build`.
+The `gradlew` (macOS/Linux) and `gradlew.bat` (Windows) wrappers in the project root download the pinned Gradle
+version on first use. JDK 25 is required. Build the whole project with `./gradlew build`.
 
 ### Running
 
-Run each module from the command line:
-
-- Android app: `./kotlin run -m androidApp`
-- Desktop app: `./kotlin run -m desktopApp`
-- iOS app: `./kotlin run -m iosApp`
+- Android app: `./gradlew :androidApp:installDebug`
+- Desktop app: `./gradlew :desktopApp:run` (or `:desktopApp:hotRun` for Compose Hot Reload)
+- iOS app: open `iosApp/module.xcodeproj` in Xcode and run the `app` scheme
 
 ### Server connection
 
@@ -31,9 +28,9 @@ are persisted securely by the platform; appearance preferences remain local to t
 
 ### Testing
 
-Run the project's tests with `./kotlin test`, or `./kotlin test -m <module>` for a single module.
+Run the project's tests with `./gradlew allTests test`, or `./gradlew :shared:allTests` for the shared module.
 
 ---
 
 Learn more
-about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html), [Kotlin Toolchain](https://kotlin-toolchain.org/latest/), [Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/), [Kotlin/Wasm](https://kotl.in/wasm/), [Ktor](https://ktor.io/).
+about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html), [Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/), [Kotlin/Wasm](https://kotl.in/wasm/), [Ktor](https://ktor.io/).

@@ -56,7 +56,7 @@ The contract is [`openapi.json`](../../openapi.json). The shared network impleme
 ./gradlew :desktopApp:hotReloadMain
 ```
 
-`hotRun` starts the desktop app with Compose Hot Reload. `hotReloadMain` applies changes to a running app when the hot reload process is active. Use the Gradle tasks exposed by the current project; do not assume the older Kotlin Toolchain commands are still the active build path.
+`hotRun` starts the desktop app with Compose Hot Reload. `hotReloadMain` applies changes to a running app when the hot reload process is active.
 
 ## Change checklist
 
