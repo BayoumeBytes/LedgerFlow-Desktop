@@ -16,10 +16,13 @@ class CustomerDetailPresenter(private val repository: CustomerRepository, privat
     private val mutableState = MutableStateFlow(CustomerDetailState())
     val state = mutableState.asStateFlow()
     private var request: Job? = null
+    private var invoiceRequest: Job? = null
+    private var showVoided = false
 
     fun load(id: String) {
         request?.cancel()
-        mutableState.value = CustomerDetailState()
+        mutableState.value = CustomerDetailState(showVoided = showVoided)
+        loadInvoices(id)
         request = scope.launch {
             launch {
                 val result = fetch("Could not load customer details.") { repository.getCustomerById(id) }
@@ -30,13 +33,25 @@ class CustomerDetailPresenter(private val repository: CustomerRepository, privat
                 mutableState.update { it.copy(balance = result) }
             }
             launch {
-                val result = fetch("Could not load customer invoices.") { repository.getInvoices(id) }
-                mutableState.update { it.copy(invoices = result) }
-            }
-            launch {
                 val result = fetch("Could not load customer payments.") { repository.getPayments(id) }
                 mutableState.update { it.copy(payments = result) }
             }
+        }
+    }
+
+    fun setShowVoided(id: String, value: Boolean) {
+        if (value == showVoided) return
+        showVoided = value
+        mutableState.update { it.copy(showVoided = value, invoices = CustomerDetailSection()) }
+        loadInvoices(id)
+    }
+
+    private fun loadInvoices(id: String) {
+        invoiceRequest?.cancel()
+        val includeVoided = showVoided
+        invoiceRequest = scope.launch {
+            val result = fetch("Could not load customer invoices.") { repository.getInvoices(id, includeVoided) }
+            mutableState.update { it.copy(invoices = result) }
         }
     }
 
@@ -70,5 +85,5 @@ class CustomerDetailPresenter(private val repository: CustomerRepository, privat
         }
     }
 
-    fun cancel() { request?.cancel() }
+    fun cancel() { request?.cancel(); invoiceRequest?.cancel() }
 }

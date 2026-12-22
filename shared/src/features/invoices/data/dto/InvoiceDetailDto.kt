@@ -30,7 +30,14 @@ data class InvoiceDetailDto(
     val updatedAt: String? = null,
     /** Server must compute this from historical stock deductions, settlements and corrections. */
     val canVoid: Boolean? = null,
+    /** The voided invoice this one corrects. */
+    val revisionOf: InvoiceRefDto? = null,
+    /** The revision that replaced this voided invoice. */
+    val replacedBy: InvoiceRefDto? = null,
 )
+
+@Serializable
+data class InvoiceRefDto(val id: String, val invoiceNumber: String? = null)
 
 @Serializable
 data class InvoiceDatesDto(

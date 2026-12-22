@@ -53,6 +53,14 @@ class CustomerStatementPresenter(
             load(current.from, current.to, current.page + 1, current.cutoff)
     }
 
+    /** Pages and balances belong to one includeVoided value, so changing it starts again at page 1. */
+    fun setIncludeVoided(value: Boolean) {
+        val current = mutableState.value
+        if (current.includeVoided == value) return
+        mutableState.value = current.copy(includeVoided = value, page = 1, cutoff = null)
+        if (customerId != null) load(current.from, current.to, 1, null)
+    }
+
     fun selectCustomer(id: String) {
         customerId = id
         val current = mutableState.value
@@ -68,13 +76,14 @@ class CustomerStatementPresenter(
     private fun load(from: String, to: String, page: Int, cutoff: String?) {
         val targetId = customerId ?: return
         request?.cancel()
-        mutableState.value = CustomerStatementState(from, to, page, cutoff, customerId = targetId)
+        val includeVoided = mutableState.value.includeVoided
+        mutableState.value = CustomerStatementState(from, to, page, cutoff, customerId = targetId, includeVoided = includeVoided)
         request = scope.launch {
             try {
-                val report = repository.getStatement(targetId, from, to, page, cutoff)
+                val report = repository.getStatement(targetId, from, to, page, cutoff, includeVoided)
                 ensureActive()
                 if (customerId != targetId) return@launch
-                mutableState.value = CustomerStatementState(from, to, page, report.cutoff, loading = false, report = report, customerId = targetId)
+                mutableState.value = CustomerStatementState(from, to, page, report.cutoff, loading = false, report = report, customerId = targetId, includeVoided = includeVoided)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

@@ -45,12 +45,13 @@ fun StatementsScreen(viewModel: StatementsViewModel) {
         viewModel.customerPicker::loadMore, viewModel.customerPicker::retry,
         viewModel.statement::applyRange, viewModel.statement::previousPage,
         viewModel.statement::nextPage, viewModel.statement::retry,
+        setIncludeVoided = viewModel.statement::setIncludeVoided,
         printStatement = {
             if (!printing && statement.customerId != null) scope.launch {
                 printing = true
                 printError = null
                 try {
-                    previewPdf = buildCustomerStatementPdf(repository, statement.customerId!!, statement.from, statement.to, isArabic)
+                    previewPdf = buildCustomerStatementPdf(repository, statement.customerId!!, statement.from, statement.to, isArabic, statement.includeVoided)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -72,6 +73,7 @@ private fun StatementsContent(
     moreCustomers: () -> Unit, retryCustomers: () -> Unit,
     applyRange: (String, String) -> Unit, previous: () -> Unit, next: () -> Unit, retry: () -> Unit,
     printStatement: () -> Unit, printing: Boolean, printError: String?,
+    setIncludeVoided: (Boolean) -> Unit,
 ) {
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -79,7 +81,7 @@ private fun StatementsContent(
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         item { Heading("Statements", "Account statement · كشف حساب") }
-        item { Panel(Modifier.fillMaxWidth()) { StatementDateFilters(state, applyRange) } }
+        item { Panel(Modifier.fillMaxWidth()) { StatementDateFilters(state, applyRange, setIncludeVoided) } }
         item {
             CustomerSelector(
                 state = picker, onOpen = openCustomers, onSearch = searchCustomers,

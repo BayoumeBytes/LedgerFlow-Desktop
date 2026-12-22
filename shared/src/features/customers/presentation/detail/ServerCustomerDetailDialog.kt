@@ -31,6 +31,7 @@ fun ServerCustomerDetailDialog(
     onCustomerUpdated: () -> Unit = {},
     onPaymentSaved: () -> Unit = {},
     onArchiveChanged: (archived: Boolean) -> Unit = {},
+    onInvoiceRevised: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val presenter = remember(customerId, scope) {
@@ -74,6 +75,7 @@ fun ServerCustomerDetailDialog(
             invoiceId = selectedInvoiceId!!,
             close = { selectedInvoiceId = null; mode = CustomerDialogMode.Details },
             onPaymentSaved = { presenter.load(customerId); onPaymentSaved() },
+            onRevised = { presenter.load(customerId); onInvoiceRevised() },
         )
         mode == CustomerDialogMode.PaymentDetail && selectedPaymentId != null -> ServerPaymentDetailDialog(
             paymentId = selectedPaymentId!!,
@@ -89,6 +91,7 @@ fun ServerCustomerDetailDialog(
             openInvoice = { selectedInvoiceId = it; mode = CustomerDialogMode.Invoice },
             openPayment = { selectedPaymentId = it; mode = CustomerDialogMode.PaymentDetail },
             setArchived = { archive -> presenter.setArchived(customerId, archive, onArchiveChanged) },
+            setShowVoided = { presenter.setShowVoided(customerId, it) },
         )
     }
 }
@@ -107,6 +110,7 @@ private fun CustomerDetailDialog(
     state: CustomerDetailState, retry: () -> Unit, viewStatement: () -> Unit,
     editCustomer: () -> Unit, addBalance: () -> Unit, paymentRecorded: Boolean, recordPayment: () -> Unit, close: () -> Unit,
     openInvoice: (String) -> Unit, openPayment: (String) -> Unit, setArchived: (Boolean) -> Unit,
+    setShowVoided: (Boolean) -> Unit,
 ) {
     var confirmingArchive by remember { mutableStateOf(false) }
     FormDialog("Customer", close) {
@@ -172,6 +176,11 @@ private fun CustomerDetailDialog(
             onDismiss = { confirmingArchive = false },
         )
         SectionLabel("Related invoices")
+        FilterChip(
+            selected = state.showVoided,
+            onClick = { setShowVoided(!state.showVoided) },
+            label = { Text(L("Show voided")) },
+        )
         DetailSection(state.invoices, retry) { page ->
             DataTable(
                 listOf("Invoice", "Date", "Total", "Lifecycle"),

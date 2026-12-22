@@ -365,8 +365,9 @@ suspend fun buildCustomerStatementPdf(
     from: String,
     to: String,
     isArabic: Boolean = false,
+    includeVoided: Boolean = false,
 ): GeneratedPdf {
-    val first = repository.getStatement(customerId, from, to, page = 1)
+    val first = repository.getStatement(customerId, from, to, page = 1, includeVoided = includeVoided)
     val cutoff = first.cutoff
     val entries = first.entries.toMutableList()
     var page = 1
@@ -376,7 +377,7 @@ suspend fun buildCustomerStatementPdf(
         check(page < 100_000 && page < (pagination?.totalPages ?: 0)) { "Customer statement has too many pages." }
         check(!cutoff.isNullOrBlank()) { "The server did not return a statement cutoff for consistent pagination." }
         page++
-        val next = repository.getStatement(customerId, from, to, page, cutoff)
+        val next = repository.getStatement(customerId, from, to, page, cutoff, includeVoided)
         entries += next.entries
         pagination = next.pagination
     }
@@ -387,7 +388,7 @@ suspend fun buildCustomerStatementPdf(
     var invoicePage = 1
     while (true) {
         coroutineContext.ensureActive()
-        val result = repository.getCustomerInvoices(customerId, invoicePage)
+        val result = repository.getCustomerInvoices(customerId, invoicePage, includeVoided)
         invoices += result.data
         if (!result.pagination.hasNextPage) break
         check(invoicePage < 100_000 && invoicePage < result.pagination.totalPages) { "Customer has too many invoices to print." }
@@ -528,7 +529,11 @@ suspend fun buildCustomerStatementPdf(
                         val paid = ((invoice.netTotal.toDoubleOrNull() ?: 0.0) - (invoice.amountDue.toDoubleOrNull()
                             ?: 0.0)).coerceAtLeast(0.0)
                         row(background = if (index % 2 == 1) StatementStripe else PdfColor.fromRgb(0xFFFFFF)) {
-                            cell(invoice.invoiceNumber ?: "—") { fontSize = 8.sp; color = Ink }
+                            val voided = invoice.status == "VOIDED"
+                            val number = invoice.invoiceNumber ?: "—"
+                            cell(if (voided) "$number · ${label("VOIDED", "ملغاة", isArabic).printable()}" else number) {
+                                fontSize = 8.sp; color = Ink
+                            }
                             cell(invoice.issueDate?.takeLast(5) ?: "—") { fontSize = 8.sp; color = Ink }
                             cell(invoice.dueDate.takeLast(5)) { fontSize = 8.sp; color = Ink }
                             cell(
@@ -536,7 +541,7 @@ suspend fun buildCustomerStatementPdf(
                                 horizontalAlignment = endAlignment(isArabic)
                             ) { fontSize = 8.sp; color = Ink }
                             cell(
-                                "${paid.format2()} ${invoice.currency}",
+                                if (voided) "—" else "${paid.format2()} ${invoice.currency}",
                                 horizontalAlignment = endAlignment(isArabic)
                             ) { fontSize = 8.sp; color = Ink }
                             cell(

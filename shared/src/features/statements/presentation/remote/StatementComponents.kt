@@ -11,9 +11,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.ui.*
+import org.bayoumebytes.ledgerflow.features.statements.data.dto.StatementEntryDto
 
 @Composable
-internal fun StatementDateFilters(state: CustomerStatementState, applyRange: (String, String) -> Unit) {
+internal fun StatementDateFilters(
+    state: CustomerStatementState, applyRange: (String, String) -> Unit, setIncludeVoided: (Boolean) -> Unit,
+) {
     var from by rememberSaveable(state.from, state.to) { mutableStateOf(state.from) }
     var to by rememberSaveable(state.from, state.to) { mutableStateOf(state.to) }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -23,6 +26,11 @@ internal fun StatementDateFilters(state: CustomerStatementState, applyRange: (St
     val valid = validDateRange(from.trim(), to.trim())
     ErrorText(if (valid) null else "Enter a valid date range.")
     OutlinedButton({ applyRange(from.trim(), to.trim()) }, enabled = valid && !state.loading) { Text(L("Apply filters")) }
+    FilterChip(
+        selected = state.includeVoided,
+        onClick = { setIncludeVoided(!state.includeVoided) },
+        label = { Text(L("Show voided")) },
+    )
 }
 
 @Composable
@@ -49,13 +57,16 @@ internal fun CustomerStatementContent(
                 InfoRow("Opening balance", balanceOrZero(report.summary?.openingBalance, currency), true)
                 InfoRow("Total debits", moneyOrMissing(report.summary?.totalDebits, currency))
                 InfoRow("Total credits", moneyOrMissing(report.summary?.totalCredits, currency))
+                val voided = voidedSourceIds(report.entries)
                 DataTable(
                     listOf("Date", "Reference", "Type", "Debit", "Credit", "Running balance"),
                     report.entries.map { entry ->
                         listOf(
                             (entry.date ?: entry.effectiveAt?.substringBefore('T')).detailValue(),
                             (entry.reference?.takeIf { it.isNotBlank() } ?: entry.sourceId).detailValue(),
-                            L(statementEntryTypeLabel(entry.type, entry.reference)), moneyOrMissing(entry.debit, currency),
+                            if (entry.isVoidPosting()) L("Invoice voided")
+                                else if (entry.sourceId in voided) L(statementEntryTypeLabel(entry.type, entry.reference)) + " · " + L("VOIDED")
+                                else L(statementEntryTypeLabel(entry.type, entry.reference)), moneyOrMissing(entry.debit, currency),
                             moneyOrMissing(entry.credit, currency), balanceOrZero(entry.balance, currency),
                         )
                     }, null,
@@ -72,6 +83,12 @@ internal fun CustomerStatementContent(
         }
     }
 }
+
+private fun StatementEntryDto.isVoidPosting() = sourceType == "INVOICE_VOID" || type == "INVOICE_VOID"
+
+/** Invoices whose void posting is on the same page. The server returns no voided flag on the invoice entry itself. */
+private fun voidedSourceIds(entries: List<StatementEntryDto>): Set<String> =
+    entries.filter { it.isVoidPosting() }.mapNotNull { it.sourceId }.toSet()
 
 internal fun statementEntryTypeLabel(type: String?, reference: String?): String = when {
     type == "PAYMENT" && reference == "Advance payment" -> "Advance payment"

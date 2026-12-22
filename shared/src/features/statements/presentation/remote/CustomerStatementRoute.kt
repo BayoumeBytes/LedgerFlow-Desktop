@@ -50,7 +50,7 @@ fun CustomerStatementRoute(customerId: String, close: () -> Unit) {
                         printing = true
                         printError = null
                         try {
-                            previewPdf = buildCustomerStatementPdf(repository, customerId, state.from, state.to, isArabic)
+                            previewPdf = buildCustomerStatementPdf(repository, customerId, state.from, state.to, isArabic, state.includeVoided)
                         } catch (e: CancellationException) {
                             throw e
                         } catch (_: Exception) {
@@ -65,7 +65,7 @@ fun CustomerStatementRoute(customerId: String, close: () -> Unit) {
             if (printing) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
         }
         printError?.let { ErrorText(it) }
-        StatementDateFilters(state, presenter::applyRange)
+        StatementDateFilters(state, presenter::applyRange, presenter::setIncludeVoided)
         CustomerStatementContent(state, presenter::previousPage, presenter::nextPage, presenter::retry)
     }
 }

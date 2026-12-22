@@ -11,4 +11,5 @@ data class CustomerStatementState(
     val report: CustomerStatementDto? = null,
     val error: String? = null,
     val customerId: String? = null,
+    val includeVoided: Boolean = false,
 )

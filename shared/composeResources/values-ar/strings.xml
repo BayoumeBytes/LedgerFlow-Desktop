@@ -755,4 +755,27 @@
     <string name="new_item_unit_long">يجب ألا تتجاوز الوحدة 255 حرفاً.</string>
     <string name="new_item_price_lbp">أدخل سعر كل عنصر جديد كرقم صحيح بالليرة اللبنانية.</string>
     <string name="new_item_price_usd">أدخل سعر كل عنصر جديد بخانتين عشريتين كحد أقصى، مثل 12.50.</string>
+    <string name="revise">تعديل الفاتورة</string>
+    <string name="revise_title">تعديل الفاتورة</string>
+    <string name="revise_save">حفظ التعديل</string>
+    <string name="revise_confirm">ستُلغى الفاتورة الحالية وتحل محلها نسخة مصححة بالرقم نفسه مع اللاحقة -R.</string>
+    <string name="revise_reason">سبب التعديل</string>
+    <string name="revise_done">تم تعديل الفاتورة.</string>
+    <string name="revise_replaces">تحل محل</string>
+    <string name="revise_replaced_by">ملغاة، حلت محلها</string>
+    <string name="revise_open">فتح الفاتورة</string>
+    <string name="revise_show_voided">إظهار الملغاة</string>
+    <string name="revise_void_entry">إلغاء فاتورة</string>
+    <string name="revise_discount_amount">مبلغ الخصم</string>
+    <string name="revise_lines">يجب أن تحتوي الفاتورة على ما بين 1 و100 بند.</string>
+    <string name="revise_quantity">أدخل كمية صحيحة في كل بند.</string>
+    <string name="revise_price">أدخل سعر الوحدة في كل بند.</string>
+    <string name="revise_new_item">أدخل اسماً وسعراً صحيحاً لكل عنصر جديد.</string>
+    <string name="revise_decimals">أدخل الخصم والضريبة كأرقام عشرية.</string>
+    <string name="revise_due">أدخل تاريخ استحقاق في تاريخ الإصدار أو بعده.</string>
+    <string name="revise_failed">تعذر تعديل الفاتورة.</string>
+    <string name="revise_unconfirmed">لم يتأكد التعديل. أعد المحاولة بالقيم نفسها أو أعد تحميل الفاتورة.</string>
+    <string name="revise_conflict">تغيرت هذه الفاتورة ولا يمكن تعديلها بصيغتها المعروضة. راجعها وحاول مجدداً.</string>
+    <string name="revise_price_hint">صحح سعر العنصر الجديد ثم احفظ التعديل مجدداً.</string>
+    <string name="revise_voided">ملغاة</string>
 </resources>

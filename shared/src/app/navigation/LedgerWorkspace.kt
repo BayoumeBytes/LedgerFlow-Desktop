@@ -580,6 +580,7 @@ fun LedgerWorkspace(
                         notify("Invoice issued.")
                     },
                     onCreditChanged = { paymentsChanged(); inventoryChanged() },
+                    onRevised = { paymentsChanged(); inventoryChanged(); notify("Invoice revised.") },
                     onPaymentSaved = { paymentsChanged(); notify("Payment recorded.") },
                     onVoided = {
                         refreshAfterInvoice(false)
@@ -602,6 +603,7 @@ fun LedgerWorkspace(
                         notify(if (archived) "Customer archived." else "Customer restored.")
                     },
                     onPaymentSaved = { paymentsChanged(); notify("Payment recorded.") },
+                    onInvoiceRevised = { paymentsChanged(); inventoryChanged(); notify("Invoice revised.") },
                 )
             }
             selectedApiPaymentId?.let { paymentId ->

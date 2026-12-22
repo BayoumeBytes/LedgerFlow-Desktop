@@ -15,4 +15,6 @@ data class CustomerDetailState(
     /** An archive or restore request is in flight; its button stays disabled. */
     val archiveBusy: Boolean = false,
     val archiveError: String? = null,
+    /** Related invoices also list voided ones. */
+    val showVoided: Boolean = false,
 )

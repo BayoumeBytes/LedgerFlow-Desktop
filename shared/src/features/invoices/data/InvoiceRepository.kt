@@ -14,6 +14,7 @@ import io.ktor.http.contentType
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.http.HttpStatusCode
+import kotlinx.serialization.json.JsonObject
 
 class InvoiceRepository(private val client: HttpClient, private val baseUrl: String) {
 
@@ -37,6 +38,7 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
             ).forEach { (key, value) -> if (value.isNotBlank()) parameter(key, value.trim()) }
             if (query.overdue) parameter("overdue", true)
             if (query.includeArchived) parameter("includeArchived", true)
+            if (query.includeVoided) parameter("includeVoided", "true")
         }
 
         if (response.status == HttpStatusCode.Unauthorized) {
@@ -93,6 +95,17 @@ class InvoiceRepository(private val client: HttpClient, private val baseUrl: Str
         }
         response.requireApiSuccess("Could not void invoice: HTTP ${response.status.value}")
         return response.body<VoidInvoiceReceipt>()
+    }
+
+    /** Voids the invoice and issues a corrected copy; the receipt carries the new invoice id. */
+    suspend fun reviseInvoice(id: String, body: JsonObject, idempotencyKey: String): InvoiceMutationReceipt {
+        val response = client.post("${baseUrl.trimEnd('/')}/invoices/$id/revise") {
+            contentType(ContentType.Application.Json)
+            header("Idempotency-Key", idempotencyKey)
+            setBody(body)
+        }
+        response.requireApiSuccess("Could not revise invoice: HTTP ${response.status.value}")
+        return response.body<InvoiceMutationReceipt>()
     }
 
     // Detail fields are decoded independently from the paginated list contract.

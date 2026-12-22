@@ -61,10 +61,11 @@ class CustomerRepository(private val client: HttpClient, private val baseUrl: St
         return response.body<CustomerBalanceDto>()
     }
 
-    suspend fun getInvoices(id: String): InvoicePageDto {
+    suspend fun getInvoices(id: String, includeVoided: Boolean = false): InvoicePageDto {
         val response = client.get("${baseUrl.trimEnd('/')}/customers/$id/invoices") {
             parameter("page", 1)
             parameter("pageSize", 5)
+            if (includeVoided) parameter("includeVoided", "true")
         }
         response.requireApiSuccess("Could not load customer invoices: HTTP ${response.status.value}")
         return response.body<InvoicePageDto>()

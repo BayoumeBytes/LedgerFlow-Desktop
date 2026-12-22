@@ -28,9 +28,19 @@ import org.bayoumebytes.ledgerflow.features.payments.presentation.record.Payable
 import org.bayoumebytes.ledgerflow.features.payments.presentation.record.PaymentRecordDialog
 import org.bayoumebytes.ledgerflow.app.LocalArabic
 
+/** Opens [invoiceId] and follows revisions from there: a saved revision or a revision link replaces the shown invoice. */
+@Composable
+fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}, onIssued: () -> Unit = {}, onCreditChanged: () -> Unit = {}, onDraftChanged: (Boolean) -> Unit = {}, onPaymentSaved: () -> Unit = {}, onRevised: () -> Unit = {}) {
+    var shownId by remember(invoiceId) { mutableStateOf(invoiceId) }
+    // Each invoice gets its own presenters and state, so nothing from the previous one can be shown or submitted.
+    key(shownId) {
+        InvoiceDetailSession(shownId, close, onVoided, onIssued, onCreditChanged, onDraftChanged, onPaymentSaved, onRevised, openInvoice = { shownId = it })
+    }
+}
+
 /** Fetch the detail contract independently from the list summary. */
 @Composable
-fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: () -> Unit = {}, onIssued: () -> Unit = {}, onCreditChanged: () -> Unit = {}, onDraftChanged: (Boolean) -> Unit = {}, onPaymentSaved: () -> Unit = {}) {
+private fun InvoiceDetailSession(invoiceId: String, close: () -> Unit, onVoided: () -> Unit, onIssued: () -> Unit, onCreditChanged: () -> Unit, onDraftChanged: (Boolean) -> Unit, onPaymentSaved: () -> Unit, onRevised: () -> Unit, openInvoice: (String) -> Unit) {
     val scope = rememberCoroutineScope()
     val presenter = remember(invoiceId, scope) {
         InvoiceDetailPresenter(
@@ -54,6 +64,8 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
     var draftAction by remember(invoiceId) { mutableStateOf<String?>(null) }
     var creditOpen by remember(invoiceId) { mutableStateOf(false) }
     var paymentOpen by remember(invoiceId) { mutableStateOf(false) }
+    var reviseOpen by remember(invoiceId) { mutableStateOf(false) }
+    var reviseNotice by remember(invoiceId) { mutableStateOf<String?>(null) }
     var printLoading by remember(invoiceId) { mutableStateOf(false) }
     var printError by remember(invoiceId) { mutableStateOf<String?>(null) }
     var previewPdf by remember(invoiceId) { mutableStateOf<GeneratedPdf?>(null) }
@@ -93,12 +105,21 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
         )
         return
     }
+    if (reviseOpen && invoice != null) {
+        org.bayoumebytes.ledgerflow.features.invoices.presentation.edit.InvoiceRevisionDialog(
+            invoice, close = { reviseOpen = false },
+            onRevised = { newId -> onRevised(); openInvoice(newId) },
+            onConflict = { message -> reviseOpen = false; reviseNotice = message; presenter.load(invoiceId); history.load() },
+        )
+        return
+    }
     previewPdf?.let { document ->
         PdfPreviewDialog(document) { previewPdf = null }
         return
     }
     InvoiceDetailDialog(
-        recordPayment = { paymentOpen = true }.takeIf { payableInvoice != null && customerId != null },
+        recordPayment = { paymentOpen = true }.takeIf { payableInvoice != null && customerId != null && invoice.replacedBy == null },
+        revise = { reviseNotice = null; reviseOpen = true }, reviseNotice = reviseNotice, openInvoice = openInvoice,
         editDraft = { draftAction = "edit" }, deleteDraft = { draftAction = "delete" },
         beginIssue = presenter::beginIssue, cancelIssue = presenter::cancelIssue,
         confirmIssue = { presenter.confirmIssue { history.load(); onIssued() } }, createCredit = { creditOpen = true },
@@ -133,6 +154,7 @@ fun ServerInvoiceDetailDialog(invoiceId: String, close: () -> Unit, onVoided: ()
 @Composable
 private fun InvoiceDetailDialog(
     recordPayment: (() -> Unit)?,
+    revise: () -> Unit, reviseNotice: String?, openInvoice: (String) -> Unit,
     editDraft: () -> Unit, deleteDraft: () -> Unit,
     beginIssue: () -> Unit, cancelIssue: () -> Unit, confirmIssue: () -> Unit, createCredit: () -> Unit,
     retryBalanceApplication: () -> Unit,
@@ -144,6 +166,7 @@ private fun InvoiceDetailDialog(
     beginVoid: () -> Unit, changeReason: (String) -> Unit, cancelVoid: () -> Unit, confirmVoid: () -> Unit,
 ) {
     FormDialog("Invoice", close, dismissEnabled = !state.voidSubmitting && !state.issueSubmitting) {
+        ErrorText(reviseNotice)
         when {
             state.loading -> CircularProgressIndicator()
             state.error != null -> {
@@ -156,6 +179,16 @@ private fun InvoiceDetailDialog(
                     Badge(invoice.status ?: "—")
                     if (invoice.status == "ISSUED") Badge(invoicePaymentLabel(invoice.paymentStatus ?: "—"))
                     if (invoice.isOverdue) Badge("Overdue")
+                }
+                val replaced = invoice.replacedBy
+                replaced?.let { replacement ->
+                    Panel(Modifier.fillMaxWidth()) {
+                        Text(L("Voided, replaced by") + " " + replacement.invoiceNumber.detailValue(), color = MaterialTheme.colorScheme.error)
+                        TextButton({ openInvoice(replacement.id) }) { Text(L("Open invoice")) }
+                    }
+                }
+                invoice.revisionOf?.let { original ->
+                    TextButton({ openInvoice(original.id) }) { Text(L("Replaces") + " " + original.invoiceNumber.detailValue()) }
                 }
                 val document = invoice.toDocumentState()
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -188,28 +221,32 @@ private fun InvoiceDetailDialog(
                 InvoiceCreditNotesSection(creditNotes, showEmpty = document.credited != null,
                     select = selectCreditNote, retry = retryCreditNotes,
                     previous = previousCreditNotes, next = nextCreditNotes)
-                if (state.canIssue) {
-                    if (!state.issueConfirming) {
-                        Action("Edit server draft", editDraft, false)
-                        TextButton(deleteDraft, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Delete draft")) }
-                        Action("Issue invoice", beginIssue)
+                if (replaced == null) {
+                    if (state.canIssue) {
+                        if (!state.issueConfirming) {
+                            Action("Edit server draft", editDraft, false)
+                            TextButton(deleteDraft, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(L("Delete draft")) }
+                            Action("Issue invoice", beginIssue)
+                        }
+                        else Panel {
+                            Text(L("Issuing fixes the invoice and may deduct stock. Continue?"))
+                            if (state.issueSubmitting) LinearProgressIndicator()
+                            if (state.issueLocked && !state.issueSubmitting)
+                                Text(L("Submission is locked for safe retry. Retry with the same values."))
+                            Button(confirmIssue, enabled = !state.issueSubmitting) { Text(L("Confirm issue")) }
+                            TextButton(cancelIssue, enabled = !state.issueSubmitting && !state.issueLocked) { Text(L("Cancel")) }
+                        }
                     }
-                    else Panel {
-                        Text(L("Issuing fixes the invoice and may deduct stock. Continue?"))
-                        if (state.issueSubmitting) LinearProgressIndicator()
-                        if (state.issueLocked && !state.issueSubmitting)
-                            Text(L("Submission is locked for safe retry. Retry with the same values."))
-                        Button(confirmIssue, enabled = !state.issueSubmitting) { Text(L("Confirm issue")) }
-                        TextButton(cancelIssue, enabled = !state.issueSubmitting && !state.issueLocked) { Text(L("Cancel")) }
-                    }
+                    ErrorText(state.issueError)
+                    if (state.issuePriceConflict) Text(L(CATALOG_PRICE_HINT), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    if (state.balanceApplicationFailed) TextButton(retryBalanceApplication) { Text(L("Retry")) }
+                    if (state.issueBlocked) TextButton(retry) { Text(L("Reload invoice details")) }
+                    if (invoice.status == "ISSUED" && invoice.canVoid == true && !state.voidConfirming && !state.voided)
+                        Action("Revise", revise, false)
+                    if (invoice.status == "ISSUED" && !state.voidConfirming)
+                        Action("Create credit note", createCredit, false)
+                    InvoiceVoidActions(state, beginVoid, changeReason, cancelVoid, confirmVoid, retry)
                 }
-                ErrorText(state.issueError)
-                if (state.issuePriceConflict) Text(L(CATALOG_PRICE_HINT), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                if (state.balanceApplicationFailed) TextButton(retryBalanceApplication) { Text(L("Retry")) }
-                if (state.issueBlocked) TextButton(retry) { Text(L("Reload invoice details")) }
-                if (invoice.status == "ISSUED" && !state.voidConfirming)
-                    Action("Create credit note", createCredit, false)
-                InvoiceVoidActions(state, beginVoid, changeReason, cancelVoid, confirmVoid, retry)
             }
         }
     }

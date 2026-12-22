@@ -23,5 +23,5 @@ class StatementsViewModel(customers: CustomerRepository, statements: StatementRe
         statement.selectCustomer(customer.id)
     }
 
-    fun clear() { customerPicker.clear(); statement.clearCustomer() }
+    fun clear() { customerPicker.clear(); statement.clearCustomer(); statement.setIncludeVoided(false) }
 }

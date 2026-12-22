@@ -13,4 +13,6 @@ data class InvoiceListQuery(
     val overdue: Boolean = false,
     /** Also return archived invoices (sent as includeArchived=true). */
     val includeArchived: Boolean = false,
+    /** Also return voided invoices (sent as includeVoided=true). */
+    val includeVoided: Boolean = false,
 )
