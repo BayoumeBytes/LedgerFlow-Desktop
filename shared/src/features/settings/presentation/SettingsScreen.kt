@@ -142,7 +142,7 @@ fun SettingsScreen(
                         settings.updateInfo?.let { info ->
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                "Version ${info.version} available. You're on $currentVersion.",
+                                L("Version") + " ${info.version} " + L("is available.") + " " + L("You're on") + " $currentVersion.",
                                 fontSize = MaterialTheme.typography.bodySmall.fontSize,
                                 color = MaterialTheme.colorScheme.primary,
                             )

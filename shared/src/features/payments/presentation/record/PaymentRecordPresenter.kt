@@ -96,7 +96,8 @@ class PaymentRecordPresenter(
                 currency = form.currency,
                 amount = form.amount.trim(),
                 paymentMethod = form.method,
-                reference = form.reference.trim().takeIf { it.isNotEmpty() },
+                // Money left as customer credit is an advance; the canonical value is translated where it is shown.
+                reference = form.reference.trim().ifEmpty { ADVANCE_PAYMENT_REFERENCE.takeUnless { form.applyOpening } },
                 notes = form.notes.trim().takeIf { it.isNotEmpty() },
                 allocations = if (form.applyOpening) listOf(PaymentAllocationInput.toOpeningBalance(form.effectiveOpeningAmount.trim())) else emptyList(),
             )
@@ -151,6 +152,8 @@ class PaymentRecordPresenter(
         }
     }
 }
+
+internal const val ADVANCE_PAYMENT_REFERENCE = "Advance payment"
 
 /** Clear text for the failures of a customer payment; a lost response keeps the key so a retry can't duplicate. */
 internal fun customerPaymentError(e: Exception): String {

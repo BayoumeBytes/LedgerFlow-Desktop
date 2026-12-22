@@ -102,12 +102,12 @@ class PaymentRepository(private val client: HttpClient, private val baseUrl: Str
             if (dueUnits <= 0) break
             if (credit.status != "POSTED" || credit.currency != currency) continue
             val summarizedUnits = paymentUnits(credit.unallocatedAmount, currency, enforceReceiptMaximum = false)
-                ?: error("Could not read the available amount for payment ${credit.id}.")
+                ?: error("Could not read the available amount for payment: ${credit.id}")
             if (summarizedUnits <= 0) continue
             val payment = detail(credit.id)
             if (payment.status != "POSTED" || payment.currency != currency) continue
             val availableUnits = paymentUnits(payment.unallocatedAmount, currency, enforceReceiptMaximum = false)
-                ?: error("Could not read the available amount for payment ${payment.id}.")
+                ?: error("Could not read the available amount for payment: ${payment.id}")
             if (availableUnits <= 0) continue
             val appliedUnits = minOf(availableUnits, dueUnits)
             allocate(

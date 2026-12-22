@@ -72,7 +72,7 @@ private fun ReceiptPicker(state: RefundEditorState, enabled: Boolean, select: (S
         OutlinedButton({ expanded = true }, enabled = enabled, modifier = Modifier.fillMaxWidth()) { Text(L("Select a receipt with available credit")) }
         DropdownMenu(expanded && enabled, { expanded = false }, Modifier.heightIn(max = 340.dp)) {
             state.payments.forEach { payment -> key(payment.id) {
-                DropdownMenuItem(text = { Text((payment.reference ?: payment.id) + " · " + moneyOrMissing(payment.unallocatedAmount, payment.currency), style = RecordTextStyle) },
+                DropdownMenuItem(text = { Text(L(payment.reference ?: payment.id) + " · " + moneyOrMissing(payment.unallocatedAmount, payment.currency), style = RecordTextStyle) },
                     onClick = { expanded = false; select(payment.id) })
             } }
             if (state.loading) DropdownMenuItem(text = { Text(L("Loading")) }, onClick = {}, enabled = false)

@@ -153,7 +153,7 @@ private fun CustomerDetailDialog(
                     }
                     InfoRow("Opening balance", parts.joinToString(" · "))
                 }
-                InfoRow("Outstanding receivables · الذمم المستحقة", balance.displayUnpaidBalance(), true)
+                InfoRow("Outstanding receivables", balance.displayUnpaidBalance(), true)
             }
         }
         // Profile actions use the loaded server customer.

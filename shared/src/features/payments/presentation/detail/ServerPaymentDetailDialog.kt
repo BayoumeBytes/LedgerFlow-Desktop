@@ -51,7 +51,7 @@ fun ServerPaymentDetailDialog(paymentId: String, close: () -> Unit, onChanged: (
                 payment != null -> {
                     notice?.let { Text(L(it), color = MaterialTheme.colorScheme.primary) }
                     Badge(if (payment.status == "REVERSED") "Reversed" else "Recorded")
-                    Text(payment.reference ?: payment.id, style = MaterialTheme.typography.titleLarge.merge(LtrRecordTextStyle))
+                    Text(L(payment.reference ?: payment.id), style = MaterialTheme.typography.titleLarge.merge(LtrRecordTextStyle))
                     InfoRow(if (payment.status == "REVERSED") "Amount" else "Payment received", moneyOrMissing(payment.amount, payment.currency), true)
                     InfoRow("Customer", state.customer?.name.detailValue())
                     InfoRow("Date", payment.paidAt?.substringBefore('T').detailValue())

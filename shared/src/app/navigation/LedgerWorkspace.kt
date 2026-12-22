@@ -262,7 +262,7 @@ fun LedgerWorkspace(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    session.activeCompany?.companyName ?: "need to create company",
+                                    session.activeCompany?.companyName ?: L("need to create company"),
                                     style =
                                         MaterialTheme.typography.titleSmall.merge(RecordTextStyle),
                                     fontWeight = FontWeight.Medium,

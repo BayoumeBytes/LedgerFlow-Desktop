@@ -168,7 +168,7 @@ private fun RecentInvoices(
         when {
             state.loading -> CircularProgressIndicator()
             state.error != null -> {
-                Text(state.error)
+                Text(L(state.error))
                 TextButton(onClick = retry) { Text(L("Retry")) }
             }
             state.invoices.isEmpty() -> Text(L("No invoices yet."))

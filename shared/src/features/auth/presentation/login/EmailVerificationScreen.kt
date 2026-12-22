@@ -20,7 +20,7 @@ fun EmailVerificationScreen(
     var email by remember { mutableStateOf(initialEmail) }
     var code by remember { mutableStateOf("") }
     Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Heading("Verify your email", maskedEmail?.let { "Enter the six-digit code sent to $it." }
+        Heading("Verify your email", maskedEmail?.let { L("Enter the six-digit code sent to") + " $it." }
             ?: "Enter the email address for this account and the six-digit code.")
         OutlinedTextField(
             email,

@@ -584,8 +584,9 @@ suspend fun buildCustomerStatementPdf(
                         row(background = if (index % 2 == 1) StatementStripe else PdfColor.fromRgb(0xFFFFFF)) {
                             cell(payment.paidAt?.substringBefore('T') ?: "—") { fontSize = 8.sp; color = Ink }
                             cell(
-                                (payment.reference?.takeIf(String::isNotBlank) ?: payment.paymentMethod
-                                ?: label("Payment", "دفعة", isArabic)).printable()
+                                (payment.reference?.takeIf(String::isNotBlank)
+                                    ?.let { if (it == "Advance payment") label(it, "دفعة مقدمة", isArabic) else it }
+                                    ?: payment.paymentMethod ?: label("Payment", "دفعة", isArabic)).printable()
                             ) { fontSize = 8.sp; color = Ink }
                             cell(
                                 money(payment.amount, payment.currency),

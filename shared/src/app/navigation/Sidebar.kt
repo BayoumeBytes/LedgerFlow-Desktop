@@ -65,7 +65,7 @@ internal fun Sidebar(
         ) {
             Column(Modifier.padding(12.dp)) {
                 Text(
-                    session.activeCompany?.companyName ?: "need to create company",
+                    session.activeCompany?.companyName ?: L("need to create company"),
                     style = RecordTextStyle,
                     fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                     fontWeight = FontWeight.SemiBold,
