@@ -60,6 +60,41 @@ class InvoiceRevisionTest {
         assertEquals("Wrong quantity", body.text("reason"))
     }
 
+    private fun discounted(discount: String, isPercent: Boolean = false, currency: String = "USD", lines: List<JsonObject> = loaded) =
+        applyInvoiceDiscount(lines, discount, isPercent, currency)
+
+    @Test
+    fun anInvoicePercentReplacesEveryLineDiscount() {
+        val lines = assertNotNull(discounted("7.5", isPercent = true))
+        assertTrue(lines.all { it.text("discountPercent") == "7.5" && "fixedDiscountAmount" !in it })
+    }
+
+    @Test
+    fun anInvoiceAmountIsSharedExactlyBetweenTheLines() {
+        // Subtotals are 50, 10 and 6.
+        val lines = assertNotNull(discounted("10"))
+        assertEquals(listOf("7.57", "1.52", "0.91"), lines.map { it.text("fixedDiscountAmount") })
+        assertTrue(lines.none { "discountPercent" in it })
+    }
+
+    @Test
+    fun paddedDecimalsAndWholeLbpAmountsAreShared() {
+        val line = loaded[2].with("quantity" to "3.000000", "unitPrice" to "1000.0000")
+        val shares = assertNotNull(discounted("100", currency = "LBP", lines = listOf(line, line, line)))
+        assertEquals(listOf("33", "33", "34"), shares.map { it.text("fixedDiscountAmount") })
+    }
+
+    @Test
+    fun aZeroInvoiceDiscountRemovesAllAndABadOneIsRefused() {
+        for (isPercent in listOf(false, true)) {
+            val lines = assertNotNull(discounted("0", isPercent))
+            assertTrue(lines.none { "discountPercent" in it || "fixedDiscountAmount" in it })
+        }
+        assertNull(discounted("66.01"))
+        assertNull(discounted("101", isPercent = true))
+        assertNull(discounted("abc"))
+    }
+
     @Test
     fun reasonPriceAndDueDateAreValidated() {
         fun error(lines: List<JsonObject> = loaded, due: String = "2026-12-30", reason: String = "typo") =

@@ -1620,6 +1620,7 @@
     <string name="revise_show_voided">Show voided</string>
     <string name="revise_void_entry">Invoice voided</string>
     <string name="revise_discount_amount">Discount amount</string>
+    <string name="revise_discount_replaces">This replaces the discount on every line.</string>
     <string name="revise_lines">An invoice needs between 1 and 100 lines.</string>
     <string name="revise_quantity">Enter a valid quantity on every line.</string>
     <string name="revise_price">Enter a unit price on every line.</string>
@@ -1642,6 +1643,7 @@
     <string name="revise_show_voided_ar">إظهار الملغاة</string>
     <string name="revise_void_entry_ar">إلغاء فاتورة</string>
     <string name="revise_discount_amount_ar">مبلغ الخصم</string>
+    <string name="revise_discount_replaces_ar">يحل هذا محل الخصم في كل بند.</string>
     <string name="revise_lines_ar">يجب أن تحتوي الفاتورة على ما بين 1 و100 بند.</string>
     <string name="revise_quantity_ar">أدخل كمية صحيحة في كل بند.</string>
     <string name="revise_price_ar">أدخل سعر الوحدة في كل بند.</string>
