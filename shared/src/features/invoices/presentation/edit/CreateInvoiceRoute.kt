@@ -130,7 +130,14 @@ private fun CreateInvoiceForm(
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        InvoiceInput("Invoice discount · %", state.discountPercent, { update(state.copy(discountPercent = it)) }, !state.locked, Modifier.weight(1f))
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Switching clears the value so an amount is never silently read as a percentage.
+            OutlinedButton(
+                { update(state.copy(discountIsPercent = !state.discountIsPercent, discount = "0")) },
+                enabled = !state.locked,
+            ) { Text(if (state.discountIsPercent) "%" else state.currency) }
+            InvoiceInput("Discount", state.discount, { update(state.copy(discount = it)) }, !state.locked, Modifier.weight(1f))
+        }
         InvoiceInput("Invoice tax · %", state.taxPercent, { update(state.copy(taxPercent = it)) }, !state.locked, Modifier.weight(1f))
     }
     val totals = state.previewTotals

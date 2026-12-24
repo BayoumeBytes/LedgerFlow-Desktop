@@ -1,6 +1,8 @@
 package org.bayoumebytes.ledgerflow.features.payments.data.dto
 
 import kotlinx.serialization.Serializable
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentAmountText
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
 
 @Serializable
 data class PaymentAllocationInput(
@@ -37,10 +39,16 @@ data class InvoicePaymentTender(
 @Serializable
 data class RecordInvoicePaymentRequest(val tenders: List<InvoicePaymentTender>)
 
-internal fun InvoicePaymentTender.forInvoice(customerId: String, invoiceId: String) = CreatePaymentRequest(
-    customerId, currency, amount, paymentMethod, reference, notes,
-    allocations = listOf(PaymentAllocationInput(invoiceId, amount)),
-)
+/** [maxAllocation] is the invoice balance in the tender's currency; anything above it stays as customer credit. */
+internal fun InvoicePaymentTender.forInvoice(customerId: String, invoiceId: String, maxAllocation: String? = null): CreatePaymentRequest {
+    val limit = paymentUnits(maxAllocation, currency, enforceReceiptMaximum = false)
+    val paid = paymentUnits(amount, currency)
+    val allocated = if (limit != null && paid != null && paid > limit) paymentAmountText(limit, currency) else amount
+    return CreatePaymentRequest(
+        customerId, currency, amount, paymentMethod, reference, notes,
+        allocations = listOf(PaymentAllocationInput(invoiceId, allocated)),
+    )
+}
 
 @Serializable
 data class RecordInvoicePaymentResponse(val payments: List<PaymentDetailDto>)

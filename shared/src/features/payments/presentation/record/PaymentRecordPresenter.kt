@@ -131,7 +131,8 @@ class PaymentRecordPresenter(
         mutableState.update { it.copy(saving = true, locked = true, error = null) }
         scope.launch {
             try {
-                val result = payments.recordInvoicePayment(invoice.id, customer.id, request, key)
+                val maxAllocation = invoice.amountDue.takeIf { invoice.currency == form.currency }
+                val result = payments.recordInvoicePayment(invoice.id, customer.id, request, key, maxAllocation)
                 completed = true
                 mutableState.update { it.copy(saving = false) }
                 onSaved(result.payments)

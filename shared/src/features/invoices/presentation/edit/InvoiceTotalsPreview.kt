@@ -1,5 +1,7 @@
 package org.bayoumebytes.ledgerflow.features.invoices.presentation.edit
 
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentUnits
+
 /** Visual estimate only. Round each line's subtotal, discount and tax half up to a cent. */
 internal data class InvoiceTotalsPreview(
     val subtotal: Long = 0,
@@ -18,7 +20,8 @@ internal fun invoiceTotalsPreview(lines: List<ServerInvoiceLine>, currency: Stri
         val discountRate = scaledDecimal(line.discountPercent, 2) ?: return null
         val taxRate = scaledDecimal(line.taxPercent, 2) ?: return null
         val subtotal = roundedProduct(price, quantity, 1_000_000) ?: return null
-        val discount = roundedProduct(subtotal, discountRate, 10_000) ?: return null
+        val discount = line.fixedDiscountAmount?.let { scaledDecimal(it, 2)?.takeIf { fixed -> fixed <= subtotal } ?: return null }
+            ?: roundedProduct(subtotal, discountRate, 10_000) ?: return null
         val tax = roundedProduct(subtotal - discount, taxRate, 10_000) ?: return null
         val total = safeAdd(subtotal - discount, tax) ?: return null
         result = InvoiceTotalsPreview(
@@ -29,6 +32,32 @@ internal fun invoiceTotalsPreview(lines: List<ServerInvoiceLine>, currency: Stri
         )
     }
     return result
+}
+
+/**
+ * The API only takes a fixed discount per line, so one invoice amount is shared between the lines in proportion
+ * to their subtotals. The shares add up to the amount exactly and none exceeds its line.
+ * Null when the amount is not valid money, exceeds the subtotal, or a line cannot be priced yet.
+ */
+internal fun splitFixedDiscount(lines: List<ServerInvoiceLine>, amount: String, currency: String): List<ServerInvoiceLine>? {
+    val total = paymentUnits(amount, currency) ?: return null
+    if (total == 0L) return lines
+    // Preview amounts are in hundredths; LBP has no fraction.
+    val unitSize = if (currency == "LBP") 100L else 1L
+    val subtotals = lines.map { (invoiceTotalsPreview(listOf(it), currency) ?: return null).subtotal / unitSize }
+    val sum = subtotals.fold(0L) { acc, value -> safeAdd(acc, value) ?: return null }
+    if (total > sum || sum > Long.MAX_VALUE / total) return null
+    var covered = 0L
+    var allocated = 0L
+    return lines.zip(subtotals) { line, subtotal ->
+        covered += subtotal
+        val share = total * covered / sum - allocated
+        allocated += share
+        if (share == 0L) line else line.copy(
+            fixedDiscountAmount = if (currency == "LBP") share.toString()
+            else "${share / 100}.${(share % 100).toString().padStart(2, '0')}",
+        )
+    }
 }
 
 private fun scaledDecimal(value: String, scale: Int): Long? {

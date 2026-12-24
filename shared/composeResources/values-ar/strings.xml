@@ -848,6 +848,7 @@
     <string name="i18n_68_ar">تم ترحيل الفاتورة، لكن تعذر تطبيق رصيد العميل</string>
     <string name="i18n_69_ar">ضريبة الفاتورة · %</string>
     <string name="i18n_70_ar">تحقق من نسبتي الخصم والضريبة للفاتورة.</string>
+    <string name="invoice_discount_amount_invalid">أدخل مبلغ خصم لا يتجاوز المجموع الفرعي.</string>
     <string name="i18n_71_ar">لم يتأكد تحديث المسودة. حدّث الفاتورة وراجع حالتها قبل المحاولة مرة أخرى.</string>
     <string name="i18n_72_ar">تعذر تطبيق الدفعة.</string>
     <string name="i18n_73_ar">تعذرت قراءة الشعار المحدد</string>

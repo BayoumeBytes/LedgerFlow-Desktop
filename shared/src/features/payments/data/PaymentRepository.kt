@@ -36,11 +36,13 @@ class PaymentRepository(private val client: HttpClient, private val baseUrl: Str
     }
 
     suspend fun recordInvoicePayment(
-        invoiceId: String, customerId: String, request: RecordInvoicePaymentRequest, key: String,
+        invoiceId: String, customerId: String, request: RecordInvoicePaymentRequest, key: String, maxAllocation: String? = null,
     ): RecordInvoicePaymentResponse {
         val tender = request.tenders.singleOrNull()
-        if (tender != null) {
-            val receipt = create(tender.forInvoice(customerId, invoiceId), key)
+        // The receipt route needs the allocation up front, so it only serves a tender in the invoice's currency.
+        // The invoice route converts and handles any excess itself.
+        if (tender != null && maxAllocation != null) {
+            val receipt = create(tender.forInvoice(customerId, invoiceId, maxAllocation), key)
             return RecordInvoicePaymentResponse(listOf(receipt))
         }
         val response = client.post("$root/invoices/${invoiceId.encodeURLPathPart()}/payments") {

@@ -135,6 +135,10 @@ fun PaymentRecordDialog(
             TenderAmount(state.currency, state.amount, state.amountError, !state.locked) { value ->
                 presenter.update { it.copy(amount = value) }
             }
+            state.excessAmount?.let {
+                Text(L("Amount above the invoice balance") + ": " + it.display(state.currency), color = Muted)
+                Text(L("The extra pays the customer's other unpaid invoices first; the rest stays as customer credit."), color = Muted)
+            }
             val secondAmount = state.secondAmount
             if (secondAmount != null) {
                 TenderAmount(state.secondCurrency, secondAmount, state.secondAmountError, !state.locked) { value ->

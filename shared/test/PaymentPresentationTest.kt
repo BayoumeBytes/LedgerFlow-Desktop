@@ -24,12 +24,14 @@ class PaymentPresentationTest {
     }
 
     @Test
-    fun requiresOneInvoiceAndCapsPaymentAtItsRemainingBalance() {
+    fun requiresOneInvoiceAndAllowsASingleTenderAboveItsBalance() {
         val form = PaymentRecordState(amount = "50.00", invoice = invoice())
         assertNull(form.validationError())
         assertNotNull(form.copy(invoice = null).validationError())
-        assertNotNull(form.copy(invoice = invoice(due = "49.99")).validationError())
-        assertNull(form.copy(invoice = invoice(due = "50.00")).validationError())
+        assertNull(form.copy(invoice = invoice(due = "49.99")).validationError())
+        assertEquals("0.01", form.copy(invoice = invoice(due = "49.99")).excessAmount)
+        assertNull(form.copy(invoice = invoice(due = "50.00")).excessAmount)
+        assertNull(form.copy(invoice = invoice(due = "49.99"), secondAmount = "1000").validationError())
     }
 
     @Test
@@ -50,7 +52,7 @@ class PaymentPresentationTest {
         assertEquals(3000000L, paymentUnits("3000000", "LBP"))
         assertNull(paymentUnits("3000000.50", "LBP"))
         assertNull(paymentUnits("99999999999999999999999", "USD"))
-        assertNotNull(PaymentRecordState(amount = "500.01", invoice = invoice("500", "LBP")).validationError())
+        assertNotNull(PaymentRecordState(amount = "500.5", invoice = invoice("500", "LBP")).validationError())
         assertNull(PaymentRecordState(amount = "500", invoice = invoice("500.00", "LBP")).validationError())
     }
 
@@ -64,7 +66,7 @@ class PaymentPresentationTest {
         assertEquals(listOf("USD", "LBP"), tenders.map { it.getValue("currency").jsonPrimitive.content })
         assertEquals(listOf("40.00", "5376000"), tenders.map { it.getValue("amount").jsonPrimitive.content })
         assertNotNull(form.copy(secondAmount = "5376000.01").validationError())
-        assertNotNull(form.copy(tenderCurrency = "LBP", amount = "5376000", secondAmount = "100.01").validationError())
+        assertNull(form.copy(tenderCurrency = "LBP", amount = "5376000", secondAmount = "100.01").validationError())
         assertEquals("LBP", form.copy(tenderCurrency = "LBP", amount = "5376000", secondAmount = null)
             .toRequest().tenders.single().currency)
     }
@@ -78,6 +80,15 @@ class PaymentPresentationTest {
         assertEquals("test", request.reference)
         assertEquals("test", request.notes)
         assertEquals(listOf(PaymentAllocationInput("invoice-1", "9000000")), request.allocations)
+    }
+
+    @Test
+    fun overpaymentAllocatesOnlyTheInvoiceBalance() {
+        val tender = InvoicePaymentTender("USD", "75.00", "CASH")
+        val request = tender.forInvoice("customer-1", "invoice-1", "61.00")
+        assertEquals("75.00", request.amount)
+        assertEquals("61.00", request.allocations.single().paymentAmount)
+        assertEquals("75.00", tender.forInvoice("customer-1", "invoice-1", "80.00").allocations.single().paymentAmount)
     }
 
     @Test

@@ -1209,10 +1209,12 @@
     <string name="registration_d226cf0707">Could not complete setup. Check your connection and try again.</string>
     <string name="registration_d226cf0707_ar">تعذر إكمال الإعداد. تحقق من اتصالك وحاول مجددًا.</string>
     <string name="payments_page_total">Payments received on this page</string>
-    <string name="payment_exceeds_invoice_balance">Payment cannot exceed the remaining invoice balance.</string>
+    <string name="payment_above_invoice_balance">Amount above the invoice balance</string>
+    <string name="payment_excess_applied">The extra pays the customer's other unpaid invoices first; the rest stays as customer credit.</string>
     <string name="page_refresh">Refresh</string>
     <string name="payments_page_total_ar">المدفوعات المستلمة في هذه الصفحة</string>
-    <string name="payment_exceeds_invoice_balance_ar">لا يمكن أن يتجاوز مبلغ الدفعة الرصيد المتبقي للفاتورة.</string>
+    <string name="payment_above_invoice_balance_ar">المبلغ الزائد عن رصيد الفاتورة</string>
+    <string name="payment_excess_applied_ar">يُسدَّد المبلغ الزائد من فواتير العميل الأخرى غير المدفوعة أولاً، ويبقى الباقي رصيداً دائناً للعميل.</string>
     <string name="page_refresh_ar">تحديث</string>
     <string name="invoice_payment_history">Payment history</string>
     <string name="invoice_payment_history_ar">سجل المدفوعات</string>
@@ -1791,6 +1793,8 @@
     <string name="i18n_69_ar">ضريبة الفاتورة · %</string>
     <string name="i18n_70">Check the invoice discount and tax percentages.</string>
     <string name="i18n_70_ar">تحقق من نسبتي الخصم والضريبة للفاتورة.</string>
+    <string name="invoice_discount_amount_invalid">Enter a discount amount no greater than the subtotal.</string>
+    <string name="invoice_discount_amount_invalid_ar">أدخل مبلغ خصم لا يتجاوز المجموع الفرعي.</string>
     <string name="i18n_71">Draft update was not confirmed. Refresh the invoice and review its status before trying again.</string>
     <string name="i18n_71_ar">لم يتأكد تحديث المسودة. حدّث الفاتورة وراجع حالتها قبل المحاولة مرة أخرى.</string>
     <string name="i18n_72">Could not apply payment.</string>

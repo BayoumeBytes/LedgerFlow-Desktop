@@ -3,6 +3,7 @@ package org.bayoumebytes.ledgerflow.features.payments.presentation.record
 import org.bayoumebytes.ledgerflow.features.customers.data.dto.OpeningBalanceDto
 import org.bayoumebytes.ledgerflow.features.payments.presentation.defaultOpeningAllocation
 import org.bayoumebytes.ledgerflow.features.payments.presentation.openingAllocationError
+import org.bayoumebytes.ledgerflow.features.payments.presentation.paymentAmountText
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceDetailDto
 import org.bayoumebytes.ledgerflow.features.invoices.data.dto.InvoiceListItemDto
 import org.bayoumebytes.ledgerflow.features.payments.data.dto.InvoicePaymentTender
@@ -46,15 +47,19 @@ data class PaymentRecordState(
         else openingAllocationError(effectiveOpeningAmount, currency, paymentUnits(amount, currency), opening)
     val secondAmountError: String? get() = secondAmount?.let { validateAmount(it, secondCurrency) }
 
+    /** The part of a single tender above the invoice balance; only known when both share a currency. */
+    val excessAmount: String? get() {
+        val selected = invoice?.takeIf { it.currency == currency && secondAmount == null } ?: return null
+        val due = paymentUnits(selected.amountDue, currency, enforceReceiptMaximum = false) ?: return null
+        val paid = paymentUnits(amount, currency) ?: return null
+        return if (paid > due) paymentAmountText(paid - due, currency) else null
+    }
+
+    // An amount above the invoice balance is allowed; the server applies the excess elsewhere or keeps it as credit.
     private fun validateAmount(value: String, currency: String): String? {
         val units = paymentUnits(value, currency)
         if (units == null || units <= 0) return "Enter a positive payment amount in the selected currency."
-        val selected = invoice ?: return if (unallocatedOnly) null else "Select an invoice."
-        if (selected.currency == currency) {
-            val due = paymentUnits(selected.amountDue, currency, enforceReceiptMaximum = false)
-            if (due == null || units > due) return "Payment cannot exceed the remaining invoice balance."
-        }
-        return null
+        return if (invoice == null && !unallocatedOnly) "Select an invoice." else null
     }
 
     fun validationError(): String? {

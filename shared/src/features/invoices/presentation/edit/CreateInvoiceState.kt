@@ -15,6 +15,8 @@ data class ServerInvoiceLine(
     val quantity: String = "1",
     val discountPercent: String = "0",
     val taxPercent: String = "0",
+    /** This line's share of a fixed invoice discount, in the invoice currency. */
+    val fixedDiscountAmount: String? = null,
     val hasVariants: Boolean = false,
     val colorCode: String = "",
     val colorName: String = "",
@@ -50,11 +52,13 @@ data class ServerInvoiceLine(
         if (newItem) return CreateInvoiceItem(
             quantity = quantity.trim(), discountPercent = percent(discountPercent), taxPercent = percent(taxPercent),
             description = name.trim(), unit = unit.trim(), unitPrice = customPrice.trim(), createProduct = true,
+            fixedDiscountAmount = fixedDiscountAmount,
         )
         val code = colorCode.trim().takeIf { variantId == null && it.isNotEmpty() }
         return CreateInvoiceItem(
             productId, quantity.trim(), percent(discountPercent), percent(taxPercent),
             unitPrice = customPrice.trim().takeIf { it.isNotEmpty() },
+            fixedDiscountAmount = fixedDiscountAmount,
             variantId = variantId,
             colorCode = code,
             colorName = colorName.trim().takeIf { code != null && !savedColor && it.isNotEmpty() },
@@ -70,7 +74,9 @@ data class CreateInvoiceState(
     val issueDate: String = Clock.System.now().toString().substringBefore('T'),
     val dueDate: String = (Clock.System.now() + 30.days).toString().substringBefore('T'),
     val notes: String = "",
-    val discountPercent: String = "0",
+    /** A fixed amount in [currency], or a percentage when [discountIsPercent]. */
+    val discount: String = "0",
+    val discountIsPercent: Boolean = false,
     val taxPercent: String = "0",
     val lines: List<ServerInvoiceLine> = emptyList(),
     val saving: Boolean = false,
@@ -82,13 +88,22 @@ data class CreateInvoiceState(
     val priceConflict: Boolean = false,
 ) {
     internal fun requestItems(): List<CreateInvoiceItem> =
-        lines.map { it.copy(discountPercent = discountPercent, taxPercent = taxPercent).toRequest() }
+        checkNotNull(discountedLines()) { "Invalid invoice discount." }.map { it.toRequest() }
 
-    /** A new item is priced in the invoice currency, so it follows a currency change. */
     internal val previewTotals: InvoiceTotalsPreview?
-        get() = invoiceTotalsPreview(lines.map {
-            it.copy(discountPercent = discountPercent, taxPercent = taxPercent, currency = if (it.newItem) currency else it.currency)
-        }, currency)
+        get() = discountedLines()?.let { invoiceTotalsPreview(it, currency) }
+
+    /**
+     * The lines with the invoice discount and tax applied, or null when the fixed discount cannot be applied.
+     * A new item is priced in the invoice currency, so it follows a currency change.
+     */
+    private fun discountedLines(): List<ServerInvoiceLine>? {
+        val priced = lines.map {
+            it.copy(taxPercent = taxPercent, currency = if (it.newItem) currency else it.currency)
+        }
+        return if (discountIsPercent) priced.map { it.copy(discountPercent = discount) }
+        else splitFixedDiscount(priced, discount, currency)
+    }
 }
 
 /** Validate decimal text without floating-point conversion or financial calculations. */
@@ -107,7 +122,7 @@ internal fun CreateInvoiceState.validationError(customerSelected: Boolean): Stri
     lines.isEmpty() -> "Add at least one product."
     !validDateRange(issueDate, dueDate) -> "Enter a valid date range."
     notes.length > 2000 -> "Notes must be 2000 characters or fewer."
-        !validInvoicePercent(discountPercent) || !validInvoicePercent(taxPercent) -> "Check the invoice discount and tax percentages."
+    discountIsPercent && !validInvoicePercent(discount) || !validInvoicePercent(taxPercent) -> "Check the invoice discount and tax percentages."
     lines.any { it.customPrice.isNotBlank() && !it.customPrice.trim().matches(Regex("[0-9]{1,12}(\\.[0-9]{1,2})?")) } -> "Enter custom prices as decimals, e.g. 12.50."
     lines.any { it.newItem && it.name.isBlank() } -> "Enter a name for every new item."
     lines.any { it.newItem && it.name.trim().length > 255 } -> "Item names must be 255 characters or fewer."
@@ -119,6 +134,8 @@ internal fun CreateInvoiceState.validationError(customerSelected: Boolean): Stri
     lines.any { !it.newItem && it.currency != currency } -> "Products must use the invoice currency."
     lines.any { it.isColorLine && it.colorCode.trim().length > 64 } -> "Color code must be 64 characters or fewer."
     lines.any { it.isColorLine && !it.savedColor && it.hex.isNotBlank() && swatchArgb(it.hex.trim()) == null } -> "Enter the swatch as #RRGGBB."
+    !discountIsPercent && previewTotals == null && paymentUnits(discount, currency) != 0L ->
+        "Enter a discount amount no greater than the subtotal."
     else -> null
 }
 

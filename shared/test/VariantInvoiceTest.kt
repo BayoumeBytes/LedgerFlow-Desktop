@@ -32,7 +32,7 @@ class VariantInvoiceTest {
         assertEquals("lm 204", typed.colorCode)
         val preserved = state(colorLine.copy(variantId = "v1", colorCode = "LM", colorName = "Walnut")).requestItems().single()
         assertEquals(setOf("productId", "quantity", "variantId"), keys(preserved))
-        val discounted = state(colorLine.copy(colorCode = "LM")).copy(discountPercent = "5").requestItems().single()
+        val discounted = state(colorLine.copy(colorCode = "LM")).copy(discount = "5", discountIsPercent = true).requestItems().single()
         assertEquals("5", discounted.discountPercent)
         assertNull(discounted.taxPercent)
     }

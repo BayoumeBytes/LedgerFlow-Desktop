@@ -27,4 +27,20 @@ class InvoiceTotalsPreviewTest {
         assertNull(invoiceTotalsPreview(listOf(line.copy(unitPrice = "92233720368547758.07", quantity = "2")), "USD"))
         assertEquals(InvoiceTotalsPreview(), invoiceTotalsPreview(emptyList(), "USD"))
     }
+
+    @Test
+    fun fixedDiscountIsSharedBetweenLinesAndAddsUpExactly() {
+        val lines = listOf("a", "b", "c").map { ServerInvoiceLine(it, it, "10.00", "USD") }
+        val state = CreateInvoiceState(lines = lines, discount = "10")
+        assertEquals(listOf("3.33", "3.33", "3.34"), state.requestItems().map { it.fixedDiscountAmount })
+        assertEquals(InvoiceTotalsPreview(3000, 1000, 0, 2000), state.previewTotals)
+    }
+
+    @Test
+    fun fixedDiscountAboveSubtotalIsRefused() {
+        val line = ServerInvoiceLine("p", "Item", "10.00", "USD")
+        val state = CreateInvoiceState(issueDate = "2026-12-01", dueDate = "2026-12-31", lines = listOf(line), discount = "10.01")
+        assertNull(state.previewTotals)
+        assertEquals("Enter a discount amount no greater than the subtotal.", state.validationError(true))
+    }
 }
