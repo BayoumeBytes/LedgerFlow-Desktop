@@ -63,9 +63,13 @@ private data class EmailVerificationUiState(
     val error: String?,
 )
 
+/** Holds latest*.yml and the installers they name. */
+private const val UpdateFeedUrl =
+    "https://objectstorage.me-jeddah-1.oraclecloud.com/n/axwvadmz7zkg/b/bucket-20261215-2118/o/"
+
 @Composable
 @DevelopmentEntryPoint
-fun App() {
+fun App(onColorScheme: (ColorScheme) -> Unit = {}) {
 
     val authRepository = remember { AuthRepository(ApiClient.httpClient, ApiConfig.BASE_URL) }
     val registrationRepository =
@@ -142,10 +146,7 @@ fun App() {
     val settingsVm: SettingsViewModel = viewModel(key = "settings:${identityKey ?: "signed-out"}") {
         SettingsViewModel(
             SettingsRepository(ApiClient.httpClient, ApiConfig.BASE_URL),
-            createUpdateChecker(
-                "https://gist.githubusercontent.com/BayoumeBytes/603c5800da928771aedf79622c1264ff/raw/version.json",
-                AppVersion.NAME,
-            ),
+            createUpdateChecker(UpdateFeedUrl),
             AppVersion.NAME,
         )
     }
@@ -164,6 +165,8 @@ fun App() {
         boundIdentity = identityKey
     }
     LedgerTheme(appearance.theme, appearance.arabic) {
+        val colorScheme = MaterialTheme.colorScheme
+        SideEffect { onColorScheme(colorScheme) }
         CompositionLocalProvider(
             LocalArabic provides appearance.arabic,
             LocalLayoutDirection provides

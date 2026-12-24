@@ -133,8 +133,16 @@ fun SettingsScreen(
                         Action(
                             "Check for updates",
                             { settingsVm.checkForUpdates() },
-                            enabled = !settings.updateChecking
+                            enabled = !settings.updateChecking && settings.updatePercent == null
                         )
+                        settings.updatePercent?.let { percent ->
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                L("Downloading update…") + " $percent%",
+                                fontSize = MaterialTheme.typography.bodySmall.fontSize,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
                         settings.updateError?.let { error ->
                             Spacer(Modifier.height(8.dp))
                             ErrorText(error)
@@ -168,7 +176,7 @@ fun SettingsScreen(
                 updateInfo = settings.updateInfo,
                 currentVersion = currentVersion,
                 onDismiss = { showUpdateDialog = false; settingsVm.dismissUpdate() },
-                onDownload = { showUpdateDialog = false; settingsVm.openDownload() },
+                onDownload = { showUpdateDialog = false; settingsVm.installUpdate() },
             )
         }
     }

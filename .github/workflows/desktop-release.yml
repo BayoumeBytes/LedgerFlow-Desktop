@@ -1,0 +1,78 @@
+name: Package desktop apps
+
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            arch: amd64
+            tasks: >-
+              :desktopApp:packageReleaseAppImage
+              :desktopApp:packageReleaseDeb
+              :desktopApp:packageReleaseRpm
+          - os: windows-latest
+            arch: amd64
+            tasks: :desktopApp:packageReleaseNsis
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Enable Git long paths
+        if: runner.os == 'Windows'
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@v7
+
+      - uses: NucleusFramework/Nucleus/.github/actions/setup-nucleus@v3.0.9
+        with:
+          java-version: "25"
+
+      - name: Build installers
+        run: ./gradlew ${{ matrix.tasks }} --stacktrace
+
+      - uses: actions/upload-artifact@v7
+        with:
+          # generate-update-yml finds artifacts by this name pattern.
+          name: release-assets-${{ runner.os }}-${{ matrix.arch }}
+          path: |
+            desktopApp/build/compose/binaries/main-release/*/*.AppImage
+            desktopApp/build/compose/binaries/main-release/*/*.deb
+            desktopApp/build/compose/binaries/main-release/*/*.rpm
+            desktopApp/build/compose/binaries/main-release/*/*.exe
+            desktopApp/build/compose/binaries/main-release/*/*.blockmap
+          if-no-files-found: error
+
+  feed:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+          pattern: release-assets-*
+
+      - name: Read app version
+        id: version
+        run: echo "value=$(sed -n 's/^app\.version=//p' gradle.properties)" >> "$GITHUB_OUTPUT"
+
+      # Each Linux format writes its own latest-linux.yml, so build one that lists them all.
+      - uses: NucleusFramework/Nucleus/.github/actions/generate-update-yml@v3.0.9
+        with:
+          artifacts-path: artifacts
+          version: ${{ steps.version.outputs.value }}
+
+      - name: Collect update feed
+        run: |
+          mkdir feed
+          find artifacts -type f -exec cp {} feed/ \;
+
+      # Upload every file in this artifact to the object storage bucket.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: update-feed
+          path: feed/
+          if-no-files-found: error

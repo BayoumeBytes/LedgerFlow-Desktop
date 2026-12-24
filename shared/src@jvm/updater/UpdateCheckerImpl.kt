@@ -1,71 +1,46 @@
 package org.bayoumebytes.ledgerflow.features.settings.presentation
 
+import dev.nucleusframework.nativehttp.NativeHttpClient
+import dev.nucleusframework.updater.NucleusUpdater
+import dev.nucleusframework.updater.UpdateResult
+import dev.nucleusframework.updater.provider.GenericProvider
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.serialization.json.Json
 
 actual interface UpdateChecker {
     actual suspend fun checkForUpdates(): UpdateInfo?
-    actual fun openBrowser(url: String)
+    actual suspend fun installUpdate(onProgress: (percent: Int) -> Unit)
 }
 
-private val updateJson = Json { ignoreUnknownKeys = true }
-
-internal fun parseUpdateJson(json: String): UpdateInfo {
-    val info = updateJson.decodeFromString<UpdateInfo>(json)
-    return info.copy(releaseNotes = info.releaseNotes?.ifEmpty { null })
-}
-
-actual fun createUpdateChecker(checkUrl: String, currentVersion: String): UpdateChecker =
+actual fun createUpdateChecker(feedUrl: String): UpdateChecker =
     object : UpdateChecker {
-
-        override suspend fun checkForUpdates(): UpdateInfo? = withContext(Dispatchers.Default) {
-            println("=== UPDATE CHECK START ===")
-            println("URL: $checkUrl")
-            println("Current version: $currentVersion")
-            try {
-                val url = java.net.URL(checkUrl)
-                val json = url.openStream().bufferedReader().use { it.readText() }
-                println("Response body: $json")
-                val info = parseUpdateJson(json)
-                println("Parsed: version=${info.version}, downloadUrl=${info.downloadUrl}, releaseNotes=${info.releaseNotes}")
-                val newer = isNewer(info.version, currentVersion)
-                println("Is newer? $newer (${info.version} > $currentVersion)")
-                if (newer) info else null
-            } catch (e: Exception) {
-                println("=== UPDATE CHECK ERROR ===")
-                e.printStackTrace()
-                null
+        private val updater by lazy {
+            NucleusUpdater {
+                provider = GenericProvider(feedUrl)
+                httpClient = NativeHttpClient.create()
             }
         }
+        private var available: UpdateResult.Available? = null
 
-        override fun openBrowser(url: String) {
-            println("=== OPEN BROWSER ===")
-            println("URL: $url")
-            try {
-                val os = System.getProperty("os.name").lowercase()
-                val command = when {
-                    os.contains("win") -> arrayOf("rundll32", "url.dll,FileProtocolHandler", url)
-                    os.contains("mac") -> arrayOf("open", url)
-                    else -> arrayOf("xdg-open", url)
+        override suspend fun checkForUpdates(): UpdateInfo? = withContext(Dispatchers.IO) {
+            when (val result = updater.checkForUpdates()) {
+                is UpdateResult.Available -> {
+                    available = result
+                    UpdateInfo(result.info.version)
                 }
-                println("Executing: ${command.joinToString(" ")}")
-                Runtime.getRuntime().exec(command)
-            } catch (e: Exception) {
-                println("=== OPEN BROWSER ERROR ===")
-                e.printStackTrace()
+                is UpdateResult.Error -> throw result.exception
+                UpdateResult.NotAvailable -> null
             }
         }
 
-        private fun isNewer(latest: String, current: String): Boolean {
-            val latestParts = latest.split(".").map { it.toIntOrNull() ?: 0 }
-            val currentParts = current.split(".").map { it.toIntOrNull() ?: 0 }
-            val size = maxOf(latestParts.size, currentParts.size)
-            for (i in 0 until size) {
-                val l = latestParts.getOrElse(i) { 0 }
-                val c = currentParts.getOrElse(i) { 0 }
-                if (l != c) return l > c
+        override suspend fun installUpdate(onProgress: (percent: Int) -> Unit) = withContext(Dispatchers.IO) {
+            val update = checkNotNull(available) { "No update to install" }
+            var installer: File? = null
+            updater.downloadUpdate(update.info).collect { progress ->
+                onProgress(progress.percent.toInt())
+                progress.file?.let { installer = it }
             }
-            return false
+            updater.installAndRestart(checkNotNull(installer) { "The download did not finish" })
         }
     }

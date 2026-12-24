@@ -16,8 +16,8 @@ fun UpdateDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = L("Update available")) },
-        text = { Text(text = L("Version") + " ${updateInfo.version} " + L("is available.") + " " + L("You're on") + " $currentVersion.\n${updateInfo.releaseNotes ?: ""}") },
-        confirmButton = { TextButton(onClick = onDownload) { Text(L("Download")) } },
+        text = { Text(text = L("Version") + " ${updateInfo.version} " + L("is available.") + " " + L("You're on") + " $currentVersion.") },
+        confirmButton = { TextButton(onClick = onDownload) { Text(L("Update and restart")) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(L("Later")) } },
     )
 }

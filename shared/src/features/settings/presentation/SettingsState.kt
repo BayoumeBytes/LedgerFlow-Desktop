@@ -23,5 +23,7 @@ data class SettingsState(
     val message: String? = null,
     val updateInfo: UpdateInfo? = null,
     val updateChecking: Boolean = false,
+    /** Non-null while an update downloads. */
+    val updatePercent: Int? = null,
     val updateError: String? = null,
 )
