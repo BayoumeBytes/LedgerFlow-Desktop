@@ -45,6 +45,7 @@ jobs:
           -derivedDataPath build/ios-derived \
           -archivePath build/LedgerFlow.xcarchive \
           MARKETING_VERSION="$VERSION" \
+          TARGETED_DEVICE_FAMILY=1 \
           CODE_SIGNING_ALLOWED=NO
 
     # tar keeps the symlinks and permissions inside the archive
