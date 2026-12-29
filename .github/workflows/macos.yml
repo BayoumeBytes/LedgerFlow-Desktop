@@ -99,3 +99,12 @@ jobs:
           -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
           -authenticationKeyID "$KEY_ID" \
           -authenticationKeyIssuerID "$ISSUER_ID"
+
+    # The repo is public, so print only error lines and drop anything that could carry a token.
+    - name: Show why the upload failed
+      if: failure()
+      run: |
+        find "$TMPDIR" -path '*.xcdistributionlogs/*' -type f -print0 |
+          xargs -0 grep -hiE 'error|"detail"|"code"|forbidden|not_authorized|agreement|no suitable' |
+          grep -viE 'authorization:|bearer |eyJ[A-Za-z0-9_-]{10}|@' |
+          tail -n 60
