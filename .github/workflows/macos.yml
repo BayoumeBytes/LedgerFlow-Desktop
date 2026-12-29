@@ -2,7 +2,11 @@ name: Package for iOS
 
 on: [ workflow_dispatch]
 
+permissions:
+  contents: read
+
 jobs:
+  # Builds with no Apple credentials, so Gradle and its dependencies never see them.
   build-ios:
     runs-on: macos-latest
     steps:
@@ -17,28 +21,70 @@ jobs:
       with:
         cache-provider: basic
 
-    - name: Build unsigned iOS app
+    - name: Archive unsigned iOS app
       run: |
         chmod +x gradlew
-        xcodebuild \
-        -project iosApp/module.xcodeproj \
-        -scheme app \
-        -configuration Debug \
-        -destination 'generic/platform=iOS' \
-        -derivedDataPath build/ios-derived \
-        CODE_SIGNING_ALLOWED=NO \
-        build
+        VERSION=$(grep '^app.version=' gradle.properties | cut -d= -f2)
+        test -n "$VERSION"
+        xcodebuild archive \
+          -project iosApp/module.xcodeproj \
+          -scheme app \
+          -configuration Release \
+          -destination 'generic/platform=iOS' \
+          -derivedDataPath build/ios-derived \
+          -archivePath build/LedgerFlow.xcarchive \
+          MARKETING_VERSION="$VERSION" \
+          CODE_SIGNING_ALLOWED=NO
 
-    - name: Create unsigned IPA
-      run: |
-        APP=$(find build/ios-derived/Build/Products/Debug-iphoneos -maxdepth 1 -name '*.app' | head -n 1)
-        test -n "$APP"
-        mkdir -p build/ipa/Payload
-        ditto "$APP" "build/ipa/Payload/$(basename "$APP")"
-        (cd build/ipa && zip -ry ../LedgerFlow-unsigned.ipa Payload)
+    # tar keeps the symlinks and permissions inside the archive
+    - name: Pack archive
+      run: tar -C build -czf archive.tgz LedgerFlow.xcarchive
 
     - uses: actions/upload-artifact@v7
       with:
-          name: iosApp-unsigned-ipa
-          path: build/LedgerFlow-unsigned.ipa
+          name: ios-archive
+          path: archive.tgz
           if-no-files-found: error
+          retention-days: 1
+
+  upload:
+    needs: build-ios
+    runs-on: macos-latest
+    environment: appstore
+    steps:
+    - uses: actions/download-artifact@v8
+      with:
+          name: ios-archive
+
+    - name: Unpack archive
+      run: |
+        mkdir build
+        tar -C build -xzf archive.tgz
+
+    - name: Sign and upload to App Store Connect
+      env:
+        TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      run: |
+        trap 'rm -f "$RUNNER_TEMP/key.p8"' EXIT
+        printf '%s\n' "$KEY_P8" > "$RUNNER_TEMP/key.p8"
+        cat > "$RUNNER_TEMP/export.plist" <<EOF
+        <?xml version="1.0" encoding="UTF-8"?>
+        <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>teamID</key><string>$TEAM_ID</string>
+          <key>manageAppVersionAndBuildNumber</key><true/>
+        </dict></plist>
+        EOF
+        xcodebuild -exportArchive \
+          -archivePath build/LedgerFlow.xcarchive \
+          -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+          -exportPath build/export \
+          -allowProvisioningUpdates \
+          -authenticationKeyPath "$RUNNER_TEMP/key.p8" \
+          -authenticationKeyID "$KEY_ID" \
+          -authenticationKeyIssuerID "$ISSUER_ID"
