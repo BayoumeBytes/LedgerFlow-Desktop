@@ -21,6 +21,17 @@ jobs:
       with:
         cache-provider: basic
 
+    # Linking the Release framework needs more than the 3 GB in gradle.properties.
+    # Settings in the user home override the project's, on this runner only.
+    - name: Raise Gradle memory
+      run: |
+        mkdir -p ~/.gradle
+        cat >> ~/.gradle/gradle.properties <<EOF
+        org.gradle.jvmargs=-Xmx5g
+        kotlin.daemon.jvmargs=-Xmx3g
+        org.gradle.parallel=false
+        EOF
+
     - name: Archive unsigned iOS app
       run: |
         chmod +x gradlew
