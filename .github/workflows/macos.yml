@@ -61,7 +61,7 @@ jobs:
   upload:
     needs: build-ios
     runs-on: macos-latest
-    environment: appstore
+    environment: ledgerflow
     steps:
     - uses: actions/download-artifact@v8
       with:
