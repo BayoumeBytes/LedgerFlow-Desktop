@@ -26,6 +26,8 @@ fun RegistrationScreen(
     state: RegistrationState, model: RegistrationViewModel,
     submit: () -> Unit, leave: () -> Unit, arabic: Boolean, language: () -> Unit,
     existingAccount: Boolean = false,
+    /** Offered to a signed-in user who has no company and so no Settings screen. */
+    deleteAccount: (() -> Unit)? = null,
 ) {
     var passwordVisible by remember { mutableStateOf(false) }
     var selectedLogoName by remember { mutableStateOf<String?>(null) }
@@ -136,6 +138,11 @@ fun RegistrationScreen(
                 }
                 TextButton(leave, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) {
                     Text(L(if (existingAccount) "Sign out" else "Back to sign in"))
+                }
+                if (deleteAccount != null) {
+                    TextButton(deleteAccount, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) {
+                        Text(L("Delete account"), color = MaterialTheme.colorScheme.error)
+                    }
                 }
             }
         }

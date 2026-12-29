@@ -17,6 +17,7 @@ data class ApiProblemDto(
     val traceId: String = "",
     val action: String? = null,
     val maskedEmail: String? = null,
+    val otherMemberCount: Int? = null,
     val errors: List<String>? = null,
     val message: JsonElement? = null,
     val error: String? = null,

@@ -52,6 +52,7 @@ fun SettingsScreen(
     role: String? = null,
     /** Member management, supplied only for OWNER and ADMIN. */
     members: (@Composable () -> Unit)? = null,
+    deleteAccount: () -> Unit = {},
 ) {
     var showUpdateDialog by remember { mutableStateOf(false) }
 
@@ -158,6 +159,10 @@ fun SettingsScreen(
                 item {
                     Panel {
                         Action("Log out", logout, primary = false)
+                        Spacer(Modifier.height(8.dp))
+                        TextButton(deleteAccount) {
+                            Text(L("Delete account"), color = MaterialTheme.colorScheme.error)
+                        }
                     }
                 }
             }

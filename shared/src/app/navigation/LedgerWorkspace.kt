@@ -82,6 +82,7 @@ import org.bayoumebytes.ledgerflow.features.reports.presentation.ReportsViewMode
 fun LedgerWorkspace(
     session: LoginResponse,
     logout: () -> Unit,
+    deleteAccount: () -> Unit,
     appearance: AppAppearance,
     setArabic: (Boolean) -> Unit,
     setTheme: (ThemeChoice) -> Unit,
@@ -509,6 +510,7 @@ fun LedgerWorkspace(
                                                     settings = settingsState,
                                                     settingsVm = settingsVm,
                                                     logout = logout,
+                                                    deleteAccount = deleteAccount,
                                                     currentVersion = AppVersion.NAME,
                                                     profile = route == "Profile",
                                                     role = session.activeCompany?.role,

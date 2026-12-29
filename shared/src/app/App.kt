@@ -25,6 +25,8 @@ import org.jetbrains.compose.reload.DevelopmentEntryPoint
 import org.bayoumebytes.ledgerflow.features.auth.data.RegistrationRepository
 import org.bayoumebytes.ledgerflow.features.auth.presentation.registration.*
 import org.bayoumebytes.ledgerflow.features.auth.data.AuthRepository
+import org.bayoumebytes.ledgerflow.features.auth.data.AccountDeletionRepository
+import org.bayoumebytes.ledgerflow.features.auth.presentation.deletion.*
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.AuthState
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.LoginViewModel
 import org.bayoumebytes.ledgerflow.features.auth.presentation.login.EmailVerificationScreen
@@ -154,6 +156,21 @@ fun App() {
     val invoiceState by invoiceVm.state.collectAsStateWithLifecycle()
     val stockState by stockVm.state.collectAsStateWithLifecycle()
 
+    // One holder per account, so nothing about a deletion carries over to the next sign-in.
+    var deleteAccountOpen by remember(signedIn?.session?.user?.id) { mutableStateOf(false) }
+    val deletion = signedIn?.session?.user?.id?.let { userId ->
+        viewModel<DeleteAccountViewModel>(key = "delete-account:$userId") {
+            DeleteAccountViewModel(
+                AccountDeletionRepository(ApiClient.httpClient, ApiConfig.BASE_URL, authRepository),
+                userId,
+            )
+        }
+    }
+    val deletionState = deletion?.state?.collectAsStateWithLifecycle()?.value
+    LaunchedEffect(deletionState?.outcome) {
+        deletionState?.outcome?.let { authViewModel.accountDeleted(it == DeletionOutcome.DELETED) }
+    }
+
     var boundIdentity by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(identityKey) {
         // Hide the workspace until every previous-account presentation holder has been cleared.
@@ -213,6 +230,7 @@ fun App() {
                                 arabic = appearance.arabic,
                                 language = { appearanceVm.preferences(arabic = !appearance.arabic) },
                                 existingAccount = true,
+                                deleteAccount = { deleteAccountOpen = true },
                             )
                         } else if (boundIdentity != identityKey) {
                             Box(
@@ -223,6 +241,7 @@ fun App() {
                             LedgerWorkspace(
                                 session = current.session,
                                 logout = authViewModel::signOut,
+                                deleteAccount = { deleteAccountOpen = true },
                                 appearance = appearance,
                                 setArabic = { appearanceVm.preferences(arabic = it) },
                                 setTheme = { appearanceVm.preferences(theme = it) },
@@ -303,6 +322,9 @@ fun App() {
                         )
                     }
 
+                }
+                if (deletion != null && deletionState != null && deleteAccountOpen) {
+                    DeleteAccountDialog(deletionState, deletion) { deleteAccountOpen = false }
                 }
             }
         }

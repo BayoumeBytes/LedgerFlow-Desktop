@@ -120,6 +120,17 @@ class LoginViewModel(
 
     fun finishRegistration() = checkSession()
 
+    /** The deletion flow has already cleared the stored session, so no logout call is sent. */
+    fun accountDeleted(confirmed: Boolean) {
+        authJob?.cancel()
+        pendingIdentifier = ""
+        mutableState.value = if (confirmed) {
+            AuthState.SignedOut
+        } else {
+            AuthState.Error("Signed out. Sign in to check whether your account was deleted.")
+        }
+    }
+
     fun signOut() {
         authJob?.cancel()
         mutableState.value = AuthState.SignedOut
