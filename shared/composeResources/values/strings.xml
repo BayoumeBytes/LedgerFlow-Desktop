@@ -1186,6 +1186,8 @@
     <string name="registration_71fe31ccd3_ar">العودة إلى تسجيل الدخول</string>
     <string name="registration_86033f75a4">Create an account</string>
     <string name="registration_86033f75a4_ar">إنشاء حساب</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_policy_ar">سياسة الخصوصية</string>
     <string name="registration_fb0872ab83">Complete all account fields.</string>
     <string name="registration_fb0872ab83_ar">أكمل جميع حقول الحساب.</string>
     <string name="registration_8a966af884">Enter a valid email address.</string>

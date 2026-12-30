@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -602,6 +603,16 @@ fun InfoRow(label: String, value: String, strong: Boolean = false) {
             fontSize = MaterialTheme.typography.bodyMedium.fontSize,
             fontWeight = if (strong) FontWeight.Bold else FontWeight.Normal,
         )
+    }
+}
+
+private const val PrivacyPolicyUrl = "https://tryledgerflow.com/privacy"
+
+@Composable
+fun PrivacyPolicyLink(modifier: Modifier = Modifier) {
+    val uriHandler = LocalUriHandler.current
+    TextButton({ uriHandler.openUri(PrivacyPolicyUrl) }, modifier) {
+        Text(L("Privacy Policy"))
     }
 }
 

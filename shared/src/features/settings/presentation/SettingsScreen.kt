@@ -30,6 +30,7 @@ import org.bayoumebytes.ledgerflow.core.ui.Heading
 import org.bayoumebytes.ledgerflow.core.ui.LocalCompact
 import org.bayoumebytes.ledgerflow.core.ui.Muted
 import org.bayoumebytes.ledgerflow.core.ui.Panel
+import org.bayoumebytes.ledgerflow.core.ui.PrivacyPolicyLink
 import org.bayoumebytes.ledgerflow.core.ui.SectionLabel
 import org.bayoumebytes.ledgerflow.core.ui.SelectField
 import org.bayoumebytes.ledgerflow.features.settings.data.dto.CompanyProfileDto
@@ -169,6 +170,7 @@ fun SettingsScreen(
                     }
                 }
             }
+            item { PrivacyPolicyLink() }
         }
 
         if (showUpdateDialog && settings.updateInfo != null) {

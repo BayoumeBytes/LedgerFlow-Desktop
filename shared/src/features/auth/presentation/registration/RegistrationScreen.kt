@@ -15,6 +15,7 @@ import org.bayoumebytes.ledgerflow.app.AppName
 import org.bayoumebytes.ledgerflow.app.L
 import org.bayoumebytes.ledgerflow.core.ui.ErrorText
 import org.bayoumebytes.ledgerflow.core.ui.Heading
+import org.bayoumebytes.ledgerflow.core.ui.PrivacyPolicyLink
 import io.github.vinceglb.filekit.name
 import io.github.vinceglb.filekit.readBytes
 import io.github.vinceglb.filekit.dialogs.FileKitType
@@ -138,6 +139,7 @@ fun RegistrationScreen(
                     Text(L(if (existingAccount) "Sign out" else "Back to sign in"))
                 }
             }
+            PrivacyPolicyLink(Modifier.fillMaxWidth())
         }
     }
 }
