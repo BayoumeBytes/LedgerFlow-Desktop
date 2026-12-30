@@ -59,6 +59,22 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+    # An IPA is a zip with the app under Payload/. This one is unsigned,
+    # so it has to be re-signed before it can be installed on a device.
+    - name: Package unsigned IPA
+      run: |
+        mkdir -p build/ipa/Payload
+        cp -R build/LedgerFlow.xcarchive/Products/Applications/*.app build/ipa/Payload/
+        cd build/ipa
+        zip -qry ../LedgerFlow-unsigned.ipa Payload
+
+    - uses: actions/upload-artifact@v7
+      with:
+          name: ios-ipa
+          path: build/LedgerFlow-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
+
   upload:
     needs: build-ios
     runs-on: macos-latest
