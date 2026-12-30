@@ -578,6 +578,7 @@
     <string name="registration_318f1cadfe">العودة إلى بيانات الحساب</string>
     <string name="registration_71fe31ccd3">العودة إلى تسجيل الدخول</string>
     <string name="registration_86033f75a4">إنشاء حساب</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="registration_fb0872ab83">أكمل جميع حقول الحساب.</string>
     <string name="registration_8a966af884">أدخل عنوان بريد إلكتروني صالحًا.</string>
     <string name="registration_6c6e178ad2">كلمتا المرور غير متطابقتين.</string>
@@ -767,6 +768,7 @@
     <string name="revise_show_voided">إظهار الملغاة</string>
     <string name="revise_void_entry">إلغاء فاتورة</string>
     <string name="revise_discount_amount">مبلغ الخصم</string>
+    <string name="revise_discount_replaces">يحل هذا محل الخصم في كل بند.</string>
     <string name="revise_lines">يجب أن تحتوي الفاتورة على ما بين 1 و100 بند.</string>
     <string name="revise_quantity">أدخل كمية صحيحة في كل بند.</string>
     <string name="revise_price">أدخل سعر الوحدة في كل بند.</string>

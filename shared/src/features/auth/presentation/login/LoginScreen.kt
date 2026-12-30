@@ -100,6 +100,7 @@ fun LoginScreen(
             TextButton(onRegister, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
                 Text(L("Create an account"))
             }
+            PrivacyPolicyLink(Modifier.fillMaxWidth())
         }
     }
 }

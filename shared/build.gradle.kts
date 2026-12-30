@@ -157,7 +157,12 @@ kotlin {
 
             dependencies {
                 implementation(libs.ktor.client.okhttp)
-                implementation(libs.kotlinx.coroutines.swing)
+
+                // Nucleus: auto-update, OS trust store, notifications
+                implementation(libs.nucleus.updater.runtime)
+                implementation(libs.nucleus.native.http)
+                implementation(libs.nucleus.native.http.okhttp)
+                implementation(libs.nucleus.notification.common)
 
                 // Desktop keyring integration
                 implementation("com.github.javakeyring:java-keyring:1.0.4")

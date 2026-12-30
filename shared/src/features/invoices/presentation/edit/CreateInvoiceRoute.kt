@@ -164,7 +164,7 @@ private fun CreateInvoiceForm(
 
 /** One table row of a product: [color | quantity | custom unit price]. */
 @Composable
-private fun InvoiceLineRow(
+internal fun InvoiceLineRow(
     line: ServerInvoiceLine, removable: Boolean, locked: Boolean,
     change: ((ServerInvoiceLine) -> ServerInvoiceLine) -> Unit, remove: () -> Unit,
 ) {
@@ -198,13 +198,15 @@ private fun InvoiceLineRow(
 
 /** A line for an item that is not in the catalog yet: [name | unit | quantity | unit price]. */
 @Composable
-private fun NewItemPanel(
+internal fun NewItemPanel(
     line: ServerInvoiceLine, locked: Boolean,
     change: ((ServerInvoiceLine) -> ServerInvoiceLine) -> Unit, switchToCatalog: () -> Unit, remove: () -> Unit,
+    /** False for a manual line that was already invoiced, which creates nothing. */
+    isNew: Boolean = true,
 ) {
     Panel(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Badge("New item")
+            if (isNew) Badge("New item")
             Spacer(Modifier.weight(1f))
             TextButton(switchToCatalog, enabled = !locked) { Text(L("Pick a catalog item")) }
             TextButton(remove, enabled = !locked) { Text(L("Remove")) }
@@ -216,7 +218,7 @@ private fun NewItemPanel(
             InvoiceInput("Quantity", line.quantity, { value -> change { it.copy(quantity = value) } }, !locked, Modifier.weight(1f))
             InvoiceInput("Unit price", line.customPrice, { value -> change { it.copy(customPrice = value) } }, !locked, Modifier.weight(1.2f))
         }
-        Text(L(NEW_ITEM_HELPER), color = Muted, modifier = Modifier.padding(top = 8.dp))
+        if (isNew) Text(L(NEW_ITEM_HELPER), color = Muted, modifier = Modifier.padding(top = 8.dp))
     }
 }
 
@@ -224,7 +226,7 @@ internal const val NEW_ITEM_HELPER =
     "This item will be added to your catalog when the invoice is issued, and its stock will be received automatically."
 
 @Composable
-private fun InvoiceInput(
+internal fun InvoiceInput(
     label: String, value: String, change: (String) -> Unit, enabled: Boolean,
     modifier: Modifier = Modifier, singleLine: Boolean = true, placeholder: String? = null,
 ) {

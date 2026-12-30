@@ -7,6 +7,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.bayoumebytes.ledgerflow.core.network.ApiHttpException
 import org.bayoumebytes.ledgerflow.features.settings.data.SettingsRepository
@@ -164,7 +165,7 @@ class SettingsViewModel(
 
     fun checkForUpdates() {
         val current = mutableState.value
-        if (current.updateChecking) return
+        if (current.updateChecking || current.updatePercent != null) return
         mutableState.value = current.copy(updateChecking = true, updateError = null, updateInfo = null)
         viewModelScope.launch {
             try {
@@ -188,10 +189,21 @@ class SettingsViewModel(
         }
     }
 
-    fun openDownload() {
-        val url = mutableState.value.updateInfo?.downloadUrl
-        if (url != null) {
-            updateChecker.openBrowser(url)
+    fun installUpdate() {
+        val current = mutableState.value
+        if (current.updateInfo == null || current.updatePercent != null) return
+        mutableState.value = current.copy(updatePercent = 0, updateError = null)
+        viewModelScope.launch {
+            try {
+                updateChecker.installUpdate { percent ->
+                    mutableState.update { it.copy(updatePercent = percent) }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                mutableState.update { it.copy(updateError = "Could not install the update: ${e.detail()}") }
+            }
+            mutableState.update { it.copy(updatePercent = null) }
         }
     }
 

@@ -19,10 +19,11 @@ import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.Cus
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerPicker
 import org.bayoumebytes.ledgerflow.features.customers.presentation.selection.CustomerSelector
 import org.bayoumebytes.ledgerflow.features.products.data.ProductRepository
+import org.bayoumebytes.ledgerflow.features.products.data.dto.ProductListItemDto
 import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductPicker
 import org.bayoumebytes.ledgerflow.features.products.presentation.selection.ProductSelector
 
-private data class DraftLine(
+internal data class DraftLine(
     val id: String,
     val body: JsonObject,
     val original: JsonObject = body,
@@ -54,6 +55,11 @@ internal fun ServerInvoiceDraftForm(
     var nextLineId by remember(body) { mutableIntStateOf(lines.size) }
     var notes by remember(body) { mutableStateOf(body.text("notes")) }
     var reason by remember(body) { mutableStateOf("") }
+    /** Blank keeps each line's own discount. Only used in a revision. */
+    var discount by remember(body) { mutableStateOf("") }
+    var discountIsPercent by remember(body) { mutableStateOf(false) }
+    /** Blank keeps each line's own tax. Only used in a revision. */
+    var tax by remember(body) { mutableStateOf(commonTax(lines.map { it.body })) }
     var error by remember { mutableStateOf<String?>(null) }
     val canCreateItems = canCreateCatalogItems(LocalCompanyRole.current)
     val productPicker = remember { ProductPicker(ProductRepository(ApiClient.httpClient, ApiConfig.BASE_URL), scope) }
@@ -75,11 +81,55 @@ internal fun ServerInvoiceDraftForm(
         }
     }
 
+    fun pickCatalogItem(line: DraftLine, product: ProductListItemDto) {
+        if (product.currency != currency) {
+            error = "Products must use the invoice currency."
+            return
+        }
+        // The manual fields are dropped so a productId is never combined with createProduct.
+        val kept = line.body.filterKeys { it in setOf("quantity", "discountPercent", "taxPercent", "fixedDiscountAmount") }
+        val keep = if (revision == null) kept else kept + catalogLineFields(product.name, product.unitPrice)
+        val picked = JsonObject(keep + ("productId" to JsonPrimitive(product.id)))
+        lines = lines.map { if (it.id == line.id) it.copy(body = picked, original = picked) else it }
+        pickingFor = null
+        error = null
+    }
+
+    fun addLine(body: JsonObject, after: String? = null) {
+        val line = DraftLine(nextLineId.toString(), body)
+        nextLineId += 1
+        val index = lines.indexOfFirst { it.id == after }
+        lines = if (index < 0) lines + line else lines.take(index + 1) + line + lines.drop(index + 1)
+    }
+
+    fun addNewItem(description: String) = addLine(buildJsonObject {
+        put("description", description)
+        put("unit", DEFAULT_NEW_ITEM_UNIT)
+        put("quantity", "1")
+        put("unitPrice", "")
+        if (revision != null) put(NEW_LINE, "true")
+    })
+
     FormDialog(if (revision != null) "Revise invoice" else "Edit server draft", close, dismissEnabled = !saving, footer = {
         Button(enabled = !saving && (revision != null || !customer.selectedArchived), onClick = {
             if (revision != null) {
-                error = revisionError(lines.map { it.body }, currency, revision.issueDate, due, notes, reason)
-                if (error == null) save(revisionRequest(reason, lines.map { it.body to it.original }, due, notes))
+                val replaces = discount.isNotBlank()
+                val replacesTax = tax.isNotBlank()
+                val bodies = lines.map { line ->
+                    val body = if (replaces) line.body.withoutDiscount() else line.body
+                    if (replacesTax) body.withoutTax() else body
+                }
+                error = revisionError(bodies, currency, revision.issueDate, due, notes, reason)
+                if (error != null) return@Button
+                val discounted = if (replaces) applyInvoiceDiscount(bodies, discount, discountIsPercent, currency) else bodies
+                if (discounted == null) {
+                    error = if (discountIsPercent) "Check the invoice discount and tax percentages."
+                    else "Enter a discount amount no greater than the subtotal."
+                    return@Button
+                }
+                val taxed = if (replacesTax) applyInvoiceTax(discounted, tax) else discounted
+                if (taxed == null) error = "Check the invoice discount and tax percentages."
+                else save(revisionRequest(reason, taxed.zip(lines.map { it.original }), due, notes))
                 return@Button
             }
             val customerId = customer.selected?.id
@@ -126,16 +176,57 @@ internal fun ServerInvoiceDraftForm(
         SelectField("Currency", currency, listOf("USD", "LBP"), { currency = listOf("USD", "LBP")[it] })
         }
         Field("Due date · YYYY-MM-DD", due, { due = it })
-        lines.forEach { line ->
+        if (revision != null) {
+            SectionLabel("Invoice items")
+            ProductSelector(
+                enabled = !saving && lines.size < 100, state = products,
+                onOpen = productPicker::ensureLoaded, onSearch = productPicker::search,
+                onSelect = { product ->
+                    if (product.currency != currency) error = "Products must use the invoice currency."
+                    else {
+                        addLine(JsonObject(
+                            catalogLineFields(product.name, product.unitPrice) +
+                                mapOf("productId" to JsonPrimitive(product.id), "quantity" to JsonPrimitive("1")),
+                        ))
+                        error = null
+                    }
+                },
+                onLoadMore = productPicker::loadMore, onRetry = productPicker::retry,
+                onCreate = ::addNewItem.takeIf { canCreateItems },
+            )
+            RevisionLineList(
+                lines, currency, saving,
+                change = { lines = it },
+                addRow = { source ->
+                    if (lines.size < 100) addLine(
+                        JsonObject(
+                            source.body.filterKeys { it in setOf("productId", "description", LINE_LABEL, "unit", "unitPrice", "taxPercent") } +
+                                ("quantity" to JsonPrimitive("1")),
+                        ),
+                        after = source.id,
+                    )
+                },
+                pickCatalog = { line ->
+                    productPicker.search(line.body.text("description"))
+                    pickingFor = if (pickingFor == line.id) null else line.id
+                },
+                catalogPicker = { line ->
+                    if (pickingFor == line.id) ProductSelector(
+                        label = "Pick a catalog item", state = products,
+                        onOpen = productPicker::ensureLoaded, onSearch = productPicker::search,
+                        onSelect = { pickCatalogItem(line, it) },
+                        onLoadMore = productPicker::loadMore, onRetry = productPicker::retry,
+                    )
+                },
+            )
+        } else lines.forEach { line ->
             key(line.id) {
                 Panel(Modifier.fillMaxWidth()) {
-                    // In a revision only lines added now are new items; loaded manual lines stay manual lines.
-                    val newItem = revision == null || line.body.text(NEW_LINE) == "true"
                     if (line.body.text("productId").isNotEmpty()) {
                         InfoRow("Product", line.body.text("description").ifBlank { line.body.text(LINE_LABEL, line.body.text("productId")) })
                     } else {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (newItem) Badge("New item")
+                            Badge("New item")
                             Spacer(Modifier.weight(1f))
                             TextButton({
                                 productPicker.search(line.body.text("description"))
@@ -145,23 +236,13 @@ internal fun ServerInvoiceDraftForm(
                         if (pickingFor == line.id) ProductSelector(
                             label = "Pick a catalog item", state = products,
                             onOpen = productPicker::ensureLoaded, onSearch = productPicker::search,
-                            onSelect = { product ->
-                                if (product.currency != currency) error = "Products must use the invoice currency."
-                                else {
-                                    // The manual fields are dropped so a productId is never combined with createProduct.
-                                    val kept = line.body.filterKeys { it in setOf("quantity", "discountPercent", "taxPercent", "fixedDiscountAmount") }
-                                    val keep = if (revision == null) kept else kept + catalogLineFields(product.name, product.unitPrice)
-                                    lines = lines.map { if (it.id == line.id) it.copy(body = JsonObject(keep + ("productId" to JsonPrimitive(product.id))), original = JsonObject(keep + ("productId" to JsonPrimitive(product.id)))) else it }
-                                    pickingFor = null
-                                    error = null
-                                }
-                            },
+                            onSelect = { pickCatalogItem(line, it) },
                             onLoadMore = productPicker::loadMore, onRetry = productPicker::retry,
                         )
                         Field("Description", line.body.text("description"), { changeLine(line.id, "description", it) })
                         Field("Unit", line.body.text("unit", DEFAULT_NEW_ITEM_UNIT), { changeLine(line.id, "unit", it) })
                         Field("Unit price", line.body.text("unitPrice"), { changeLine(line.id, "unitPrice", it) })
-                        if (newItem) Text(L(NEW_ITEM_HELPER), color = Muted)
+                        Text(L(NEW_ITEM_HELPER), color = Muted)
                     }
                     if (line.body.text("productId").isNotEmpty()) {
                         // The previous name and swatch belong to the previous code.
@@ -181,62 +262,28 @@ internal fun ServerInvoiceDraftForm(
                             Field("Color name (optional)", line.body.text("colorName"), { changeLine(line.id, "colorName", it) })
                             Field("Swatch · #RRGGBB (optional)", line.body.text("hex"), { changeLine(line.id, "hex", it) })
                         }
-                        if (revision == null && (line.original.isColorLine() || line.body.text("colorCode").isNotBlank())) {
+                        if ((line.original.isColorLine() || line.body.text("colorCode").isNotBlank())) {
                             Text(L("Saving applies the color's current price."), color = Muted)
                         }
                     }
                     Field("Quantity", line.body.text("quantity"), { changeLine(line.id, "quantity", it) })
-                    if (revision != null) {
-                        if (line.body.text("productId").isNotEmpty()) {
-                            Field("Unit price", line.body.text("unitPrice"), { changeLine(line.id, "unitPrice", it) })
-                        }
-                        // A line keeps the kind of discount it was issued with; the two are never sent together.
-                        if ("fixedDiscountAmount" in line.original) {
-                            Field("Discount amount", line.body.text("fixedDiscountAmount"), { changeLine(line.id, "fixedDiscountAmount", it) })
-                        } else {
-                            Field("Discount · %", line.body.text("discountPercent"), { changeLine(line.id, "discountPercent", it) })
-                        }
-                        Field("Tax · %", line.body.text("taxPercent"), { changeLine(line.id, "taxPercent", it) })
-                    }
                     TextButton({ lines = lines.filterNot { it.id == line.id } }) { Text(L("Remove")) }
                 }
             }
         }
-        if (revision != null && lines.size < 100) ProductSelector(
-            label = "Add product", state = products,
-            onOpen = productPicker::ensureLoaded, onSearch = productPicker::search,
-            onSelect = { product ->
-                if (product.currency != currency) error = "Products must use the invoice currency."
-                else {
-                    val added = JsonObject(
-                        catalogLineFields(product.name, product.unitPrice) +
-                            mapOf("productId" to JsonPrimitive(product.id), "quantity" to JsonPrimitive("1")),
-                    )
-                    lines = lines + DraftLine(nextLineId.toString(), added)
-                    nextLineId += 1
-                    error = null
-                }
-            },
-            onLoadMore = productPicker::loadMore, onRetry = productPicker::retry,
-        )
-        if (canCreateItems) TextButton(
-            {
-                val id = nextLineId.toString()
-                nextLineId += 1
-                lines = lines + DraftLine(
-                    id = id,
-                    body = buildJsonObject {
-                        put("description", "")
-                        put("unit", "piece")
-                        put("quantity", "1")
-                        put("unitPrice", "")
-                        if (revision != null) put(NEW_LINE, "true")
-                    },
-                )
-            },
-            enabled = lines.size < 100,
-        ) { Text(L("Add new item")) }
+        if (revision == null && canCreateItems) TextButton({ addNewItem("") }, enabled = lines.size < 100) { Text(L("Add new item")) }
         if (revision != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    // Switching clears the value so an amount is never silently read as a percentage.
+                    OutlinedButton({ discountIsPercent = !discountIsPercent; discount = "" }, enabled = !saving) {
+                        Text(if (discountIsPercent) "%" else currency)
+                    }
+                    InvoiceInput("Discount", discount, { discount = it }, !saving, Modifier.weight(1f))
+                }
+                InvoiceInput("Invoice tax · %", tax, { tax = it }, !saving, Modifier.weight(1f))
+            }
+            if (discount.isNotBlank()) Text(L("This replaces the discount on every line."), color = Muted)
             Field("Notes", notes, { notes = it }, single = false)
             Field("Reason for revision", reason, { reason = it }, single = false)
         }
