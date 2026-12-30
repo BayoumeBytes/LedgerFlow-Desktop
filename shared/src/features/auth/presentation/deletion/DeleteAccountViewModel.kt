@@ -78,7 +78,7 @@ class DeleteAccountViewModel(
                 throw e
             } catch (e: ApiHttpException) {
                 // A 401 or a server fault does not say whether the account still exists.
-                if (e.statusCode == 401 || e.statusCode !in 400..499) resolveUncertain() else rejected(e)
+                if (e.statusCode == 401 || e.statusCode !in 400..499) resolveUncertain(e) else rejected(e)
             } catch (_: Exception) {
                 resolveUncertain()
             }
@@ -102,7 +102,7 @@ class DeleteAccountViewModel(
         )
     }
 
-    private suspend fun resolveUncertain() {
+    private suspend fun resolveUncertain(failure: ApiHttpException? = null) {
         password = ""
         val signedIn = try {
             gateway.isSignedIn()
@@ -116,7 +116,13 @@ class DeleteAccountViewModel(
             return
         }
         if (signedIn) {
-            mutableState.value = DeleteAccountState(error = "Your account is still active. You can try again.")
+            // The reference finds the matching error in the server log.
+            val reference = failure?.takeIf { it.statusCode >= 500 }
+                ?.let { it.problem?.traceId?.takeIf(String::isNotBlank) ?: "HTTP ${it.statusCode}" }
+            mutableState.value = DeleteAccountState(
+                error = if (reference == null) "Your account is still active. You can try again."
+                else "The server could not delete your account. It is still active. Reference: $reference",
+            )
         } else {
             finish(DeletionOutcome.UNCONFIRMED)
         }

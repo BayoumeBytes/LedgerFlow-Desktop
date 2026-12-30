@@ -1991,7 +1991,7 @@
       "post": {
         "tags": ["Payments"],
         "summary": "Record a receipt. It pays unpaid invoices first and keeps the leftover as customer credit.",
-        "description": "Record money actually received from a customer. Explicit allocations are applied first. Remaining credit is then applied automatically to the customer's unpaid versioned invoices, oldest first, and only what is left stays unallocated; with no unpaid invoice the whole amount stays unallocated. Credit in another currency converts at the current company rate. Opening balances are settled only by an explicit openingBalance allocation. The response includes the payment id, version, allocations, and unallocatedAmount. This records a real receipt, not an arbitrary balance adjustment.",
+        "description": "Record money actually received from a customer. Explicit allocations are applied first. Remaining credit is then applied automatically to the customer's unpaid versioned invoices, oldest first, and only what is left stays unallocated; with no unpaid invoice the whole amount stays unallocated. Credit in another currency converts at the current company rate. Opening balances are settled only by an explicit openingBalance allocation. The response includes the payment id, version, allocations, and unallocatedAmount. This records a real receipt, not an arbitrary balance adjustment. When allocations is omitted or empty and reference is missing or blank, the payment is saved with the reference \"Advanced payment\".",
         "parameters": [
           {
             "in": "header",
@@ -2014,8 +2014,7 @@
                     "customerId": "123e4567-e89b-12d3-a456-426614174000",
                     "currency": "USD",
                     "amount": "40.00",
-                    "paymentMethod": "CASH",
-                    "reference": "Advance payment"
+                    "paymentMethod": "CASH"
                   }
                 }
               },
@@ -2037,7 +2036,8 @@
                     "enum": ["CASH", "BANK_TRANSFER", "CARD", "OTHER"]
                   },
                   "reference": {
-                    "type": ["string", "null"]
+                    "type": ["string", "null"],
+                    "description": "Defaults to \"Advanced payment\" when blank and no allocations are sent."
                   },
                   "notes": {
                     "type": ["string", "null"]
@@ -6521,7 +6521,7 @@
                     "type": "string"
                   },
                   "phoneNumber": {
-                    "type": "string"
+                    "type": ["string", "null"]
                   }
                 },
                 "required": [
@@ -6529,8 +6529,7 @@
                   "lastName",
                   "email",
                   "username",
-                  "password",
-                  "phoneNumber"
+                  "password"
                 ],
                 "additionalProperties": false
               }
@@ -6892,6 +6891,90 @@
         }
       }
     },
+    "/api/v1/auth/account/delete": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Permanently delete the signed-in account, and the company it owns.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "password"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "maxLength": 1024,
+                    "format": "password"
+                  },
+                  "confirmDeleteCompany": {
+                    "type": "boolean",
+                    "description": "Must be true when the account owns a company."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Account deleted; the session cookie is cleared."
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "description": "ACCOUNT_PASSWORD_INCORRECT or CSRF_ORIGIN_REJECTED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "COMPANY_DELETION_CONFIRMATION_REQUIRED (with otherMemberCount), or CONFLICT if the account changed during deletion",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "TOO_MANY_PASSWORD_ATTEMPTS: 5 wrong passwords within 15 minutes",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Problem500"
+          }
+        }
+      }
+    },
     "/api/v1/auth/session": {
       "get": {
         "tags": ["Auth"],
@@ -7117,7 +7200,7 @@
                     "type": "string"
                   },
                   "phoneNumber": {
-                    "type": "string"
+                    "type": ["string", "null"]
                   },
                   "currentPassword": {
                     "type": "string"
@@ -7946,6 +8029,7 @@
           "action": {
             "type": "string"
           },
+          "otherMemberCount": { "type": "integer", "description": "COMPANY_DELETION_CONFIRMATION_REQUIRED only: other active members who lose access." },
           "maskedEmail": {
             "type": "string"
           },
@@ -7986,7 +8070,7 @@
             "type": "string"
           },
           "phoneNumber": {
-            "type": "string"
+            "type": ["string", "null"]
           },
           "createdAt": {
             "type": "string",
@@ -9180,7 +9264,7 @@
             "type": "string"
           },
           "phoneNumber": {
-            "type": "string"
+            "type": ["string", "null"]
           },
           "role": {
             "type": "string",

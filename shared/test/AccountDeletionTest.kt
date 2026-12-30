@@ -130,6 +130,15 @@ class AccountDeletionTest {
         assertFalse(auth.cleared)
     }
 
+    @Test fun serverFaultShowsTheReferenceForTheServerLog() = runTest {
+        val model = model({ problem(500, "REQUEST_FAILED", ""","traceId":"trace-1"""") })
+        model.submit("secret pass")
+        val state = model.state.first { !it.busy && it.error != null }
+        assertEquals("The server could not delete your account. It is still active. Reference: trace-1", state.error)
+        assertNull(state.outcome)
+        assertFalse(auth.cleared)
+    }
+
     @Test fun lostReplyWithNoSessionReturnsToSignInWithoutClaimingSuccess() = runTest {
         val model = model({ auth.signedIn = false; error("reply lost") })
         model.submit("secret pass")

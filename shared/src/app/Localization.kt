@@ -34,7 +34,8 @@ private val englishResources = mapOf(
     "Back to sign in" to Res.string.registration_71fe31ccd3,
     "Create an account" to Res.string.registration_86033f75a4,
     "Privacy Policy" to Res.string.privacy_policy,
-    "Complete all account fields." to Res.string.registration_fb0872ab83,
+    "Complete all required account fields." to Res.string.registration_fb0872ab83,
+    "Phone number (optional)" to Res.string.registration_phone_optional,
     "Enter a valid email address." to Res.string.registration_8a966af884,
     "Passwords do not match." to Res.string.registration_6c6e178ad2,
     "Enter your company name." to Res.string.registration_c70e480ace,
@@ -1053,6 +1054,10 @@ private val englishResources = mapOf(
     "Your account was not deleted. Try again." to Res.string.account_aa341ede7f,
     "Could not confirm whether your account was deleted. Check your connection, then check again." to Res.string.account_0540370003,
     "Your account is still active. You can try again." to Res.string.account_0bb3646c6d,
+    "The server could not delete your account. It is still active. Reference" to Res.string.account_server_failed,
+    "Current password" to Res.string.profile_current_password,
+    "Required to change your email or username." to Res.string.profile_password_hint,
+    "Enter your current password to change your email or username." to Res.string.profile_password_required,
     "Signed out. Sign in to check whether your account was deleted." to Res.string.account_c045c87bf2,
 )
 private val arabicResources = mapOf(
@@ -1084,7 +1089,8 @@ private val arabicResources = mapOf(
     "Back to sign in" to Res.string.registration_71fe31ccd3_ar,
     "Create an account" to Res.string.registration_86033f75a4_ar,
     "Privacy Policy" to Res.string.privacy_policy_ar,
-    "Complete all account fields." to Res.string.registration_fb0872ab83_ar,
+    "Complete all required account fields." to Res.string.registration_fb0872ab83_ar,
+    "Phone number (optional)" to Res.string.registration_phone_optional_ar,
     "Enter a valid email address." to Res.string.registration_8a966af884_ar,
     "Passwords do not match." to Res.string.registration_6c6e178ad2_ar,
     "Enter your company name." to Res.string.registration_c70e480ace_ar,
@@ -2111,6 +2117,10 @@ private val arabicResources = mapOf(
     "Your account was not deleted. Try again." to Res.string.account_aa341ede7f_ar,
     "Could not confirm whether your account was deleted. Check your connection, then check again." to Res.string.account_0540370003_ar,
     "Your account is still active. You can try again." to Res.string.account_0bb3646c6d_ar,
+    "The server could not delete your account. It is still active. Reference" to Res.string.account_server_failed_ar,
+    "Current password" to Res.string.profile_current_password_ar,
+    "Required to change your email or username." to Res.string.profile_password_hint_ar,
+    "Enter your current password to change your email or username." to Res.string.profile_password_required_ar,
     "Signed out. Sign in to check whether your account was deleted." to Res.string.account_c045c87bf2_ar,
 )
 

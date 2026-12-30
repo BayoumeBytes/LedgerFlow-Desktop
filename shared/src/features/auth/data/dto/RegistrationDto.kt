@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class RegisterRequest(
     val firstName: String, val lastName: String, val email: String,
-    val username: String, val password: String, val phoneNumber: String,
+    val username: String, val password: String, val phoneNumber: String? = null,
 ) {
     override fun toString() = "RegisterRequest([redacted])"
 }

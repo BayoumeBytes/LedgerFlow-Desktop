@@ -17,12 +17,12 @@ data class AccountForm(
     val password: String = "", val confirmation: String = "",
 ) {
     fun validationError(): String? = when {
-        listOf(firstName, lastName, email, username, phoneNumber, password, confirmation).any { it.isBlank() } -> "Complete all account fields."
+        listOf(firstName, lastName, email, username, password, confirmation).any { it.isBlank() } -> "Complete all required account fields."
         !validEmail(email.trim()) -> "Enter a valid email address."
         password != confirmation -> "Passwords do not match."
         else -> null
     }
-    fun request() = RegisterRequest(firstName.trim(), lastName.trim(), email.trim(), username.trim(), password, phoneNumber.trim())
+    fun request() = RegisterRequest(firstName.trim(), lastName.trim(), email.trim(), username.trim(), password, phoneNumber.trim().ifEmpty { null })
     override fun toString() = "AccountForm([redacted])"
 }
 

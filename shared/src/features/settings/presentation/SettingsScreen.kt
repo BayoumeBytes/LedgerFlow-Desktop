@@ -4,11 +4,15 @@ import org.bayoumebytes.ledgerflow.AppVersion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import coil3.compose.AsyncImage
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.rememberCoroutineScope
@@ -198,8 +202,10 @@ private fun UserProfilePanel(
     var fullName by remember(user) { mutableStateOf(user.fullName) }
     var email by remember(user) { mutableStateOf(user.email) }
     var username by remember(user) { mutableStateOf(user.username) }
-    var phone by remember(user) { mutableStateOf(user.phoneNumber) }
+    var phone by remember(user) { mutableStateOf(user.phoneNumber.orEmpty()) }
+    var currentPassword by remember(user) { mutableStateOf("") }
     var validationError by remember(user) { mutableStateOf<String?>(null) }
+    val signInDetailsChanged = email.trim() != user.email || username.trim() != user.username
 
     Panel {
         SectionLabel("Account profile")
@@ -210,6 +216,21 @@ private fun UserProfilePanel(
         Field("Username", username, { username = it })
         Spacer(Modifier.height(12.dp))
         Field("Phone", phone, { phone = it })
+        if (signInDetailsChanged) {
+            Spacer(Modifier.height(12.dp))
+            OutlinedTextField(
+                currentPassword,
+                { currentPassword = it },
+                label = { Text(L("Current password"), fontSize = MaterialTheme.typography.bodyMedium.fontSize) },
+                supportingText = { Text(L("Required to change your email or username.")) },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                shape = RoundedCornerShape(8.dp),
+                textStyle = MaterialTheme.typography.bodyMedium,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                visualTransformation = PasswordVisualTransformation(),
+            )
+        }
         Spacer(Modifier.height(14.dp))
         ErrorText(validationError ?: settings.userError)
         Action(
@@ -217,6 +238,8 @@ private fun UserProfilePanel(
             {
                 if (fullName.isBlank() || !email.contains('@') || username.isBlank()) {
                     validationError = "Enter your name, a valid email, and username."
+                } else if (signInDetailsChanged && currentPassword.isEmpty()) {
+                    validationError = "Enter your current password to change your email or username."
                 } else {
                     validationError = null
                     settingsVm.saveUser(
@@ -225,6 +248,7 @@ private fun UserProfilePanel(
                             email = email.trim(),
                             username = username.trim(),
                             phoneNumber = phone.trim(),
+                            currentPassword = currentPassword.takeIf { signInDetailsChanged },
                         )
                     )
                 }

@@ -8,7 +8,7 @@ data class SettingsUserDto(
     val fullName: String,
     val email: String,
     val username: String,
-    val phoneNumber: String,
+    val phoneNumber: String? = null,
     val createdAt: String = "",
     val updatedAt: String = "",
 )
@@ -19,6 +19,8 @@ data class UpdateUserProfileRequest(
     val email: String,
     val username: String,
     val phoneNumber: String,
+    /** The server requires it only when the email or username changes. */
+    val currentPassword: String? = null,
 )
 
 @Serializable

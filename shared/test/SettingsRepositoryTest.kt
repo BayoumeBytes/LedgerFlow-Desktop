@@ -183,4 +183,21 @@ class SettingsRepositoryTest {
         )
         assertTrue(requests.last().body!!.contains("\"allowNegativeStock\":true"))
     }
+
+    @Test
+    fun profileUpdateSendsThePasswordOnlyWhenGivenAndAcceptsAMissingPhone() = runBlocking {
+        val bodies = mutableListOf<String>()
+        val http = client { request ->
+            bodies += request.body!!
+            """{"id":"user-1","fullName":"A User","email":"new@example.test","username":"auser","phoneNumber":null}"""
+        }
+        http.use {
+            val repository = SettingsRepository(it, "https://example.test/api/v1")
+            val request = UpdateUserProfileRequest("A User", "new@example.test", "auser", "")
+            assertEquals(null, repository.updateUserProfile(request).phoneNumber)
+            repository.updateUserProfile(request.copy(currentPassword = "secret pass"))
+        }
+        assertTrue("currentPassword" !in bodies.first())
+        assertTrue(bodies.last().contains("\"currentPassword\":\"secret pass\""))
+    }
 }

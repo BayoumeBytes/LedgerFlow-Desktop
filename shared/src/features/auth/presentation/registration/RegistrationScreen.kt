@@ -82,7 +82,7 @@ fun RegistrationScreen(
                 RegistrationField("Last name", form.lastName, !locked) { model.account(form.copy(lastName = it)) }
                 RegistrationField("Email", form.email, !locked, KeyboardType.Email) { model.account(form.copy(email = it)) }
                 RegistrationField("Username", form.username, !locked) { model.account(form.copy(username = it)) }
-                RegistrationField("Phone number", form.phoneNumber, !locked, KeyboardType.Phone) { model.account(form.copy(phoneNumber = it)) }
+                RegistrationField("Phone number (optional)", form.phoneNumber, !locked, KeyboardType.Phone) { model.account(form.copy(phoneNumber = it)) }
                 OutlinedTextField(
                     value = form.password, onValueChange = { model.account(form.copy(password = it)) },
                     label = { Text(L("Password")) }, singleLine = true, enabled = !locked, modifier = Modifier.fillMaxWidth(),

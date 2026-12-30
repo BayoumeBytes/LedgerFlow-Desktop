@@ -30,7 +30,10 @@ class RegistrationTest {
 
     @Test fun requiredFieldsAndContractAreExact() {
         assertNull(account.validationError())
-        assertNotNull(account.copy(phoneNumber = "").validationError())
+        val withoutPhone = account.copy(phoneNumber = " ")
+        assertNull(withoutPhone.validationError())
+        assertFalse("phoneNumber" in Json.parseToJsonElement(Json.encodeToString(withoutPhone.request())).jsonObject)
+        assertNotNull(account.copy(firstName = "").validationError())
         assertNotNull(account.copy(confirmation = "different").validationError())
         assertNotNull(account.copy(email = "bad").validationError())
         assertNotNull(CompanyForm().validationError())
